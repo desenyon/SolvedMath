@@ -460,5 +460,6 @@ fidelity:
     and asymptotics remain outside Lean.
 review:
   status: agent-reviewed
-  notes: All solutions passed the axiom audit and local six-kernel comparison with the comparator sandbox
-    disabled. No human assessment of challenge or argument fidelity is declared. See comparison/results.txt.
+  notes: GitHub Actions run 49230057569 passed the sandboxed comparator with six kernels for each configuration
+    and the full solution axiom audit. See comparison/sandboxed-run.txt. The earlier local run lacked
+    the inner sandbox. No human assessment of challenge or argument fidelity is declared.

@@ -1,0 +1,110 @@
+Sandboxed comparison of papers 02–09, 2026-12-13 (Pacific time)
+https://github.com/desenyon/SolvedMath/actions/runs/49230057569/job/151451635133
+https://github.com/desenyon/SolvedMath/commit/23a6fa4b91c10b8ce70e3a4aa35f66ea0b603c26
+
+Selected lines from the successful GitHub Actions job. Timestamps are UTC.
+The first target counts are from the input check. The second set precedes
+the sandboxed run. The job ran python3 comparison/verify.py, then lake build
+and lake env lean Audit.lean in comparison/. See the pinned workflow for
+the exact commands. Challenge placeholders are separate from proof modules.
+This is a record of machine checks, not a human judgment of paper fidelity.
+
+2026-12-14T06:49:14.0477103Z 23a6fa4b91c10b8ce70e3a4aa35f66ea0b603c26
+2026-12-14T06:49:14.1966305Z P02 52 matched public targets
+2026-12-14T06:49:14.1972143Z P03 14 matched public targets
+2026-12-14T06:49:14.1978837Z P04 13 matched public targets
+2026-12-14T06:49:14.1984995Z P05 18 matched public targets
+2026-12-14T06:49:14.1994435Z P06 38 matched public targets
+2026-12-14T06:49:14.2002569Z P07 17 matched public targets
+2026-12-14T06:49:14.2016691Z P08 43 matched public targets
+2026-12-14T06:49:14.2023268Z P09 19 matched public targets
+2026-12-14T06:49:34.3645870Z lean.tar.zst: OK
+2026-12-14T06:49:45.2108253Z P02 52 matched public targets
+2026-12-14T06:49:45.2114056Z P03 14 matched public targets
+2026-12-14T06:49:45.2121779Z P04 13 matched public targets
+2026-12-14T06:49:45.2129906Z P05 18 matched public targets
+2026-12-14T06:49:45.2140721Z P06 38 matched public targets
+2026-12-14T06:49:45.2149074Z P07 17 matched public targets
+2026-12-14T06:49:45.2163971Z P08 43 matched public targets
+2026-12-14T06:49:45.2171096Z P09 19 matched public targets
+2026-12-14T06:49:45.3036095Z Building P02.Challenge
+2026-12-14T06:49:47.0337857Z Building SolvedMath.Valuation
+2026-12-14T06:49:53.1975573Z Lean paranoid kernel accepts the solution
+2026-12-14T06:49:55.7579363Z lean4lean kernel accepts the solution
+2026-12-14T06:49:56.1590343Z nanoda kernel accepts the solution
+2026-12-14T06:49:57.8654551Z con-leche kernel accepts the solution
+2026-12-14T06:49:58.5220905Z con-ron kernel accepts the solution
+2026-12-14T06:50:00.2095977Z Lean default kernel accepts the solution
+2026-12-14T06:50:00.2096655Z Your solution is okay!
+2026-12-14T06:50:00.3024937Z Building P03.Challenge
+2026-12-14T06:50:02.0582540Z Building SolvedMath.Eigenvalues
+2026-12-14T06:50:06.7270047Z Lean paranoid kernel accepts the solution
+2026-12-14T06:50:08.0243121Z lean4lean kernel accepts the solution
+2026-12-14T06:50:08.2752944Z nanoda kernel accepts the solution
+2026-12-14T06:50:09.5700531Z con-leche kernel accepts the solution
+2026-12-14T06:50:10.0751843Z con-ron kernel accepts the solution
+2026-12-14T06:50:11.0395556Z Lean default kernel accepts the solution
+2026-12-14T06:50:11.0426139Z Your solution is okay!
+2026-12-14T06:50:11.1384841Z Building P04.Challenge
+2026-12-14T06:50:12.4418191Z Building SolvedMath.Coincidences
+2026-12-14T06:50:17.0053979Z Lean paranoid kernel accepts the solution
+2026-12-14T06:50:18.9980167Z lean4lean kernel accepts the solution
+2026-12-14T06:50:19.3145627Z nanoda kernel accepts the solution
+2026-12-14T06:50:20.7137181Z con-leche kernel accepts the solution
+2026-12-14T06:50:21.2767677Z con-ron kernel accepts the solution
+2026-12-14T06:50:22.5596761Z Lean default kernel accepts the solution
+2026-12-14T06:50:22.5597253Z Your solution is okay!
+2026-12-14T06:50:22.6677252Z Building P05.Challenge
+2026-12-14T06:50:23.8312943Z Building SolvedMath.Weighted
+2026-12-14T06:50:33.1541257Z Lean paranoid kernel accepts the solution
+2026-12-14T06:50:37.3958238Z lean4lean kernel accepts the solution
+2026-12-14T06:50:38.3980563Z nanoda kernel accepts the solution
+2026-12-14T06:50:41.2298585Z con-leche kernel accepts the solution
+2026-12-14T06:50:42.2894855Z con-ron kernel accepts the solution
+2026-12-14T06:50:45.4570054Z Lean default kernel accepts the solution
+2026-12-14T06:50:45.4570472Z Your solution is okay!
+2026-12-14T06:50:45.5490865Z Building P06.Challenge
+2026-12-14T06:50:46.8098705Z Building SolvedMath.Golden
+2026-12-14T06:50:51.8471676Z Lean paranoid kernel accepts the solution
+2026-12-14T06:50:54.1636804Z lean4lean kernel accepts the solution
+2026-12-14T06:50:54.5376864Z nanoda kernel accepts the solution
+2026-12-14T06:50:56.1270442Z con-leche kernel accepts the solution
+2026-12-14T06:50:56.7463839Z con-ron kernel accepts the solution
+2026-12-14T06:50:58.3001283Z Lean default kernel accepts the solution
+2026-12-14T06:50:58.3026033Z Your solution is okay!
+2026-12-14T06:50:58.4022050Z Building P07.Challenge
+2026-12-14T06:50:59.5640637Z Building SolvedMath.Dilation
+2026-12-14T06:51:06.3172980Z Lean paranoid kernel accepts the solution
+2026-12-14T06:51:09.4846839Z lean4lean kernel accepts the solution
+2026-12-14T06:51:10.0066335Z nanoda kernel accepts the solution
+2026-12-14T06:51:11.9263964Z con-leche kernel accepts the solution
+2026-12-14T06:51:12.7291008Z con-ron kernel accepts the solution
+2026-12-14T06:51:14.9695790Z Lean default kernel accepts the solution
+2026-12-14T06:51:14.9696446Z Your solution is okay!
+2026-12-14T06:51:15.0624484Z Building P08.Challenge
+2026-12-14T06:51:16.5384280Z Building SolvedMath.Coefficients
+2026-12-14T06:51:26.6841791Z Lean paranoid kernel accepts the solution
+2026-12-14T06:51:32.0284404Z lean4lean kernel accepts the solution
+2026-12-14T06:51:32.8225100Z nanoda kernel accepts the solution
+2026-12-14T06:51:35.3090008Z con-leche kernel accepts the solution
+2026-12-14T06:51:36.4159740Z con-ron kernel accepts the solution
+2026-12-14T06:51:39.6673218Z Lean default kernel accepts the solution
+2026-12-14T06:51:39.6673925Z Your solution is okay!
+2026-12-14T06:51:39.7573026Z Building P09.Challenge
+2026-12-14T06:51:41.0105386Z Building SolvedMath.Radius
+2026-12-14T06:51:52.5826911Z Lean paranoid kernel accepts the solution
+2026-12-14T06:51:56.3876944Z lean4lean kernel accepts the solution
+2026-12-14T06:51:57.4727380Z nanoda kernel accepts the solution
+2026-12-14T06:52:00.4890127Z con-leche kernel accepts the solution
+2026-12-14T06:52:01.6720732Z con-ron kernel accepts the solution
+2026-12-14T06:52:04.2383581Z Lean default kernel accepts the solution
+2026-12-14T06:52:04.2384046Z Your solution is okay!
+2026-12-14T06:52:04.2422823Z All eight sandboxed comparisons passed.
+2026-12-14T06:52:09.2921880Z SolvedMath.Golden passed (183 theorem declarations including generated helpers)
+2026-12-14T06:52:09.2922743Z SolvedMath.Coefficients passed (293 theorem declarations including generated helpers)
+2026-12-14T06:52:09.2923692Z SolvedMath.Weighted passed (52 theorem declarations including generated helpers)
+2026-12-14T06:52:09.2924449Z SolvedMath.Eigenvalues passed (71 theorem declarations including generated helpers)
+2026-12-14T06:52:09.2925090Z SolvedMath.Dilation passed (184 theorem declarations including generated helpers)
+2026-12-14T06:52:09.2925723Z SolvedMath.Valuation passed (225 theorem declarations including generated helpers)
+2026-12-14T06:52:09.2926243Z SolvedMath.Radius passed (160 theorem declarations including generated helpers)
+2026-12-14T06:52:09.2927383Z SolvedMath.Coincidences passed (112 theorem declarations including generated helpers)

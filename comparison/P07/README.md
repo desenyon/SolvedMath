@@ -43,6 +43,6 @@ cd comparison
 lake comparator --config P07/comparator.json --paranoid
 ```
 
-The [recorded local run](../results.txt) used all six checkers with the comparator sandbox disabled. See [verification conditions](../README.md#verification-conditions). No human certification is recorded here.
+The [sandboxed run](https://github.com/desenyon/SolvedMath/actions/runs/49230057569) passed all six checkers. See [the output for this paper](../sandboxed-run.txt#L75-L83) and [verification conditions](../README.md#verification-conditions). No human certification is recorded here.
 
 Published PDF SHA-256 is `00b854bdb58e409a2309d81d6a3c952732ab0a6e5abaebdf2e321d9c06b289d5`.

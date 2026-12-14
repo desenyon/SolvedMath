@@ -17,7 +17,7 @@ Each row links to the hypotheses, theorem names and limits of one Lean file. The
 
 ## Project Diderot
 
-The [comparison project](comparison/) covers 214 explicit Lean statements across papers 02–09. It records the scope of each partial formalization, the [local run and its sandbox limitation](comparison/results.txt), and instructions for independent replay.
+The [comparison project](comparison/) covers 214 explicit Lean statements across papers 02–09. It records the scope of each partial formalization, the successful [sandboxed six-kernel run](comparison/sandboxed-run.txt), and instructions for independent replay.
 
 ## Where finite computations enter the proof
 
