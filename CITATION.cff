@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "For a paper, cite its individual entry in references.bib. For the collection, cite this repository."
+title: "SolvedMath"
+authors:
+  - family-names: Gupta
+    given-names: Naitik
+version: "1.0.0"
+date-released: 2026-12-13
+repository-code: "https://github.com/desenyon/SolvedMath"
+keywords:
+  - combinatorics
+  - number theory
+  - spectral graph theory
+  - Lean

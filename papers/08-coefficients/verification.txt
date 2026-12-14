@@ -1,0 +1,6 @@
+Dominant root 2: all prefix lengths through n=19, k=1,...,6 passed.
+Dominant root 3: all prefix lengths through n=12, k=1,...,6 passed.
+Dominant root 4: all prefix lengths through n=10, k=1,...,6 passed.
+Interleavings: 547 full polynomials match the window method.
+All 10604 counts meeting the explicit separation conditions agree.
+All printed example counts reproduced.

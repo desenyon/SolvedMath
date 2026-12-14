@@ -1,0 +1,542 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.08in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Naitik Gupta},
+  pdftitle={A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem},
+  pdfsubject={Enumerative combinatorics},
+  pdfkeywords={generating functions, linear recurrences, rationality}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ee}[1]{\mathrm{e}^{2\pi i #1}}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\bfseries\LARGE A Dominant Root Does Not Ensure\\[3pt]Rationality in Stanley's Coefficient Problem}
+\author{\large Naitik Gupta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For fixed integers $q\ge2$ and $k\ge1$, let $\nu_k(n)$ count the
+coefficients equal to $k$ in the product of the first $n$ polynomials
+$1+x^{G_j}+\cdots+x^{(q-1)G_j}$. We construct strictly increasing
+positive integer exponents with a rational generating function,
+a unique simple dominant characteristic root $q$, and
+$G_j\sim c q^{j-1}$, for which the generating function of $\nu_k(n)$
+is not rational. The construction uses a small oscillating displacement
+of the ends of consecutive copies of a polynomial. We also classify
+periodic interleavings of the powers of $q$ and $B>q$. For these
+sequences each fixed multiplicity count is eventually a constant
+multiple of $\nu_1(n)$. The generating functions are either rational
+or have a natural boundary, according to the bases and the proportions
+of the two kinds of factors.
+\end{abstract}
+
+\section{The question}
+
+If the exponents are $1,2,4,\ldots$, then
+\[
+ (1+x)(1+x^2)\cdots(1+x^{2^{n-1}})=1+x+\cdots+x^{2^n-1}.
+\]
+Exactly $2^n$ coefficients are equal to one. Replacing the next
+exponent $2^n$ by $2^n-1$ makes two copies of this interval overlap
+in a single position. The coefficient there becomes two. We shall
+arrange small overlaps at irregular times while keeping the exponents
+close to a geometric progression.
+
+Fix an integer $q\ge2$ and a sequence $G_1,G_2,\ldots$ of positive
+integers. Write
+\begin{equation}\label{eq:def}
+ P_n(x)=\prod_{j=1}^{n}\left(\sum_{a=0}^{q-1}x^{aG_j}\right),\qquad
+ \nu_k(n)=\#\{t\ge0:[x^t]P_n(x)=k\}
+\end{equation}
+for $k\ge1$, with $P_0(x)=1$. Here $[x^t]$ means the coefficient of
+$x^t$. We use $z$ for the variable in
+\[
+       F_k(z)=\sum_{n\ge0}\nu_k(n)z^n.
+\]
+
+Stanley~\cite{Stanley} asked whether $F_k$ must be rational whenever
+$G_n\to\infty$ and $\sum_{n\ge1}G_nz^n$ is rational, and, if not,
+which exponent sequences yield rationality. His digit bound $r$
+is $q-1$ here. The question concerns a fixed coefficient value.
+Related work on Fibonacci exponents~\cite{Fib} studies, among other
+statistics, sums of powers of the coefficients.
+
+Singh~\cite{Singh} gave a negative answer for $q=2$, $k=1$, with
+exponents $1,1,2,3,4,9,8,27,\ldots$, alternating powers of 2 and 3.
+His remarks raise the possibility that a single dominant growth rate
+would suffice. The next result rules this out even when the exponents
+increase strictly. A characteristic root of an eventually linearly
+recurrent sequence means here the reciprocal of a pole of its
+ordinary generating function. A dominant root is one of largest
+modulus.
+
+\begin{theorem}\label{thm:dominant}
+For every $q\ge2$ and every $k\ge1$ there is a strictly increasing
+sequence of positive integers $G_n$ with the following properties.
+The series $\sum_{n\ge1}G_n z^n$ is rational with reduced denominator
+\[
+                     (1-qz)(1-z+2z^2).
+\]
+The sequence satisfies $G_n\sim c q^{n-1}$ for a constant $c>0$,
+and $F_k$ is not rational.
+\end{theorem}
+
+The finite beginning of this construction may depend on $k$. In
+Section~\ref{sec:words} we return to Singh's example. For all periodic
+interleavings of two geometric progressions, Theorem~\ref{thm:words}
+gives a rationality criterion valid for every $k$ with the
+\emph{same} exponents. These results leave open the full classification
+for arbitrary rational exponent series.
+
+\paragraph{Methodology.}
+OpenAI's ChatGPT identified the problem, searched the literature,
+developed the proofs and prepared the original manuscript and
+verification code. The author independently reviewed the proofs and
+calculations in that draft. OpenAI Codex assisted with the revision
+and the accompanying formal checks in Lean.
+The accompanying computations illustrate the constructions. The proofs
+are independent of those finite checks.
+
+\section{Small overlaps}
+
+We first construct exponents $A_n$ for the case $k=1$. The same
+exponents, after a change of scale, will work in the proof for general
+$k$. Let $h_n=0$ for $1\le n\le8$ and put
+\[
+  h_{8+m}=s_m\quad (m\ge1),\qquad
+  s_0=2,\quad s_1=1,\quad s_{m+2}=s_{m+1}-2s_m .
+\]
+Thus $h_9,h_{10},\ldots$ begin $1,-3,-5,1,11,\ldots$. Define
+\begin{equation}\label{eq:construction}
+  W_0=1,\qquad A_n=W_{n-1}-h_n,\qquad
+  W_n=W_{n-1}+(q-1)A_n=qW_{n-1}-(q-1)h_n .
+\end{equation}
+The number $W_n$ is one plus the degree of the polynomial
+\[
+        Q_n(x)=\prod_{j=1}^{n}\sum_{a=0}^{q-1}x^{aA_j}.
+\]
+For example, when $q=2$ the first eight exponents are the powers
+of two from 1 to 128. The next four are $255,514,1030,2054$.
+The two copies of $Q_8$ in $Q_9$ overlap at exponent 255.
+The two copies of $Q_9$ in $Q_{10}$ have three empty positions
+between them.
+
+Put $\gamma=(1+i\sqrt7)/2$. The recurrence for $s_m$ gives
+$s_m=\gamma^m+\overline{\gamma}^m$, whence $|s_m|\le 2(\sqrt2)^m$.
+The initial eight zero terms ensure that
+\begin{equation}\label{eq:eps}
+ \varepsilon=(q-1)\sum_{n\ge1}\frac{|h_n|}{q^n}
+ \le\frac{q-1}{q^8}\sum_{m\ge1}2(1/\sqrt2)^m
+ <\frac5{q^7}.
+\end{equation}
+In particular $\varepsilon<1/20$ and $2q\varepsilon<1/4$.
+Iteration of~\eqref{eq:construction} gives
+\[
+ \frac{W_n}{q^n}=1-(q-1)\sum_{j=1}^n h_j q^{-j},\qquad
+ 1-2\varepsilon\le\frac{A_n}{q^{n-1}}\le1+2\varepsilon .
+\]
+For the second bound, the coefficient of $|h_n|q^{-n}$ in the
+error is $q\le2(q-1)$, and those of the earlier terms are $q-1$.
+Since $q(1-2\varepsilon)>1+2\varepsilon$, the exponents are positive
+and strictly increasing. Also $A_n/q^{n-1}$ tends to the positive
+limit of $W_n/q^n$.
+
+Writing $H(z)=\sum_{n\ge1}h_nz^n$, we obtain
+\begin{equation}\label{eq:gf}
+ H(z)=z^8\frac{z-4z^2}{1-z+2z^2},\qquad
+ \sum_{n\ge1}A_nz^n=\frac{z-(1-z)H(z)}{1-qz}.
+\end{equation}
+The two nonreal poles of $H$ persist in the second series, and the
+positive limit just proved ensures a simple pole at $1/q$.
+
+\subsection{A bound for every initial interval}
+
+Write $a_n(t)=[x^t]Q_n(x)$. We include zero coefficients when
+counting the exceptional positions
+\[
+        E_n=\#\{0\le t<W_n:a_n(t)\ne1\}.
+\]
+The $q$ copies of $Q_{n-1}$ in $Q_n$ start $A_n$ positions apart.
+If $h_n>0$, consecutive copies overlap in $h_n$ positions. Only
+neighbors can overlap, since
+$2A_n\ge 2(1-2\varepsilon)q^{n-1}>(1+\varepsilon)q^{n-1}\ge W_{n-1}$.
+If $h_n<0$, consecutive copies have $|h_n|$ empty positions between
+them. Thus
+\[
+ E_0=0,\qquad E_n\le qE_{n-1}+(q-1)|h_n|,\qquad
+ E_n\le\varepsilon q^n .
+\]
+The global bound alone gives little information on a short overlap.
+We need the following local version.
+
+\begin{lemma}\label{lem:prefix}
+For $1\le L\le W_n$, fewer than $L/4$ coefficients in the first
+$L$ positions of $Q_n$ differ from one. The same holds for the last
+$L$ positions.
+\end{lemma}
+\begin{proof}
+Choose the least $j\ge0$ with $q^j\ge 2L$. If $n\le j$ the number
+of exceptional positions is at most $E_n\le \varepsilon q^j$.
+If $n>j$, then $W_j\ge(1-\varepsilon)q^j>L$ and $A_{j+1}>L$.
+Every later exponent is larger still. The first $L$ coefficients
+are therefore those of $Q_j$ and at most $E_j$ are exceptional.
+In either case $\varepsilon q^j<2q\varepsilon L<L/4$. Reversing
+the coefficients of $Q_n$ leaves them unchanged, since each factor
+has this symmetry.
+\end{proof}
+
+Consequently, in more than half the positions of any overlap,
+both contributing coefficients are one. For $G_n=A_n$ the equality
+$\nu_1(n)=q\nu_1(n-1)$ holds exactly when $h_n\le0$. Indeed, merging
+two nonnegative coefficients cannot increase their combined count
+of ones, and merging two ones loses both.
+
+\subsection{The obstruction to a recurrence}
+
+\begin{lemma}\label{lem:sign}
+Suppose a sequence $b_n$ satisfies, for every sufficiently large $n$,
+\[
+                       b_n=0\quad\Longleftrightarrow\quad h_n\le0 .
+\]
+Then $\sum_{n\ge0}b_nz^n$ is not rational.
+\end{lemma}
+\begin{proof}
+Write $\gamma=\sqrt2\,e^{i\phi}$. Then
+$s_m=2(\sqrt2)^m\cos(m\phi)$ and $\phi/\pi$ is irrational.
+Otherwise $e^{2i\phi}$ would be a root of unity and
+$2\cos(2\phi)=-3/2$ a rational algebraic integer, hence an integer.
+
+If the series were rational, a tail of $(b_n)$ would satisfy a
+constant-coefficient recurrence of some order $d\ge1$. Along any
+arithmetic progression in this tail the terms satisfy a recurrence
+of order at most $d$. Indeed, the matrix advancing a state of $d$
+consecutive terms by $a$ places is the $a$th power of the one-step
+matrix. Apply the Cayley--Hamilton theorem to this power. Hence $d$
+consecutive zeros along any such progression force all later terms
+on it to vanish.
+
+By density of irrational rotations~\cite{Weyl}, choose $a\ge1$ so
+that $a\phi$ differs from a multiple of $2\pi$ by less than
+$\pi/(4d)$. Choose $m$ arbitrarily large with $m\phi$ within
+$\pi/4$ of $\pi$ modulo $2\pi$. Then $s_{m+ja}<0$ for $0\le j<d$.
+Yet the angles $(m+ja)\phi$ are dense modulo $2\pi$, so some later
+term is positive. This contradicts the recurrence on the progression
+starting at $8+m$ with step $a$.
+\end{proof}
+
+Set $b_0=0$ and $b_n=q\nu_1(n-1)-\nu_1(n)$ for $n\ge1$.
+Lemma~\ref{lem:sign} proves Theorem~\ref{thm:dominant} for $k=1$,
+since rationality is preserved by taking this difference.
+
+\section{Prescribing the coefficient value}
+
+To detect the same overlaps using the count of $k$'s, begin with
+a polynomial $D(x)$ of degree $M-1$ in which more than half the $M$
+coefficients equal $k$. We require that $D$ be a product of factors
+as in~\eqref{eq:def}, with distinct exponents.
+
+\begin{lemma}\label{lem:initial}
+Such a polynomial exists for every $k\ge1$ and $q\ge2$.
+\end{lemma}
+\begin{proof}
+Take powers $U=q^a\ge16k^2$ and $V=q^b\ge16k$. Choose an integer
+$L$ equal to $\ceil{U/k}$ or $\ceil{U/k}+1$ that is not a power
+of $q$. This is possible since the two candidates exceed two.
+Let
+\[
+         D(x)=(1+x+\cdots+x^{U-1})
+                 (1+x^L+\cdots+x^{(V-1)L}).
+\]
+The two factors split into digit factors of exponents $q^i$ for
+$0\le i<a$ and $Lq^i$ for $0\le i<b$, respectively. These exponents
+are distinct. Here $M=U+(V-1)L$.
+
+The coefficient at $t$ counts intervals $[jL,jL+U-1]$ containing
+$t$, with $0\le j<V$. Put $R=U-(k-1)L$, so $L-2k<R\le L$.
+For $k-1\le j<V$ and $0\le c<R$, the point $jL+c$ belongs to exactly
+the $k$ intervals starting at $(j-k+1)L,\ldots,jL$ in steps of $L$.
+The fraction of positions obtained this way is at least
+\[
+       \frac{(V-k+1)R}{M}
+       \ \ge\ \frac{(15/16)(7/8)}{17/16}>\frac12 ,
+\]
+using $L\ge16k$, $V\ge16k$ and $U\le kL$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dominant} for general $k$]
+List the $t$ exponents of $D$ in increasing order, then append the
+sequence $(MA_n)_{n\ge1}$. Since the initial exponents are below $M$
+and $A_1=1$, the sequence increases strictly. Its series is a polynomial
+plus $Mz^t\sum_{n\ge1}A_nz^n$, preserving the poles of~\eqref{eq:gf}
+and the stated form of the asymptotic.
+
+We have $P_{t+n}(x)=D(x)Q_n(x^M)$. Each coefficient $c$ of $Q_n$
+now contributes a block of $M$ coefficients, those of $cD$. Put
+\[
+           w(c)=\#\{0\le j<M:c[x^j]D(x)=k\}.
+\]
+Then $w(0)=0$, $w(1)>M/2$, and $w(c)\le M-w(1)$ for every $c\ge2$.
+Merging coefficients $c,d$ costs
+$w(c)+w(d)-w(c+d)$ occurrences of $k$. If $c=d=1$ this cost is
+at least $3w(1)-M>M/2$. In every other case it is greater than
+$-M/2$, since a zero summand costs nothing and otherwise $c+d\ge2$.
+
+For $h_n>0$, Lemma~\ref{lem:prefix} gives a strict majority of
+positions with $c=d=1$ in each overlap. Each overlap therefore has
+positive total cost. For $h_n\le0$ there is no overlap. It follows
+that $b_n=q\nu_k(t+n-1)-\nu_k(t+n)$ vanishes exactly when
+$h_n\le0$ for $n\ge1$. Set $b_0=0$. Lemma~\ref{lem:sign} rules
+out rationality for the series of these differences, hence also for $F_k$.
+\end{proof}
+
+\section{Interleaving two geometric progressions}\label{sec:words}
+
+Fix integers $B>q\ge2$. Repeat a word of length $p$ containing
+$u>0$ copies of one letter and $v>0$ of another. Each first letter
+takes the next power of $q$ and each second letter the next power
+of $B$, both starting at 1. The exponents tend to infinity and have
+a rational generating function, since each position in the period
+gives a geometric progression with ratio $q^u$ or $B^v$.
+
+For $j\ge0$ define $s(j)$ by reading the base-$q$ digits of $j$
+in base $B$. Put
+\[
+ \delta_k=s(k)-s(k-1),\qquad \alpha=\log_B q,\qquad
+ C=\frac{B-q}{B-1},\qquad \eta=\log_B(1/C).
+\]
+For instance, when $q=2$ and $B=3$ the values of $s$ begin
+$0,1,3,4,9,10,12,13$. In this case $\delta_2=2$ and $\delta_4=5$.
+
+\begin{theorem}\label{thm:words}
+Let $U_n$ and $V_n$ count the first and second letters, respectively,
+in the first $n$ positions. For each fixed $k\ge1$ and all sufficiently
+large $n$,
+\begin{equation}\label{eq:count}
+       \nu_k(n)=2\delta_k q^{\max(0,V_n-\ceil{\alpha U_n+\eta})}.
+\end{equation}
+In particular, $F_k(z)-\delta_k F_1(z)$ is a polynomial.
+Put $\Delta=v-u\alpha$.
+\begin{enumerate}
+\item If $\Delta<0$, then $\nu_k(n)$ is eventually $2\delta_k$.
+\item If $\alpha$ is rational, then $F_k$ is rational.
+\item If $\Delta>0$ and $\alpha$ is irrational, the circle
+      $|z|=q^{-\Delta/p}$ is a natural boundary of $F_k$.
+      That is, $F_k$ has no analytic continuation across any point
+      of this circle.
+\end{enumerate}
+\end{theorem}
+
+Thus $F_k$ is rational exactly when $B^v\le q^u$ or some positive
+power of $B$ equals a positive power of $q$.
+
+The conclusion is sensitive to the proportions of the two letters.
+For $q=2$, $B=3$, alternation gives a natural boundary, whereas
+repeating two first letters followed by one second letter makes
+each fixed count eventually constant. The alternating case with
+$k=1$ recovers the nonrationality result of Singh~\cite{Singh}.
+The formula counts higher multiplicities as well.
+
+\subsection{Counting windows}
+
+Write $U=U_n$, $V=V_n$ and $L=q^U$. Grouping the factors by
+their bases gives
+\begin{equation}\label{eq:window}
+          P_n(x)=(1+x+\cdots+x^{L-1})
+                      \sum_{j=0}^{q^V-1}x^{s(j)} .
+\end{equation}
+Consequently $[x^t]P_n$ counts the points of
+$S_V=\{s(j):0\le j<q^V\}$ in the integer interval $[t-L+1,t]$.
+The order on $S_V$ agrees with the order of $j$ since $B>q$.
+
+If adding one to a base-$q$ integer carries past $a$ final digits
+equal to $q-1$, the corresponding gap between successive points is
+\begin{equation}\label{eq:gap}
+       g_a=B^a-(q-1)\frac{B^a-1}{B-1}
+                 =CB^a+1-C .
+\end{equation}
+These gaps increase with $a$. The set $S_m$ has diameter
+$D_m=(q-1)(B^m-1)/(B-1)$ and is symmetric about $D_m/2$
+by complementation of its digits.
+
+Choose an integer $t_0$ with $q^{t_0}>k$ and put $D=D_{t_0}$. We need to show
+that for large $U$ no gap can lie too close to $L$ from below.
+More precisely, let
+\[
+       h=\ceil{\log_B(L/C)}=\ceil{\alpha U+\eta}.
+\]
+Then $g_h\ge L$, and for all sufficiently large $U$ we have
+\begin{equation}\label{eq:margin}
+                      g_{h-1}+2D\le L .
+\end{equation}
+
+To prove this, observe that $CB^{h-1}<L$ and $0<1-C<1$. Since $g_{h-1}$
+is an integer, it is at most $L$. A failure of~\eqref{eq:margin}
+gives an integer $d$ with $0\le d<2D$ such that
+\[
+       q^U-CB^{h-1}=d+1-C .
+\]
+For fixed $d$, write $a=d+1-C>0$. Dividing by $a$ gives a solution
+of $X+Y=1$ in the multiplicative subgroup of
+$(\mathbb C^\times)^2$ generated by
+\[
+               (q,1),\quad(1,B),\quad(1/a,-C/a).
+\]
+The unit equation theorem of Beukers and Schlickewei~\cite[Theorem~1.1]{BS}
+gives only finitely many such pairs $(X,Y)$. Distinct $U$ give distinct
+$X=q^U/a$, and there are only $2D$ choices for $d$. This proves
+\eqref{eq:margin} and explains the restriction to sufficiently large
+$n$ in~\eqref{eq:count}.
+
+\begin{proof}[Proof of the counting formula]
+Take $U,V$ large enough that~\eqref{eq:margin} holds, $L>2D$,
+and $m=\min(h,V)\ge t_0$. Fixing every digit above the lowest $m$
+partitions $S_V$ into $q^{V-m}$ translates of $S_m$. If there is
+more than one translate, the separating gaps are at least $g_h\ge L$.
+Thus an interval of $L$ consecutive integers can meet at most one
+translate.
+
+We count the intervals meeting exactly $k$ points of $S_m$.
+Within $S_m$, every $k+1$ successive gaps have total length at
+most $L$. Indeed, subdivide $S_m$ into translates of $S_{t_0}$.
+Each contains $q^{t_0}\ge k+1$ points, so the $k+1$ gaps cross
+at most one boundary between translates. The two parts on the
+sides have length at most $D$ each. The boundary gap is at most
+$g_{m-1}\le g_{h-1}$. Now use~\eqref{eq:margin}.
+
+An interval containing exactly $k$ points must therefore contain
+the first or the last point of $S_m$. Otherwise the points immediately
+before and after it would be separated by at least $L+1$, across
+just $k+1$ gaps. It cannot contain both ends since $q^m>k$.
+At the left end its right endpoint may range from $s(k-1)$ to
+$s(k)-1$ inclusive, since $s(k)\le D<L$. There are $\delta_k$
+choices. Symmetry gives $\delta_k$ at the other end. Multiplying
+by the number of translates gives~\eqref{eq:count}.
+\end{proof}
+
+\subsection{The circle of convergence}
+
+Write $n=pI+j$, $0\le j<p$. Then $U_n=uI+U_j$ and $V_n=vI+V_j$.
+When $\Delta<0$, the maximum in~\eqref{eq:count} eventually vanishes.
+If $\Delta\ge0$ and $\alpha=a/b$ is rational, advancing $I$ by $b$
+multiplies each section of the sequence, after finitely many terms,
+by $q^{bv-au}$. For $\Delta=0$ the maximum is unchanged. Thus the
+series is rational in all the cases asserted in parts 1 and 2.
+
+It remains to prove part 3. Put $\rho=q^{-\Delta/p}$ and define
+the periodic function $f(y)=q^{y-\ceil{y}}$. For large $I$,
+\begin{equation}\label{eq:rotation}
+ \rho^{pI+j}\nu_k(pI+j)=a_j f(u\alpha I+\alpha U_j+\eta),
+ \qquad a_j=2\delta_k\rho^j q^{V_j-\alpha U_j-\eta}>0.
+\end{equation}
+Since $1/q\le f(y)\le1$, the radius of convergence is $\rho$.
+
+We show directly that a dense set of points on this circle are
+singularities. For each integer $\ell$ put
+\[
+      \xi_\ell=\ee{\ell\alpha/p},\qquad
+      z_\ell=\rho\,\xi_\ell^{-u}.
+\]
+The Fourier integral of $f$ is
+\[
+ \widehat f(\ell)=\int_0^1 f(y)e^{-2\pi i\ell y}\,dy
+          =\frac{1-q^{-1}}{\log q-2\pi i\ell}\ne0 ,
+\]
+where $\log$ is the natural logarithm. Irrational rotation by
+$u\alpha$ is uniformly distributed modulo one~\cite{Weyl}.
+Multiplying~\eqref{eq:rotation} by $\xi_\ell^{-u(pI+j)}$ and
+averaging first over $I$ in each residue class gives
+\begin{equation}\label{eq:mean}
+ \lim_{N\to\infty}\frac1N\sum_{n=0}^{N-1}\nu_k(n)z_\ell^n
+ =\frac{\ee{\ell\eta}\widehat f(\ell)}p
+            \sum_{j=0}^{p-1}a_j\,\xi_\ell^{pU_j-uj}.
+\end{equation}
+Indeed, writing $y=u\alpha I+\alpha U_j+\eta$, the varying factor
+is $f(y)e^{-2\pi i\ell y}$, a Riemann integrable periodic function.
+The constant phase left over is
+$\ee{\ell\eta}\xi_\ell^{pU_j-uj}$.
+
+The last sum in~\eqref{eq:mean} is a Laurent polynomial evaluated
+at $\xi_\ell$. It is positive at 1, so it vanishes at only finitely
+many nonzero points. Since $\alpha$ is irrational, the $\xi_\ell$
+are distinct, and the $z_\ell$ with nonzero mean in~\eqref{eq:mean}
+are dense on the circle.
+
+If a sequence $c_n$ has mean $A$, then
+\[
+        \lim_{r\uparrow1}(1-r)\sum_{n\ge0}c_nr^n=A .
+\]
+Indeed, its partial sums are $A(n+1)+o(n+1)$, and summing the
+partial sums with weights $(1-r)^2r^n$ gives the claim. Applying
+this to $c_n=\nu_k(n)z_\ell^n$ shows that $F_k(rz_\ell)$ is
+unbounded as $r\uparrow1$ whenever~\eqref{eq:mean} is nonzero.
+No arc of the circle can admit continuation. This completes the
+proof of Theorem~\ref{thm:words}.
+
+\section{Examples and checks}
+
+The following counts are obtained by multiplying the factors for
+the alternating word with $q=2$, $B=3$.
+\[
+\begin{array}{c@{\qquad}rrrrr}
+\toprule
+ n & \nu_1(n)&\nu_2(n)&\nu_3(n)&\nu_4(n)&\nu_5(n)\\
+\midrule
+  8 &2&6&6&20&4\\
+ 10 &4&8&4&20&4\\
+ 12 &4&8&4&20&4\\
+ 14 &4&8&4&32&16\\
+ 16 &8&16&8&40&8\\
+ 18 &8&16&8&40&8\\
+ 20 &16&32&16&80&16\\
+\bottomrule
+\end{array}
+\]
+For example, $\nu_4(14)\ne5\nu_1(14)$ even though equality holds
+at $n=10$ and 12. The proof explains why exceptions can occur
+only finitely often. The program \texttt{verify.py} compares direct
+multiplication with the window counts, checks the formula when the
+explicit separation conditions hold, and tests the sign of the
+differences in the dominant-root construction.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BS}
+F. Beukers and H. P. Schlickewei,
+\href{https://doi.org/10.4064/aa-78-2-189-199}{The equation $x+y=1$
+in finitely generated groups},
+\emph{Acta Arith.} \textbf{78} (1996), 189--199.
+
+\bibitem{Singh}
+D. Singh, \emph{Stanley's coefficient-count generating function is
+not always rational}, preprint, December 4, 2026.
+\href{https://isitsolved.com/journal/2612.00869/stanleys-coefficient-count-generating-function-is-not-always}{Is it solved? 2612.00869}.
+
+\bibitem{Stanley}
+R. P. Stanley,
+\href{https://mathoverflow.net/questions/431075/a-conjectured-rational-generating-function}{A conjectured rational generating function},
+MathOverflow, question 431075, September 23, 2022.
+
+\bibitem{Fib}
+R. P. Stanley,
+\href{https://doi.org/10.1016/j.ejc.2023.103814}{Theorems and conjectures on some rational generating functions},
+\emph{European J. Combin.} \textbf{119} (2024), Article 103814.
+
+\bibitem{Weyl}
+H. Weyl,
+\href{https://doi.org/10.1007/BF01475864}{\"Uber die Gleichverteilung von Zahlen mod.\ Eins},
+\emph{Math. Ann.} \textbf{77} (1916), 313--352.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+grid.py
+Rational interval calculation passed: 42591/64000 53893/64000
+periods.py
+Verified 1023 shifts and 3736 distinct pairs counted by shift. Largest count per shift: 33.
+blocks.py
+All 32 closures verified. 639887 blocks in total.
+Prefix checks passed for k=33 through 256.

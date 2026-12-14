@@ -1,0 +1,394 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.08in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Naitik Gupta},
+  pdftitle={Spectral Bounds for Order and the Randi\'c Index at Fixed Graph Radius},
+  pdfsubject={Spectral graph theory},
+  pdfkeywords={spectral graph theory, graph radius, Randi\'c index}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\Randic}{Randi\'c}
+\newcommand{\er}{\varepsilon}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\bfseries\LARGE Spectral Bounds for Order and the\\[3pt]Randi\'c Index at Fixed Graph Radius}
+\author{\large Naitik Gupta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For fixed radius $r$ and adjacency spectral radius at most $q$, the
+maximum order is asymptotic to $q^{2r}/4^{r-1}$.
+We give an expansion for the maximum \Randic\ index and show why its
+growth on trees is smaller by a factor of order $q$. We also determine
+the exact radius ranges of two inequalities previously refuted by
+the trureturing project.
+\end{abstract}
+
+\section{Two proposed bounds and a smaller counterexample}
+
+Let $G$ be a finite, simple, connected graph of order $n\ge2$.
+Write $r$ for its radius, the minimum over vertices of the greatest
+distance to another vertex. Let $\rho$ be the largest eigenvalue
+of its adjacency matrix $A$. Write $d_v$ for the degree of $v$ and
+$R=\sum_{uv\in E(G)}(d_ud_v)^{-1/2}$ for the \Randic\ index.
+The two proposed bounds \cite[Table~1, rows 38 and 39, p.~4]{C} are
+\begin{equation}\label{eq:claims}
+ \rk L\le \rho^{r+2}
+ \qquad\text{and}\qquad
+ R\le \rho^{r+1}.
+\end{equation}
+The Laplacian $L=\operatorname{diag}(d_v)-A$ has rank $n-1$, since
+$x^\top Lx=\sum_{uv\in E(G)}(x_u-x_v)^2$ vanishes exactly on constant
+vectors.
+
+The trureturing project \cite{TR,TT} refuted both inequalities with
+the complete $27$-ary tree of height four, of order $551{,}881$.
+Varying the branching numbers with depth leads to a smaller example
+and to the extremal constructions below.
+
+\begin{proposition}\label{prop:example}
+The rooted tree in which every vertex at levels $0,1,2,3$ has,
+respectively, $32,16,16,32$ children and level $4$ consists of leaves
+violates both inequalities in \eqref{eq:claims}.
+\end{proposition}
+
+\begin{proof}
+The root has eccentricity four, and two leaves in different branches
+at the root have distance eight. Thus $r=4$. Assign each vertex the value in its level's position in the list
+\[
+ 1,\quad 1/4,\quad 1/16,\quad 1/64,\quad 1/512.
+\]
+At each vertex the sum of the values at its neighbors is eight times
+its own value. Thus $\rho=8$ by Perron--Frobenius.
+The last level has $32\cdot16\cdot16\cdot32=8^6$ vertices. Counting
+the earlier levels as well gives $n-1>8^6$. Each leaf has a neighbor
+of degree $33$, so the leaf edges alone give $R\ge8^6/\sqrt{33}>8^5$.
+\end{proof}
+
+\paragraph{Methodology.}
+OpenAI's ChatGPT identified the problem, searched the literature,
+developed the proofs and prepared the original manuscript and
+verification code. The author independently reviewed the proofs and
+calculations in that draft. OpenAI Codex assisted with the revision
+and the accompanying formal checks in Lean.
+The accompanying program checks the tree construction, the layer
+inequalities on small graphs and the stated branching examples.
+
+\section{Bounds for distance layers}
+
+Fix a real $q\ge\rho$. From a vertex $o$ of eccentricity $r$ let $V_i$
+be the set of vertices at distance $i$ and put $N_i=|V_i|$.
+In particular $N_0=1$. For $1\le j\le r$ put
+\[
+ S_j=S_j(q)=\frac{q^{2j}}{4^{j-1}},
+ \qquad t_j=\frac{2|E(G[V_j])|}{N_j}.
+\]
+The parameter $t_j$ measures how many neighbors a vertex has on
+average within its own layer.
+
+\begin{lemma}\label{lem:layers}
+For $1\le j\le r$ one has $t_j<q$ and
+\begin{equation}\label{eq:layers}
+ N_j\le S_j(1-t_j/q).
+\end{equation}
+For $j\ge2$, with $B=N_{j-1}/S_{j-1}$, one has the stronger bound
+\begin{equation}\label{eq:joint}
+ \frac{N_j}{S_j(1-t_j/q)}\le4B(1-B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The indicator of $V_j$ has Rayleigh quotient $t_j$.
+It is zero at $o$, so it cannot be an eigenvector for $\rho$.
+This gives $t_j<q$.
+Give each vertex in $V_i$ value $x_i\ge0$ for $0\le i\le j$,
+with $x_0=1$, and set the remaining values to zero.
+Each vertex at positive distance has a neighbor one step nearer to $o$.
+Counting one such edge per vertex and all edges within $V_j$ in
+$x^\top Ax\le q x^\top x$ gives
+\begin{equation}\label{eq:ray}
+ \sum_{i=1}^j N_i(2x_{i-1}x_i-qx_i^2)+t_j N_jx_j^2\le q.
+\end{equation}
+Take $x_i=(2/q)^i$ for $i<j$ and $x_j=x_{j-1}/(q-t_j)$.
+The terms for $i<j$ vanish and the left side is
+$N_jx_{j-1}^2/(q-t_j)$. This proves \eqref{eq:layers}.
+
+For $j\ge2$, vary $x_{j-1}$ by setting $x_{j-1}=a x_{j-2}/q$,
+$a>0$, and again take $x_j=x_{j-1}/(q-t_j)$.
+Dividing \eqref{eq:ray} by $q$ yields
+\begin{equation}\label{eq:free}
+ (2a-a^2)B+\frac{a^2}{4}\frac{N_j}{S_j(1-t_j/q)}\le1.
+\end{equation}
+Substitution of $a=1/B$ gives \eqref{eq:joint}.
+\end{proof}
+
+\section{Graphs with prescribed branching}
+
+For positive integers $b_1,\ldots,b_r$ take the rooted tree in which
+each vertex of level $i-1$ has $b_i$ children. Within each set of
+siblings at level $r$ add a $d$-regular graph. We use only even
+integers $0\le d<b_r$, so we may arrange the siblings cyclically
+and join each to its nearest $d/2$ neighbors in each direction.
+The distance from the root to any vertex is still its level.
+For $r\ge2$ and $b_1\ge2$ two leaves from different root branches
+remain at distance $2r$, so the radius is $r$. For $r=1$ the
+root is universal and the radius is one.
+
+For $q>d$ use the branching numbers
+\begin{equation}\label{eq:branch}
+\begin{aligned}
+ r=1:\quad & b_1=\lfloor q(q-d)\rfloor,\\
+ r\ge2:\quad & b_1=\lfloor q^2/2\rfloor,\qquad
+ b_i=\lfloor q^2/4\rfloor\quad(2\le i<r),\\
+ & b_r=\lfloor q(q-d)/2\rfloor.
+\end{aligned}
+\end{equation}
+We use these choices when $b_1\ge2$, every $b_i$ is positive and
+$d<b_r$. All three conditions hold for large $q$ if $d=O(\sqrt q)$.
+
+\begin{lemma}\label{lem:construction}
+The graphs constructed in \eqref{eq:branch} have $\rho\le q$,
+with equality if none of the numbers required rounding.
+For fixed $r$ and $d=O(\sqrt q)$ their last layer has size
+\begin{equation}\label{eq:count}
+ N_r=S_r(1-d/q)\bigl(1+O_r(q^{-2})\bigr)
+ \qquad (q\to\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $x_i=(2/q)^i$ for $0\le i<r$ and $x_r=x_{r-1}/(q-d)$.
+At the root we have $b_1 x_1\le qx_0$. At levels $1\le i<r$
+the parent contributes $qx_i/2$ and the children together contribute
+at most $qx_i/2$. At level $r$ we have $x_{r-1}+d x_r=qx_r$.
+Multiplying $Ax\le qx$ on the left by a positive Perron eigenvector
+gives $\rho\le q$. Before rounding all the inequalities are equalities.
+The product of the unrounded branching numbers is $S_r(1-d/q)$,
+and rounding changes each factor by a relative $O(q^{-2})$.
+\end{proof}
+
+\section{Order and the \Randic\ index on trees}
+
+For fixed $r\ge1$, take maxima over graphs of radius $r$ with
+$\rho\le q$, for $q$ large enough that this class is nonempty.
+These maxima exist by \eqref{eq:layers}. Write $P_r(q)$ for the maximum
+of $n-1$, $F_r(q)$ for the maximum of $2R$, and $T_r(q)$ for the
+maximum of $R$ over the trees in the class.
+
+\begin{theorem}\label{thm:order}
+As $q\to\infty$ for fixed $r$,
+\[
+ P_r(q)=S_r\bigl(1+O_r(q^{-2})\bigr).
+\]
+The same estimate holds if the graphs are restricted to trees.
+\end{theorem}
+\begin{proof}
+The upper bound follows by summing $N_i\le S_i$ for $1\le i\le r$
+and using $S_{i-1}/S_i=4/q^2$ for $i\ge2$.
+For the lower bound take $d=0$ in Lemma~\ref{lem:construction}.
+\end{proof}
+
+\begin{theorem}\label{thm:trees}
+One has $T_1(q)=\sqrt{\lfloor q^2\rfloor}$. For each fixed $r\ge2$,
+\begin{equation}\label{eq:tree}
+ T_r(q)=\frac{2}{3\sqrt3}\,q S_{r-1}\bigl(1+O_r(q^{-2})\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The trees of radius one are stars. A star with $b$ leaves has
+$R=\rho=\sqrt b$.
+
+For $r\ge2$ root the tree at a center. All edges run between
+successive layers. For $j\ge2$, put $a=3/2$ in \eqref{eq:free} and
+use $t_j=0$ to obtain
+\[
+ \frac34 N_{j-1}+\frac94\frac{N_j}{q^2}\le S_{j-1}.
+\]
+By the arithmetic and geometric mean inequality,
+\begin{equation}\label{eq:geom}
+ \sqrt{N_{j-1}N_j}\le \frac{2}{3\sqrt3}\,qS_{j-1}.
+\end{equation}
+The sum of weights of edges between any two disjoint sets $U,W$ is
+at most $\sqrt{|U||W|}$. Indeed, Cauchy--Schwarz bounds its square by
+\[
+ \left(\sum_{\substack{uv\in E\\u\in U,\,v\in W}}\frac1{d_u}\right)
+ \left(\sum_{\substack{uv\in E\\u\in U,\,v\in W}}\frac1{d_v}\right)
+ \le |U||W|.
+\]
+The first layer contributes at most $\sqrt{N_1}\le q$. Summing
+\eqref{eq:geom} over $2\le j\le r$ proves the upper bound.
+
+For the lower bound take a tree with branching numbers as follows,
+each rounded down. If $r=2$ use $2q^2/3,q^2/3$. If $r\ge3$ use
+\[
+ b_1=q^2/2,\qquad
+ b_i=q^2/4\quad (2\le i\le r-2),\qquad
+ b_{r-1}=b_r=q^2/3 .
+\]
+Use $x_i=(2/q)^i$ through $i=r-2$, then
+$x_{r-1}=3x_{r-2}/(2q)$ and $x_r=x_{r-1}/q$.
+As in Lemma~\ref{lem:construction}, $Ax\le qx$. In particular, at
+the penultimate level the parent contributes $2qx_{r-1}/3$ and the
+children at most $qx_{r-1}/3$.
+The product of the first $r-1$ branching numbers gives
+$N_{r-1}=(2/3)S_{r-1}(1+O_r(q^{-2}))$. The last set of edges alone
+contributes
+\[
+ \frac{N_{r-1}b_r}{\sqrt{1+b_r}}
+ =\frac{2}{3\sqrt3}\,q S_{r-1}\bigl(1+O_r(q^{-2})\bigr).
+ \qedhere
+\]
+\end{proof}
+
+\section{The \Randic\ index on general graphs}
+
+Edges within the last layer change the exponent of $q$. Their number
+also affects the best attainable size of that layer. The resulting
+optimization determines the first correction to the leading term.
+The contribution from edges entering the last layer first appears at
+relative order $q^{-5/4}$.
+
+\begin{theorem}\label{thm:general}
+Let $\kappa=1$ for $r=1$ and $\kappa=2$ for $r\ge2$.
+For each fixed $r\ge1$,
+\begin{equation}\label{eq:expansion}
+ \frac{F_r(q)}{S_r}
+ =1-\frac{2}{\sqrt q}+\frac{2}{q}
+  +\frac{2\sqrt{\kappa}}{q^{5/4}}+o(q^{-5/4}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $S=S_r$, $V=V_r$, $N=|V|$, and $M=n-N$. We first construct
+a lower bound. Choose an even integer $d=\sqrt q+O(1)$ in
+\eqref{eq:branch}. Within $V$ all vertices have degree $d+1$ in the
+full graph. The edges inside $V$ therefore contribute $Nd/(d+1)$ to
+$2R$. By \eqref{eq:count} this gives
+\begin{align*}
+ \frac{N}{S}\frac{d}{d+1}
+ &= (1-d/q)\frac{d}{d+1}+O_r(q^{-2})\\
+ &= 1+\frac{2}{q}
+       -\frac{(d+1)+(q+1)/(d+1)}{q}+O_r(q^{-2})\\
+ &= 1-\frac{2}{\sqrt q}+\frac{2}{q}+O_r(q^{-3/2}).
+\end{align*}
+For the last line use $y+(q+1)/y=2\sqrt{q+1}+
+(y-\sqrt{q+1})^2/y$ at $y=d+1$.
+Every parent of a vertex in $V$ has degree $D=b_r+1$ for $r\ge2$
+and $D=b_1$ for $r=1$. In either case $D\sim q^2/\kappa$.
+The $N$ edges joining $V$ to its parents contribute
+\[
+ \frac{2N}{S\sqrt{D(d+1)}}=
+ (2\sqrt{\kappa}+o(1))q^{-5/4}
+\]
+to $2R/S$, proving the lower bound.
+
+For the upper bound take a maximizing graph for each $q$. The
+inequality $2/\sqrt{d_ud_v}\le1/d_u+1/d_v$ gives $2R\le n$.
+Since $M=O_r(S/q^2)$ by Lemma~\ref{lem:layers}, the lower bound and
+$N\le S$ imply $N/S\to1$. We claim that
+\begin{equation}\label{eq:prior}
+ M=(\kappa+o(1))S/q^2 .
+\end{equation}
+For $r=1$ this is $M=1$. For $r\ge2$ take $j=r$ in
+\eqref{eq:joint}. Since $N/S\to1$ and $4B(1-B)=1-(2B-1)^2$,
+we get $B\to1/2$. Thus $N_{r-1}\sim S_{r-1}/2=2S/q^2$.
+All earlier layers together are $O_r(S/q^4)$, proving the claim.
+
+Write $d=t_r$ and let $h_v$ and $c_v$ count the neighbors of
+$v\in V$ in $V$ and outside $V$, respectively. Each $c_v\ge1$.
+Define
+\[
+ H=\sum_{v\in V}\frac{c_v}{d_v}
+ \ \ge\ \sum_{v\in V}\frac1{1+h_v}
+ \ \ge\ \frac{N}{1+d},
+\]
+where the last inequality follows by convexity. The edges within
+$V$ contribute at most $\sum_{v\in V} h_v/d_v=N-H$ to $2R$.
+Those outside $V$ contribute at most $M$, and the crossing edges
+contribute at most $2\sqrt{MH}$ by Cauchy--Schwarz. Hence, for
+$0<\er<1$,
+\[
+ 2R\le M+N-H+2\sqrt{MH}
+ \le (1+\er^{-1})M+N\frac{d+\er}{d+1}.
+\]
+Using \eqref{eq:layers} and putting $y=d+1$, we obtain
+\begin{align*}
+ \frac{N}{S}\frac{d+\er}{d+1}
+ &\le (1-d/q)\frac{d+\er}{d+1}\\
+ &=\frac{q+2-\er-y-(q+1)(1-\er)/y}{q}\\
+ &\le\frac{q+2-\er-2\sqrt{(q+1)(1-\er)}}q.
+\end{align*}
+Take $\er=\sqrt\kappa\,q^{-3/4}$. The last expression is
+$1-2q^{-1/2}+2q^{-1}+\sqrt\kappa\,q^{-5/4}+O(q^{-3/2})$.
+By \eqref{eq:prior}, the term $(1+\er^{-1})M/S$ supplies another
+$(\sqrt\kappa+o(1))q^{-5/4}$. This proves \eqref{eq:expansion}.
+\end{proof}
+
+\section{The precise range of each proposed bound}
+
+\begin{corollary}
+The rank bound in \eqref{eq:claims} holds for every graph of a given
+radius exactly when $r\le2$. The \Randic\ bound holds for every graph
+of a given radius exactly when $r=1$. On trees, both bounds hold
+universally exactly for $r\le2$.
+\end{corollary}
+\begin{proof}
+Take $q=\rho$. At radius one we have $n-1\le q^2$ and
+$R\le n/2\le q^2$ because $q\ge1$. At radius two, the graph contains
+a three-vertex path, so $q\ge\sqrt2$. Then
+\[
+ n-1\le q^2+q^4/4\le q^4.
+\]
+For a tree of radius two, the first-layer bound and
+\eqref{eq:geom} give
+$R\le q+2q^3/(3\sqrt3)<q^3$.
+
+For every fixed $r\ge3$, the powers $2r$ and $2r-1$ in
+Theorems~\ref{thm:order} and \ref{thm:trees} exceed $r+2$ and
+$r+1$, respectively. The trees realizing the lower bounds have
+$\rho\le q$, so the corresponding ratios in \eqref{eq:claims}
+are unbounded. For $r\ge2$ the same conclusion for the \Randic\
+bound on general graphs follows from Theorem~\ref{thm:general},
+since $2r>r+1$.
+\end{proof}
+
+\paragraph{Computational checks.}
+The accompanying program \texttt{verify.py} constructs all 270,881
+vertices of the example in Proposition~\ref{prop:example}. It checks
+the distances, a positive integer eigenvector, and the counts of edges
+by the degrees of their endpoints. It also checks Lemma~\ref{lem:layers}
+at rational spectral upper bounds for all connected labelled graphs
+of orders two through six. The proofs above are independent of these
+computations.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{C} T.~Cazenave,
+\emph{Lemmas and Conjectures in Spectral Graph Theory},
+arXiv:2611.03879v2 [math.CO] (2026), Sections~1--2, Table~1,
+entries 38 and 39.
+\url{https://arxiv.org/pdf/2611.03879v2}
+\bibitem{TR} The Omega Institute,
+\emph{The Laplacian rank--radius inequality}, trureturing,
+release \texttt{db92dee74403}, accessed 14 December 2026.
+\url{https://www.trureturing.org/research/op-cazenave2611-rank-radius/}
+
+\bibitem{TT} The Omega Institute,
+\emph{The \Randic--radius inequality}, trureturing,
+release \texttt{db92dee74403}, accessed 14 December 2026.
+\url{https://www.trureturing.org/research/op-cazenave2611-randic-radius/}
+\end{thebibliography}
+
+\end{document}

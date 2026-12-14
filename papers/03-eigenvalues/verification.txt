@@ -1,0 +1,4 @@
+All eight logarithm comparisons verified by integer powers.
+25039 exact two-vector tests passed for 3 <= k <= 100.
+Direct matrix checks passed on 276 paired-clique variants.
+Direct matrix checks passed on 500 seeded connected graphs.

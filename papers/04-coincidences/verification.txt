@@ -1,0 +1,7 @@
+First departures checked at 264 offsets, including c=20000.
+Comparing 100,000 terms at each pair of offsets.
+c=6 counts {-1: 19855, 0: 327, 1: 79818}
+Largest complete coincidence gap in sample: 7158
+c=9 exceptional differences: [(5, -1), (19, 2)]
+c=0 complete coincidence gap set: [1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13]
+All finite checks passed.

@@ -1,0 +1,6 @@
+name = "solvedmath"
+version = "1.0.0"
+defaultTargets = ["SolvedMath"]
+
+[[lean_lib]]
+name = "SolvedMath"

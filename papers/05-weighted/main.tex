@@ -1,0 +1,451 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.08in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Naitik Gupta},
+  pdftitle={Logarithmic Fluctuations in Weighted Complementary Sequences},
+  pdfsubject={Combinatorial number theory},
+  pdfkeywords={complementary sequences, cycle mean, discrepancy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\word}[1]{\mathtt{#1}}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\bfseries\LARGE Logarithmic Fluctuations in Weighted\\[3pt]Complementary Sequences}
+\author{\large Naitik Gupta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let the strictly increasing sequences $A$ and $B$ partition the
+positive integers, with $b_0=1$ and $a_n=u b_n+v b_{n+k}+c$.
+For positive integers $u,v,k$ with $q=u+v\ge3$ and
+$c\ge 2-q-(v-1)k$, we show that the largest and smallest values
+of $a_n-(q+1)n$ up to $N$ are $\lambda\log_q N+O(1)$ and
+$-\lambda\log_q N+O(1)$. A finite directed graph determines the
+nonnegative rational number $\lambda$. For $k<q$ we obtain an
+explicit positive formula. We also treat $q=k=3$. These results
+prove the two-sided divergence suggested by Kimberling and Moses
+in every row of their Tables 5 and 6 with $u+v>2$.
+\end{abstract}
+
+\section{The question}
+
+Suppose $a_n=b_n+2b_{n+1}$, where $b_0=1$ and the two increasing
+lists together contain each positive integer exactly once. They begin
+\[
+\begin{array}{c|rrrrrrrrr}
+ n&0&1&2&3&4&5&6&7&8\\ \hline
+ a_n&5&8&11&16&20&25&29&34&38\\
+ b_n&1&2&3&4&6&7&9&10&12
+\end{array}
+\]
+How far can $a_n$ stray from $4n$? Kimberling and Moses
+\cite[pp.~15--17]{KM} found that $a_n-4n$ stayed between $-1$
+and $10$ through $n=100\,000$. They suggested that both extremes
+would continue to grow in magnitude. We shall see that increasing
+$N$ by a factor of nine adds, on average over many such steps,
+one unit to the maximum and subtracts one from the minimum.
+
+More generally, two strictly increasing sequences
+$A=(a_n)_{n\ge0}$ and $B=(b_n)_{n\ge0}$ of positive integers are
+\emph{complementary} if their ranges partition $\N=\{1,2,\ldots\}$.
+For background see Kimberling~\cite{K}. We consider
+\begin{equation}\label{eq:basic}
+        a_n=u b_n+v b_{n+k}+c\qquad(n\ge0),\qquad b_0=1.
+\end{equation}
+Throughout, $u,v,k$ are positive integers, $q=u+v\ge3$, and
+$c$ is an integer satisfying
+\begin{equation}\label{eq:c}
+                        c\ge 2-q-(v-1)k .
+\end{equation}
+We impose no ordering on $u$ and $v$, since both orders occur
+in the tables. We use \eqref{eq:c} only as a sufficient condition for
+solvability. The question here concerns the size of the deviations,
+separate from the uniqueness criterion proposed in
+\cite[Conjecture~20]{KM}.
+
+\begin{theorem}\label{thm:main}
+Equation~\eqref{eq:basic} has a unique complementary solution.
+Write $D_n=a_n-(q+1)n$. There exists an effectively computable
+rational number $\lambda\ge0$ such that
+\begin{equation}\label{eq:rate}
+ \max_{0\le n\le N}D_n=\lambda\log_q N+O(1),\qquad
+ \min_{0\le n\le N}D_n=-\lambda\log_q N+O(1).
+\end{equation}
+For $1\le k\le q-1$,
+\begin{equation}\label{eq:short}
+         2\lambda=q-1-k+\pos{k-u}+\pos{k-v}>0,
+         \qquad x_+=\max(x,0).
+\end{equation}
+For $q=k=3$ one has $\lambda=1/2$ in either order of the weights.
+For arbitrary $k$, write $k=(q-1)t+r$ with $0\le r<q-1$. Then
+\begin{equation}\label{eq:lower}
+          2\lambda\ge q-1-t-\min\{u,v,r,q-r\}.
+\end{equation}
+The constants in \eqref{eq:rate} may depend on $u,v,k,c$.
+\end{theorem}
+
+In particular, when $k=1$ the coefficient is $(q-2)/2$.
+All rows with $q>2$ in Tables 5 and 6 of~\cite{KM} have either
+$k<q$ or $k=q=3$. Thus the conjectured divergence holds in each
+of these examples. For larger shifts, \eqref{eq:lower} often suffices
+to prove divergence. The proof leaves open whether $\lambda$ is positive for every shift.
+
+\paragraph{Methodology.}
+OpenAI's ChatGPT identified the problem, searched the literature,
+developed the proofs and prepared the original manuscript and
+verification code. The author independently reviewed the proofs and
+calculations in that draft. OpenAI Codex assisted with the revision
+and the accompanying formal checks in Lean.
+The calculation for $q=k=3$ in Section~\ref{sec:three} uses a finite certificate
+reproduced by the accompanying Python program.
+
+\section{The positions of the jumps}\label{sec:jumps}
+
+Since $b_m\ge m+1$, any solution of \eqref{eq:basic} satisfies
+\[
+ a_n-b_{n+k}\ge u(n+1)+(v-1)(n+k+1)+c\ge(q-1)n+1 .
+\]
+Consequently the first $n+k+1$ terms of $B$ are the least $n+k+1$
+positive integers outside $\{a_0,\ldots,a_{n-1}\}$. This determines
+$a_n$. Conversely, construct the lists by this rule. Each new
+$a_n$ lies above the part of $B$ already constructed, and $a_n$
+increases strictly because both subscripts in \eqref{eq:basic}
+increase. Every unused positive integer is eventually reached by $B$.
+This proves existence and uniqueness.
+
+Put $C=q+vk+c$, so $a_0=C\ge k+2$. Since
+$a_{i+1}-a_i\ge q$, every $a_i$ lies between two consecutive
+terms of $B$ that differ by two. Exactly $a_i-1-i$ terms of $B$
+are below $a_i$. If
+\[
+             p_i=a_i-i-1=qi+D_i-1 ,
+\]
+then $b_{p_i-1}=a_i-1$ and $b_{p_i}=a_i+1$. We call $p_i$ a
+\emph{jump position}. In the introductory example the first three
+jump positions are $4,6,8$.
+
+Let $z_n$ be 1 at jump positions and 0 elsewhere, and let
+$F(n)=\sum_{j=0}^n z_j$. Counting the missing integers gives
+\begin{equation}\label{eq:count}
+ b_n=n+1+F(n),\qquad D_n=C+uF(n)+vF(n+k)-n .
+\end{equation}
+Taking differences shows that the distance between successive jumps is
+\begin{equation}\label{eq:gap}
+ g_i=p_{i+1}-p_i=q-1+u z_{i+1}+v z_{i+k+1}.
+\end{equation}
+In particular $q-1\le g_i\le 2q-1$ and $D_{i+1}-D_i\ge -1$.
+
+Every $n\ge p_0$ has a unique representation $n=p_i+s$ with
+$0\le s<g_i$. Here $F(n)=i+1$. Substitution into
+\eqref{eq:count} yields the useful identity
+\begin{equation}\label{eq:reflection}
+  D_{p_i+s}=H-D_i+w(i,s),\qquad
+  H=C+q+1,\qquad w(i,s)=v\sum_{j=1}^k z_{p_i+s+j}-s .
+\end{equation}
+Thus the size of the next deviation is controlled by a short
+string of bits. The minus sign explains why the two extremes in
+\eqref{eq:rate} have opposite signs.
+
+\begin{lemma}\label{lem:scale}
+Suppose $n_0$ ranges over a fixed finite set, and at each step
+$n_{j+1}\ge2n_j$, $n_{j+1}\ge1$ and
+$|n_{j+1}-p_{n_j}|\le B$ for a fixed $B$. Then
+\[
+                \log_q n_j=j+O(1)\qquad(j\ge1)
+\]
+uniformly over these choices.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:count}, $|D_{m+1}-D_m|\le q-1$. Applying
+\eqref{eq:reflection} at $s=0$ therefore gives
+$|D_{n_{j+1}}+D_{n_j}|\le H+vk+B(q-1)$. Thus
+$D_{n_j}=O(j+1)$, and $n_{j+1}=q n_j+O(j+1)$. As
+$n_j\ge2^{j-1}$, the differences
+$\log_q n_{j+1}-\log_q n_j-1$ are $O((j+1)2^{-j})$ for large $j$.
+Their absolute sum is bounded independently of the choices.
+\end{proof}
+
+\section{A finite calculation of the coefficient}\label{sec:graph}
+
+We first prove \eqref{eq:rate} for arbitrary shifts. The proof
+uses a graph whose vertices record the next few jump positions.
+Finite paths also occur in the study of discrepancies of substitution
+sequences, for instance in Adamczewski~\cite{A}. Here the graph
+can be constructed directly from \eqref{eq:gap}.
+
+Set
+\[
+ R=1+\ceil{\frac{k(q-1)}{q-2}},\qquad
+ W_i=z_{i+1}z_{i+2}\cdots z_{i+R}.
+\]
+Given $W_i$, we know $g_i,\ldots,g_{i+R-k-1}$ by \eqref{eq:gap}.
+The string immediately after $p_i$ therefore begins with the
+concatenation
+\begin{equation}\label{eq:word}
+      0^{g_i-1}1\,0^{g_{i+1}-1}1\,\cdots\,0^{g_{i+R-k-1}-1}1 ,
+\end{equation}
+where $0^j$ denotes $j$ consecutive zeros. For any $0\le s<g_i$,
+deleting the first $s$ symbols leaves at least
+$1+(R-k-1)(q-1)\ge R$ symbols. Its first $R$ symbols form
+$W_{p_i+s}$. The first $k$ of these determine the weight $w(i,s)$
+in~\eqref{eq:reflection}.
+
+Begin with $W_0,\ldots,W_{p_0-1}$, computed from the original lists.
+From each known word $W_i$, draw an edge to $W_{p_i+s}$ of weight
+$w(i,s)$ for each allowed $s$, using \eqref{eq:word}. Repeat until
+no new vertex occurs. There are at most $2^R$ vertices.
+Every walk from a starting word describes an actual succession of
+indices, since the word alone determines all its choices. Conversely,
+every index occurs in this way. Indeed $p_i\ge p_0+(q-1)i>i$,
+so repeatedly passing from $p_i+s$ to $i$ must end below $p_0$.
+
+Pair successive edges to make a second graph on the same vertices.
+Each walk
+\[
+     U\xrightarrow{\,a\,}V\xrightarrow{\,b\,}W
+     \quad\text{gives the edge}\quad U\xrightarrow{\,b-a\,}W .
+\]
+By \eqref{eq:reflection} its weight is exactly the change in $D$
+over the two steps. Define $\gamma$ to be the largest mean weight
+of a directed cycle in this second graph. The mean is the sum of the
+edge weights divided by the number of edges. It suffices to enumerate
+simple cycles, since any closed walk splits into such cycles.
+More efficient methods for computing cycle means are available
+\cite{Karp}.
+
+Rotating a closed walk of even length in the original graph by
+one edge reverses the sign of the alternating sum of its weights.
+It follows that the least cycle mean of the second graph is
+$-\gamma$, and $\gamma\ge0$. In particular, $\gamma$ is rational.
+
+Delete closed pieces from any walk of length $m$ in the second graph
+until no vertex repeats. The remaining walk has bounded length, and
+the absolute weight of the deleted pieces is at most $\gamma$ times
+their combined length. Hence a walk of length $j$ from an initial
+vertex in the original graph ends at an index $n$ with
+\[
+                  |D_n|\le \tfrac12\gamma j+O(1).
+\]
+An unpaired edge changes the sign and adds a bounded quantity.
+Lemma~\ref{lem:scale} applies with $B=2q-2$, so $j=\log_q n+O(1)$
+for $n\ge1$.
+
+Conversely, reach a vertex on a cycle of mean $\gamma$ by a fixed
+walk in the original graph, then repeat the cycle. Each repetition
+of length $2m$ in the original graph increases $D$ by $m\gamma$.
+The indices at the ends of the repetitions grow strictly, and their
+base-$q$ logarithms have bounded successive differences by
+Lemma~\ref{lem:scale}. Stopping at the last such index at most $N$
+gives $D_n=(\gamma/2)\log_q N+O(1)$. The rotated walk gives the
+opposite sign. This proves \eqref{eq:rate} with
+\begin{equation}\label{eq:cycle}
+                         2\lambda=\gamma .
+\end{equation}
+
+\section{A lower bound and the short shifts}\label{sec:short}
+
+The graph need not be constructed to obtain the coefficient when
+$k<q$. We first give a bound valid for every shift.
+
+\begin{lemma}\label{lem:choices}
+For each fixed integer $h\ge0$ and all sufficiently large $i$,
+there exist indices $n^+$ and $n^-$ within a bounded distance of
+$p_i$ for which
+\begin{align}
+ D_{n^+}&\ge H-D_i+\min\{(v-1)h,k-uh\},\label{eq:up}\\
+ D_{n^-}&\le H-D_i+1-q+\max\{vh,k-(u-1)h\}.\label{eq:down}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose $n^+=\max(p_{i-h},p_i-k)$. Both $n^+\ge p_{i-h}$
+and $n^++k\ge p_i$, so $F(n^+)\ge i-h+1$ and
+$F(n^++k)\ge i+1$. By \eqref{eq:count},
+\[
+        D_{n^+}\ge C+q(i+1)-uh-\max(p_{i-h},p_i-k).
+\]
+Since $p_{i-h}\le p_i-(q-1)h$, this gives \eqref{eq:up}.
+For $n^-=\min(p_i,p_{i+h}-k)-1$, the counts are at most $i$ and
+$i+h$, respectively. Thus
+\[
+        D_{n^-}\le C+qi+vh+1-\min(p_i,p_{i+h}-k).
+\]
+Using $p_{i+h}\ge p_i+(q-1)h$ proves \eqref{eq:down}. Both chosen
+indices lie between $p_i-k-1$ and $p_i$.
+\end{proof}
+
+Write $k=(q-1)t+r$, where $0\le r<q-1$. Trying $h=t$ and $h=t+1$
+in \eqref{eq:up} and taking the larger bound gives an index with
+$D_{n^+}\ge H-D_i+U$, where
+\[
+                  U=(v-1)t+\pos{r-u}.
+\]
+Taking the smaller bound in \eqref{eq:down} gives an index with
+$D_{n^-}\le H-D_i+L$, where
+\[
+                  L=1-q+vt+\min(v,r).
+\]
+Start from a sufficiently large $i$ and alternate the minus choice
+and the plus choice. Each step at least doubles the index, since
+$p_i-k-1\ge(q-1)i$. After $2j$ steps the deviation has increased
+by at least $j(U-L)$. By Lemma~\ref{lem:scale} the final index $n$
+satisfies $\log_q n=2j+O(1)$. Comparing this with \eqref{eq:rate}
+shows that
+\[
+     2\lambda\ge U-L=q-1-t-\min\{u,v,r,q-r\},
+\]
+where the last identity follows by comparing $r$ with $u$ and $v$.
+
+Now suppose $1\le k\le q-1$. In this range the bounds just obtained
+have
+\[
+           U=\pos{k-u},\qquad L=1-q+\min(v,k)
+\]
+including the endpoint $k=q-1$. We prove the reverse inequality
+$2\lambda\le U-L$. The spacing of the jumps is at least $k$, so for
+$n\ge p_0$ there are only two possibilities.
+
+\begin{enumerate}
+\item If $p_i-k\le n<p_i$, then $F(n)=i$ and $F(n+k)=i+1$.
+Equation~\eqref{eq:count} gives
+\[
+  H-D_i+1-u\ \le\ D_n=H-D_i-u+(p_i-n)\
+                      \le\ H-D_i+k-u .
+\]
+\item If $p_i\le n<p_{i+1}-k$, then $F(n)=F(n+k)=i+1$.
+On this interval $D_n$ decreases by one at each step. Its endpoints
+give
+\[
+           H-D_{i+1}+1-q+k\ \le\ D_n\ \le\ H-D_i .
+\]
+This interval is empty when $p_{i+1}-p_i=k$.
+\end{enumerate}
+
+Hence each sufficiently large $n$ has indices $i_-,i_+$ satisfying
+\[
+               H-D_{i_-}+L\le D_n\le H-D_{i_+}+U .
+\]
+In either case $|n-p_{i_\pm}|$ is bounded. Stop at a fixed threshold
+large enough that above it $n\ge2i_\pm$. Following the upper and
+lower bounds alternately back to the threshold costs at most $U-L$
+per pair of steps for an upper bound, and at most the same amount
+in the opposite direction for a lower bound. The reversed path
+satisfies Lemma~\ref{lem:scale}. Thus
+\[
+                |D_n|\le \tfrac12(U-L)\log_q n+O(1).
+\]
+Together with \eqref{eq:rate} and the lower bound this proves
+\eqref{eq:short}. Positivity follows directly for $k<q-1$.
+For $k=q-1$ one has $U-L=q-2>0$.
+
+\section{The case of three}\label{sec:three}
+
+The only remaining parameters from the two tables with $q>2$ are
+$q=k=3$. Here $R=7$ and every word $W_i$ has no consecutive ones.
+There are just 34 such binary words of length seven. We give the
+finite details for both $(u,v)=(1,2)$ and $(2,1)$, independently of
+the value of $c$.
+
+Allow all 34 words, even if a particular choice of $c$ does not use
+them all. For a word $x_1\cdots x_7$ form the four integers
+\[
+                   d_j=2+u x_j+v x_{j+3}\qquad(1\le j\le4).
+\]
+Concatenate the four strings $0^{d_j-1}1$ in order. For each
+$s=0,\ldots,d_1-1$ discard the first $s$ symbols and take the next
+seven as the child word $y$. The edge weight is
+$v(y_1+y_2+y_3)-s$. This is exactly the rule of
+Section~\ref{sec:graph}.
+
+To check the upper bound, read a seven-bit word as a base-two integer,
+keeping leading zeros when converting back. Assign an integer $P$
+to each word by the following table, with $P=0$ elsewhere.
+\[
+\begin{array}{c@{\qquad}l@{\qquad}l}
+\toprule
+(u,v)&P=1&P=2\\
+\midrule
+(1,2)&17,18,20,33,34,80,81,82&\text{none}\\
+(2,1)&5,9,10,18,20,33,34,36&17\\
+\bottomrule
+\end{array}
+\]
+For every two consecutive edges $X\xrightarrow{a}Y\xrightarrow{b}Z$
+the table gives
+\begin{equation}\label{eq:pot}
+                     b-a+P(X)-P(Z)\le1 .
+\end{equation}
+\begin{samepage}
+Here $\operatorname{edges}$ lists the children and weights defined above.
+\nopagebreak
+\begin{quote}\ttfamily\small
+for each seven-bit X without adjacent ones\\
+\hspace*{1em}for each (Y,a) in edges(X)\\
+\hspace*{2em}for each (Z,b) in edges(Y)\\
+\hspace*{3em}check b - a + P(X) - P(Z) <= 1
+\end{quote}
+\end{samepage}
+The numbers of checks are 298 and 313, respectively. Summing
+\eqref{eq:pot} around a cycle cancels the terms involving $P$, so
+$\gamma\le1$.
+
+For the reverse bound the following two-edge walks return to their
+initial word. Each entry above an arrow specifies the pair
+$(s,\text{weight})$.
+\[
+\begin{aligned}
+ (1,2):\quad&\word{0101000}\xrightarrow{(1,1)}
+ \word{0010010}\xrightarrow{(0,2)}\word{0101000},\\
+ (2,1):\quad&\word{1001000}\xrightarrow{(2,-1)}
+ \word{0010101}\xrightarrow{(1,0)}\word{1001000}.
+\end{aligned}
+\]
+In either case the paired edge has weight one. To check reachability,
+start with the initial word of the displayed walk and repeatedly
+adjoin every word with an edge into the current set. The successive
+set sizes are $1,7,21,30,34$ for the first walk and $1,5,18,28,34$
+for the second. Thus the walk can be reached from any possible
+starting word. This proves $\gamma=1$, hence $\lambda=1/2$ by
+\eqref{eq:cycle}, and completes the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Verification.}
+The program \texttt{verify.py} checks the two finite certificates
+above using integer arithmetic. It also constructs the complementary
+lists directly for the weighted rows of both tables and compares the
+observed jumps with \eqref{eq:count}--\eqref{eq:reflection}. These
+prefix checks are separate from the proof of the asymptotic rates.
+
+\begin{thebibliography}{9}
+\bibitem{A} B. Adamczewski, \href{https://doi.org/10.5802/aif.2079}
+{Symbolic discrepancy and self-similar dynamics},
+\emph{Ann. Inst. Fourier} \textbf{54} (2004), 2201--2234.
+\bibitem{Karp} R. M. Karp,
+\href{https://doi.org/10.1016/0012-365X(78)90011-0}
+{A characterization of the minimum cycle mean in a digraph},
+\emph{Discrete Math.} \textbf{23} (1978), 309--311.
+\bibitem{K} C. Kimberling,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL10/Kimberling/kimberling26.html}
+{Complementary equations},
+\emph{J. Integer Seq.} \textbf{10} (2007), Article 07.1.4.
+\bibitem{KM} C. Kimberling and P. J. C. Moses,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}
+{Complementary equations with advanced subscripts},
+\emph{J. Integer Seq.} \textbf{24} (2021), Article 21.3.3.
+\end{thebibliography}
+\end{document}

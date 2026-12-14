@@ -1,0 +1,313 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.08in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Naitik Gupta},
+  pdftitle={Dilation Errors in Complementary Sequences},
+  pdfsubject={Combinatorial number theory},
+  pdfkeywords={complementary sequences, dilation, limiting frequencies}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\bfseries\LARGE Dilation Errors in Complementary Sequences}
+\author{\large Naitik Gupta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A$ and $B$ partition the positive integers in increasing order,
+with $b_0=1$ and $a_n=b_{hn}+b_{kn}$ for $1\le h<k$. For which
+positive integers $t$ do the values of $t b_n-b_{tn}$ form an interval
+of integers? This happens for every $t\le h+k$. There is at most one
+further such $t$, namely $h+k+1$, and we determine exactly when it
+works. Every attained value has a positive limiting frequency.
+The case $t=k$ proves a range prediction in OEIS entry A304799.
+\end{abstract}
+
+\section{The effect of multiplying the index}
+
+For $h=1$ and $k=2$ the sequences begin
+\[
+\begin{aligned}
+ A&=(2,7,10,14,18,23,26,31,\ldots),\\
+ B&=(1,3,4,5,6,8,9,11,12,13,\ldots).
+\end{aligned}
+\]
+Doubling a term of $B$ and subtracting the term with twice the
+index gives $1,2,2,1,0,\ldots$. Kimberling~\cite{OEIS} observed
+that the set of results appears to be $\{0,1,2\}$ and proposed
+an interval for the analogous operation with multiplier $k$.
+The multiplier need not occur in the defining equation.
+
+Let $h,k,t$ be positive integers with $h<k$, and put $q=h+k$.
+Let $A=(a_n)_{n\ge0}$ and $B=(b_n)_{n\ge0}$ be strictly increasing
+sequences partitioning the positive integers such that
+\begin{equation}\label{eq:pair}
+             b_0=1,\qquad a_n=b_{hn}+b_{kn}\quad(n\ge0).
+\end{equation}
+Write $D_t(n)=tb_n-b_{tn}$ and $S_t=\{D_t(n):n\ge0\}$. Here
+$[u,v]_{\mathbb Z}$ denotes the integers from $u$ through $v$ inclusive.
+
+\begin{theorem}\label{thm:range}
+The set $S_1$ is $\{0\}$. For $2\le t\le q$ we have
+\[
+             S_t=[t-2,2t-2]_{\mathbb Z}.
+\]
+For $t=q+1$, the set $S_t$ is an interval if and only if $h=1$
+or $h=2$ and $k$ is odd. In those cases it equals
+$[t-3,2t-2]_{\mathbb Z}$. For $t\ge q+2$ it is never an interval.
+\end{theorem}
+
+\begin{theorem}\label{thm:freq}
+For each $v\in S_t$ there is a real $p_v>0$ such that
+\[
+ \#\{0\le n<N:D_t(n)=v\}
+   =p_v N+O_{q,t}\bigl(N^{\log_q 2}\bigr).
+\]
+If $\gcd(h,k)>1$, the error is $O_q(1)$.
+\end{theorem}
+
+\paragraph{Methodology.}
+OpenAI's ChatGPT identified the problem, searched the literature,
+developed the proofs and prepared the original manuscript and
+verification code. The author independently reviewed the proofs and
+calculations in that draft. OpenAI Codex assisted with the revision
+and the accompanying formal checks in Lean.
+The earlier block formula is credited in Section~2.
+
+\section{One term per block}
+
+We recall the block description from the complementary-equation
+family in~\cite{Gap}. The original case $(h,k)=(1,2)$ also appears
+in~\cite[Theorem~17]{KM}. We include the short proof to make
+the range argument self-contained.
+
+\begin{lemma}\label{lem:blocks}
+For $n\ge0$ let $j$ be the least nonnegative residue of $hn$
+modulo $q$. Define bits recursively by
+\begin{equation}\label{eq:z}
+ z_n=\begin{cases}
+ 0 & j=0,\\
+ 1-z_{\lfloor hn/q\rfloor} & j=1,\\
+ 1-z_{\lfloor kn/q\rfloor} & j=q-1,\\
+ 1 & 2\le j\le q-2.
+ \end{cases}
+\end{equation}
+Equation~\eqref{eq:pair} has exactly one complementary solution.
+For $m\ge0$ and $0\le r<q$ it is given by
+\begin{align}
+ a_n&=(q+1)n+2+z_n,\label{eq:a}\\
+ b_{qm+r}&=(q+1)m+r+\delta_r(m),\qquad
+ \delta_r(m)=
+ \begin{cases}
+ 1&r=0,\\
+ 2-z_m&r=1,\\
+ 2&r\ge2.
+ \end{cases}\label{eq:b}
+\end{align}
+\end{lemma}
+\begin{proof}
+The recursive indices are smaller than $n$ whenever used.
+Removing $a_m$ from the block $(q+1)m+1,\ldots,(q+1)(m+1)$
+leaves the $q$ terms in \eqref{eq:b}. If $j=0$, both subscripts
+$hn,kn$ are divisible by $q$, and the two terms sum to
+$(q+1)n+2$. Otherwise their remainders are $j$ and $q-j$.
+Their quotients sum to $n-1$. Taking both corrections equal to
+two would give $(q+1)(n-1)+q+4=(q+1)n+3$. A remainder of one
+requires exactly the subtraction in \eqref{eq:z}. At most one
+remainder can be one since $q\ge3$. This proves existence.
+Since $a_n>b_{kn}$, at each stage all terms of $B$ through index
+$kn$ must be filled in order with the smallest positive integers
+left after the earlier terms of $A$ and $B$. This gives uniqueness.
+\end{proof}
+
+In particular $z_0=z_q=0$ and $z_1=1$. Equations \eqref{eq:a}
+and \eqref{eq:b} give the two discrepancy ranges in comment (2)
+of~\cite{OEIS}. The first is $\{2,3\}$. For the second,
+$qb_n-(q+1)n=q\delta_r(m)-r$ runs through
+$[q-1,2q-1]_{\mathbb Z}$. Consecutive differences of $A$ have
+range $\{q,q+1,q+2\}$, as in comment (3). Both changes of bit
+occur between $0$ and $q$. If $q$ is odd, the identical endpoint
+bits force an equal pair of neighbors. For $q$ even, $2\le2h\le q-2$
+gives $z_2=z_1=1$.
+
+\section{Where the interval breaks}
+
+Write $n=qm+r$ and $tr=qj+s$ with $0\le r,s<q$.
+Substitution into \eqref{eq:b} gives
+\begin{equation}\label{eq:D}
+ D_t(qm+r)=t\delta_r(m)-j-\delta_s(tm+j).
+\end{equation}
+At $r=0$ this is $t-1$. For $r\ge2$ and $t\ge2$ it lies between
+$t+\lceil t/q\rceil-2$ and $2t-2$: indeed
+$j\le t-\lceil t/q\rceil$, and $j=0$ forces $s\ge2$ for $t\ge2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:range} away from $q+1$]
+For $2\le t<q$ the residue $r=1$ gives $t-2$ and $2t-2$.
+For every $1\le j\le t-2$ choose
+\[
+ r=\left\lceil\frac{(j+1)q}{t}\right\rceil-1 .
+\]
+Then $2\le r<q$ and $q-t\le tr-qj<q$. This last remainder is at
+least two. The only concern is $t=q-1$ and equality at $q-t$,
+which would require $t\mid j+1$ by coprimality. Hence
+\eqref{eq:D} gives $2t-2-j$, completing the interval.
+At $t=q$ we have $j=r$, $s=0$, so the values at $r=1$ are
+$t-2$ and $2t-2$, while $2\le r<q$ gives $2t-r-1$.
+
+If $t\ge q+2$, the residue $r=1$ with $z_m=1$ gives at most $t-3$.
+Indeed, $j\ge2$ or $j=1$ and $s\ge2$. With $z_m=0$ the value
+is at least $2t-\lfloor t/q\rfloor-2\ge t$. No other residue gives
+$t-2$, whereas $r=0$ gives $t-1$. Finally $D_1$ vanishes identically.
+\end{proof}
+
+For $t=q+1$, the residues $r\ge2$ give $2t-r-2$, covering
+$[t,2t-4]_{\mathbb Z}$. At $r=1$ put $m'=(q+1)m+1$.
+Equation~\eqref{eq:D} becomes
+\[
+\begin{array}{c@{\qquad}cccc}
+\toprule
+(z_m,z_{m'})&(0,0)&(0,1)&(1,0)&(1,1)\\
+\midrule
+D_t(qm+1)&2t-3&2t-2&t-3&t-2\\
+\bottomrule
+\end{array}
+\]
+The pair $(0,1)$ occurs at $m=0$. Thus an interval requires $(0,0)$.
+
+\begin{proof}[Proof for $t=q+1$]
+If $e=\gcd(h,k)>1$, \eqref{eq:z} gives $z_m=0$ exactly at multiples
+of $q/e$. Since $m'\equiv m+1\pmod{q/e}$, both bits cannot vanish.
+For any $h$, a zero bit requires the residue $hm\bmod q$ to lie in
+$\{0,1,-1\}$ modulo $q$. The corresponding residue at $m'$ differs
+by $h$ modulo $q$. Thus two zeros require $h\le2$, since $h<q/2$.
+
+It remains to produce the other three pairs in the two allowed cases.
+If $h=1$ and $q\ge4$, take $m=2q$ for $(0,0)$. Indeed
+$z_{m'}=1-z_{2(q+1)}=0$. Take $m=q(q-2)+q-1$ for $(1,0)$.
+Here $m'$ is divisible by $q$ and
+$\lfloor(q-1)m/q\rfloor=q(q-2)$ is also divisible by $q$.
+At $m=1$ we get $(1,1)$.
+
+If $h=2$ and $q\ge7$ is odd, take $m=q-1$ for $(1,0)$ and $m=1$
+for $(1,1)$. For $(0,0)$ choose $a\ge0$ with $4a\equiv2\pmod q$
+and put $m=qa+(q-1)/2$. Then $2m\equiv-1$ and $2m'\equiv1\pmod q$.
+The two recursive indices in \eqref{eq:z} are
+\[
+ u=(q-2)a+(q-3)/2,\qquad v=2(q+1)a+q .
+\]
+Their doubled residues are $-5$ and $2$ modulo $q$. Neither is
+$0$ or $\pm1$, so $z_u=z_v=1$. This gives the desired pair.
+For $(h,q)=(1,3)$ the three pairs $(0,0),(1,0),(1,1)$ occur at
+$m=2,5,1$, respectively. For $(h,q)=(2,5)$ use $m=7,1,6$.
+These follow directly from \eqref{eq:z}.
+\end{proof}
+
+\section{Frequencies}
+
+\begin{proof}[Proof of Theorem~\ref{thm:freq}]
+When $e=\gcd(h,k)>1$ the period $q/e$ of the bits gives a period
+$q^2/e$ for \eqref{eq:D}. Hence assume $e=1$.
+After $d$ recursive steps in \eqref{eq:z}, every bit except those
+in at most $2^d$ residue classes modulo $q^d$ is determined by
+its residue. Indeed, each unresolved class at depth $i$ can be
+written $m=q^i x+b$ with $0\le b<q^i$. The current index is
+$cx+a$ with $c$ a product of $i$ factors from $\{h,k\}$,
+hence coprime to $q$. Of the $q$ choices of $x\bmod q$ exactly
+two continue. Division by $q$ after substituting that residue
+multiplies the new slope by $h$ or $k$. Earlier flips of the bit
+are fixed on the class.
+
+For each $r$, \eqref{eq:D} needs at most two bits, at $m$ and $tm+j$.
+The latter has at most $t2^d$ unresolved classes of $m\bmod q^d$,
+since a residue has at most $\gcd(t,q^d)\le t$ preimages.
+For each residue $r$, the fraction of all $q^d$ classes already
+determined to give $v$ increases to a limit $p_{r,v}$,
+as the undecided fraction is at most $(1+t)(2/q)^d$.
+Among the first $X$ nonnegative integers $m$, the discrepancy from
+this limit times $X$ is
+\[
+ O_{q,t}\!\left(2^d+X(2/q)^d\right).
+\]
+Indeed, retain each resolved class at the depth where it first
+resolves. Up to depth $d$ there are at most
+$1+q(1+t)\sum_{i<d}2^i$ such classes, each incurring a rounding
+error of less than one. The unresolved classes cost at most
+$(1+t)2^d(X/q^d+1)$. Here and below the implied constants may
+depend on $q$ as well as $t$. Taking $d=\lfloor\log_q X\rfloor$
+for $X\ge1$ and adding the $q$ residues gives the estimate with
+$p_v=q^{-1}\sum_{r=0}^{q-1} p_{r,v}$, since each residue occurs
+$N/q+O(1)$ times.
+
+Finally, at any actual occurrence of $v$ the two computations
+terminate, since indices decrease. All $m$ in the same class at
+that finite depth give $v$, proving strict positivity.
+\end{proof}
+
+\clearpage
+\subsection{Exact frequencies for the original multiplier}
+\begin{corollary}
+If $t\not\equiv1\pmod q$, every frequency in Theorem~\ref{thm:freq}
+is rational. In particular this holds when $t=k$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:D} the two corrections involve bits only for $r=1$
+and $s=1$, respectively. Both cannot hold under the hypothesis.
+When $s=1$, we have $\gcd(t,q)=1$, so $m\mapsto tm+j$ permutes the
+residues modulo every $q^d$. The bit at $tm+j$ therefore has the
+same mean as the bit at $m$ by the finite-depth argument above
+or by periodicity.
+
+For $e=\gcd(h,k)>1$ the bit mean is $1-e/q$. Otherwise
+the same residue argument applies on each recursive class of
+\eqref{eq:z}, since its next slope is $h$ or $k$. Thus the bit mean
+$\mu$ satisfies $q\mu=q-3+2(1-\mu)$, giving $\mu=(q-1)/(q+2)$
+as in~\cite{Gap}. For each residue $r$, use weights $1-\mu,\mu$
+for a single required bit when $e=1$, or the corresponding weights
+$e/q,1-e/q$ otherwise. Averaging over the $q$ choices of $r$ gives
+the asserted rational frequencies.
+\end{proof}
+
+For example, with $h=1$, $k=t=2$ we have $q=3$ and $\mu=2/5$.
+The three rows in \eqref{eq:D} are then
+\[
+  D_2(3m)=1,\qquad D_2(3m+1)=2-2z_m,\qquad
+  D_2(3m+2)=1+z_{2m+1}.
+\]
+The zero values come entirely from the second row, with frequency
+$\mu/3$. The first row always gives one, as does the third when
+$z_{2m+1}=0$. Therefore
+\[
+         p_0=2/15,\qquad p_1=8/15,\qquad p_2=1/3 .
+\]
+
+\paragraph{Computations.}
+The program \texttt{verify.py} generates the complements directly
+for the 90 pairs $1\le h<k$ with $h+k\le20$. It checks the range
+or a missing value for all $1\le t\le2q+3$, using indices
+$0\le n<q(q^2+1)$. These finite checks are independent of the proof.
+
+\begin{thebibliography}{9}
+\bibitem{Gap} N.~Gupta,
+\href{https://github.com/desenyon/gap-frequencies}{Gap frequencies in a complementary sequence of Kimberling and Moses},
+research manuscript (2026), section on related complementary equations.
+\bibitem{KM} C.~Kimberling and P.~J.~C.~Moses,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}{Complementary equations with advanced subscripts},
+\emph{J. Integer Seq.} \textbf{24} (2021), Article 21.3.3.
+\bibitem{OEIS} C.~Kimberling,
+\href{https://oeis.org/A304799}{Entry A304799},
+\emph{The On-Line Encyclopedia of Integer Sequences} (2018), comments (2)--(4).
+\end{thebibliography}
+\end{document}

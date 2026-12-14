@@ -1,0 +1,4 @@
+Witness, n=270881, radius=4, rho=8, rank=270880, R=46010.769190
+Edge counts by endpoint degrees: {(17, 32): 32, (17, 17): 512, (17, 33): 8192, (1, 33): 262144}
+27475 connected labelled graphs, 86930 centers, 168436 layers checked exactly
+1863 branching constructions checked by exact determinants

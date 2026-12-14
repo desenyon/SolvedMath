@@ -1,0 +1,2 @@
+90 pairs checked against direct construction
+2820 multiplier tests passed

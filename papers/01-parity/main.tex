@@ -1,0 +1,349 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.08in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Naitik Gupta},
+  pdftitle={The First Parity Imbalance in Words Avoiding a Single Pattern},
+  pdfsubject={Combinatorics on words},
+  pdfkeywords={combinatorics on words, pattern avoidance, parity index}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PI}{\operatorname{PI}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\wt}{\operatorname{wt}}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\bfseries\LARGE The First Parity Imbalance in Words\\[3pt]Avoiding a Single Pattern}
+\author{\large Naitik Gupta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Among the binary words of length $d$ avoiding a fixed word $f$, how
+many more have an even number of ones than an odd number? We prove
+that the difference stays in $\{-1,0,1\}$ precisely when $f$ is a power
+of an unbordered word. This proves Conjecture~5 of Ili\'c, Klav\v zar
+and Rho. In every other case we give the first length at which the
+absolute difference exceeds one. The largest possible first length for
+a pattern of length $m\ge3$ is $3m-1$. The same test applies to digit
+sums modulo the alphabet size.
+\end{abstract}
+
+\section{The first exceptional length}
+A word avoids a pattern $f$ if it contains no consecutive copy of $f$.
+For example, there are seven binary words of length three avoiding $010$.
+Four have an even number of ones, and three have an odd number.
+For the next few lengths the counts are as follows.
+\[
+\begin{array}{lrrrrrrrrr}
+\toprule
+\text{Length }d&0&1&2&3&4&5&6&7&8\\
+\midrule
+\text{Even}&1&1&2&4&6&11&19&33&58\\
+\text{Odd}&0&1&2&3&6&10&18&32&56\\
+\midrule
+\text{Difference}&1&0&0&1&0&1&1&1&2\\
+\bottomrule
+\end{array}
+\]
+Why is eight the first length at which the two counts differ by more
+than one?
+
+For a nonempty binary pattern $f$, let $\FF_d(f)$ denote the words of
+length $d$ avoiding $f$. Write $\wt(w)$ for the number of ones in $w$.
+Following Ili\'c, Klav\v zar and Rho~\cite{ikr}, define the
+\emph{parity index} by
+\[
+             \PI_d(f)=\sum_{w\in\FF_d(f)}(-1)^{\wt(w)}.
+\]
+We count the empty word at length zero. A \emph{border} of $f$ is a
+nonempty proper prefix that is also a suffix. A word without a border
+is called \emph{unbordered}, or \emph{prime} in~\cite{ikr}.
+
+Ili\'c, Klav\v zar and Rho proved that $|\PI_d(f)|\le1$ for all $d$
+whenever $f$ is a positive power of an unbordered word
+\cite[Theorem~2]{ikr}. They conjectured the converse
+\cite[Conjecture~5]{ikr}. The answer depends on two periods of $f$.
+
+\paragraph{Methodology.}
+OpenAI's ChatGPT identified the problem, searched the literature,
+developed the proofs and prepared the original manuscript and
+verification code. The author independently reviewed the proofs and
+calculations in that draft. OpenAI Codex assisted with the revision
+and the accompanying formal checks in Lean.
+Section~4 identifies the first exceptional coefficient. The accompanying
+program checks finite examples by counting words with a finite automaton.
+
+\section{Periods and overlaps}
+Let $f=f_1\cdots f_m$. A positive integer $j\le m$ is a \emph{period}
+if $f_i=f_{i+j}$ for $1\le i\le m-j$. We include the trivial period $m$.
+Let $p$ be the least period. If a period is not a multiple of $p$, let
+$q$ be the least such period.
+
+\begin{theorem}\label{thm:main}
+If $q$ does not exist, then $f$ is a power of an unbordered word and
+$|\PI_d(f)|\le1$ for every $d$. Otherwise $f$ is not such a power, and
+the first $d$ with $|\PI_d(f)|>1$ is
+\begin{equation}\label{eq:first}
+                          d=m+p+q .
+\end{equation}
+At this length the absolute parity index is exactly two.
+\end{theorem}
+
+For $010$ the periods are 2 and 3, so \eqref{eq:first} gives $3+2+3=8$.
+For $0101$ the periods are 2 and 4. Here $q$ does not exist, and the
+two counts always differ by at most one. By contrast, $010010$ is
+a square, but its root $010$ has a border. Its periods are $3,5,6$,
+and its first exceptional length is $6+3+5=14$.
+
+\begin{corollary}\label{cor:sharp}
+For every $m\ge3$, it suffices to test the parity index through length
+$3m-1$. This bound is best possible.
+\end{corollary}
+\begin{proof}
+If $q$ exists, $p<q\le m$. The word $0\,1^{m-2}0$ has only the
+one-letter border $0$, so its only periods are $m-1$ and $m$.
+\end{proof}
+
+\begin{lemma}\label{lem:structure}
+The period $q$ is absent exactly when $f$ is a power of an unbordered
+word. If $q$ exists, then $p+q>m$.
+\end{lemma}
+\begin{proof}
+If every period is divisible by $p$, then $p\mid m$. Thus $f$ consists
+of copies of its prefix $u$ of length $p$. A border of $u$ of length
+$h$ would be a border of $f$, making $m-h$ a period not divisible by $p$.
+
+Conversely, suppose $f=u^k$ with $u$ unbordered and $|u|=s$.
+If a period $j$ is not divisible by $s$, write $m-j=as+h$ with
+$0<h<s$. The equal prefix and suffix of length $m-j$ begin, respectively,
+with the first and last $h$ letters of $u$. This gives a border of $u$.
+Hence every period is divisible by $s$, and $p=s$.
+
+Finally suppose $p+q\le m$. The prefix of length $p$ agrees with the
+length-$p$ block beginning at $q+1$. By $p$-periodicity the latter
+block is the cyclic shift of the prefix by $q$ places. Invariance under
+this shift makes the prefix constant on positions congruent modulo
+$\gcd(p,q)$. Its repetitions, including any incomplete last copy, would
+give $f$ a period $\gcd(p,q)<p$, a contradiction.
+\end{proof}
+
+\section{A signed counting series}
+In their discussion of Conjecture~5, Ili\'c, Klav\v zar and Rho
+\cite[pp.~9--10]{ikr} suggest using the autocorrelation polynomial.
+We give the required form of the classical overlap argument
+\cite{go,ms}. It will be convenient to allow any finite alphabet, with
+a complex weight of modulus one on each letter. Assume the letter
+weights sum to zero. Write $\chi(w)$ for the product of the weights
+of its letters, with $\chi(\varnothing)=1$. For the binary question
+the weights are $1$ on $0$ and $-1$ on $1$.
+
+Let $\PP$ consist of zero and all the periods of $f$. Write $v_j$ for
+the suffix of $f$ of length $j$, with $v_0$ empty, and put
+\[
+ s_j=\begin{cases}
+      \chi(v_j)&j\in\PP,\\
+      0&j\notin\PP,
+     \end{cases}
+ \qquad D(z)=\sum_{j=0}^{m}s_j z^j,\qquad \sigma=s_m=\chi(f).
+\]
+In particular $s_0=1$. Including the trivial period gives the denominator
+of the counting series directly.
+
+\begin{lemma}\label{lem:series}
+For $A_d=\sum_{w\in\FF_d(f)}\chi(w)$ one has
+\begin{equation}\label{eq:series}
+             A(z):=\sum_{d\ge0}A_dz^d=1-\frac{\sigma z^m}{D(z)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $H(z)$ count, with the same weights, words in which the first
+occurrence of $f$ ends at the last letter. Appending one arbitrary
+letter to an avoiding word gives either a nonempty avoiding word or
+one counted by $H$. As the sum of the letter weights is zero, we have
+$A(z)-1+H(z)=0$.
+
+Now append the whole pattern $f$ to an avoiding word. The first
+occurrence of $f$ ends inside the appended copy. If $j$ letters remain,
+then $0\le j<m$ and the two copies agree on their overlap of length
+$m-j$. Thus $j\in\PP$ and the remaining letters form $v_j$.
+Conversely, append $v_j$ to a word counted by $H$, for any
+$j\in\PP$ with $j<m$. The resulting word ends in $f$ by the overlap
+condition. Removing this last copy leaves a prefix ending strictly
+before the first occurrence ends, hence an avoiding word. These
+constructions are inverse, so
+\[
+          \sigma z^m A(z)=H(z)\bigl(D(z)-\sigma z^m\bigr).
+\]
+Using $H(z)=1-A(z)$ gives \eqref{eq:series}.
+\end{proof}
+
+For example, the two positive periods of $010$ have suffixes $10$
+and $010$, both of weight $-1$. Hence $D(z)=1-z^2-z^3$ and
+$A(z)=1+z^3/(1-z^2-z^3)$. The two contributions at length eight
+correspond to the sums $5=2+3=3+2$ in the expansion of $1/D(z)$.
+
+\section{Finding the first coefficient of modulus two}
+Write
+\[
+           \frac1{D(z)}=\sum_{n\ge0}g_n z^n,\qquad \alpha=s_p .
+\]
+By \eqref{eq:series}, $A_{m+n}=-\sigma g_n$ for $n\ge0$. We will
+prove Theorem~\ref{thm:main} for the binary weights while keeping
+track of the products for general weights.
+
+Every positive multiple $jp\le m$ is a period. The suffix of length
+$jp$ consists of $j$ copies of $v_p$, so $s_{jp}=\alpha^j$.
+If $q$ does not exist, write $m=kp$. The geometric sum gives
+\[
+ D(z)=\sum_{j=0}^{k}\alpha^jz^{jp},\qquad
+ \frac1{D(z)}=\frac{1-\alpha z^p}{1-\alpha^{k+1}z^{(k+1)p}}.
+\]
+The two terms in the numerator give disjoint sets of exponents after
+expansion, so every $g_n$ has modulus zero or one.
+
+Now suppose $q$ exists and put $\beta=s_q$. Up to degree $q-1$ the
+coefficients of $D$ still agree with those of $(1-\alpha z^p)^{-1}$.
+It follows that
+\begin{equation}\label{eq:short}
+          g_0=1,\qquad g_p=-\alpha,\qquad
+          g_n=0\quad(0<n<q,\ n\ne p).
+\end{equation}
+For $q\le n<q+p$, every positive period $j\le n$ satisfies $n-j<q$.
+In the coefficient of $z^n$ in $D(z)/D(z)$, the only possible
+contributions besides $g_n$ therefore come from $g_0$ and $g_p$.
+Consequently
+\begin{equation}\label{eq:middle}
+                  g_n=-s_n+\alpha s_{n-p}\qquad(q\le n<q+p).
+\end{equation}
+In particular $g_q=-\beta$. If $p\nmid n$, the second term of
+\eqref{eq:middle} vanishes because $n-p<q$. If $p\mid n$ and $n\le m$,
+the two terms cancel. For $n>m$ the first term vanishes.
+This proves $|g_n|\le1$ throughout the range.
+
+At $n=p+q$ the product now has the additional term $s_p g_q$.
+The term $s_{p+q}g_0$ vanishes by Lemma~\ref{lem:structure}.
+All remaining terms other than $g_{p+q}$ and $s_qg_p$ vanish by
+\eqref{eq:short}. Hence
+\[
+  g_{p+q}=-s_p g_q-s_qg_p=2\alpha\beta,\qquad
+  A_{m+p+q}=-2\sigma\alpha\beta .
+\]
+As $A_0=1$ and $A_d=0$ for $0<d<m$, this completes the proof of
+Theorem~\ref{thm:main}. \hfill$\square$
+
+\clearpage
+\section{Further consequences}
+\subsection{How large can the imbalance become?}
+The parity index can return to zero infinitely often. The only positive periods
+of $011101$ are $4$ and $6$. Its series \eqref{eq:series} contains only
+even powers. Nevertheless large imbalances recur within bounded intervals.
+
+\begin{theorem}\label{thm:growth}
+If $q$ exists, there are constants $c>0$ and $\lambda>1$, depending
+on the binary pattern $f$, such that for every integer $N\ge m$,
+\[
+            \max_{N-m<d\le N}|\PI_d(f)|\ \ge\ c\lambda^N .
+\]
+\end{theorem}
+\begin{proof}
+The constant and leading coefficients of $D$ have absolute value one.
+If no root lay inside the unit circle, the product of the root moduli
+would force all roots onto it. Since $D$ is real, inversion would then
+permute its roots with multiplicity. Thus $z^m D(1/z)$ would be a
+constant multiple of $D(z)$, so the set $\PP$ would be symmetric
+under $j\mapsto m-j$.
+
+If $q<m$, this would make $m-q$ a positive period smaller than $p$,
+by Lemma~\ref{lem:structure}. If $q=m$, it would make $m-p$ a
+positive period below $q$ not divisible by $p$. Both are impossible.
+
+Choose a root $\rho$ with $0<|\rho|<1$. Multiply
+$\sum_{d=0}^N\PI_d(f)z^d$ by $D(z)$. Through degree $N$ the product
+agrees with $D(z)-\sigma z^m$ by \eqref{eq:series}. At $z=\rho$,
+the remaining terms must therefore sum to $\sigma\rho^m$.
+They involve at most $1+2+\cdots+m$ products of coefficients,
+each of modulus at most $\max_{N-m<d\le N}|\PI_d(f)|$, multiplied by
+powers of $\rho$ of degree at least $N+1$. It follows that
+\[
+  |\rho|^m\le \frac{m(m+1)}{2}|\rho|^{N+1}
+                          \max_{N-m<d\le N}|\PI_d(f)|.
+\]
+Taking $\lambda=|\rho|^{-1}$ proves the assertion.
+\end{proof}
+
+\subsection{Digit sums modulo the alphabet size}
+Take the alphabet $\{0,1,\ldots,b-1\}$ for an integer $b\ge2$.
+Write $S(w)$ for the sum of the digits of $w$, and $N_d(r)$ for
+the number of words in $\FF_d(f)$ with $S(w)\equiv r\pmod b$.
+
+\begin{theorem}\label{thm:alphabet}
+If $q$ does not exist, the $b$ numbers $N_d(r)$ differ pairwise by at
+most one for every $d$. If $q$ exists, the first exception occurs at
+$d=m+p+q$. At that length all counts are equal except for the class
+\[
+                    r\equiv S(f)+S(v_p)+S(v_q)\pmod b,
+\]
+whose count is smaller than each of the others by two.
+\end{theorem}
+\begin{proof}
+Let $\zeta=\exp(2\pi i/b)$. For $1\le h<b$, assign weight $\zeta^{ha}$
+to digit $a$. These weights sum to zero, and the resulting $A_d$ is
+\[
+               A_d(h)=\sum_{r=0}^{b-1}N_d(r)\zeta^{hr}.
+\]
+The preceding coefficient calculation gives, at each length before
+the first exception, either zero or a single signed product of letter
+weights. Indeed, in \eqref{eq:middle} the two products either cancel
+or at most one occurs. All decisions depend only on the periods.
+Thus $A_d(h)=\varepsilon\zeta^{ht}$ with the same integer $t$ and
+$\varepsilon\in\{-1,0,1\}$ for all $h$. This holds at every length
+if $q$ is absent. At the exceptional length the final formula for
+$A_{m+p+q}$ gives $\varepsilon=-2$ and $t=S(f)+S(v_p)+S(v_q)$.
+
+To recover the counts, subtract $\varepsilon$ from the count at
+$t\bmod b$. The polynomial whose coefficients are the adjusted
+counts, in order from residue $0$ to $b-1$, vanishes at
+$\zeta,\ldots,\zeta^{b-1}$. Its degree is at most $b-1$, so it is
+a constant multiple of $1+z+\cdots+z^{b-1}$. This says precisely
+that all adjusted counts are equal.
+\end{proof}
+
+\paragraph{Computational checks.}
+The accompanying program \texttt{verify.py} counts words using a
+finite automaton that records the longest suffix matching a proper
+prefix of $f$, together with the digit sum modulo $b$. It checks
+every nonempty pattern through length $10$ in base two, $6$ in base
+three and $5$ in base four, through dimensions $36$, $24$ and $20$,
+respectively. The proofs do not depend on these finite checks.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{go}
+L. J. Guibas and A. M. Odlyzko,
+\href{https://doi.org/10.1016/0097-3165(81)90005-4}{String overlaps,
+pattern matching, and nontransitive games},
+\emph{J. Combin. Theory Ser. A} \textbf{30} (1981), 183--208.
+\bibitem{ikr}
+A. Ili\'c, S. Klav\v zar and Y. Rho,
+\href{https://doi.org/10.37236/2178}{Parity index of binary words and
+powers of prime words}, \emph{Electron. J. Combin.} \textbf{19} (2012),
+no.~3, Paper P44, 11 pp.
+\bibitem{ms}
+D. Merlini and R. Sprugnoli,
+\href{https://doi.org/10.1016/j.tcs.2010.07.019}{Algebraic
+aspects of some Riordan arrays related to binary words avoiding a
+pattern}, \emph{Theoret. Comput. Sci.} \textbf{412} (2011), 2988--3001.
+\end{thebibliography}
+\end{document}

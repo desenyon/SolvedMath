@@ -1,0 +1,3 @@
+The 16 residue columns and the return to r_16 ≡ 1 (mod 16) agree.
+Direct integer triangle checks passed through n = 512.
+Exact rational reconstruction checks passed for 64 columns.

@@ -1,0 +1,956 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.08in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Naitik Gupta},
+  pdftitle={Gap Frequencies in a Complementary Sequence of Kimberling and Moses},
+  pdfsubject={Combinatorial number theory},
+  pdfkeywords={complementary sequences, gap distribution, natural density, automatic sequences}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\den}{\operatorname{dens}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ind}{\mathbf{1}}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\bfseries\LARGE Gap Frequencies in a Complementary\\[3pt]
+  Sequence of Kimberling and Moses}
+\author{\large Naitik Gupta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A=(a_n)$ and $B=(b_n)$ be increasing sequences that partition the
+positive integers and satisfy $b_0=1$ and $a_n=b_n+b_{2n}$ for $n\ge0$.
+We prove two conjectures of Kimberling and Moses. The indices $i$ for
+which $b_{3i+1}=4i+2$ have density $2/5$, and the gaps between successive
+such indices are exactly $1,2,3,4,5$. We also determine how often each
+gap occurs. Gaps of lengths one and five have limiting frequencies
+$1/4$ and $1/12$, respectively. A convergent series with an explicit
+error bound gives the other three frequencies.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Consider the two sequences
+\[
+\begin{aligned}
+ A&=(2,7,10,14,18,23,26,31,34,38,43,46,\ldots),\\
+ B&=(1,3,4,5,6,8,9,11,12,13,15,16,\ldots).
+\end{aligned}
+\]
+Two strictly increasing sequences are \emph{complementary} if every
+positive integer occurs in exactly one of them. We number the terms
+from zero and require
+\begin{equation}\label{eq:basic}
+            a_n=b_n+b_{2n}\quad(n\ge0),\qquad b_0=1 .
+\end{equation}
+For example, $a_1=3+4=7$ and $a_2=4+6=10$. This is a complementary
+equation in the sense of Kimberling~\cite{K}. In 2018 he recorded
+the two sequences as A304799 and A304800 in the OEIS~\cite{OEIS}.
+
+Divide the positive integers into blocks $4i+1,\ldots,4i+4$. In the
+first, $A$ takes 2 and leaves $1,3,4$ for $B$. In the next, $A$ takes
+7 and leaves $5,6,8$. Following Bogdanov~\cite{MO1}, Kimberling and
+Moses~\cite[Theorem~17]{KM} showed that $A$ always takes one of the two
+middle integers. We \emph{mark} block $i$ when $B$ takes the smaller
+of the two, that is, when $b_{3i+1}=4i+2$.
+\[
+\begin{array}{c@{\qquad}cccccccc}
+\toprule
+\text{Block }i &0&1&2&3&4&5&6&7\\
+\midrule
+a_i       &2&7&10&14&18&23&26&31\\
+b_{3i+1}  &3&6&11&15&19&22&27&30\\
+\text{Marked?} &\text{no}&\text{yes}&\text{no}&\text{no}&\text{no}&\text{yes}&\text{no}&\text{yes}\\
+\bottomrule
+\end{array}
+\]
+Write $R$ for the set of marked indices and $r_0<r_1<\cdots$ for
+its elements. The gap following $r_j$ is $d_j=r_{j+1}-r_j$.
+
+\[
+\begin{array}{c@{\qquad}rrrrrrrrrrr}
+\toprule
+ j   &0&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+ r_j &1&5&7&10&13&14&17&19&23&25&28\\
+ d_j &4&2&3&3&1&3&2&4&2&3&\\
+\bottomrule
+\end{array}
+\]
+For example, $d_0=5-1=4$. The first ten gaps have lengths between
+one and four. A gap of five eventually occurs, from 68 to 73. Can a longer gap occur? What
+fraction of all the blocks are marked? These are the questions in
+Conjectures 18 and 19 of Kimberling and Moses~\cite[p.~15]{KM}.
+
+\begin{theorem}\label{thm:main}
+The gaps between consecutive elements of $R$ are exactly
+$1,2,3,4,5$. Moreover,
+\begin{equation}\label{eq:main}
+       \lim_{N\to\infty}\frac{\#\{0\le i<N:i\in R\}}{N}=\frac25 .
+\end{equation}
+\end{theorem}
+
+Here $\#$ denotes the number of elements of a finite set. Sections~\ref{sec:blocks}
+and~\ref{sec:density} prove Theorem~\ref{thm:main}. Sections~\ref{sec:patterns}--\ref{sec:series}
+determine the proportion of gaps of each length. We then show that
+no finite automaton recognizes the marked indices in any integer base
+and extend the block construction to a family of related equations.
+
+\paragraph{Indexing.}
+Program~7.4 of~\cite{KM} returns positions in a list whose first
+entry is $b_1$. Thus $b_4=6$ marks index $1$ here and occupies
+position $2$ there. The list $2,6,8,11,\ldots$ in Conjecture~18
+is $(r_j+1)_{j\ge0}$. This shift changes neither the gaps nor the
+density.
+
+\paragraph{Methodology.}
+OpenAI's ChatGPT identified the problem, searched the literature,
+developed the proofs, and prepared the original manuscript, references
+and verification programs. The author independently reviewed the
+proofs and calculations in that draft. OpenAI Codex (GPT-6) assisted
+with the present revision and further checks, including the direct
+count of gap patterns in Section~\ref{sec:computation}. The accompanying
+source archive contains the Python programs used for the calculations.
+
+\section{A recurrence for the marked blocks}\label{sec:blocks}
+
+Let $x_i$ be 1 if $i\in R$, and 0 otherwise. Once we know $x_i$,
+we can fill in the whole block. Its two end terms belong to $B$, and
+the two middle terms go to $A$ and $B$ in the order specified by $x_i$.
+
+\begin{proposition}\label{prop:bits}
+Equation~\eqref{eq:basic} has a unique strictly increasing complementary
+solution. It is given by
+\begin{equation}\label{eq:block}
+\begin{aligned}
+ a_n &=4n+2+x_n,\\
+ (b_{3n},b_{3n+1},b_{3n+2})&=(4n+1,4n+3-x_n,4n+4),
+\end{aligned}
+\end{equation}
+where, for $m\ge0$,
+\begin{equation}\label{eq:rec}
+ x_{3m}=0,\qquad x_{3m+1}=1-x_m,\qquad x_{3m+2}=1-x_{2m+1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+There is at most one solution. Indeed, $a_n>b_{2n}$, so no term
+$a_n,a_{n+1},\ldots$ can occur at or below $b_{2n}$. Once we have
+found $a_0,\ldots,a_{n-1}$, the first $2n+1$ terms of $B$ are the
+least $2n+1$ positive integers outside this list. We can therefore
+compute the next term $a_n$.
+
+To see how the recurrence arises, substitute the proposed blocks
+\eqref{eq:block} into the right side of~\eqref{eq:basic}. For instance,
+when $n=3m+1$ the two terms are
+\[
+ b_{3m+1}+b_{6m+2}=(4m+3-x_m)+(8m+4)=12m+7-x_m.
+\]
+Equating this to $4(3m+1)+2+x_{3m+1}$ gives $x_{3m+1}=1-x_m$.
+Here are all three cases.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+n& b_n&b_{2n}&b_n+b_{2n}-(4n+2)\\
+\midrule
+3m   &4m+1    &8m+1        &0\\
+3m+1 &4m+3-x_m&8m+4        &1-x_m\\
+3m+2 &4m+4    &8m+7-x_{2m+1}&1-x_{2m+1}\\
+\bottomrule
+\end{array}
+\]
+Conversely, \eqref{eq:rec} defines $x$ starting at $x_0=0$, since
+the index decreases at each recursive step. The lists in
+\eqref{eq:block} increase strictly and partition each block. The
+last column proves that they satisfy~\eqref{eq:basic}.
+\end{proof}
+
+An application of the second or third rule of~\eqref{eq:rec}
+replaces one bit by its opposite. We call this a \emph{flip}.
+For instance, $14$ leads to $9$ and stops, whereas $4$ leads
+to $1$ and then to $0$. Hence
+\[
+     x_{14}=1-x_9=1,\qquad x_4=1-x_1=1-(1-x_0)=0 .
+\]
+In particular, $b_{43}=58$ by~\eqref{eq:block}. This corrects the
+fifteenth entry, printed as 67, in~\cite[eq.~(16)]{KM}.
+
+\section{The five gaps and the density}\label{sec:density}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We first look for indices that take just one flip to reach a multiple
+of three. Two such progressions, suggested by Dobson's observations
+in~\cite{MO1}, are
+\begin{equation}\label{eq:anchors}
+ x_{9j+1}=1-x_{3j}=1,\qquad x_{9j+5}=1-x_{6j+3}=1\quad(j\ge0).
+\end{equation}
+Together they give the marked indices
+\[
+  1,\ 5,\ 10,\ 14,\ 19,\ 23,\ 28,\ 32,\ldots .
+\]
+The spacings alternate between four and five, beginning at $r_0=1$.
+Any further mark only splits one of these intervals. Thus no gap
+exceeds five.
+
+For the converse, each column below exhibits two marked indices
+and all the bits between them, computed by~\eqref{eq:rec}.
+\[
+\begin{array}{c@{\quad}ccccc}
+\toprule
+d &1&2&3&4&5\\
+\midrule
+{[i,i+d]}&[13,14]&[5,7]&[7,10]&[1,5]&[68,73]\\
+x_i\cdots x_{i+d}&11&101&1001&10001&100001\\
+\bottomrule
+\end{array}
+\]
+For the last column, \eqref{eq:anchors} gives the two endpoints,
+and 69 and 72 are multiples of three. For the remaining two bits,
+$x_{11}=x_{15}=0$ implies $x_{23}=x_{47}=1$, so $x_{70}=x_{71}=0$.
+
+We now count the marks. Every calculation stops at a multiple of
+three, where the bit is zero. An index is therefore marked precisely
+when its calculation takes an odd number of flips. The first two
+steps separate the indices as follows.
+\[
+\begin{array}{c@{\qquad}ccccccccc}
+\toprule
+i\bmod 9&0&1&2&3&4&5&6&7&8\\
+\midrule
+\text{Number of flips}&0&1&{\ge}2&0&{\ge}2&1&0&{\ge}2&{\ge}2\\
+\bottomrule
+\end{array}
+\]
+In general, the indices requiring at least $t$ flips form exactly
+$2^t$ residue classes modulo $3^t$. For $t=0$ there is one class.
+Suppose the assertion holds for $t$. To require one more flip, the
+initial index must be $3m+1$ or $3m+2$. Its next index is respectively
+$m$ or $2m+1$. As $m$ runs through the classes modulo $3^t$, each
+of these expressions runs through them once, since 2 is coprime
+to $3^t$. Thus each of the two branches supplies $2^t$ classes
+modulo $3^{t+1}$.
+
+It follows that the proportion requiring exactly $t$ flips is
+\[
+        (2/3)^t-(2/3)^{t+1}=\tfrac13(2/3)^t .
+\]
+The indices still unaccounted for after counting all depths below
+$T$ have density $(2/3)^T$, which tends to zero. We may therefore
+sum over the odd values of $t$ to obtain
+\begin{equation}\label{eq:p}
+ p:=\lim_{N\to\infty}\frac{\#(R\cap[0,N))}{N}
+   =\frac13\sum_{j\ge0}\left(\frac23\right)^{2j+1}
+   =\frac{2/9}{1-4/9}=\frac25 .\qedhere
+\end{equation}
+\end{proof}
+\section{Counting patterns}\label{sec:patterns}
+
+A gap of two begins at $i$ if and only if
+$(x_i,x_{i+1},x_{i+2})=(1,0,1)$. Counting such gaps requires us to
+follow several indices at once. The preceding proof suggests how to do
+this. For each residue class, follow all three calculations until
+the bits are known or we have used up a prescribed number of steps.
+The proportion of classes left undecided tends to zero.
+
+We give the argument for a general modulus $q$, since it will also
+apply in Section~\ref{sec:family}. Write $\N_0=\{0,1,2,\ldots\}$.
+The \emph{density} of $E\subseteq\N_0$ is
+\[
+          \den E=\lim_{N\to\infty}\frac{\#(E\cap[0,N))}{N},
+\]
+when the limit exists. An \emph{affine form} here is an expression
+$L(n)=cn+e$ with integers $c\ge1$ and $e\ge0$. We call it
+\emph{admissible} for $q$ if $\gcd(c,q)=1$. Such a form permutes the
+residue classes modulo every power of $q$.
+
+\begin{lemma}\label{lem:patterns}
+Let $q\ge3$ be an integer. Suppose a binary sequence $y$ on $\N_0$
+is constant on each residue class modulo $q$ except for two classes.
+On those two classes suppose that
+\[
+         y_{qm+r}=1-y_{L_r(m)}\qquad (m\ge0),
+\]
+where $0\le r<q$, the form $L_r$ is admissible for $q$, and
+$L_r(m)<qm+r$.
+
+Let $P_1,\ldots,P_k$ be admissible forms for $q$, and fix a binary
+word $w$ of length $k\ge1$. Then
+\[
+ E_w=\{n\in\N_0:(y_{P_1(n)},\ldots,y_{P_k(n)})=w\}
+\]
+has a density $\delta_w$, positive whenever $E_w$ is nonempty.
+Replacing $n$ in all the forms by the same admissible form leaves
+$\delta_w$ unchanged. For integers $M\ge0$ and $N\ge1$ we have
+\begin{equation}\label{eq:error}
+ \left|\#(E_w\cap[M,M+N))-\delta_wN\right|
+       \le (2q+1)kN^{\log_q 2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in the proof of Theorem~\ref{thm:main}, the indices requiring at
+least $t$ flips occupy $2^t$ classes modulo $q^t$. Indeed, on either
+exceptional class the next index runs through all residues modulo
+$q^t$ once as $m$ does. Each of the two branches therefore gives
+$2^t$ classes at the next step, and the branches are disjoint.
+
+Group the inputs $n$ by their residues modulo $q^t$. For $t\ge1$,
+two congruent indices take the same first branch. After a flip their new indices
+are congruent modulo $q^{t-1}$. Thus a bit determined in fewer than
+$t$ flips is fixed on the entire class.
+
+Call a class \emph{undecided} if at least one of the $k$ calculations
+requires $t$ or more flips. For each $P_j$ there are exactly $2^t$
+such classes for that calculation. Their union $V_t$ over all $j$
+therefore consists of at most $k2^t$ classes. Let $F_t$ be the union
+of the decided classes giving $w$. We have
+\[
+       F_t\subseteq E_w\subseteq F_t\cup V_t,\qquad
+       \den V_t\le k(2/q)^t .
+\]
+Both outer sets are periodic. Since the difference of their densities
+tends to zero, $E_w$ has a density. A common admissible substitution
+permutes the classes at every depth, preserving both outer densities.
+Finally, if $w$ occurs at some $n$, all its calculations terminate.
+For large enough $t$, the entire class containing $n$ belongs to $F_t$.
+This proves positivity.
+
+For the error estimate, start with one class and subdivide only the
+undecided classes, stopping at $T=\fl{\log_q N}$. In all, at most
+\[
+              qk\sum_{t=0}^{T-1}2^t=qk(2^T-1)
+\]
+children are formed. A decided class of modulus $q^t$ contributes
+an error of at most one, since its count in $[M,M+N)$ differs from
+$N/q^t$ by at most one.
+
+It remains to count $E_w\cap V_T$. Both its actual count and $N$
+times its density lie between zero and
+\[
+             k2^T(N/q^T+1)\le(q+1)k2^T .
+\]
+Their difference is at most this same bound. Adding the two errors
+and using $2^T\le N^{\log_q 2}$ proves~\eqref{eq:error}.
+\end{proof}
+
+Taking $q=3$, $P_1(n)=n$ and $w=1$ gives the quantitative form
+of~\eqref{eq:main},
+\begin{equation}\label{eq:count}
+ \left|\#(R\cap[0,N))-\tfrac25N\right|\le 7N^{\log_3 2}.
+\end{equation}
+
+\section{How often does each gap occur?}\label{sec:frequencies}
+
+Fix $d\in\{1,2,3,4,5\}$. What fraction of all \emph{indices} start
+a gap of length $d$? What fraction of all \emph{gaps} have length $d$?
+Denote these two fractions by $\lambda_d$ and $f_d$, respectively.
+Thus
+\[
+   \lambda_d=\den\{i\in\N_0:x_i\cdots x_{i+d}=1\,0^{d-1}1\},
+   \qquad
+   f_d=\lim_{J\to\infty}\frac{\#\{0\le j<J:d_j=d\}}{J}.
+\]
+Here $0^{d-1}$ denotes a string of $d-1$ zeros. For $d=1$ the word
+is simply $11$.
+
+\begin{theorem}\label{thm:law}
+The five limiting gap frequencies exist and are positive. If
+$\theta=f_4$, then
+\begin{equation}\label{eq:law}
+ (f_1,f_2,f_3,f_4,f_5)
+ =\left(\frac14,\ \frac16+\theta,\ \frac12-2\theta,\
+                  \theta,\ \frac1{12}\right).
+\end{equation}
+The value of $\theta$ is $0.142383086726$ to twelve decimal places.
+\end{theorem}
+
+\begin{proof}[Proof of the frequency formula]
+By Lemma~\ref{lem:patterns}, applied to $i,i+1,\ldots,i+d$, each
+$\lambda_d$ exists and is positive. Exactly $J$ marked indices lie
+below $r_J$. Counting the starts below this same cutoff gives
+\[
+ \frac{\#\{0\le j<J:d_j=d\}}{J}
+ =\frac{\#\{\text{starts of gaps of length }d\text{ below }r_J\}/r_J}
+        {J/r_J}
+ \longrightarrow\frac{\lambda_d}{p}.
+\]
+Thus $f_d=\lambda_d/p$, where $p=2/5$. Also the first $J$ gaps
+sum to $r_J-r_0$. Consequently
+\begin{equation}\label{eq:sums}
+      \sum_{d=1}^5 f_d=1,\qquad
+      \sum_{d=1}^5 d f_d=\lim_{J\to\infty}\frac{r_J-r_0}{J}=\frac52 .
+\end{equation}
+
+To compute the frequencies, group the bits in triples,
+\begin{equation}\label{eq:triple}
+       (x_{3n},x_{3n+1},x_{3n+2})=(0,1-x_n,1-x_{2n+1}).
+\end{equation}
+A gap of one occurs when the last two bits are both one. A gap
+of five, as we shall see, occurs when the triple is all zero.
+Both counts therefore depend on the pair $(x_n,x_{2n+1})$.
+
+For admissible forms $P,Q$ with $q=3$, put
+\[
+       C(P,Q)=\den\{n\in\N_0:x_{P(n)}=x_{Q(n)}=1\}.
+\]
+We write, for example, $C(n,2n+1)$ for this density. Each bit
+separately is one with frequency $p$ by the substitution assertion
+of Lemma~\ref{lem:patterns}. Inclusion and exclusion give
+\begin{equation}\label{eq:zero}
+ \den\{n\in\N_0:x_{P(n)}=x_{Q(n)}=0\}
+       =1-2p+C(P,Q)=\tfrac15+C(P,Q).
+\end{equation}
+This identity requires no independence between the two bits.
+
+Set $c=C(n,2n+1)$. If $n\equiv0$ or $1\pmod3$, one of the two
+indices is divisible by three. Only $n=3j+2$ can contribute to $c$.
+For this class the pair becomes
+\[
+       (1-x_{2j+1},1-x_{4j+3}).
+\]
+Since $4j+3=2(2j+1)+1$, the unflipped pair comes from the original
+pair by the substitution $n=2j+1$. This preserves its joint
+frequencies. Hence
+\begin{equation}\label{eq:c}
+              c=\tfrac13(\tfrac15+c),\qquad c=\tfrac1{10}.
+\end{equation}
+
+\emph{Gaps of one.}
+Every triple starts with zero, so two consecutive ones can occur
+only at its last two positions. By~\eqref{eq:zero} and~\eqref{eq:c},
+a fraction $1/5+c=3/10$ of the triples have this property. There
+is one triple per three indices, so $\lambda_1=1/10$ and
+\[
+                       f_1=\frac{1/10}{2/5}=\frac14 .
+\]
+
+\emph{Gaps of five.}
+The two progressions in~\eqref{eq:anchors} force any gap of five to
+run from $9j+5$ to $9j+10$. Of its four interior positions, $9j+9$
+is always zero. The other three positions form precisely the triple
+in~\eqref{eq:triple} with $n=3j+2$. Conversely, every all-zero
+triple gives such a gap, since $x_n=x_{2n+1}=1$ forces $n=3j+2$.
+Thus a fraction $c$ of the triples give a gap of five, and
+\[
+                       f_5=\frac{c}{3p}=\frac1{12} .
+\]
+
+\emph{The remaining gaps.}
+A gap of two must run from $3n+2$ to $3n+4$, since neither endpoint
+can be a multiple of three. The intervening bit is zero, and the
+two endpoints are one precisely when $x_{2n+1}=x_{n+1}=0$. Hence
+\begin{equation}\label{eq:two}
+ f_2=\frac{1/5+C(n+1,2n+1)}{3p}
+       =\frac16+\frac56 C(n+1,2n+1).
+\end{equation}
+Substituting $f_1$ and $f_5$ in~\eqref{eq:sums} gives
+$f_2+f_3+f_4=2/3$ and $2f_2+3f_3+4f_4=11/6$. Three times the
+first equation minus the second gives $f_2-f_4=1/6$. Therefore
+\begin{equation}\label{eq:theta}
+          \theta=f_4=\frac56 C(n+1,2n+1),
+          \qquad f_3=\frac12-2\theta .\qedhere
+\end{equation}
+\end{proof}
+
+\section{Computing the frequency of a gap of four}\label{sec:series}
+
+For $C(n,2n+1)$ a single substitution returned us to the original
+pair. For $C(n+1,2n+1)$ we get new pairs instead. We first work out
+two steps by hand. They illustrate both the computation and the
+source of the error bound.
+
+For convenience set $H(P,Q)=5C(P,Q)$. Thus $0\le H(P,Q)\le2$,
+and $H(P,P)=2$. We seek $6\theta=H(n+1,2n+1)$.
+Of the three possible residues of $n$ modulo three, only $n=3m$
+allows both $n+1$ and $2n+1$ to avoid multiples of three. The
+pair of bits becomes $(1-x_m,1-x_{2m})$, so~\eqref{eq:zero} gives
+\[
+      H(n+1,2n+1)=\frac{1+H(m,2m)}3 .
+\]
+Now put $m=3j+r$. When $r=0$, both bits in $(x_m,x_{2m})$ vanish.
+For $r=1,2$ the pairs are, respectively,
+\[
+ (1-x_j,1-x_{4j+1})\quad\text{and}\quad
+ (1-x_{2j+1},1-x_{2j+1}).
+\]
+The two indices in the last pair agree for every $j$. Thus
+\[
+ H(m,2m)=\frac{1+H(j,4j+1)+1+2}{3},
+ \qquad
+ 6\theta=\frac{7+H(j,4j+1)}9 .
+\]
+Already $7/54\le\theta\le9/54$. We can narrow the interval by
+repeating the calculation on the one pair that remains.
+
+\subsection*{The general step}
+
+Start at depth zero with the single pair $(P,Q)=(n+1,2n+1)$.
+For any pair still to be evaluated, substitute $n=3m+r$ for
+$r=0,1,2$. Discard a residue if $P(r)$ or $Q(r)$ is divisible by
+three, since the corresponding bit is then zero.
+
+For each remaining residue let $u,v\in\{1,2\}$ be the remainders of
+$P(r),Q(r)$ modulo three. By~\eqref{eq:rec}, an index $a$ of
+remainder $u\ne0$ satisfies
+\[
+                 x_a=1-x_{(ua-1)/3}.
+\]
+We call the resulting pair of indices a \emph{child} of $(P,Q)$. Its forms are
+\begin{equation}\label{eq:child}
+ P_r(m)=\frac{uP(3m+r)-1}{3},\qquad
+ Q_r(m)=\frac{vQ(3m+r)-1}{3}.
+\end{equation}
+These are again admissible forms. Their slopes are the old slopes
+multiplied by $u$ or $v$, and their constant terms are nonnegative
+integers. Since both bits have flipped, \eqref{eq:zero} gives
+\begin{equation}\label{eq:tree}
+      H(P,Q)=\frac13\sum_{r\ \mathrm{retained}}\bigl(1+H(P_r,Q_r)\bigr).
+\end{equation}
+
+If the two new forms agree identically, call the pair \emph{diagonal}.
+Its term in the sum is $1+2=3$ and no further work is needed.
+All other retained pairs are called \emph{active}. At depth $t$ let
+$D_t$ count newly diagonal pairs and $U_t$ count active pairs.
+Count each branch separately, even when different branches give the
+same pair. The example above gives
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+ t&0&1&2\\
+\midrule
+ U_t&1&1&1\\
+ D_t&0&0&1\\
+\bottomrule
+\end{array}
+\]
+
+\begin{theorem}\label{thm:series}
+The frequency of a gap of four is
+\begin{equation}\label{eq:series}
+             \theta=\frac16\sum_{t=1}^{\infty}\frac{U_t+3D_t}{3^t}.
+\end{equation}
+Set $B_0=0$ and $B_t=3B_{t-1}+U_t+3D_t$ for $t\ge1$. Then
+\begin{equation}\label{eq:bounds}
+ \frac{B_T}{6\cdot3^T}\le\theta\le
+ \frac{B_T+2U_T}{6\cdot3^T}\qquad (T\ge0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At step $t$ each active child contributes one to the known part
+of the sum in~\eqref{eq:tree}, and each diagonal child contributes
+three. The factor $1/3$ occurs once at each step. Thus, after $T$
+steps,
+\[
+ 6\theta=\sum_{t=1}^T\frac{U_t+3D_t}{3^t}
+      +\frac1{3^T}\sum_{\text{active pairs at depth }T}H(P,Q).
+\]
+The first sum is $B_T/3^T$. Each of the $U_T$ terms in the second
+sum lies in $[0,2]$, which proves~\eqref{eq:bounds}. Since $P(r)$
+vanishes modulo three for exactly one residue $r$, an active pair
+has at most two children. Hence $U_T\le2^T$ and the remainder
+tends to zero.
+\end{proof}
+
+At depth 36 the computation in Section~\ref{sec:computation} gives
+\begin{equation}\label{eq:certificate}
+              U_{36}=8843,\qquad B_{36}=128225624847894056 .
+\end{equation}
+In particular, the two rational bounds in~\eqref{eq:bounds} differ
+by $8843/3^{37}$ and both round to $0.142383086726$. This proves
+the numerical assertion of Theorem~\ref{thm:law}.
+
+Table~\ref{tab:gaps} compares the limits with a finite count.
+A gap is counted as complete if both endpoints lie below $10^6$.
+There are $400{,}036$ marked indices in this range, hence $400{,}035$
+complete gaps. For example, the observed proportion of gaps of
+length one is $99{,}985/400{,}035\simeq0.24994$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+Gap & Exact frequency & Limiting frequency & Observed count\\
+\midrule
+$1$ & $1/4$ & $0.250000000000$ & $99{,}985$\\
+$2$ & $1/6+\theta$ & $0.309049753393$ & $123{,}660$\\
+$3$ & $1/2-2\theta$ & $0.215233826547$ & $86{,}150$\\
+$4$ & $\theta$ & $0.142383086726$ & $56{,}958$\\
+$5$ & $1/12$ & $0.083333333333$ & $33{,}282$\\
+\bottomrule
+\end{tabular}
+\caption{Gap frequencies rounded to twelve decimal places and counts of
+complete gaps among the first million blocks.}
+\label{tab:gaps}
+\end{table}
+
+\section{Can a finite automaton recognize the marks?}\label{sec:auto}
+
+Rule~\eqref{eq:rec} often looks like a rule for reading ternary
+digits. If the last digit is 1, we erase it and flip the bit. If it
+is 2, erasing it leaves $m$, but we must then pass to $2m+1$.
+Does some other digit rule avoid keeping track of these multipliers?
+
+For an integer base $\beta\ge2$, a sequence is \emph{$\beta$-automatic}
+if a finite automaton with output computes its $n$th term by reading
+the base-$\beta$ digits of $n$ from left to right~\cite[Chap.~5]{AS}.
+The machine starts in a fixed state. Each digit determines the next
+state, and the final state determines the output bit. We take the usual
+expansion without leading zeros and represent zero by a single zero.
+
+Suppose the machine has $s$ states. Appending a fixed string of
+digits, called a \emph{suffix}, gives a rule assigning to each
+possible current state a final output bit. There are at most $2^s$
+such rules, however long the suffix. We shall find infinitely many.
+
+\begin{lemma}\label{lem:separate}
+If $U,V$ are distinct positive integers congruent to 1 modulo 3, then
+\[
+               x_{U(n+1)-1}\ne x_{V(n+1)-1}
+               \quad\text{for some } n\ge1 .
+\]
+\end{lemma}
+
+\begin{proof}
+We arrange for both indices to end in the same string of ternary
+ones. Removing these ones will leave two indices that differ
+modulo three.
+
+Let $t$ be the largest integer for which $3^t$ divides $U-V$.
+Then $t\ge1$. The number
+\[
+            w=1+3+\cdots+3^{t-1}=(3^t-1)/2
+\]
+has exactly $t$ ternary ones. Choose $n_0\ge1$ so that
+$U(n_0+1)-1\equiv w\pmod{3^t}$. This is possible since $U$ is
+coprime to three. The same congruence holds with $V$ in place of
+$U$. Also $3\nmid n_0+1$, since $w+1\equiv2\pmod3$.
+
+For $n=n_0+3^t j$, $j\ge0$, and $W=U$ or $V$, write
+\[
+ W(n+1)-1=3^t(Wj+c_W)+w,\qquad
+ c_W=\frac{W(n_0+1)-1-w}{3^t}.
+\]
+Erasing the $t$ final ones applies the same number of flips to both
+bits. It suffices to separate the reduced indices $Uj+c_U$ and
+$Vj+c_V$. Their constant terms satisfy
+\[
+           c_U-c_V=\frac{U-V}{3^t}(n_0+1)\not\equiv0\pmod3 .
+\]
+Choose $j_0\in\{0,1,2\}$ so that $Uj_0+c_U$ is divisible by three.
+The second index is then nonzero modulo three. As $j$ takes the
+values $j_0,j_0+3,j_0+6$, the first bit stays zero and the second
+index visits either $\{1,4,7\}$ or $\{2,5,8\}$ modulo nine. One
+choice therefore gives 1 or 5 modulo nine. By~\eqref{eq:anchors}
+the second bit is then one, as required.
+\end{proof}
+
+\begin{theorem}\label{thm:nonauto}
+The sequence $(x_n)$ is not automatic in any integer base $\beta\ge2$.
+\end{theorem}
+
+\begin{proof}
+Appending $m$ copies of the digit $\beta-1$ to the expansion of
+$n\ge1$ produces the number $\beta^m(n+1)-1$. To see what the
+recurrence does to this suffix, write $\beta=3^v d$ with $3\nmid d$.
+By~\eqref{eq:rec},
+\[
+                       x_{3u-1}=1-x_{2u-1}\quad(u\ge1).
+\]
+Each use of this rule replaces one factor of 3 in the index plus one
+by a factor of 2. After $vm$ steps the number of flips is even
+whenever $m$ is even, so
+\[
+                  x_{\beta^m(n+1)-1}=x_{(2^vd)^m(n+1)-1}
+                    \quad (m=2,4,6,\ldots).
+\]
+For example, in base three, appending $22$ to $11$ takes the
+integer 4 to 44. The two flips give $x_{44}=1-x_{29}=x_{19}=1$,
+whereas $x_4=0$.
+
+Since $2^v d>1$ is coprime to three, its positive even powers are
+distinct and congruent to 1 modulo 3. Lemma~\ref{lem:separate}
+therefore distinguishes every two of these suffixes on some input.
+This contradicts the finite bound on the number of output rules.
+\end{proof}
+
+\section{Related complementary equations}\label{sec:family}
+
+The equation $a_n=b_{2n}+b_{4n}+1$ gives a first indication of
+how far the block construction extends. Its first terms are
+\[
+               3,\ 11,\ 17,\ 24,\ 31,\ 39,\ 45,\ 53,\ldots .
+\]
+Subtracting $7n+3$ gives $0,1,0,0,0,1,0,1,\ldots$, the same bits
+as before. We explain this coincidence by allowing a common factor
+$g$ in the two subscripts.
+
+\begin{theorem}\label{thm:family}
+Let $1\le h<k$ and $g\ge1$ be integers, and put $q=h+k$, $D=gq$
+and $L=D+1$. The equation
+\begin{equation}\label{eq:family}
+               a_n=b_{ghn}+b_{gkn}+g-1,\qquad b_0=1
+\end{equation}
+has a unique increasing complementary solution. For every $n\ge0$, the block $Ln+1,\ldots,Ln+L$
+contributes one term to $A$ and $D$ terms to $B$. Let $j$ be the
+least nonnegative residue of $hn$ modulo $q$ and define
+\begin{equation}\label{eq:z}
+ z_n=
+ \begin{cases}
+ 0 & j=0,\\
+ 1-z_{\fl{hn/q}} & j=1,\\
+ 1-z_{\fl{kn/q}} & j=q-1,\\
+ 1 & 2\le j\le q-2.
+ \end{cases}
+\end{equation}
+Then
+\begin{equation}\label{eq:familyform}
+ \begin{aligned}
+       a_n&=Ln+g+1+z_n,\\
+ b_{Dm+r}&=Lm+r+
+ \begin{cases}
+ 1 &0\le r<g,\\
+ 2-z_m &r=g,\\
+ 2 &g<r<D .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+In particular, the choice $z_n$ is independent of $g$.
+
+If $e=\gcd(h,k)>1$, then $z_n=0$ exactly at the multiples of $q/e$.
+If $e=1$, then
+\begin{equation}\label{eq:mean}
+       \sum_{0\le n<N} z_n
+          =\frac{q-1}{q+2}N+O_q\bigl(N^{\log_q2}\bigr),
+\end{equation}
+where the implied constant depends only on $q$.
+\end{theorem}
+
+\begin{proof}
+Both indices used recursively in~\eqref{eq:z} are smaller than $n$
+whenever they occur. In the block $Ln+1,\ldots,Ln+L$, remove
+$Ln+g+1+z_n$. The $D$ terms left in order are exactly those prescribed
+for $B$ in~\eqref{eq:familyform}.
+
+Divide $ghn$ and $gkn$ by $D$. If $j=0$, both remainders vanish
+and the quotients add to $n$. Thus the right side of~\eqref{eq:family}
+is $Ln+1+1+g-1=Ln+g+1$.
+
+If $j\ne0$, the remainders are $gj$ and $g(q-j)$. They add to $D$,
+so the quotients add to $n-1$. If we use $Lm+r+2$ for both terms
+of $B$ we obtain
+\[
+                L(n-1)+D+4+g-1=Ln+g+2 .
+\]
+The only possible correction occurs at remainder $g$. As $q\ge3$,
+at most one remainder equals $g$. For $j=1$ we subtract
+$z_{\fl{hn/q}}$, and for $j=q-1$ we subtract $z_{\fl{kn/q}}$.
+This proves~\eqref{eq:family}. Uniqueness follows from $a_n>b_{gkn}$
+as in Proposition~\ref{prop:bits}.
+
+If $e>1$, the residues $1$ and $q-1$ cannot occur, and $q$ divides
+$hn$ exactly when $q/e$ divides $n$. If $e=1$, both $h$ and $k$ are
+coprime to $q$. Writing $n=qm+r$, the next index on the two exceptional
+classes is respectively $hm+\fl{hr/q}$ and $km+\fl{kr/q}$.
+Lemma~\ref{lem:patterns} gives a mean $\mu$ for $z$ and the same
+mean along either of these forms. One residue class has constant
+value zero, $q-3$ have constant value one, and each of the remaining
+two has mean $1-\mu$. Thus
+\[
+              q\mu=q-3+2(1-\mu),\qquad \mu=\frac{q-1}{q+2}.
+\]
+The bound in~\eqref{eq:error} gives~\eqref{eq:mean}.
+\end{proof}
+
+\subsection{The shifted equation in Conjecture 8}
+
+The case $g=1$ of~\eqref{eq:family} is discussed in the comments
+to A304799~\cite{OEIS}. Taking $(h,k,g)=(1,2,2)$ instead gives the
+shifted equation studied in~\cite{MO2} and~\cite[Theorem~7]{KM}.
+Here $q=3$ and~\eqref{eq:z} is precisely~\eqref{eq:rec}. Thus
+\[
+                  a_n=b_{2n}+b_{4n}+1=7n+3+x_n .
+\]
+The indices where $a_n=7n+4$ are exactly $r_0,r_1,\ldots$.
+
+\begin{corollary}\label{cor:eight}
+The sequence $(r_j)$ satisfies no eventual linear recurrence with
+constant coefficients. Its gaps have the distribution~\eqref{eq:law}.
+\end{corollary}
+
+\begin{proof}
+If the $r_j$ satisfied such a recurrence, subtracting its equations
+at consecutive indices would give a recurrence for $d_j$. This also
+eliminates a constant inhomogeneous term. If the recurrence uses
+the preceding $\ell$ gaps, there are at most $5^\ell$ possible lists
+of preceding gaps. Some list must repeat, and thereafter the same
+gaps repeat in the same order. The sum of one period of gaps is
+then an eventual period of $x$.
+
+To see why this is impossible, suppose $x$ has an eventual period
+$P$. When $3\mid P$, the identity $x_{3m+1}=1-x_m$ shows that
+$P/3$ is also an eventual period. Repeating this step gives a period
+coprime to three. Every progression with that difference reaches
+a multiple of three, so all sufficiently late bits would be zero.
+This contradicts~\eqref{eq:anchors}. The gap distribution follows
+from Theorem~\ref{thm:law}.
+\end{proof}
+
+The display in Conjecture~8 of~\cite[p.~9]{KM} concerns differences
+of $A$. Our formula gives $a_n-a_{n-1}=7+x_n-x_{n-1}$. These take
+exactly the values $6,7,8$, all present in the first four terms
+$3,11,17,24$.
+The five values $1,2,3,4,5$ apply to the differences of the indices
+listed just before the conjecture. In fact, $r_{27}=68$ and
+$r_{28}=73$, so the 28th gap is five.
+
+\pagebreak[4]
+\subsection{The parameters in Conjecture 6}
+
+Write the equation of~\cite[Conjecture~6]{KM} as
+$a_n=b_{Hn}+b_{HKn}$ with integers $H,K\ge2$. Put $s=K+1$.
+In Theorem~\ref{thm:family} take $(h,k,g)=(H,HK,1)$. Now $e=H$
+and $q/e=s$, so
+\begin{equation}\label{eq:explicit}
+       a_n=(Hs+1)n+3-\ind_{\{s\mid n\}},
+\end{equation}
+where the indicator is one if $s$ divides $n$ and zero otherwise.
+In particular, $a_{n+s}-a_n=M$ with $M=s(Hs+1)$. Subtracting
+this identity at consecutive indices proves the proposed recurrence
+\[
+       a_n=a_{n-1}+a_{n-s}-a_{n-s-1}\quad (n\ge s+1).
+\]
+A full set of starting values is $a_0=2$, $a_j=(Hs+1)j+3$ for
+$1\le j<s$, and $a_s=M+2$.
+
+The first $s$ terms of $A$ lie in $(0,M]$. Each successive interval
+$(jM,(j+1)M]$ repeats this pattern, translated by $jM$. It contains
+$m=M-s=Hs^2$ terms of $B$. Hence $b_{n+m}=b_n+M$ for all $n\ge0$,
+which gives the corrected recurrence
+\[
+            b_n=b_{n-1}+b_{n-m}-b_{n-m-1}\quad(n\ge m+1).
+\]
+
+Two small cases show why the printed parameters must change. For
+$H=3$ and $K=2$, the printed modulus $s(2K+H+1)$ is 24, but
+$a_3=32$ is congruent to none of $2,13,23$ modulo 24. For $H=K=2$,
+the printed shift $Hs^2-5$ is 13, but
+\[
+        b_{19}-b_{18}=24-22=2,\qquad b_6-b_5=8-7=1 .
+\]
+The two differences would have to agree for a shift of 13.
+
+\section{Computational checks}\label{sec:computation}
+
+The sample counts and the limiting frequencies in Table~\ref{tab:gaps}
+come from different calculations. The first checks that the recurrence
+reproduces the original complementary equation. The second uses
+the proved remainder bound~\eqref{eq:bounds}.
+
+\paragraph{Direct construction.}
+The program \texttt{verify\_sequences.py} constructs $A$ and $B$ by
+the least-unused-integer rule in Proposition~\ref{prop:bits}. It
+compares one million middle entries with~\eqref{eq:block}, counts
+the complete gaps, and checks the shifted equation for one million
+terms. It also checks the first 1000 terms of $A$ and the computed
+terms of $B$ for the 144 choices $1\le h<k\le9$, $g\in\{1,2,3,5\}$.
+
+\paragraph{Series calculation.}
+The program \texttt{verify\_frequencies.py} computes~\eqref{eq:certificate}
+in two ways. One method keeps the slopes and constant terms in
+\eqref{eq:child}. The other takes each surviving residue modulo
+$3^{t-1}$ and tries its three extensions modulo $3^t$. For each
+extension $s$, it applies $t$ steps of the integer recurrence to
+$n+1$ and $2n+1$ at $n=s$. An early stop discards that branch.
+For $n=s+3^tm$ the residual indices are affine in $m$, so equality
+at $m=0$ and $m=1$ tests whether the two forms agree identically.
+The methods agree at every depth through 36. Exact rational arithmetic
+checks the rounding of all five frequencies. For $f_3=1/2-2\theta$
+the upper bound on $\theta$ gives the lower bound on $f_3$.
+
+\paragraph{Direct count of gap patterns.}
+As a separate check, \texttt{verify\_words.py} starts with each word
+$1\,0^{d-1}1$ and uses~\eqref{eq:rec} to split its starting positions
+into residue classes. If two requirements conflict, the class contributes
+nothing. If all requirements are met, the entire class counts. If only
+$x_{P(n)}=\varepsilon$ remains, the slope of $P$ is a power of two.
+By Theorem~\ref{thm:main} and Lemma~\ref{lem:patterns}, the fraction of
+the class that counts is $2/5$ for $\varepsilon=1$ and $3/5$ for
+$\varepsilon=0$.
+
+The numbers of undecided classes at depth 42, with multiplicity, are
+\[
+\begin{array}{c@{\qquad}ccccc}
+\toprule
+ d&1&2&3&4&5\\
+\midrule
+ \text{Undecided classes}&1&36{,}445&72{,}892&36{,}445&1\\
+\bottomrule
+\end{array}
+\]
+Counting all undecided classes first as failures and then as successes
+bounds each starting density. Each class has density $3^{-42}$.
+Dividing by $p$ gives the width of the largest frequency interval,
+\[
+                \frac{72{,}892}{p\cdot 3^{42}}<1.67\cdot10^{-15}.
+\]
+Both ends of each interval
+round to the corresponding entry in Table~\ref{tab:gaps}. This check
+uses neither~\eqref{eq:law} nor the series~\eqref{eq:series}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AS}
+J.-P. Allouche and J. Shallit,
+\emph{Automatic Sequences: Theory, Applications, Generalizations},
+Cambridge University Press, Cambridge, 2003.
+\href{https://doi.org/10.1017/CBO9780511546563}{doi:10.1017/CBO9780511546563}.
+
+\bibitem{K}
+C. Kimberling,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL10/Kimberling/kimberling26.html}{Complementary equations},
+\emph{J. Integer Seq.} \textbf{10} (2007), Article 07.1.4.
+
+\bibitem{MO1}
+C. Kimberling, \href{https://mathoverflow.net/questions/336348/simple-looking-sequences-a-and-b-defined-by-a-complementary-equation}{Simple-looking sequences $A$ and $B$ defined by a
+complementary equation}, \emph{MathOverflow}, question 336348 (2019).
+See the answers by J. B. Dobson (July 18) and I. Bogdanov (September 23).
+
+\bibitem{MO2}
+C. Kimberling, \href{https://mathoverflow.net/questions/342867/difference-of-two-integer-sequences-all-zeros-and-ones}{Difference of two integer sequences: all zeros
+and ones?}, \emph{MathOverflow}, question 342867 (2019).
+See the answer by I. Bogdanov (October 1).
+
+\bibitem{KM}
+C. Kimberling and P. J. C. Moses,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.html}{Complementary equations with advanced subscripts},
+\emph{J. Integer Seq.} \textbf{24} (2021), Article 21.3.3, 21 pp.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+entries \href{https://oeis.org/A304799}{A304799} and
+\href{https://oeis.org/A304800}{A304800}, contributed by C. Kimberling.
+\end{thebibliography}
+
+\medskip
+\noindent\emph{2020 Mathematics Subject Classification.}
+Primary 11B05. Secondary 11B37, 11B85.
+
+\smallskip
+\noindent\emph{Keywords.}
+Complementary sequence, gap distribution, natural density, automatic sequence.
+\end{document}

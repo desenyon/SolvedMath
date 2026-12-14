@@ -1,0 +1,584 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.08in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Naitik Gupta},
+  pdftitle={Coincidences Between Consecutive Shifts of a Complementary Equation},
+  pdfsubject={Combinatorial number theory},
+  pdfkeywords={complementary sequences, recurrence, natural density}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\A}[2]{a_{#2}^{(#1)}}
+\newcommand{\B}[2]{b_{#2}^{(#1)}}
+\newcommand{\E}[2]{e_{#2}^{(#1)}}
+\newcommand{\D}[2]{D_{#1}(#2)}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\bfseries\LARGE Coincidences Between Consecutive Shifts\\[3pt]of a Complementary Equation}
+\author{\large Naitik Gupta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each nonnegative integer $c$ let $A^{(c)}$ and $B^{(c)}$ be the increasing
+complementary sequences given by $a_n=b_{2n}+b_{4n}+c$, with $b_0=1$.
+We answer two questions of Kimberling and Moses. The difference
+$A^{(c+1)}-A^{(c)}$ is constant precisely for $c=2$. We find the
+first departure from constancy for every other $c$. For $c=6$ the
+two sequences agree infinitely often, but there are only
+$O(N^{\log_3 2})$ coincidences at indices below $N$. Hence the gaps between
+coincidences are unbounded. We also determine the possible gaps
+for the comparisons beginning at $c=0$ and $c=9$.
+\end{abstract}
+
+\section{Introduction}
+
+Two strictly increasing sequences of positive integers are
+\emph{complementary} if every positive integer occurs in exactly one of
+them. Write $\NN=\{0,1,2,\ldots\}$. For $c\in\NN$ consider the equation
+\begin{equation}\label{basic}
+     \A{c}{n}=\B{c}{2n}+\B{c}{4n}+c,\qquad
+     \B{c}{0}=1 \qquad (n\in\NN).
+\end{equation}
+Here $A^{(c)}=(\A{c}{n})_{n\ge0}$ and $B^{(c)}=(\B{c}{n})_{n\ge0}$
+are complementary. Increasing $c$ by one also changes the two
+summands. How much does the left side change? The following rows
+illustrate two quite different answers.
+\[
+\begin{array}{c@{\qquad}rrrrrrrrrr}
+\toprule
+ n&0&1&2&3&4&5&6&7&8&9\\
+\midrule
+ \A{2}{n}&4&11&18&25&32&39&46&53&60&67\\
+ \A{3}{n}&5&12&19&26&33&40&47&54&61&68\\[2pt]
+ \A{6}{n}&8&14&21&28&35&42&50&56&63&71\\
+ \A{7}{n}&9&15&22&28&36&43&50&57&64&70\\
+\bottomrule
+\end{array}
+\]
+Following Kimberling and Moses~\cite[pp.~9--11]{KM}, put
+\[
+ D_c(n)=\A{c+1}{n}-\A{c}{n},\qquad
+ T(c,i)=\{n\in\NN:\D{c}{n}=i\}.
+\]
+Write $\Delta(c,i)$ for the set of differences between consecutive
+members of $T(c,i)$ in increasing order. In particular $T(c,0)$
+records the coincidences between two rows.
+
+After Example~11, Kimberling and Moses ask whether $c=2$ is the only
+offset for which the minimum and maximum differences agree. The
+answer depends on the range of indices. Section~\ref{sec:first}
+treats both the full sequences and the finite range used in the
+question. The formulas for the two rows at $c=2,3$ also follow from
+the published online verification of Conjectures~14 and~15
+in~\cite{TT}. Our concern here is why no other pair works indefinitely.
+
+In Example~12 the authors ask whether $\Delta(6,0)$ can be infinite.
+Section~\ref{sec:six} shows that it is. The coincidences have a simple
+description in terms of repeated division by three. The last two
+sections settle the finite lists of possible gaps suggested by
+Examples~13 and~9.
+
+\paragraph{Methodology.}
+OpenAI's ChatGPT identified the problem, searched the literature,
+developed the proofs and prepared the original manuscript and
+verification code. The author independently reviewed the proofs and
+calculations in that draft. OpenAI Codex assisted with the revision
+and the accompanying formal checks in Lean.
+The accompanying program constructs the two sequences directly for
+each offset and checks the stated gap examples.
+
+\section{Where the complement skips an integer}
+
+For the moment suppress the superscript $c$. There is a unique
+solution of~\eqref{basic}. Indeed, $a_n>b_{4n}$, so the first $4n+1$
+terms of $B$ must be the least $4n+1$ positive integers outside
+$\{a_0,\ldots,a_{n-1}\}$. This also gives a construction. Start with
+$b_0=1$, $a_0=c+2$. At each step extend $B$ by the next four unused
+integers and compute $a_n$ from~\eqref{basic}. Each $a_n$ exceeds
+the last term of $B$ computed so far, and the $a_n$ increase since
+both summands increase. Every positive integer is eventually used.
+
+For each $i$ let
+\[
+      t_i=a_i-i-1,\qquad F(k)=\#\{i\ge0:t_i\le k\}.
+\]
+There are $a_i-1$ positive integers below $a_i$, of which $i$
+belong to $A$. Thus $t_i$ counts the terms of $B$ below $a_i$.
+As $a_{i+1}-a_i\ge6$, the $t_i$ increase by at least five. The step
+from $b_{k-1}$ to $b_k$ skips $a_i$ exactly when $k=t_i$.
+Consequently
+\begin{equation}\label{step}
+ b_k=k+1+F(k),\qquad b_k-b_{k-1}=1+\ind_{\{k\in\{t_i:i\ge0\}\}}
+ \quad(k\ge1),
+\end{equation}
+where $\ind_E$ is one when $E$ holds and zero otherwise. The first
+formula holds also for $k=0$. Substitution gives
+\begin{equation}\label{jump}
+       t_n=5n+c+1+F(2n)+F(4n).
+\end{equation}
+In particular $t_n>4n$, so the right side is determined by the
+preceding terms. To verify a proposed increasing list of $t_i>4i$
+it suffices to check~\eqref{jump}.
+
+\section{The first departure from a constant difference}\label{sec:first}
+
+Since $D_c(0)=1$, any constant difference must equal one. Set
+\[
+ L(c)=\min\{n\ge1:D_c(n)\ne1\},
+\]
+with $L(c)=\infty$ if there is no such index.
+
+\begin{lemma}\label{lem:first}
+For the solution at offset $c$,
+\[
+ L(c)=\min\{n\ge1:2n\text{ or }4n\text{ is a term of }(t_i)\}.
+\]
+\end{lemma}
+\begin{proof}
+If all the terms of $A^{(c)}$ are raised by one, their complement is
+\[
+               1,\ b_0+1,\ b_1+1,\ b_2+1,\ldots .
+\]
+Suppose $D_c(j)=1$ for $0\le j<n$. Up through index $4n$ this
+displayed complement agrees with $B^{(c+1)}$. Indeed, its term at
+$4n$ is $b_{4n-1}+1\le b_{4n}<a_n+1$, so none of the later
+translated terms affects this prefix. The construction in the
+preceding section now applies. For $n\ge1$ we get
+\begin{align*}
+ D_c(n)&=3-(b_{2n}-b_{2n-1})-(b_{4n}-b_{4n-1})\\
+       &=1-\ind_{\{2n\in\{t_i\}\}}-\ind_{\{4n\in\{t_i\}\}}.
+\end{align*}
+This proves the assertion by induction up to the first departure.
+\end{proof}
+
+\begin{theorem}\label{unique}
+The difference $D_c$ is constant on $\NN$ if and only if $c=2$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:first}, constancy is equivalent to every $t_i$ being
+odd, since $2n$ runs through all positive even integers.
+Now $t_0=c+1$ forces $c$ to be even. At $c=0$, \eqref{jump} gives
+$t_1=8$. At every even $c\ge4$, we have $t_0>4$ and $t_1=c+6$,
+again even.
+
+At $c=2$ take $t_i=6i+3$. In this case
+$F(k)=\floor{(k+3)/6}$. For $n=3m,3m+1,3m+2$, respectively, the
+two counts $F(2n),F(4n)$ are
+\[
+       (m,2m),\qquad(m,2m+1),\qquad(m+1,2m+1).
+\]
+Their sum is always $n$, verifying~\eqref{jump}. All the $t_i$ are odd.
+\end{proof}
+
+\begin{corollary}\label{finite}
+For any $N\ge0$, the minimum and maximum of $D_c(n)$ over $0\le n\le N$
+are equal if and only if $N<L(c)$. For $0\le c\le11$ the values are
+\[
+\begin{array}{c@{\quad}rrrrrrrrrrrr}
+\toprule
+ c&0&1&2&3&4&5&6&7&8&9&10&11\\
+ \midrule
+ L(c)&2&1&\infty&1&4&3&3&2&7&5&4&3\\
+ \bottomrule
+\end{array}
+\]
+For $c\ge12$ and $r\in\{0,1,2,3\}$ such that $c\equiv r\pmod4$,
+\begin{equation}\label{delay}
+          L(c)=\frac{c+16-5r}{4}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+The first assertion is the definition of $L(c)$. Each even $t_i$
+first contributes at $n=t_i/4$ if $4\mid t_i$ and at $n=t_i/2$
+otherwise. For the small offsets other than 2, the following prefixes
+obtained by~\eqref{jump} include all the $t_i\le4L(c)$ needed to
+check the table. The entries shown stop at the last value at or below
+that cutoff.
+\[
+\begin{array}{c@{\quad}l@{\qquad\qquad}c@{\quad}l}
+\toprule
+c & t_i\le4L(c)&c&t_i\le4L(c)\\
+\midrule
+0 &1,8&6 &7,12\\
+1 &2&7 &8\\
+3 &4&8 &9,14,19,25\\
+4 &5,10,16&9 &10,15,20\\
+5 &6,11&10&11,16\\
+  &&11&12\\
+\bottomrule
+\end{array}
+\]
+For $c\ge12$, $t_0=c+1>12$, so the first four terms are
+$c+1,c+6,c+11,c+16$. The first divisible by four is $c+16-5r$.
+Every later term is larger. Also $t_i/2\ge(c+1)/2>(c+16-5r)/4$
+except possibly when $c=12,13,14$. For these three offsets the
+first four terms give the stated minimum directly.
+\end{proof}
+
+For example, with $N=5000$ as used in~\cite[p.~10]{KM}, $c=20000$
+gives $L(c)=5004$. A finite test at that cutoff cannot single out $c=2$.
+
+\section{The coincidences for offsets 6 and 7}\label{sec:six}
+
+To study later departures it is convenient to subtract the main
+linear term. Put
+\[
+               e_i=t_i-6i=a_i-7i-1.
+\]
+For the four offsets $6,7,9,10$ we will exhibit lists with
+$6\le e_i\le11$. For any such list and $r=0,2,4$, we have
+\begin{equation}\label{count}
+     F(6s+r)=s-I_{s-1}(6+r), \qquad
+     I_j(h)=\begin{cases}
+             1&j\ge0\text{ and }e_j>h,\\
+             0&\text{otherwise}.
+             \end{cases}
+\end{equation}
+Indeed the only uncertain term among $t_0,\ldots,t_{s-1}$ is
+$t_{s-1}$, and $t_s\ge6s+6$. For $s=0$ the count is zero.
+On substituting in~\eqref{jump}, we obtain
+\begin{equation}\label{test}
+\begin{aligned}
+ e_{3m}   &=c+1-I_{m-1}(6)-I_{2m-1}(6),\\
+ e_{3m+1} &=c-I_{m-1}(8)-I_{2m-1}(10),\\
+ e_{3m+2} &=c-I_{m-1}(10)-I_{2m}(8).
+\end{aligned}
+\end{equation}
+These equations are a verification test. Any proposed list in the
+given range makes $6i+e_i$ strictly increasing and greater than $4i$.
+Thus checking~\eqref{test} proves that the proposed list is correct.
+
+Define a map $P$ on the positive integers not divisible by three by
+\[
+                P(3j+1)=j,\qquad P(3j+2)=2j+1\quad(j\ge0).
+\]
+Starting at $m$, iterate $P$ until a multiple of three is reached,
+allowing zero as a stopping point. This takes finitely many steps,
+since the argument decreases. Write $s(m)$ for the stopping point
+and $\ell(m)$ for the number of steps. For instance
+\[
+       7\longmapsto2\longmapsto1\longmapsto0,\qquad
+       5\longmapsto3.
+\]
+
+\begin{theorem}\label{six}
+For the consecutive offsets 6 and 7,
+\begin{equation}\label{sixformula}
+  \D{6}{n}=
+   \begin{cases}
+    1&n=0\text{ or }3\nmid n,\\
+    0&n=3m,\ m>0,\ s(m)=0,\\
+    (-1)^{\ell(m)+1}&n=3m,\ m>0,\ s(m)>0 .
+   \end{cases}
+\end{equation}
+In particular $T(6,0)$ is infinite and
+\[
+    \#(T(6,0)\cap[0,N))=O(N^{\log_3 2}).
+\]
+Its gaps are unbounded, whereas
+$\Delta(6,-1)=\{3,6,9\}$ and $\Delta(6,1)=\{1,2\}$.
+\end{theorem}
+
+\begin{proof}
+Introduce two bits $u_m,v_m$. At multiples of three put
+\[
+        (u_0,v_0)=(1,1),\qquad (u_{3j},v_{3j})=(1,0)\quad(j\ge1).
+\]
+At any other $m$ take
+\[
+           (u_m,v_m)=(1-u_{P(m)},1-v_{P(m)}).
+\]
+We claim the two lists of $e_i$ are
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+ i&0&3m,\ m\ge1&3m+1,\ 3m+2\\
+\midrule
+ \E{6}{i}&7&6+u_m&6\\
+ \E{7}{i}&8&6+v_m&7\\
+\bottomrule
+\end{array}
+\]
+Both rows lie in $[6,8]$. Hence the last two equations
+in~\eqref{test} hold, and its first equation at $m=0$ gives the
+initial entries.
+
+For $m>0$ consider the two subscripts $m-1$ and $2m-1$ in the
+first equation of~\eqref{test}. When $3\mid m$, neither is a
+multiple of three. The two subtractions are then both zero in the
+first row and both one in the second, giving the entries $7,6$.
+Otherwise exactly one subscript is divisible by three. This subscript
+is $3P(m)$, since
+\[
+  m=3j+1\ \Longrightarrow\ m-1=3j,\qquad
+  m=3j+2\ \Longrightarrow\ 2m-1=3(2j+1).
+\]
+Its two indicators at threshold 6 are $u_{P(m)},v_{P(m)}$, even
+when $P(m)=0$. The other subscript contributes zero and one,
+respectively. We obtain $7-u_{P(m)}$ and $7-v_{P(m)}$, as required.
+
+At $n=3m>0$ the difference is therefore $v_m-u_m$. Each step
+of $P$ reverses its sign. At zero the two bits agree, and at every
+positive multiple of three the difference is $-1$. This proves
+\eqref{sixformula}.
+
+The indices $m=(3^j-1)/2$, $j\ge1$, all reach zero by the first
+branch of $P$. Thus there are infinitely many coincidences. To count
+them, observe that any target $h$ has at most two immediate predecessors
+under $P$, namely $3h+1$ and, for odd $h$, $(3h+1)/2$.
+Consequently at most $2^t$ inputs reach zero in exactly $t$ steps.
+
+The inputs taking at least $t$ steps form $2^t$ residue classes
+modulo $3^t$. This holds for $t=0$. For the induction step, each
+old class has one preimage through $3j+1$ and one through $3j+2$,
+since $j$ and $2j+1$ each permute the residues modulo $3^t$.
+For $N\ge1$ take $T=\floor{\log_3N}$. Splitting the inputs below $N$
+according as they take fewer than $T$ steps or at least $T$ steps gives
+\[
+  \#\{0\le m<N:s(m)=0\}
+  \le \sum_{t=0}^{T-1}2^t+2^T(N/3^T+1)
+  \le 5\cdot 2^T .
+\]
+This gives the stated bound for $T(6,0)$. An infinite set with
+bounded gaps would have positive lower density, contrary to this
+bound.
+
+Finally, $T(6,-1)$ consists of multiples of three and contains every
+positive multiple of nine. Its initial terms $9,18,24,27$ exhibit
+all three possible gaps. The set $T(6,1)$ contains every positive
+integer not divisible by three and begins $0,1,2,4$, giving both
+possible gaps.
+\end{proof}
+
+The first coincidences are $3,6,12,21,33,39,51$. In the list printed
+in Example~12 of~\cite{KM}, the fourth term appears as 31. Formula
+\eqref{sixformula} shows directly why every term must be divisible by
+three.
+
+\begin{corollary}
+The natural densities of $T(6,-1)$, $T(6,0)$ and $T(6,1)$ are
+$1/5$, $0$ and $4/5$, respectively.
+\end{corollary}
+\begin{proof}
+Here the natural density of a set is the limiting proportion of
+its elements in $[0,N)$ as $N\to\infty$. By the residue count above,
+the density of inputs taking exactly $t$ steps is
+$(2/3)^t-(2/3)^{t+1}=(2/3)^t/3$. The tail beyond the first $T$
+depths has density $(2/3)^T$, which tends to zero. The even
+depths therefore have total density $(1/3)/(1-4/9)=3/5$.
+Discarding the inputs ending at zero removes a set of density zero.
+The restriction $n=3m$ gives $1/5$ for the negative differences,
+and the other two densities follow.
+\end{proof}
+
+\section{The two exceptional differences for offsets 9 and 10}
+
+Example~13 of~\cite{KM} reports two differences outside $\{0,1\}$
+in a finite computation. We show that no more occur. Throughout we
+count the initial term as term zero.
+
+\begin{theorem}\label{nine}
+The exceptional sets are $T(9,-1)=\{5\}$ and $T(9,2)=\{19\}$.
+All other differences are zero or one, with
+\[
+       \Delta(9,0)=\{1,2,3,4,6,7\},\qquad
+       \Delta(9,1)=\{1,2,3\}.
+\]
+\end{theorem}
+\begin{proof}
+Define bits $w_{-1}=0$, $w_0=1$ and
+\begin{equation}\label{w}
+  w_{3m}=0\ (m\ge1),\qquad
+  w_{3m+1}=1-w_{m-1},\qquad w_{3m+2}=1-w_{2m}\quad(m\ge0).
+\end{equation}
+At offset 9, $\E{9}{0}=10$ and $\E{9}{i}=8+w_i$ for $i\ge1$.
+Indeed all entries exceed 6 and none exceeds 10. Their indicators at
+threshold 8 are exactly $w_i$ for $i\ge0$, so~\eqref{test} reduces
+to~\eqref{w} with the stated initial value for $\E{9}{0}$.
+
+For offset 10 the entries are
+\[
+ \E{10}{i}=
+ \begin{cases}
+ 11&i=0,\\
+ 10&i=1,19,\\
+ 8&i=5,\\
+ 9&\text{otherwise}.
+ \end{cases}
+\]
+To verify this, all entries exceed 6, only the initial entry exceeds
+10, and only the entry at 5 fails to exceed 8. Thus the first
+equation of~\eqref{test} gives 11 at zero and 9 at other multiples
+of three. In the second equation $2m-1$ cannot be zero, and
+$I_{m-1}(8)$ vanishes exactly at $m=0,6$. This gives the two
+exceptions at $1,19$. In the third equation $2m$ cannot be 5,
+and $I_{m-1}(10)$ is one precisely at $m=1$, giving the exception
+at 5.
+
+Now $w_1=w_5=1$ and $w_{19}=0$. The differences at $0,1,5,19$
+are respectively $1,1,-1,2$. At every other index $D_9(i)=1-w_i$.
+The two unusual differences are $44-45$ and $144-142$. The
+numbers 6 and 20 used in~\cite[Example~13]{KM} are their positions
+when counting from one.
+
+Every multiple of three belongs to $T(9,1)$. The pairs
+$(0,1),(4,6),(9,12)$ exhibit its three possible gaps.
+For $T(9,0)$, the first four terms are $8,10,11,13$.
+For $j\ge1$, \eqref{w} gives
+\[
+       w_{9j+2}=1-w_{6j}=1,\qquad
+       w_{9j+4}=1-w_{3j}=1 .
+\]
+These two progressions force gaps of at most seven from 11 onward.
+A gap of five would have to lie in $[9j+4,9j+11]$.
+Neither endpoint can be a multiple of three, leaving only
+$9j+5$ and $9j+10$ as candidates. But
+\[
+        w_{9j+8}=1-w_{6j+4}=w_{2j}
+                           =1-w_{3j+2}=w_{9j+10}.
+\]
+If the right endpoint is a coincidence, so is $9j+8$, ruling
+out this gap. The following consecutive pairs, checked by~\eqref{w},
+supply all the remaining lengths.
+\[
+\begin{array}{c@{\quad}rrrrrr}
+\toprule
+d&1&2&3&4&6&7\\
+\midrule
+\text{Left endpoint}&10&8&13&16&1130&31\\
+\text{Right endpoint}&11&10&16&20&1136&38\\
+\bottomrule
+\end{array}\qedhere
+\]
+\end{proof}
+
+\section{Two missing gap lengths for offsets 0 and 1}
+
+The comparison of the first two offsets was raised by Kimberling
+on MathOverflow and answered there by Bogdanov~\cite{MO}. In
+particular, $D_0$ takes only the values zero and one. Example~9
+of~\cite{KM} lists eleven observed gap lengths between coincidences.
+We show why the two missing lengths cannot occur.
+
+\begin{theorem}\label{zero}
+We have
+\[
+   \Delta(0,0)=\{1,2,3,4,5,7,8,9,10,12,13\},
+   \qquad \Delta(0,1)=\{1,2,3\}.
+\]
+\end{theorem}
+\begin{proof}
+Define $x$ recursively by
+\[
+    x_{3j}=0,\qquad x_{3j+1}=1-x_j,\qquad x_{3j+2}=1-x_{2j+1}.
+\]
+The two lists of $e_i$ are
+\[
+     \E{0}{i}=1+\ind_{\{3\nmid i\}},\qquad
+     \E{1}{i}=2+x_i .
+\]
+To verify this directly, both lists have $1\le e_i\le3$. For
+$r=0,2,4$ we now have $F(6s+r)=s+\ind_{\{e_s\le r\}}$.
+In~\eqref{jump} the two residues of $2n,4n$ are $(0,0)$, $(2,4)$
+or $(4,2)$ according as $n$ is $3j,3j+1$ or $3j+2$.
+At $n=3j$ both indicators vanish and the quotients sum to $n$.
+Otherwise the quotients sum to $n-1$, the indicator at residue 4
+is one, and the indicator at residue 2 is one for offset 0.
+For offset 1 this last indicator is $1-x_j$ or $1-x_{2j+1}$,
+respectively. These are exactly the proposed values on substitution.
+
+Let $z_i$ be one if $D_0(i)=0$ and zero otherwise. Subtraction gives
+\[
+             z_{3j}=0,\qquad z_{3j+1}=x_j,\qquad z_{3j+2}=x_{2j+1}.
+\]
+In particular $T(0,1)$ includes every multiple of three. Its three
+gaps are witnessed by $(0,1),(1,3),(69,72)$.
+
+For the coincidences, apply the recursion for $x$ twice in the
+last display. Omitting multiples of three, where $z$ is always zero,
+gives the following table. In each row $i=27j+r$.
+\[
+\begin{array}{c@{\qquad}rrrrrrrrr}
+\toprule
+r&1&2&4&5&7&8&10&11&13\\
+\midrule
+z_i&0&1&1&0&x_{2j}&1&0&x_{4j+1}&x_j\\
+\midrule
+r&14&16&17&19&20&22&23&25&26\\
+\midrule
+z_i&0&1&x_{4j+2}&0&x_{2j+1}&x_{2j+1}&0&x_{4j+3}&x_{8j+7}\\
+\bottomrule
+\end{array}
+\]
+For example, $z_{27j+20}=x_{18j+13}=1-x_{6j+4}=x_{2j+1}$.
+Every block of indices from $27j$ to $27j+26$ has coincidences at
+offsets $2,4,8,16$. They divide the line from 2 onward
+into intervals of lengths $2,4,8,13$. In particular, no gap can
+exceed 13.
+
+Use offsets from $27j$, marking the positions of coincidences. A gap of 11
+would have to lie in $[16,29]$, but its possible starts $16,17,18$
+have either an unmarked endpoint or an unmarked start.
+A gap of six in $[8,16]$ is impossible since offsets $9,10,14$
+are unmarked. In $[16,29]$ the only possible pairs at distance six
+are $(16,22)$ and $(20,26)$. Offsets 20 and 22 always have the same
+bit. Either proposed gap would therefore contain an interior
+coincidence.
+
+For completeness these pairs of consecutive coincidences exhibit
+the eleven lengths left over. The entries follow by the displayed
+recursion for $z$ in terms of $x$.
+\[
+\begin{array}{c@{\quad}rrrrrrrrrrr}
+\toprule
+ d&1&2&3&4&5&7&8&9&10&12&13\\
+\midrule
+ i&70&2&8&4&11&103&62&43&421&1313&205\\
+ i+d&71&4&11&8&16&110&70&52&431&1325&218\\
+\bottomrule
+\end{array}\qedhere
+\]
+\end{proof}
+
+\section*{Computational checks}
+
+The accompanying Python program \texttt{verify.py} constructs the
+complements directly and compares them with the formulas above.
+The finite checks include the displayed witnesses and the first
+departure in Corollary~\ref{finite}. The arguments for all indices
+are independent of the sample sizes.
+
+\begin{thebibliography}{9}\raggedright
+
+\bibitem{MO}
+C.~Kimberling, \emph{Difference of two integer sequences: all zeros
+and ones?}, MathOverflow, question 342867 (2019), with an answer
+by I.~Bogdanov.
+\href{https://mathoverflow.net/questions/342867/difference-of-two-integer-sequences-all-zeros-and-ones}{mathoverflow.net/questions/342867}.
+
+\bibitem{KM}
+C.~Kimberling and P.~J.~C.~Moses,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}{Complementary equations with advanced subscripts},
+\emph{J. Integer Seq.} \textbf{24} (2021), Article 21.3.3, 21 pp.
+
+\bibitem{TT}
+The Omega Institute, \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S1/Recurrence/KimberlingMosesConjectures14To16.html}{Kimberling--Moses Conjectures 14--16},
+\emph{trureturing}, online formalization and commentary,
+snapshot \texttt{131bffa} (2026).
+
+\end{thebibliography}
+\end{document}

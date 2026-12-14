@@ -1,0 +1,287 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.08in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Naitik Gupta},
+  pdftitle={A Quantitative Gap Between Second Adjacency and Laplacian Eigenvalues},
+  pdfsubject={Spectral graph theory},
+  pdfkeywords={spectral graph theory, adjacency matrix, Laplacian}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\bfseries\LARGE A Quantitative Gap Between Second\\[3pt]Adjacency and Laplacian Eigenvalues}
+\author{\large Naitik Gupta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\lambda$ and $\mu$ be the second largest eigenvalues of a
+connected graph's adjacency matrix and ordinary Laplacian.
+If $\lambda>2$, we prove
+$\mu-\lambda-1\ge 1/(2\lceil\lambda\rceil)$.
+The order of this improvement is sharp as $\lambda$ tends to infinity.
+It implies $\lambda\le 2^{\sqrt\mu}$ for every connected graph on at
+least two vertices, settling row 24 of Table 1 in Cazenave's
+\emph{Lemmas and Conjectures in Spectral Graph Theory}, version 2.
+\end{abstract}
+
+\section{The gap}
+
+Let $G$ be a finite simple undirected connected graph on at least two
+vertices. The eigenvalues of the adjacency matrix $A$ and of the
+Laplacian $L=D-A$, where $D$ is the degree matrix, are listed in
+decreasing order with multiplicity. Write $\lambda=\lambda_2(A)$
+and $\mu=\lambda_2(L)$.
+
+For $\lambda>0$ put $k=\ceil{\lambda}$. Cazenave's proof
+\cite[Theorem~1 and the following remark]{C} gives
+\begin{equation}\label{eq:ceiling}
+ \mu\ge k+1.
+\end{equation}
+Zhu and Wang \cite[Sections~2 and~9]{ZW} determine the lower
+envelope of $\mu$ under the constraint $\lambda\ge t$ for $0\le t\le2$.
+They also give a family where $\mu-\lambda-1$ tends to zero.
+We give a lower bound of the same order as this family's gap.
+
+\begin{theorem}\label{thm:gap}
+If $k\ge3$ and $\lambda>k-1/(2k)$, then
+\[
+ \mu\ge k+1+\frac1{2k}.
+\]
+Consequently, whenever $\lambda>2$,
+\[
+ \mu-\lambda-1\ge \frac1{2\ceil{\lambda}}.
+\]
+\end{theorem}
+
+To see the order of the bound, join two disjoint copies of $K_{k+1}$
+by one edge. Zhu and Wang \cite[Proposition~9.2]{ZW} give
+\[
+ \mu=k+1,\qquad
+ \mu-\lambda-1=\frac{2}{k+2+\sqrt{(k+2)^2-4}}\sim\frac1k .
+\]
+Here $\ceil{\lambda}=k$. Thus no fixed positive constant can replace
+the right side of the second inequality in Theorem~\ref{thm:gap}.
+
+\paragraph{Methodology.}
+OpenAI's ChatGPT identified the problem, searched the literature,
+developed the proofs and prepared the original manuscript and
+verification code. The author independently reviewed the proofs and
+calculations in that draft. OpenAI Codex assisted with the revision
+and the accompanying formal checks in Lean.
+The verification program uses exact arithmetic for the rational bounds
+and the two-dimensional quadratic forms.
+
+\section{The two sign components}
+
+Take a real eigenvector $y$ of $A$ for $\lambda>0$. Orthogonality
+to a positive Perron vector forces both signs to occur.
+Let $H_+$ be the component of the graph induced by the positive
+coordinates containing a vertex of maximum value. Define $H_-$ in
+the same way using $-y$. Fix one such choice if there are ties.
+For either component $H$ let $p_v=|y_v|$ for $v\in H$. Then
+\begin{equation}\label{eq:sign}
+ \lambda p_v\le \sum_{w\sim_H v}p_w .
+\end{equation}
+Indeed, every neighbor outside $H$ contributes with the opposite
+sign or has value zero. At a vertex maximizing $p_v$ this shows
+that $H$ contains a star with $k$ leaves.
+
+For a graph $J$ write
+$Q_J(x)=\sum_{uv\in E(J)}(x_u-x_v)^2$.
+A star on $m$ leaves has a vector taking value $m$ at its center
+and $-1$ on its leaves with Rayleigh quotient $m+1$. Extend the
+vector by zero on other vertices. The two stars just found have
+disjoint supports, so every nonzero vector in the plane they span
+has Laplacian Rayleigh quotient at least $k+1$, even if all edges
+outside the stars are discarded. The variational characterization
+of $\mu$ proves \eqref{eq:ceiling}.
+
+Suppose henceforth that $k\ge3$ and $\lambda>k-c$, where
+$c=1/(2k)$. We first find stronger vectors unless a sign component
+is complete.
+
+\begin{lemma}\label{lem:vector}
+For $H=H_+$ or $H_-$, one of the following holds.
+\begin{enumerate}
+\item $H=K_{k+1}$.
+\item There is a unit vector $z$ on $H$ with $Q_H(z)\ge k+2$.
+\item There is a unit vector $z$ on $H$ such that
+\[
+ Q_H(z)\ge k+1+\frac{k}{k^2+1},\qquad
+ \max_v z_v^2\le\frac{k^2}{2(k^2+1)} .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $H$ has a vertex of degree at least $k+1$ in $H$, a star gives
+case 2. Otherwise the maximum degree is $k$. Choose a vertex $u$
+where $p_u$ is largest and scale to $p_u=1$. It has $k$ neighbors
+in $H$. If one of them has degree at most $k-1$, its value is at
+most $(k-1)/\lambda$ by \eqref{eq:sign}. Applying that inequality
+at $u$ gives
+\[
+ \lambda\le k-1+\frac{k-1}{\lambda},
+ \qquad k-\lambda\ge \frac{\lambda-k+1}{\lambda}
+  >\frac{1-c}{k}>c,
+\]
+a contradiction. Thus every neighbor of $u$ has degree $k$ in $H$.
+
+If all those neighbors have the same closed neighborhood as $u$,
+then $H=K_{k+1}$ by connectedness. Otherwise choose an adjacent
+vertex $v$ whose closed neighborhood differs from that of $u$.
+Both closed neighborhoods have $k+1$ vertices and contain $u,v$.
+Hence there is a neighbor $s$ of $u$ outside the closed
+neighborhood of $v$, and a neighbor $t$ of $v$ outside that of $u$.
+
+Give $u,v,s,t$ the values $1,-1,-1/k,1/k$, respectively, and all
+other vertices zero. For this vector $x$, counting only edges
+incident with $u$ or $v$ gives
+\[
+ Q_H(x)\ge 4+2(k-2)+2(1+1/k)^2,\qquad
+ \|x\|^2=2(1+1/k^2).
+\]
+The normalized vector $z=x/\|x\|$ gives case 3.
+\end{proof}
+
+\section{Using the boundary of a complete component}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+If neither component is complete as in case 1, their two unit vectors
+from Lemma~\ref{lem:vector} span a plane on which the quotient is
+at least $k+1+c$, since $k/(k^2+1)>c$.
+Here and below, vectors on a component are extended by zero.
+
+Suppose exactly one component is $K_{k+1}$. Choose an edge $uv$
+leaving it, with $u$ inside. Use the normalized star vector $f$
+centered at $u$ on the clique, with $f_u=\sqrt b$ where
+$b=k/(k+1)$. On the other component take the unit vector $z$ from
+the lemma. Put $h=z_v$, allowing $h=0$ if $v$ lies outside that
+component. In case 2 let $\eta=1$ and in case 3 let
+$\eta=k/(k^2+1)$. Counting the internal edges and the chosen edge
+gives, for all real $\alpha,\beta$,
+\[
+ Q_G(\alpha f+\beta z)\ge
+ (k+1)(\alpha^2+\beta^2)+\eta\beta^2+
+ (\sqrt b\,\alpha-h\beta)^2 .
+\]
+To bound the last two terms below by $c(\alpha^2+\beta^2)$, the
+leading diagonal test is $b-c>0$ and the determinant test is
+\begin{equation}\label{eq:det}
+ (b-c)(\eta-c)-ch^2\ge0.
+\end{equation}
+In case 2 this follows from $b\ge3/4$, $c\le1/6$, $h^2\le1$.
+In case 3 the left side is at least
+\[
+ \left(\frac{k}{k+1}-\frac1{2k}\right)
+ \left(\frac{k}{k^2+1}-\frac1{2k}\right)
+ -\frac1{2k}\frac{k^2}{2(k^2+1)}
+ =\frac{k^3-3k^2+1}{4k^2(k^2+1)}>0.
+\]
+The resulting plane proves the claim in this case.
+
+It remains to consider two cliques. Let $S_+$ and $S_-$ denote the
+sums of $p_v$ over the respective cliques. In either clique of sum
+$S$, inequality \eqref{eq:sign} gives $p_v\le S/(\lambda+1)$.
+Subtracting this bound for the other $k$ vertices shows that
+\[
+ p_v\ge\frac{\lambda+1-k}{\lambda+1}S
+ >\frac{1-c}{k+1}S>cS ,
+\]
+where the last step uses $k>2$.
+If an edge joins the cliques, sum the adjacency eigenvector
+equations on each clique with its own sign. The total loss from
+neighbors outside the positive clique is at least the magnitude
+of the negative endpoint, and conversely. Thus
+\[
+ (k-\lambda)S_+>cS_-,\qquad (k-\lambda)S_->cS_+.
+\]
+Multiplication contradicts $k-\lambda<c$.
+
+Hence the two cliques are nonadjacent. By connectedness each has
+an edge to a vertex outside both. On each clique use the normalized
+star vector centered at the endpoint of its chosen edge. Even when
+the two outside endpoints coincide, both vectors vanish there.
+The two edges therefore raise the Rayleigh quotient throughout
+their plane by at least $b>c$ above $k+1$.
+
+This proves the first assertion. When $\lambda\le k-c$ the second
+assertion follows from \eqref{eq:ceiling}. Otherwise it follows from
+the first assertion and $\lambda\le k$.
+\end{proof}
+
+\section{The exponential bound}
+
+\begin{corollary}[Cazenave, Table 1, row 24 {\cite[p.~3]{C}}]
+For every graph under consideration,
+\[
+ \lambda\le 2^{\sqrt\mu}.
+\]
+\end{corollary}
+\begin{proof}
+The assertion is immediate if $\lambda\le0$.
+For $\lambda>0$, \eqref{eq:ceiling} suffices whenever
+$k\le 2^{\sqrt{k+1}}$. This holds for $1\le k\le4$ and $k=8$
+by inspection. For $k=5,6,7,11$, respectively, numbers $a$
+satisfying $\log_2 k<a<\sqrt{k+1}$ are
+\[
+ 7/3,\qquad 13/5,\qquad 31/11,\qquad 45/13 .
+\]
+For real $x\ge11$ the ratio $2^{\sqrt{x+1}}/x$ is increasing.
+Indeed $x\log 2>2\sqrt{x+1}$ since $\log 2>2/3$ and
+$x^2>9(x+1)$. The logarithm bound follows by integrating $1/t$
+above its tangent at $t=3/2$ on $[1,2]$.
+
+Only $k=9,10$ remain. In each row the indicated rational numbers
+satisfy the inequalities
+\[
+ \log_2(k-1/20)<a<\sqrt{k+1},
+ \qquad \log_2 k<b<\sqrt{k+1+1/20}.
+\]
+\[
+\begin{array}{ccc}
+\toprule
+ k & a & b\\
+\midrule
+ 9 &117/37 &317/100\\
+ 10&63/19 &103/31\\
+\bottomrule
+\end{array}
+\]
+All the rational comparisons here can be checked by squaring or
+by using $\log_2 u<p/s$ exactly when $u^s<2^p$ for $u,s>0$.
+
+If $\lambda\le k-1/(2k)$, then
+$\lambda\le k-1/20<2^{\sqrt{k+1}}\le 2^{\sqrt\mu}$.
+If $\lambda> k-1/(2k)$, Theorem~\ref{thm:gap} gives
+$\mu\ge k+1+1/20$, so $\lambda\le k<2^{\sqrt\mu}$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{C} T.~Cazenave,
+\emph{Lemmas and Conjectures in Spectral Graph Theory},
+arXiv:2611.03879v2 [math.CO] (2026), Table~1, row~24
+(corpus entry 118975), and Theorem~1.
+\url{https://arxiv.org/pdf/2611.03879v2}
+
+\bibitem{ZW} Q.~Zhu and J.~Wang,
+\emph{The Exact Joint Spectral Envelope of the Second-Largest
+Adjacency and Laplacian Eigenvalues}, Hexagon preprint
+2611.01220v1 (2026), Sections~2 and~9.
+\url{https://hexagonmath.org/pdf/2611.01220v1}
+\end{thebibliography}
+
+\end{document}

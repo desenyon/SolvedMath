@@ -1,0 +1,10 @@
+Base 2, all patterns of lengths 1..10, dimensions 0..36
+  2046 patterns, 644 powers of unbordered words, 632 attain the sharp bound.
+  Direct enumeration for patterns of length <= 3 through dimension 10.
+Base 3, all patterns of lengths 1..6, dimensions 0..24
+  1092 patterns, 678 powers of unbordered words, 306 attain the sharp bound.
+  Direct enumeration for patterns of length <= 3 through dimension 7.
+Base 4, all patterns of lengths 1..5, dimensions 0..20
+  1364 patterns, 992 powers of unbordered words, 300 attain the sharp bound.
+  Direct enumeration for patterns of length <= 3 through dimension 5.
+All comparisons passed.

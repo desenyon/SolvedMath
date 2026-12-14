@@ -1,0 +1,447 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.45in,textheight=9.08in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Naitik Gupta},
+  pdftitle={A Golden-Ratio Bound for a Shifted Complementary Equation},
+  pdfsubject={Combinatorial number theory},
+  pdfkeywords={Beatty sequences, automatic sequences, discrepancy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.45em}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{\bfseries\LARGE A Golden-Ratio Bound for a Shifted\\[3pt]Complementary Equation}
+\author{\large Naitik Gupta}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose that two increasing sequences partition the positive integers
+and satisfy $b_0=1$ and $a_n=b_n+b_{n+k}$. For every positive shift
+$k$, the maximum
+of $a_n-3n$ is $k+2$. Its minimum is $2+\lfloor(k+1)/\varphi\rfloor$,
+where $\varphi$ is the golden ratio, except at $k=4$, where it is
+four. This proves the seven unit-weight rows in Table~5 of
+Kimberling and Moses and all 22 minima they report. The bounded discrepancy sequence is also
+$2$-automatic. Two finite calculations enter the proof, one for the first 1023
+shifts and one for a uniform estimate at all larger shifts.
+\end{abstract}
+
+\section{The first dip}
+
+For a fixed integer $k\ge1$ let $A=(a_n)_{n\ge0}$ and $B=(b_n)_{n\ge0}$
+be strictly increasing sequences in which every positive integer
+occurs exactly once between them. We require
+\begin{equation}\label{eq:shift}
+ b_0=1,\qquad a_n=b_n+b_{n+k}\qquad(n\ge0).
+\end{equation}
+For $k=4$ the first values are
+\[
+\begin{array}{c@{\quad}rrrrrrrrrr}
+\toprule
+n&0&1&2&3&4&5&6&7&8&9\\
+\midrule
+b_n&1&2&3&4&5&7&8&10&12&13\\
+a_n&6&9&11&14&17&20&23&26&30&32\\
+a_n-3n&6&6&5&5&5&5&5&5&6&5\\
+\bottomrule
+\end{array}
+\]
+At $n=20$ the difference first falls to four. This delay is unusual.
+For all other shifts the minimum is already present at $n=k$.
+
+Kimberling and Moses~\cite[pp.~15--17]{KM} tabulate the extremes of
+$a_n-3n$ for $k=1,\ldots,7$ and list the first 22 observed minima.
+Here we study only the case of unit coefficients and zero constant
+term in their equation (17). For integers $j\ge0$, put
+\[
+ \varphi=(1+\sqrt5)/2,\qquad \alpha=1/\varphi,\qquad
+ M(j)=\fl{\alpha(j+1)},\qquad \ell=M(k).
+\]
+
+\begin{theorem}\label{thm:main}
+For every positive integer $k$,
+\[
+ \max_{n\ge0}(a_n-3n)=k+2,\qquad
+ \min_{n\ge0}(a_n-3n)=
+ \begin{cases}
+  4 & k=4,\\
+  2+\ell & k\ne4.
+ \end{cases}
+\]
+Every integer between these endpoints occurs. The sequence
+$(a_n-3n)_{n\ge0}$ is $2$-automatic.
+\end{theorem}
+
+The initial terms explain the appearance of $\varphi$. The main
+problem is to show that no later value crosses either bound. We
+first control the terms through $7k$. We then compare successive
+intervals with periodic upper and lower bounds. Section~\ref{sec:periodic}
+gives the comparison and its finite verification for small shifts.
+The programs \texttt{grid.py} and \texttt{periods.py} use only
+integer or rational arithmetic.
+
+\paragraph{Methodology.}
+OpenAI's ChatGPT identified the problem, searched the literature,
+developed the proofs and prepared the original manuscript and
+verification code. The author independently reviewed the proofs and
+calculations in that draft. OpenAI Codex assisted with the revision
+and the accompanying formal checks in Lean.
+The two finite calculations in Sections~\ref{sec:grid} and~\ref{sec:periodic}
+form part of the proof.
+
+\section{Counting the omitted integers}
+
+Equation~\eqref{eq:shift} determines a unique pair
+\cite[Theorem~1]{KM}. Indeed, before computing $a_n$, fill $B$ through
+index $n+k$ with the least unused positive integers. Every new
+$a_n$ must exceed $b_{n+k}$, so these choices are forced. The sums
+increase by at least two, and the construction eventually assigns
+every positive integer.
+
+Write $Y_i=a_i-3i-2$ and let $T_i$ be the number of terms of $B$
+smaller than $a_i$. We have
+\[
+ T_i=a_i-1-i=2i+Y_i+1,\qquad P_i=T_i-1.
+\]
+The numbers $T_i$ increase strictly. For integers $t\ge0$ put
+\[
+ N(t)=\#\{i\ge0:T_i\le t\},\qquad F(t)=t-2N(t)\qquad(t\ge0).
+\]
+Exactly $N(t)$ terms of $A$ precede $b_t$, so $b_t=t+1+N(t)$.
+Substitution in \eqref{eq:shift} gives
+\begin{equation}\label{eq:Y}
+ Y_n=k-n+N(n)+N(n+k)=\frac{3k-F(n)-F(n+k)}{2}.
+\end{equation}
+In particular $Y_0=k$ and consecutive values of $Y$ differ by at
+most one. The function $F$ takes steps of size one, down at each
+$T_i$ and up elsewhere. Thus
+\begin{equation}\label{eq:peaks}
+ F(P_i)=Y_i,\qquad F(P_i+1)=Y_i-1,\qquad P_i=2i+Y_i.
+\end{equation}
+Between $P_i+1$ and $P_{i+1}$ all steps are up, with no steps if
+the two endpoints agree.
+
+\begin{lemma}\label{lem:start}
+For every $k$, we have $N(t)=0$ for $0\le t\le k$ and
+\[
+ N(k+j)=M(j)\quad(0\le j\le k+\ell),\qquad
+ Y_i=k-i+M(i)\quad(0\le i\le k).
+\]
+In particular $Y$ is nonincreasing through index $k$ and $Y_k=\ell$.
+\end{lemma}
+\begin{proof}
+The first omitted integer is $a_0=k+2$, so $T_0=k+1$.
+For $0\le i\le k$ we have $T_i=k+i+1+N(k+i)$. We claim that
+\[
+ T_i=k+\lfloor\varphi(i+1)\rfloor.
+\]
+To count $T_s\le k+i$ only $s<i$ can contribute. If the claim
+holds for those $s$, the count equals the number of positive
+integers $u$ with $\lfloor\varphi u\rfloor\le i$. This is $M(i)$
+by irrationality, and $i+1+M(i)=\lfloor\varphi(i+1)\rfloor$.
+This proves the claim by induction. Since $T_k=2k+\ell+1$,
+the same count is valid through $k+j=T_k-1$. The formula for
+$Y_i$ now follows from \eqref{eq:Y}.
+\end{proof}
+
+\section{Bounds on an initial interval}\label{sec:grid}
+
+For large $k$ we will start the induction with a narrower range of
+values than the final bounds require. This gives room for the errors
+caused by the discreteness of the steps.
+
+\begin{lemma}\label{lem:grid}
+If $k\ge1024$, then $\ell\le Y_n\le k$ for $0\le n\le7k$, and
+\[
+           13k/20\le Y_n\le17k/20\qquad(2k\le n\le7k).
+\]
+\end{lemma}
+\begin{proof}
+Through index $k$ use Lemma~\ref{lem:start}. For $0\le j\le\ell$,
+the same lemma and \eqref{eq:Y} give
+\[
+ Y_{k+j}=M(j)+M(k+j)-j
+ \ge\ell+M(j)+\lfloor\alpha j\rfloor-j\ge\ell .
+\]
+For the last step, the sum of the last three terms is nonnegative
+for $0\le j\le6$ by substitution. For $j\ge7$ it exceeds
+$(2\alpha-1)j+\alpha-2>0$. Also $F(t)\ge\ell-1$ on $[k,P_k]$,
+since each down step there starts at height at least $\ell$.
+Thus $Y_{k+j}\le 3k/2-\ell+1\le k$.
+
+It remains to bound the values farther along. We give the details
+of a short rational interval calculation, reproduced in
+\texttt{grid.py}. Set $\epsilon=1/1024$ and let
+$I_j=[j/8,(j+1)/8)$ for $0\le j\le64$. We enclose $F(t)/k$ for
+every $t/k\in I_j$ in a closed interval $E_j$. Write
+\[
+     J_i=(3-E_i-E_{i+8})/2
+\]
+using interval arithmetic, so that $Y_n/k\in J_i$ for $n/k\in I_i$
+by \eqref{eq:Y}. For intervals, the operation $[a,b]-[c,d]$
+means $[a-d,b-c]$.
+
+For $j<8$ use the closure of $I_j$ for $E_j$, since $F(t)=t$
+there. For each $j=8,\ldots,64$ in order, write $a=j/8$ and
+$b=(j+1)/8$. Take $E_j$ to be the smallest closed interval containing
+the following candidates.
+\begin{enumerate}
+\item If $a\le 2.619+\epsilon$, include
+\[
+ [1-0.238(b-1)-2\epsilon,\ 1-0.236(a-1)+\epsilon].
+\]
+This covers $k\le t\le P_k=2k+\ell$ by Lemma~\ref{lem:start},
+since $0.618<\alpha<0.619$ and $F(t)=t-2M(t-k)$.
+\item For each $8\le i<j-8$, write $J_i=[l_i,u_i]$. If
+\[
+       2i/8+l_i\le b,\qquad 2(i+1)/8+u_i+2\epsilon\ge a ,
+\]
+include $[l_i-\epsilon,u_i]$.
+\end{enumerate}
+To see why the second rule suffices, take $t>P_k$ and choose $s$
+with $P_s\le t<P_{s+1}$. Then $s\ge k$ and
+$t\ge P_k+s-k=s+k+\ell$, so $i=\lfloor8s/k\rfloor$ satisfies
+$8\le i<j-8$. The previous intervals needed for $J_i$ are thus
+available. The step rule gives
+\[
+  2s+Y_s\le t\le2s+Y_s+2,\qquad Y_s-1\le F(t)\le Y_s.
+\]
+These inequalities force the two inclusion tests and put $F(t)/k$
+in the indicated interval.
+
+The least lower and greatest upper endpoints of $J_i$ for
+$12\le i\le56$ are, respectively,
+\[
+                   \frac{42591}{64000},\qquad\frac{53893}{64000}.
+\]
+These bounds place $Y_n/k$ between $13/20$ and $17/20$ from
+$3k/2$ through $7k$. Since $\ell>k/2$ and $\ell<13k/20$,
+this interval overlaps the first one and proves both assertions.
+\end{proof}
+
+\section{Periodic bounds on successive intervals}\label{sec:periodic}
+
+The indices $P_i=2i+Y_i$ are close to $2i$. Consequently a bound
+on one interval can give a bound on a second interval about twice
+as far from the origin. To keep the errors from increasing at every
+step, we keep a separate bound for each residue modulo a power of two.
+
+Write $k=Du$ where $D=2^v$ and $u$ is odd. Let $X$ be a $D$-periodic
+sequence of integers, indexed by all integers, with
+$|X_{i+1}-X_i|\le1$. For integers $i,t$ put
+\[
+ p_i(X)=2i+X_i,\qquad
+ I_X(t)=\min\{i:p_i(X)\ge t\},\qquad
+ F_X(t)=t-2I_X(t).
+\]
+The minimum exists because $p_i(X)$ is strictly increasing and
+unbounded in both directions. Define
+\begin{equation}\label{eq:operator}
+ (QX)_t=\frac{3k-F_X(t)-F_X(t+k)}2 .
+\end{equation}
+These formulas reproduce \eqref{eq:peaks} and \eqref{eq:Y} locally.
+For example, if $\delta=X_{i+1}-X_i$, the values of $F_X$ from
+$p_i(X)$ through $p_{i+1}(X)-1$ are
+\begin{equation}\label{eq:pieces}
+\begin{cases}
+ X_i &\delta=-1,\\
+ X_i,\ X_i-1 &\delta=0,\\
+ X_i,\ X_i-1,\ X_i &\delta=1.
+\end{cases}
+\end{equation}
+Indeed, $I_X$ equals $i$ at the first position and $i+1$ at any
+remaining positions. The same rule holds for $F$ between $P_i$ and
+$P_{i+1}-1$ by \eqref{eq:peaks}.
+
+Since $p_{i+D}(X)=p_i(X)+2D$, the sequence $F_X$ has period $2D$.
+The shift $k$ is congruent to $D$ modulo $2D$, so the two summands
+in \eqref{eq:operator} exchange places when $t$ increases by $D$.
+Thus $QX$ has period $D$. The values of $F_X$ have the parity of
+their indices and successive values differ by one. Hence $QX$
+is integer-valued and its successive differences have magnitude at
+most one. We can therefore iterate $Q$.
+
+\begin{lemma}\label{lem:transfer}
+Suppose $0\le L_i\le Y_i\le H_i\le k$ for $a\le i\le b$, where
+$a\ge0$ and $L,H$ are periodic sequences of the above kind. Then
+\[
+        (QH)_n\le Y_n\le (QL)_n\qquad(2a+k\le n\le2b-k).
+\]
+\end{lemma}
+\begin{proof}
+For $2a+k\le t\le2b$, the first $i$ with $P_i\ge t$ lies in
+$[a,b]$ since $P_a\le2a+k$ and $P_b\ge2b$. This index equals
+$N(t)$, since $T_j=P_j+1$. The same endpoints place $I_L(t)$ and
+$I_H(t)$ in $[a,b]$. Comparing $p_i(L)\le P_i\le p_i(H)$ there gives
+\[
+ I_H(t)\le N(t)\le I_L(t),\qquad F_L(t)\le F(t)\le F_H(t).
+\]
+Apply the last comparison at $t=n$ and $t=n+k$ in \eqref{eq:Y}.
+\end{proof}
+
+Start with lower and upper bounds $L^{(0)},H^{(0)}$ on $[2k,7k]$.
+For $h\ge0$ set
+\begin{equation}\label{eq:iter}
+ L^{(h+1)}=QH^{(h)},\qquad H^{(h+1)}=QL^{(h)} .
+\end{equation}
+As long as the bounds remain in $[0,k]$, Lemma~\ref{lem:transfer}
+places $Y$ between them on the respective intervals
+\[
+        [(3\cdot 2^h-1)k,\,(6\cdot 2^h+1)k]\qquad(h\ge0).
+\]
+Each interval meets the next, so together they cover every $n\ge2k$.
+
+\subsection{The mean and the range of an iterate}
+
+Write $\overline X=D^{-1}\sum_{i=0}^{D-1}X_i$ and
+$\operatorname{osc}X=\max_i X_i-\min_i X_i$.
+
+\begin{lemma}\label{lem:osc}
+One has $\overline{QX}=(3k+1)/2-\overline X$.
+If $X$ is constant, then $\operatorname{osc}(Q^hX)\le2v$ for every
+$h\ge0$.
+\end{lemma}
+\begin{proof}
+Put $\delta_i=X_{i+1}-X_i$. The list \eqref{eq:pieces} has sum
+$(2+\delta_i)X_i-\mathbf{1}_{\{\delta_i\ge0\}}$, where the indicator
+equals one when its condition holds and zero otherwise. Over a full
+period, the identity
+$X_{i+1}^2-X_i^2=2X_i\delta_i+\delta_i^2$ gives
+\[
+ \sum_{i=0}^{D-1}X_i\delta_i
+ =-\tfrac12\sum_{i=0}^{D-1}\delta_i^2
+ =-\#\{0\le i<D:\delta_i=-1\}.
+\]
+Here the numbers of positive and negative steps are equal.
+Consequently the sum over one period of $F_X$ is
+$2D\overline X-D$. Summing \eqref{eq:operator} over $D$ consecutive
+indices proves the formula for the mean.
+
+For a nonnegative integer $d$, let $V_+(X,d)$ and $V_-(X,d)$ denote
+the largest rise and fall over at most $d$ steps. Thus
+\[
+ V_\pm(X,d)=\max_{i\in\mathbb Z,\ 0\le j\le d}
+                   \bigl(\pm(X_{i+j}-X_i)\bigr).
+\]
+We claim that for $d\ge1$,
+\begin{align}
+ V_-(QX,d)&\le1+V_+(X,\lfloor d/2\rfloor),\label{eq:fall}\\
+ V_+(QX,d)&\le1+V_-(X,d-1).\label{eq:rise}
+\end{align}
+To see this, take $t'=t+j$ with $0\le j\le d$. Write
+$i=I_X(t)$, $i'=I_X(t')$ and $\Delta=i'-i$. Then
+$0\le\Delta\le j$, and
+\[
+ X_{i-1}-1\le F_X(t)\le X_i,\qquad
+ w=F_X(t')-F_X(t)=j-2\Delta .
+\]
+The first two inequalities follow from $p_{i-1}(X)<t\le p_i(X)$.
+If $w\ge2$, then $\Delta+1\le\lfloor d/2\rfloor$ and
+$w\le1+X_{i'}-X_{i-1}$. If $w<0$, then $1\le\Delta\le d$
+and $-w\le1+X_i-X_{i'-1}$. These are bounds on a rise and a fall
+of $F_X$, respectively. Taking the negative average in
+\eqref{eq:operator} gives \eqref{eq:fall} and \eqref{eq:rise}.
+
+In particular,
+\[
+ V_+(Q^2X,d)\le2+V_+(X,\lfloor(d-1)/2\rfloor)\qquad(d\ge1),
+\]
+where $d=1$ follows from the step bound alone. For constant $X$,
+the initial rises of $X$ and $QX$ are at most zero and one,
+respectively. Induction on $s$ now gives
+$V_+(Q^hX,d)\le2s$ for all $h\ge0$ and $0\le d<2^s$.
+The case $s=0$ uses only $d=0$. Taking $s=v$ suffices, because
+a minimum and a following maximum can be chosen fewer than $D$
+steps apart.
+\end{proof}
+
+\subsection{Completion of the bounds}
+
+For $k\ge1024$ take constant initial bounds equal to the actual
+minimum and maximum of $Y$ on $[2k,7k]$. Lemma~\ref{lem:grid} puts
+both in $[13k/20,17k/20]$. By Lemma~\ref{lem:osc}, all later means
+lie between $13k/20$ and $17k/20+1/2$. Also $2v\le k/50$.
+Indeed this holds for $v\le10$ by $k\ge1024$, and for $v\ge10$
+by $k\ge2^v\ge100v$. Thus every entry in either bound lies in
+\[
+       [63k/100,\ 87k/100+1/2]\subseteq[\ell,k],
+\]
+using $\ell\le\alpha(k+1)$ and $\alpha<619/1000$. This proves the
+bounds for the entire tail.
+
+For $1\le k<1024$ we use a finite computation. In each residue class
+$i$ modulo $D$ choose
+\[
+ L^{(0)}_i=\min_{\substack{2k\le j\le7k\\j\equiv i\pmod D}}Y_j,
+ \qquad
+ H^{(0)}_i=\max_{\substack{2k\le j\le7k\\j\equiv i\pmod D}}Y_j .
+\]
+All these classes occur since $D\le k$. The program
+\texttt{periods.py} computes $Y$ through $7k$ by \eqref{eq:Y},
+counting the previously computed $T_i$ at each step. This suffices
+since $T_i\ge k+i+1$ by \eqref{eq:Y}. It verifies the prefix bounds and checks
+the successive differences of both periodic sequences, including the
+step across the end of the period. It applies \eqref{eq:pieces} and
+\eqref{eq:iter} until a pair of periods repeats, checking every
+entry against the interval $[\ell,k]$, or $[2,k]$ for $k=4$.
+There are $3736$ distinct pairs counted separately by shift, with
+at most $33$ for any one shift. Since the update is deterministic,
+a repeated pair certifies every subsequent step.
+
+In all cases $Y_0=k$ and $Y_k=\ell$ by Lemma~\ref{lem:start}.
+At $k=4$ the computation gives $Y_{20}=2$ for the first time.
+As no step of $Y$ skips an integer, these bounds give all the
+asserted values of $a_n-3n=Y_n+2$.
+
+\clearpage
+\section{Reading the index in base two}
+
+A sequence is $2$-automatic if a machine with finitely many states
+can read the binary digits of the index from left to right and give
+the term as the output of its final state. We finish the proof of
+Theorem~\ref{thm:main} by describing such a machine.
+
+Put $h=k+2$. For $i\ge h$ use the state
+$(Y_{i-h},\ldots,Y_{i+h})$. To read a digit $b\in\{0,1\}$, we
+need the block centered at $2i+b$. The current block
+determines $F$ on $[P_{i-h},P_{i+h}]$ by \eqref{eq:pieces}.
+Between successive known endpoints there is one down step followed
+by zero, one or two up steps.
+The endpoints relative to $2i$ are known from the block itself.
+Since $0\le Y_t\le k$, we have
+\[
+ P_{i-h}\le2i-2h+k\le 2i+b-h,\qquad
+ P_{i+h}\ge2i+2h\ge 2i+b+h+k.
+\]
+Applying \eqref{eq:Y} therefore determines the entire next block.
+There are only finitely many such states. For $0\le i<h$ store
+$i$ itself until the index first reaches $h$, using the finitely
+many initial blocks needed at the transition. Start at zero and
+output the central entry plus two, or $Y_i+2$ in a small state.
+This gives $a_i-3i$ as claimed.
+
+\paragraph{Reproducibility.}
+Run \texttt{python3 verify.py} to reproduce both finite calculations.
+An independent check in \texttt{blocks.py} expands overlapping blocks
+by \eqref{eq:peaks} and \eqref{eq:Y} for $1\le k\le32$. This last
+check is supplementary.
+
+\begin{thebibliography}{1}
+\bibitem{KM}
+C.~Kimberling and P.~J.~C.~Moses,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf}{Complementary equations with advanced subscripts},
+\emph{J. Integer Seq.} \textbf{24} (2021), Article 21.3.3, 21 pp.
+\end{thebibliography}
+\end{document}
