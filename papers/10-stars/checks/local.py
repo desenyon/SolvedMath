@@ -55,16 +55,28 @@ def local_arithmetic():
         ratio3 /= prod(mean(t**3 for t in row) for row in v)
         maxima[k] = max(maxima[k], ratio3)
     assert maxima == [1, F(25, 28), F(2197, 2450), 1]
-    assert max(maxima[1:3]) < F(97, 100)**3
-    assert F(3, 2)**3 * F(100, 97)**2 < 4
-    assert 1 - F(3, 100)*F(1, 5) == F(497, 500)
-    q = F(2499, 2500)
-    assert F(2**6, 102) <= q**150
-    assert F(63, 68) <= q**18
-    assert F(497, 500) <= q**14
-    assert F(1, 2) <= q**84
-    assert q**500 < F(41, 50)
-    print("Local identities, norm ratios, and numerical inequalities passed.")
+    alpha = F(193, 200)
+    beta = F(993, 1000)
+    decay = F(997, 1000)
+    assert max(maxima[1:3]) < alpha**3
+    assert F(3, 2)**3 < 4
+    assert 1 - (1-alpha)*F(1, 5) == beta
+    assert beta**3 <= decay**7
+    assert F(63, 68) <= decay**4
+    assert F(64, 102) <= decay**84
+    assert decay < F(2499, 2500)**6
+    assert decay**50 <= F(861, 1000)
+    assert decay**500 <= F(861, 1000)**10 < F(23, 100)
+    print("Local identities, exact moment and loss estimates passed.")
+
+
+def residue_check():
+    for r in range(6):
+        a, b = r % 2, r // 2
+        n, count = 7*a + 8*b, 194**a * 450**b
+        assert n % 6 == r and n <= 23
+        assert 100*count**6 > 23*102**n
+        print("Residue", r, "order", n, "count", count, "sixth-power margin positive")
 
 
 def matrix_count():
@@ -78,7 +90,8 @@ def matrix_count():
     print("K3,3 matrices:", count, "with minority disagreements:", disagree)
 
 
-# Columns of Table 1. Right neighbors have labels 1 through k.
+# The first two graphs supply the recurrence. The others are extra checks.
+# Right neighbors have labels 1 through k.
 WITNESSES = [
     ("23 123 123", 1, (5, 2, 0, 0), 194),
     ("123 124 134 234", None, (6, 16, 9, 0), 450),
@@ -120,5 +133,6 @@ def check_witness(r, encoded, extra, expected, target):
 if __name__ == "__main__":
     local_arithmetic()
     matrix_count()
+    residue_check()
     for r, row in enumerate(WITNESSES, start=7):
         check_witness(r, *row)

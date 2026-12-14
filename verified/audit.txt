@@ -38,3 +38,77 @@ Stars.growth : Filter.Tendsto (fun n => ↑(Stars.M n) ^ (1 / ↑n)) Filter.atTo
 'Stars.copies_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Stars.exact_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Stars.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Stars.Host.links : {V E : Type} → Stars.Host V E → E → V → V → Prop :=
+fun {V E} G e i j => G.a e = i ∧ G.b e = j ∨ G.a e = j ∧ G.b e = i
+def Stars.Host.monochromatic : {V E : Type} → Stars.Host V E → (E → Bool) → Prop :=
+fun {V E} G x => ∃ i c L, L.card = 3 ∧ i ∉ L ∧ ∀ j ∈ L, ∃ e, G.links e i j ∧ x e = c
+def Stars.Host.nb : {V E : Type} → [inst : DecidableEq V] → Stars.Host V E → Finset E → V → Finset V :=
+fun {V E} [DecidableEq V] G s i => Finset.image (G.other i) (G.inc s i)
+def Stars.cell : {V : Type} → (V → Finset V) → Finset V → Finset V → Prop :=
+fun {V} N A B => A.card = 3 ∧ B.card = 3 ∧ Disjoint A B ∧ (∀ i ∈ A, N i = B) ∧ ∀ i ∈ B, N i = A
+def Stars.covered : {V : Type} → (V → Finset V) → V → Prop :=
+fun {V} N i => ∃ A B, i ∈ A ∧ Stars.cell N A B
+def Stars.Host.exceptions : {V E : Type} →
+  [inst : Fintype V] → [inst : DecidableEq V] → [inst : Fintype E] → Stars.Host V E → Finset V :=
+fun {V E} [Fintype V] [DecidableEq V] [Fintype E] G => {i | ¬Stars.covered (G.nb Finset.univ) i}
+def Stars.decay : ℝ :=
+997 / 1000
+def Stars.Host.rest : {V E : Type} →
+  (G : Stars.Host V E) → (S : Finset V) → Stars.Host (Stars.Host.Rest S) (G.RestE S) :=
+fun {V E} G S => { a := fun e => ⟨G.a ↑e, ⋯⟩, b := fun e => ⟨G.b ↑e, ⋯⟩, loopless := ⋯, simple := ⋯ }
+def Stars.seven : Stars.Host (Fin 7) (Fin 10) :=
+{ a := fun i => ![0, 0, 1, 1, 1, 2, 2, 2, 6, 6] i, b := fun i => ![4, 5, 3, 4, 5, 3, 4, 5, 0, 3] i,
+  loopless := _proof_1✝, simple := Stars.seven._proof_7 }
+def Stars.eight : Stars.Host (Fin 8) (Fin 12) :=
+{ a := fun i => ![0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3] i, b := fun i => ![4, 5, 6, 4, 5, 7, 4, 6, 7, 5, 6, 7] i,
+  loopless := _proof_8✝, simple := Stars.eight._proof_11 }
+Stars.Host.forbidden_iff {V E : Type} [DecidableEq V] [Fintype V] [Fintype E] (G : Stars.Host V E) (x : E → Bool) :
+  G.valid Finset.univ x ↔ ¬G.monochromatic x
+Stars.Host.reduction {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) :
+  ∃ s,
+    G.mass Finset.univ ≤ G.mass s ∧
+      (∀ (i : V), (G.inc s i).card ≤ 3) ∧ ∀ e ∉ s, (G.inc s (G.a e)).card < 3 ∨ (G.inc s (G.b e)).card < 3
+Stars.Host.count_join {V E U D : Type} (G : Stars.Host V E) (H : Stars.Host U D) [Fintype V] [Fintype E] [Fintype U]
+  [Fintype D] [DecidableEq V] [DecidableEq E] [DecidableEq U] [DecidableEq D] : (G.join H).count = G.count * H.count
+Stars.Host.stability {V E : Type} [Fintype V] [DecidableEq V] (G : Stars.Host V E) [Fintype E] [DecidableEq E] :
+  ↑G.count ^ 6 ≤ 102 ^ Fintype.card V * Stars.decay ^ G.exceptions.card
+Stars.Host.stability_original {V E : Type} [DecidableEq V] [Fintype V] [Fintype E] (G : Stars.Host V E)
+  [DecidableEq E] : ↑G.count ≤ 102 ^ (↑(Fintype.card V) / 6) * (2499 / 2500) ^ G.exceptions.card
+Stars.Host.equality {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) :
+  G.count ^ 6 = 102 ^ Fintype.card V ↔ ∀ (i : V), Stars.covered (G.nb Finset.univ) i
+Stars.Host.remove_block {V E : Type} [DecidableEq V] (G : Stars.Host V E) [Fintype E] {A B : Finset V} [Fintype V]
+  [DecidableEq E] (h : Stars.cell (G.nb Finset.univ) A B) : G.count = 102 * (G.rest (A ∪ B)).count
+Stars.count7 : Stars.seven.count = 194
+Stars.count8 : Stars.eight.count = 450
+Stars.uniform_lower (n : ℕ) (hn : 23 ≤ n) : 102 ^ n * (23 / 100) < ↑(Stars.M n) ^ 6
+Stars.Host.few_exceptions {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (size : 23 ≤ Fintype.card V) (maximal : G.count = Stars.M (Fintype.card V)) : G.exceptions.card < 500
+Stars.Host.has_block {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (size : 500 ≤ Fintype.card V) (maximal : G.count = Stars.M (Fintype.card V)) :
+  ∃ A B, Stars.cell (G.nb Finset.univ) A B
+Stars.recurrence (n : ℕ) (h : 494 ≤ n) : Stars.M (n + 6) = 102 * Stars.M n
+Stars.Host.extremizers {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) (n : ℕ)
+  (h : 494 ≤ n) (sz : Fintype.card V = n + 6) :
+  G.count = Stars.M (n + 6) ↔ ∃ A B, Stars.cell (G.nb Finset.univ) A B ∧ (G.rest (A ∪ B)).count = Stars.M n
+'Stars.Host.forbidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.moment_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.strict_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.total_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.packed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.factor_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.stability_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.count_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.count_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.remove_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.count7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.count8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.few_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.has_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.extremizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 298 theorem declarations in 29 Stars modules passed, including generated helpers.

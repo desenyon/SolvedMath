@@ -1,5 +1,11 @@
-Local identities, norm ratios, and numerical inequalities passed.
+Local identities, exact moment and loss estimates passed.
 K3,3 matrices: 102 with minority disagreements: 60
+Residue 0 order 0 count 1 sixth-power margin positive
+Residue 1 order 7 count 194 sixth-power margin positive
+Residue 2 order 8 count 450 sixth-power margin positive
+Residue 3 order 15 count 87300 sixth-power margin positive
+Residue 4 order 16 count 202500 sixth-power margin positive
+Residue 5 order 23 count 39285000 sixth-power margin positive
 Order 7 even sets [(0, 1), (4, 5), (6, 2)] valid colorings 194
 Order 8 even sets [(0, 1), (4, 6), (6, 16), (8, 9)] valid colorings 450
 Order 9 even sets [(0, 1), (4, 5), (6, 6), (8, 4)] valid colorings 878

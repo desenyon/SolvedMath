@@ -141,9 +141,9 @@ int main(){
         u128 l=power(c,6),r=power(102,n);
         int b=outside_blocks(n,g);
         if(l>r||((l==r)!=(b==0)))throw runtime_error("bound or equality failure "+line);
-        // Bernoulli gives q^(6b) >= 1 - 6b/2500. The following check
+        // Bernoulli gives (997/1000)^b >= 1 - 3b/1000. The following check
         // is slightly stronger than the theorem on these finite inputs.
-        if(l*2500>r*(2500-6*b))throw runtime_error("stability check failed "+line);
+        if(l*1000>r*(1000-3*b))throw runtime_error("stability check failed "+line);
         ++total;eq+=(l==r);
         if(c>maxval||total==1){maxval=c;best=line;ties=1;}else if(c==maxval)++ties;
     }

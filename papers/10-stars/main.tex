@@ -5,9 +5,9 @@
 \definecolor{link}{HTML}{165472}
 \usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
 \hypersetup{pdftitle={Counting two-edge-colorings without a monochromatic three-edge star},pdfauthor={Research draft},pdfsubject={Extremal graph theory}}
-\setlength{\textwidth}{6.05in}
-\setlength{\oddsidemargin}{.225in}
-\setlength{\evensidemargin}{.225in}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
 \setlength{\textheight}{9.0in}
 \setlength{\topmargin}{-.25in}
 \setlength{\headheight}{14pt}
@@ -23,270 +23,696 @@
 \newcommand{\NN}{\Gamma}
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dg}{\operatorname{deg}}
+\newcommand{\lam}{\lambda}
 \title[Two-edge-colorings without a monochromatic star]{Counting two-edge-colorings without\\a monochromatic three-edge star}
 \date{14 December 2026. Research draft with a Lean 4 formalization.}
 \begin{document}
 \begin{abstract}
-We prove that an $n$-vertex simple graph has at most $102^{n/6}$ red-blue
-edge-colorings in which neither color occurs three times at a vertex.
-Equality is attained by disjoint unions of $\K$. This gives the growth
-constant conjectured by Colucci, Gy\H{o}ri and Methuku.
-The proof converts the constraints at vertices of degree three into
-an Ising partition function on the graph they induce. A formal proof in Lean 4 starts
-from the set of valid edge-colorings and proves both the upper bound
-and the limiting statement over all finite simple graphs.
+We prove that a simple graph on $n$ vertices has at most $102^{n/6}$
+red-blue edge-colorings with no monochromatic three-edge star.
+Equality holds precisely for disjoint unions of $K_{3,3}$.
+This gives the growth constant conjectured by Colucci, Gy\H{o}ri
+and Methuku. The proof turns constraints on edge colors into a sum
+over signs on the degree-three vertices of a spanning subgraph.
+A quantitative form of the bound penalizes each vertex outside a
+$K_{3,3}$ component. It implies that the maximum $M(n)$ satisfies
+$M(n+6)=102M(n)$ for every $n\ge494$. The principal results have
+formal proofs in Lean 4.
 \end{abstract}
 \maketitle
-\section{The problem and the bound}\label{sec:intro}
 
-Color each edge of a finite simple graph $G$ red or blue. A coloring is
-\emph{valid} if at most two edges of each color meet at any vertex. Equivalently,
-there is no monochromatic copy of the three-edge star $S_3=K_{1,3}$ as a
-subgraph. Edges between the leaves do not matter. Write $N(G)$ for the
-number of valid colorings, with the two colors distinguished, and set
+\section{The problem and the results}\label{sec:intro}
+
+Let $G=(V,E)$ be a finite simple undirected graph. Color each edge red
+or blue, with the colors distinguished. We call a coloring \emph{valid}
+if it has no monochromatic copy of $S_3=K_{1,3}$ as a subgraph.
+This is equivalent to requiring at most two incident edges of each
+color at every vertex. Indeed, three distinct edges at the same vertex
+lead to three distinct neighbors by simplicity, and any edges between
+those neighbors are irrelevant.
+
+Let $N(G)$ be the number of valid colorings. Write
 \[
- M(n)=\max_{|V(G)|=n}N(G),\qquad R=102^{1/6}.
+ M(n)=\max_{|V(G)|=n} N(G),\qquad R=102^{1/6}.
 \]
-The count multiplies over connected components.
+The maximum exists since on a fixed labeled set of size $n$ there
+are only $2^{\binom n2}$ simple graphs and relabeling preserves the
+count. For disjoint graphs the restrictions to the two edge sets give
+a bijection between valid colorings of their union and pairs of valid
+colorings. In particular, the count multiplies over components.
+The empty graph and a single isolated vertex each have one coloring.
 
-To see where 102 comes from, represent a coloring of the complete bipartite
-graph $\K$ by a $3\times 3$ binary matrix. Each row has six nonconstant
-choices. Among these matrices, a specified column is constant in
-$2\cdot 3^3$ cases. Two specified columns are constant in $2+2\cdot 2^3$
-cases, according as their entries agree or differ. All three are constant
-in six cases. Inclusion-exclusion gives
-\[
- N(\K)=6^3-3\cdot54+3\cdot18-6=102.
-\]
-
-Hoppen, Kohayakawa and Lefmann~\cite{HKL} studied this extremal problem
-for forbidden graphs with linear Tur\'an number. Colucci, Gy\H{o}ri and
-Methuku~\cite[Theorem 4 and \S7]{CGM} proved that the growth rate
+Hoppen, Kohayakawa and Lefmann~\cite{HKL} studied this problem for
+forbidden graphs with linear Tur\'an number. Colucci, Gy\H{o}ri and
+Methuku~\cite[Theorem 4 and \S7]{CGM} proved that the growth constant
 $b_{2,S_3}=\lim_{n\to\infty}M(n)^{1/n}$ is at most $18^{3/10}$.
-They conjectured that $b_{2,S_3}=R$.
+They conjectured that $b_{2,S_3}=R$, with disjoint copies of $\K$
+giving the extremal construction.
 
 \begin{theorem}\label{th:main}
-Every $n$-vertex simple graph satisfies $N(G)\le R^n$. Equality holds
-when every component of $G$ is isomorphic to $\K$. In particular,
+For every $n$-vertex simple graph $G$,
+\[
+ N(G)\le R^n.
+\]
+Equality holds if and only if every component of $G$ is isomorphic
+to $\K$. For every integer $k\ge0$ we have
 \[
  M(6k)=102^k,\qquad \lim_{n\to\infty} M(n)^{1/n}=102^{1/6}.
 \]
 \end{theorem}
 
-The difficulty is to account for dependence. With fair independent edge
-colors, the chance of avoiding a monochromatic triple at a vertex of
-degree three is $3/4$. Simply multiplying these probabilities would give
-$2^9(3/4)^6=729/8$ colorings of $\K$, fewer than the 102 just counted.
-In Section~\ref{sec:identity} we identify the correction factor. The
-cycles on the degree-three vertices account for the entire discrepancy.
+The converse equality assertion follows from a stronger estimate.
+Call a component isomorphic to $\K$ a \emph{block}, and let $b(G)$ count
+the vertices outside all blocks. Set $\lambda=997/1000$.
+
+\begin{theorem}\label{th:stab}
+Every $n$-vertex simple graph satisfies
+\begin{equation}\label{eq:stab}
+ N(G)^6\le 102^n\lambda^{b(G)}.
+\end{equation}
+In particular $N(G)\le R^n(2499/2500)^{b(G)}$.
+\end{theorem}
+
+\begin{theorem}\label{th:rec}
+Every maximizer on at least $500$ vertices contains a block.
+For $n\ge494$ a graph on $n+6$ vertices is a maximizer if and only if
+it is the disjoint union of a block and a maximizer on $n$ vertices.
+Consequently
+\[
+ M(n+6)=102M(n)\qquad(n\ge494).
+\]
+\end{theorem}
+
+\subsection*{The example}
+A coloring of $\K$ is a $3\times3$ binary matrix. A row or column
+is valid precisely when it is nonconstant. There are $6^3$ ways to
+choose the rows subject to this requirement. When one specified column
+is constant we may choose its color in two ways. Each row then has
+three completions, giving $2\cdot3^3=54$ matrices.
+If two specified columns are constant and agree, the last column is
+forced, giving two matrices. If they differ, each row has two choices
+for its last entry, giving $2\cdot2^3=16$ matrices. If all columns
+are constant there are six choices for the common row. Thus
+inclusion-exclusion gives
+\begin{equation}\label{eq:block}
+ N(\K)=6^3-3\cdot54+3\cdot(2+16)-6=102.
+\end{equation}
+
+At a cubic vertex, independent fair colors satisfy the local condition
+with probability $3/4$. Treating the six vertex conditions on $\K$ as
+independent would give $2^9(3/4)^6=729/8$, less than 102. The proof
+below computes the correction exactly. Sections~\ref{sec:identity}
+and~\ref{sec:upper} prove the upper bound and the growth constant.
+Sections~\ref{sec:loss} and~\ref{sec:charge} give strictness and stability.
+Section~\ref{sec:rec} proves the recurrence.
 
 \section{From edge colors to vertex signs}\label{sec:identity}
-If $G$ has a vertex of degree at least five, then $N(G)=0$. If $v$ has
-degree four, restriction to $G-e$ is injective on valid colorings for any
-edge $e$ incident with $v$. Indeed, the remaining three edges at $v$ must
-split two to one, and $e$ must take the minority color. Iterating this
-observation of Colucci, Gy\H{o}ri and Methuku~\cite[Lemma 1]{CGM} gives
-a spanning subgraph $H$ of maximum degree at most three with $N(G)\le N(H)$.
+\subsection{Choosing a spanning subgraph}
+If a vertex has degree at least five, one color must occur at least
+three times there. Thus $N(G)=0$. We may assume henceforth that $G$
+has maximum degree at most four.
 
-Write $m=|E(H)|$, let $U$ consist of the vertices of degree three in $H$,
-and put $u=|U|$, $w=n-u$ and $J=H[U]$. For any graph $L$ define
+At a vertex of degree four, any valid coloring has two edges of each
+color. On deleting one incident edge, its color can be recovered as the
+minority color among the three remaining edges. Restriction therefore
+injects valid colorings into valid colorings of the smaller graph.
+This observation is used in~\cite[Lemma 1]{CGM}. For stability we need
+some control over which edges disappear.
+
+\begin{lemma}\label{lem:reduction}
+There is a spanning subgraph $H$ of maximum degree at most three
+with $N(H)\ge N(G)$ such that every edge of $G$ missing from $H$
+has an endpoint of degree at most two in $H$.
+\end{lemma}
+\begin{proof}
+Among spanning subgraphs $H$ with the property
+\begin{equation}\label{eq:interval}
+  N(F)\ge N(G)\quad\text{whenever}\quad H\subseteq F\subseteq G,
+\end{equation}
+choose one with as few edges as possible. The choice exists since
+$G$ itself has the property. All inclusions here keep the vertex set.
+
+If $J$ has property~\eqref{eq:interval} and $e$ is incident to a
+degree-four vertex of $J$, then $J-e$ also has the property.
+Indeed, take $J-e\subseteq F\subseteq G$. If $e\in E(F)$, then $F$
+contains $J$. Otherwise $F+e$ contains $J$, and the indicated vertex
+has degree four in $F+e$. The injection gives
+$N(F)\ge N(F+e)\ge N(G)$. By minimality the maximum degree of $H$ is at most three.
+
+Suppose $xy\in E(G)\setminus E(H)$ and both $x,y$ have degree three
+in $H$. The graph $H+xy$ has~\eqref{eq:interval}, and both vertices
+now have degree four. Remove an original edge of $H$ at $x$.
+It cannot meet $y$ because $H$ is simple and lacked $xy$.
+Then remove an original edge at $y$, which still has degree four.
+The two removals preserve~\eqref{eq:interval} and leave one fewer edge
+than $H$, a contradiction. Finally put $F=H$ in~\eqref{eq:interval}.
+\end{proof}
+
+\subsection{The counting identity}
+Fix $H$ as in Lemma~\ref{lem:reduction}. Write $m=|E(H)|$,
+$U=\{v:\dg_H(v)=3\}$, $u=|U|$, and $w=n-u$. Let $J$ retain the edges
+of $H$ whose two endpoints lie in $U$, leaving all vertices outside
+$U$ isolated. For any finite graph $L$ define
 \begin{equation}\label{eq:spin}
  Z(L)=\E_{\sigma}\prod_{ij\in E(L)}
  \left(1-\frac{\sigma_i\sigma_j}{3}\right),
 \end{equation}
-where the signs $\sigma_i$ are independent and uniform on $\{-1,1\}$.
-Equal signs across an edge receive half the weight of opposite signs.
-Thus $Z$ is a normalized antiferromagnetic Ising partition function.
+where the vertex signs are independent and uniform on $\{-1,1\}$.
+All expectations in the proof are finite averages. An edge has weight
+$2/3$ for equal signs and $4/3$ for opposite signs. In particular
+$Z(L)>0$. This is a normalized antiferromagnetic Ising partition function.
 
 \begin{lemma}\label{lem:identity}
-With this notation,
+For every graph $H$ of maximum degree at most three (a \emph{subcubic} graph),
 \begin{equation}\label{eq:id}
- N(H)=2^m(3/4)^u Z(J)\le 2^w(3/\sqrt{2})^u Z(J).
+ N(H)=2^m(3/4)^u Z(J)\le 2^w(3/\sqrt2)^u Z(J).
 \end{equation}
 \end{lemma}
 \begin{proof}
-Give the edges independent fair signs. At a vertex with incident signs
-$x,y,z$, the indicator of validity is
-\[
+Assign independent uniform signs $X_e$ to the edges of $H$.
+At a cubic vertex with incident signs $x,y,z$ the indicator of validity is
+\begin{equation}\label{eq:indicator}
  \frac34\left(1-\frac{xy+xz+yz}{3}\right).
-\]
-All vertices outside $U$ are automatically valid. Expand the product of
-these indicators over $U$. After removing $(3/4)^u$, each term chooses
-either no edges or a pair of incident edges at each vertex. Its expectation
-vanishes unless each edge is chosen at both ends or neither. The surviving
-choices are in bijection with the even edge sets $F\subseteq E(J)$, meaning
-that every vertex has even degree in $F$. Since $J$ has maximum degree
-at most three, each such $F$ is a union of vertex-disjoint cycles. Hence
-exactly $|F|$ vertices chose a pair. The remaining sum is
-\begin{equation}\label{eq:cycles}
- \sum_{F\subseteq E(J)\text{ even}}(-1/3)^{|F|}=Z(J),
 \end{equation}
-where the equality follows by expanding~\eqref{eq:spin} and averaging
-the vertex signs. Multiply the probability by $2^m$, then use $2m\le3u+2w$.
+If all signs agree the sum of products is three. Otherwise one pair
+agrees and two disagree, giving the sum $-1$. At lower degrees the
+indicator is identically one.
+
+For the factorization used in the formal proof, take
+$t=\sqrt{-1}/\sqrt3$, so $t^2=-1/3$. Set $t_i=t$ for $i\in U$ and
+$t_i=0$ otherwise. Introduce independent vertex signs $\sigma_i$,
+independent also of the edge signs. At each incidence put
+$B_{ie}=1+t_i X_e\sigma_i$.
+For fixed edge signs at a cubic vertex,
+\[
+ \E_{\sigma_i}(1+tx\sigma_i)(1+ty\sigma_i)(1+tz\sigma_i)
+ =1+t^2(xy+xz+yz).
+\]
+The terms of odd degree in $\sigma_i$ average to zero. Each factor at
+a lower degree vertex is one. Multiplying the indicators and using
+independence of the vertex signs therefore gives
+\[
+ \frac{N(H)}{2^m}=(3/4)^u
+   \E_X\E_\sigma\prod_{e=ij\in E(H)} B_{ie}B_{je}.
+\]
+Reverse the finite averages. For fixed vertex signs, different edges
+use independent variables, and each edge contributes
+\[
+ \E_{X_e}B_{ie}B_{je}=1+t_i t_j \sigma_i\sigma_j.
+\]
+This equals one off $J$ and gives the factor in~\eqref{eq:spin} on $J$.
+This proves the identity. The degree sum is $2m\le3u+2w$, so
+$2^m(3/4)^u\le 2^w(2^{3/2}\cdot3/4)^u=2^w(3/\sqrt2)^u$.
 \end{proof}
 
-For the double cover inequality used below see Csikv\'ari~\cite{Csi}, and for the bipartite bound see
-Galvin and Tetali~\cite{GT} and the H\"older proof of Lubetzky and
-Zhao~\cite{LZ}. For cubic graphs the spin bound also follows from the
-Potts model results discussed in Davies et al.~\cite[Theorem 10 and
-\S6.2]{DJPR}. We give the argument for graphs of maximum degree three
-to keep track of the loss at individual vertices, including those that
-lose neighbors on passing from $H$ to $J$.
+For later use, call an edge set \emph{even} if every vertex has even
+degree in it. For a real number $z$ and a graph $L$,
+\begin{equation}\label{eq:cycles}
+ \E_\sigma\prod_{ij\in E(L)}(1+z\sigma_i\sigma_j)
+ =\sum_{\substack{F\subseteq E(L)\\ F\text{ even}}}z^{|F|}.
+\end{equation}
+In the expansion the term indexed by $F$ has expectation
+$z^{|F|}\prod_i\E\sigma_i^{\dg_F(i)}$. Each moment is zero for odd
+exponents and one for even exponents, proving the formula.
+At $z=-1/3$ this is $Z(L)$. In a subcubic graph the nonisolated
+vertices of an even edge set have degree two, hence its nontrivial
+components are cycles.
 
-\section{The sharp bound}\label{sec:bound}
-Let $B$ be the bipartite double cover of $J$. It has a left and a right
-copy of each vertex, and the edges $i_Lj_R,j_Li_R$ for every $ij\in E(J)$.
+\section{The sharp bound}\label{sec:upper}
+
+We give proofs of the two comparisons used here, including the
+subcubic case. For the double cover inequality see
+Csikv\'ari~\cite{Csi}. The bipartite bound is related to the work of
+Galvin and Tetali~\cite{GT} and the H\"older argument of Lubetzky and
+Zhao~\cite{LZ}. For the regular case see also the Potts model bounds
+discussed by Davies et al.~\cite[Theorem 10 and \S6.2]{DJPR}.
+
+\subsection{The double cover}
+Form the bipartite double cover $B$ of $J$ with a left and a right
+copy of every vertex. Each edge $ij$ gives the two edges $i_Lj_R$
+and $j_Li_R$.
 
 \begin{lemma}\label{lem:cover}
 We have $Z(J)^2\le Z(B)$.
 \end{lemma}
 \begin{proof}
-Use independent signs $x_i,y_i$ for the two copies in both expressions.
-Condition on all $\epsilon_i=x_i y_i$. The $x_i$ remain independent fair
-signs and $y_i=\epsilon_i x_i$. For an edge $ij$, set $t=x_ix_j/3$.
-Each edge contributes the following pair of weights.
+Use two independent families of signs $x_i,y_i$ in the product
+$Z(J)^2$, and the same signs on the left and right of $B$ respectively.
+Put $\epsilon_i=x_i y_i$. The map $(x,y)\mapsto(x,\epsilon)$ is
+a bijection on pairs of sign vectors, with inverse $y_i=\epsilon_i x_i$.
+For fixed $\epsilon$, the $x_i$ are therefore still independent fair signs.
+
+On an edge $ij$ put $t=x_ix_j/3$. The two factors for the square
+multiply to $(1-t)(1-\epsilon_i\epsilon_j t)$, and those for the cover
+to $(1-\epsilon_i t)(1-\epsilon_j t)$. Since $t^2=1/9$, this gives
 \[
 \begin{array}{c|ccc}
 (\epsilon_i,\epsilon_j)&(+,+)&\epsilon_i\ne\epsilon_j&(-,-)\\ \hline
  Z(J)^2 &(1-t)^2& 8/9 &(1-t)^2\\
- Z(B)   &(1-t)^2& 8/9 &(1+t)^2
+ Z(B)   &(1-t)^2& 8/9 &(1+t)^2 .
 \end{array}
 \]
-The middle column is constant, so the two sign classes can be averaged
-separately. On the negative class write
-$(1\pm t)^2=(10/9)(1\pm 3x_ix_j/5)$. After averaging, only even edge
-sets remain, as in~\eqref{eq:cycles}. Replacing $(-3/5)^{|F|}$ by
-$(3/5)^{|F|}$ cannot decrease any term. The common factors are positive.
-Averaging over $\epsilon$ proves the claim.
+Mixed edges give constants. The two remaining classes use disjoint
+sets of independent signs, so their expectations factor. The positive
+class contributes the same positive factor on both sides.
+Let $J_-$ be the subgraph induced by the negative class. On its edges
+$(1\pm t)^2=(10/9)(1\pm3x_ix_j/5)$. By~\eqref{eq:cycles} the two
+averages on $J_-$, after dividing by $(10/9)^{|E(J_-)|}$, are
+\[
+ \sum_{F\text{ even in }J_-}(-3/5)^{|F|}
+ \quad\text{and}\quad
+ \sum_{F\text{ even in }J_-}(3/5)^{|F|}.
+\]
+Every term in the first sum is at most its counterpart in the second.
+The comparison holds for each $\epsilon$ and hence after averaging.
 \end{proof}
 
-Write $\NN(v)$ for the neighborhood of $v$ in $J$, and $d_v=|\NN(v)|$.
-Denote the left signs by $\xi_i$. Averaging the right signs of $B$ first yields
+\subsection{Averaging one side}
+Let $L(v)$ be the open neighborhood of $v$ in $J$ and put $d_v=|L(v)|$.
+Give the left vertices independent signs $\xi_i$. Each right sign
+$\eta_v$ occurs only on edges meeting $v_R$, so conditional on $\xi$
+the average factors as
 \begin{equation}\label{eq:f}
- Z(B)=\E_{\xi}\prod_{v\in U} f_v,\qquad
- f_v=1+\frac19\sum_{\{i,j\}\subseteq\NN(v)}\xi_i\xi_j.
+ Z(B)=\E_\xi\prod_{v\in V} f_v(\xi),\qquad
+ f_v(\xi)=\E_{\eta_v}\prod_{i\in L(v)}(1-\xi_i\eta_v/3)
+ =1+\frac19\sum_{\{i,j\}\subseteq L(v)}\xi_i\xi_j .
 \end{equation}
-The sum is over unordered pairs. There are no higher even terms since
-$d_v\le3$. Each sign occurs in at most three factors. Thus
-\begin{equation}\label{eq:holder}
- \E\prod_v f_v\le\prod_v(\E f_v^3)^{1/3}.
-\end{equation}
-Indeed, average over one sign at a time. Apply H\"older with three
-exponents equal to three to the factors involving this sign, inserting
-ones if necessary. Replace each affected factor by its conditional
-$L^3$ norm. It acquires no new variables. Repeating the step gives
-\eqref{eq:holder}, since successive cubed norms average the original cube.
-
-For $d_v=0,1$ we have $f_v=1$. For $d_v=2$ its values are $10/9$ and $8/9$
-with equal probability. For $d_v=3$ it equals $4/3$ when the three
-signs agree and $8/9$ otherwise. Consequently
-\begin{equation}\label{eq:norms}
- \E f_v^3=
- \begin{cases}
- 1& d_v\le1,\\
- 28/27& d_v=2,\\
- A:=272/243&d_v=3.
+The sum runs over unordered pairs. Terms of odd degree in $\eta_v$
+vanish, and $d_v\le3$. For $d_v\le1$, $f_v=1$. For $d_v=2$ the two
+values $10/9,8/9$ have equal probabilities. For $d_v=3$ the signs are
+all equal in two of the eight assignments, giving $f_v=4/3$.
+The other six give $8/9$. In particular $8/9\le f_v\le4/3$. Write
+$C=272/243$. We obtain
+\begin{equation}\label{eq:mom}
+ \E f_v^3=\begin{cases}
+ 1 & d_v\le1,\\
+ \frac12(10/9)^3+\frac12(8/9)^3=28/27 & d_v=2,\\
+ \frac14(4/3)^3+\frac34(8/9)^3=C & d_v=3.
  \end{cases}
 \end{equation}
 
-\begin{proof}[Proof of the bound and limit in Theorem~\ref{th:main}]
-Lemmas~\ref{lem:identity} and~\ref{lem:cover} and
-\eqref{eq:holder}--\eqref{eq:norms} give
-\begin{equation}\label{eq:main}
- N(G)\le N(H)\le 2^w(3/\sqrt2)^u A^{u/6}
-       =2^w R^u\le R^n ,
-\end{equation}
-since $(3/\sqrt2)^6 A=102$. Disjoint copies of $\K$ and at most five
-isolated vertices give $M(n)\ge102^{\lfloor n/6\rfloor}$. This proves the
-claim for $6\mid n$ and the limit.
+\subsection{The product estimate}
+For $T\subseteq V$, let $\E_T$ average the signs with indices in $T$,
+holding all other signs fixed. Define
+\[
+ g_{v,T}=(\E_T f_v^3)^{1/3},\qquad
+ W_T=\prod_{v\in V}g_{v,T},\qquad m_T=\E W_T .
+\]
+Thus $g_{v,T}$ depends only on the signs in $L(v)\setminus T$,
+and it too takes values in $[8/9,4/3]$.
+We have $m_\varnothing=Z(B)$ and $m_V=\prod_v(\E f_v^3)^{1/3}$.
+
+\begin{lemma}\label{lem:holder}
+If $x\notin T$, then $\E_{\{x\}} W_T\le W_{T\cup\{x\}}$ pointwise.
+In particular $m_T\le m_{T\cup\{x\}}$.
+\end{lemma}
+\begin{proof}
+Fix all signs other than $\xi_x$. Only the factors with indices in
+$L(x)$ can vary, so there are at most three. Pad their list by ones
+to obtain three positive functions $h_1,h_2,h_3$.
+Put $u_i=h_i/(\E_{\{x\}}h_i^3)^{1/3}$. For nonnegative $a,b,c$,
+\[
+ a^3+b^3+c^3-3abc
+ =\tfrac12(a+b+c)\big((a-b)^2+(a-c)^2+(b-c)^2\big)\ge0 .
+\]
+Apply this to $u_1,u_2,u_3$ and average. Each cube has mean one,
+so $\E_{\{x\}}u_1u_2u_3\le1$. Multiplying back by the three norms
+and the unaffected factors proves the result, since
+$\E_{\{x\}} g_{v,T}^3=\E_{T\cup\{x\}} f_v^3$.
 \end{proof}
 
-
-\section{Formal proof and checks}
-\label{sec:lean}
-The accompanying Lean development uses a vertex type $V$, an edge type
-$E$, and two endpoint maps $a,b\colon E\to V$. The endpoints of each edge
-are distinct. The unordered endpoint pair determines the edge. Thus an
-arbitrary ordering of the ends of each edge represents any finite simple
-graph. A coloring is a function from $E$ to the two Boolean values.
-The count is the cardinality of the set of functions meeting the two
-bounds at every vertex.
-
-\subsection*{A factored version of Lemma~\ref{lem:identity}}
-The formalization performs the same cancellation of odd powers by
-factoring the local polynomial first. Take $t\in\mathbb C$ with $t^2=-1/3$.
-For an incident edge $e$ at $v$, write
+\begin{proof}[Proof of the bound and growth statements in Theorem~\ref{th:main}]
+Adding one vertex at a time gives $Z(B)=m_\varnothing\le m_V$.
+Vertices outside $U$ are isolated in $J$. By~\eqref{eq:mom} and
+Lemma~\ref{lem:cover}, $Z(J)^6\le Z(B)^3\le C^u$. It follows from
+Lemmas~\ref{lem:reduction} and~\ref{lem:identity} that
 \[
- B_{ve}=1+t_v X_e\sigma_v,\qquad
- t_v=\begin{cases}t&v\in U,\\0&v\notin U,\end{cases}
+ N(G)^6\le N(H)^6\le 64^w\big((3/\sqrt2)^6C\big)^u
+    =64^w102^u\le102^n ,
 \]
-where $X_e$ is the edge sign and $\sigma_v$ is an independent vertex sign.
-For $v\in U$ with edge signs $x,y,z$,
-\[
- \E_{\sigma_v}\prod_{e\ni v}B_{ve}=1-\frac{xy+xz+yz}{3}.
-\]
-For $v\notin U$ the product equals one. Multiply over the vertices and
-then average over all edge signs. Equivalently, change the order of
-averaging. Each edge $e=ij$ contributes
-\[
- \E_{X_e}B_{ie}B_{je}=1+t_it_j\sigma_i\sigma_j.
-\]
-This equals one off $J$ and the factor in~\eqref{eq:spin} on $J$.
-The factors $3/4$ at vertices of $U$ give precisely~\eqref{eq:id}.
-Thus both expansions use the same local identity and the same surviving
-terms. The calculation in $\mathbb C$ avoids a separate enumeration of
-the cycles in Lean.
+where $(3/\sqrt2)^6 C=(729/8)(272/243)=102$. Taking sixth roots
+proves the bound. By~\eqref{eq:block} and multiplicativity, $k$ blocks
+give $102^k$ colorings and hence $M(6k)=102^k$.
 
-\subsection*{The comparison and the count}
-The double-cover proof flips signs in the negative class. Each surviving
-monomial has nonnegative mean, since any monomial that changes sign
-under such a flip has mean zero. In~\eqref{eq:holder} the formalization
-normalizes the affected functions by their conditional cubic means and
-applies the arithmetic-geometric mean inequality with at most three
-inputs. The proof of~\eqref{eq:norms} uses the finite sum over the three
-copies in the cube. All comparisons up to~\eqref{eq:main} can then be
-made in sixth powers.
+For general $n$ take $\lfloor n/6\rfloor$ blocks and leave the remaining
+vertices isolated. For every $n\ge1$ this gives
+\[
+ 102^{1/6-1/n}\le 102^{\lfloor n/6\rfloor/n}
+       \le M(n)^{1/n}\le 102^{1/6}.
+\]
+Both outside expressions tend to $102^{1/6}$, proving the limit.
+The remaining implication in the equality statement follows below.
+\end{proof}
 
-The Lean kernel computes the count of $\K$. The proof for multiple
-copies separates the colorings by component. The maximum is a supremum
-of a nonempty bounded set of natural numbers, so it is attained. Finally
-the bounds $102^{\lfloor n/6\rfloor}\le M(n)\le 102^{n/6}$ squeeze
-$M(n)^{1/n}$ to the asserted limit.
+\section{A quantitative loss at one sign}\label{sec:loss}
+A vertex $x$ will be called \emph{eligible} if $d_x=3$, every
+$j\in L(x)$ has $d_j=3$, and the three sets $L(j)$ for $j\in L(x)$
+are not all equal. The last condition identifies where the product
+estimate can be improved. Write
+\[
+ \alpha=\frac{193}{200},\qquad \beta=\frac{993}{1000}.
+\]
+
+\begin{lemma}\label{lem:loss}
+Let $x$ be eligible. Suppose $x\notin T$ and $L(y)\cap L(x)=\varnothing$
+for every $y\in T$. Then $m_T\le\beta\,m_{T\cup\{x\}}$.
+\end{lemma}
+\begin{proof}
+Write $T'=T\cup\{x\}$. For $j\in L(x)$ no sign from $T$ occurs
+in $f_j$, since such a sign $\xi_y$ would mean $j\in L(y)\cap L(x)$.
+Consequently the three affected factors are still the original $f_j$.
+
+\smallskip
+\noindent\emph{The loss for fixed outside signs.}
+Fix every sign except $\xi_x$. For $j\in L(x)$, divide the two
+values of $f_j$ by $8/9$. By~\eqref{eq:f}, the resulting pair is
+\[
+ (1,1),\qquad (3/2,1),\qquad\text{or}\qquad (1,3/2).
+\]
+The first occurs exactly when the two signs on $L(j)\setminus\{x\}$
+differ. Choose $a,b\in L(x)$ with $L(a)\ne L(b)$ and
+$t\in L(a)\setminus L(b)$, possible because both sets have size three.
+We have $t\ne x$ and $t\notin T$. Let $D$ be the event that exactly
+one of $f_a,f_b$ is constant as a function of $\xi_x$. Flipping $\xi_t$
+reverses the constancy of $f_a$ and leaves that of $f_b$ unchanged.
+Thus the flip exchanges $D$ and its complement.
+
+On $D$ there are $k=1$ or $2$ nonconstant pairs among the three.
+The normalization by $8/9$ cancels in the ratio of the mean product to
+the product of cubic norms. A nonconstant pair has mean cube
+$(1+(3/2)^3)/2=35/16$. For $k=2$ the larger entries give the greatest
+mean product when they occur at the same sign, since
+$1+(3/2)^2\ge2(3/2)$. Hence on $D$
+\begin{align*}
+ \left(\frac{\E_{\{x\}}W_T}{W_{T'}}\right)^3
+ &\le \frac{((1+(3/2)^k)/2)^3}{(35/16)^k}\\
+ &=\begin{cases}
+ 25/28 & k=1,\\
+ 2197/2450 & k=2
+ \end{cases}
+ \quad < (193/200)^3.
+\end{align*}
+The last comparisons follow by cross multiplication. On the
+complement of $D$ the ratio is at most one by Lemma~\ref{lem:holder}.
+
+\smallskip
+\noindent\emph{Averaging the loss.}
+The two configurations differing at $\xi_t$ need not have equal
+weight in $W_{T'}$. At most three of its factors change because only
+indices in $L(t)$ can be affected. Each factor stays between $8/9$
+and $4/3$, so the ratio of the two weights in either order is at most
+$(3/2)^3=27/8<4$.
+
+Pair the configurations by this flip, still averaging over $\xi_x$
+first. Write $w_1$ for the value of $W_{T'}$ on the member in $D$
+and $w_0$ for the other value. Since $w_0\le4w_1$, at least a fifth
+of their combined weight lies in $D$. The two conditional means of
+$W_T$ therefore sum to at most
+\[
+ \alpha w_1+w_0 \le \left(1-\frac{1-\alpha}{5}\right)(w_1+w_0)
+   =\beta(w_1+w_0).
+\]
+All pairs receive the same weight in the original uniform average.
+Averaging the displayed comparison proves the lemma.
+\end{proof}
+
+Choose a maximal set $S$ of eligible vertices with pairwise disjoint
+open neighborhoods $L(x)$, and write $s=|S|$. Such a set exists by
+greedily adding vertices until no more can be added. Average the signs
+indexed by $S$ first, in any order. At every such step the previously
+averaged indices satisfy the hypotheses of Lemma~\ref{lem:loss}.
+Each step bounds a full expectation, so the argument requires no
+independence between events at different steps. For the remaining
+signs use Lemma~\ref{lem:holder}. We have proved
+\begin{equation}\label{eq:packed}
+ Z(B)^3\le \beta^{3s}\prod_{v\in V}\E f_v^3.
+\end{equation}
+\section{From local losses to stability}\label{sec:charge}
+
+Put $W=V\setminus U$, so $|W|=w$, and let $P=\{v:d_v<3\}$ with
+$p=|P|$. Here $d_v$ refers to $J$ throughout. In particular $W\subseteq P$,
+since each vertex of $W$ is isolated in $J$.
+For a graph $F$ and a set $A$ of its vertices, write $C_F(A)$ for $A$
+together with all neighbors of its members. If the maximum degree is $D$,
+then $|C_F(A)|\le (D+1)|A|$ by taking the union of the individual closed
+neighborhoods. Write $N_F(v)$ for the open neighborhood in $F$, so
+$N_J(v)=L(v)$.
+
+\begin{lemma}\label{lem:charge}
+With $S$ as above, the number of vertices outside blocks of the original
+graph satisfies
+\[
+ b(G)\le 80w+4p+7s .
+\]
+\end{lemma}
+\begin{proof}
+Put $Q=C_G(W)$. For $i\notin Q$, both endpoints of each incident
+edge of $G$ belong to $U$. By Lemma~\ref{lem:reduction} no such edge
+was deleted, and every such edge belongs to $J$. Therefore
+\begin{equation}\label{eq:preserved}
+ N_G(i)=L(i)\qquad(i\notin Q).
+\end{equation}
+Consider $X=C_J(C_J(Q))$ and $Y=C_J(P)$. The degree bounds on $G$
+and $J$ give $|X|\le4^2\cdot5w=80w$ and $|Y|\le4p$.
+
+Every eligible vertex either lies in $S$ or shares a neighbor in $J$
+with a member of $S$, by maximality. For any $x\in S$ the set
+\[
+ \{x\}\ \cup\ \bigcup_{y\in L(x)}\big(L(y)\setminus\{x\}\big)
+\]
+has size at most $1+3\cdot2=7$. The union $T$ of these sets covers
+all eligible vertices and has size at most $7s$.
+
+Take $i\notin X\cup Y\cup T$. Since $i\notin Y$, the vertex $i$
+and all its neighbors in $J$ have degree three there. Since $i$ is
+not eligible, all three neighbors have the same open neighborhood
+$A$ in $J$. Set $D=L(i)$. Then $|A|=|D|=3$ and $i\in A$.
+A vertex in $A\cap D$ would be its own neighbor, which is impossible.
+Each $v\in A$ is adjacent to all of $D$, so $L(v)=D$ by the degree
+bound. Conversely $L(j)=A$ for every $j\in D$.
+
+All six vertices are within two steps of $i$ in $J$ and hence outside
+$Q$ because $i\notin X$. By~\eqref{eq:preserved} their neighborhoods
+are unchanged in $G$. They form a complete bipartite graph with no
+edges leaving it, hence a block of $G$ containing $i$. Thus every
+vertex counted by $b(G)$ lies in $X\cup Y\cup T$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:stab} and the equality assertion]
+Graphs with no valid coloring satisfy~\eqref{eq:stab} immediately.
+For the remaining graphs apply~\eqref{eq:id}, Lemma~\ref{lem:cover}
+and~\eqref{eq:packed}. Outside $U$ the third moment is one. Among
+vertices of $U$ exactly $p-w$ have $d_v<3$, so their third moments
+are at most $28/27$ instead of $C$. As $(28/27)/C=63/68$,
+\begin{align*}
+ N(G)^6
+ &\le 64^w (3/\sqrt2)^{6u}\beta^{3s} C^u(63/68)^{p-w}\\
+ &=102^n (64/102)^w(63/68)^{p-w}\beta^{3s}.
+\end{align*}
+We use the following three comparisons.
+\[
+ \frac{64}{102}\le\lambda^{84},\qquad
+ \frac{63}{68}\le\lambda^4,\qquad
+ \beta^3\le\lambda^7.
+\]
+For integers $j\ge1$ and $0\le z\le1$, $(1-z)^j\ge1-jz$ by
+induction, since multiplying the lower bound by $1-z$ leaves an
+extra nonnegative term $jz^2$. Thus $\lambda^{84}\ge748/1000$,
+$\lambda^4\ge988/1000$ and $\lambda^7\ge979/1000$.
+For the third comparison, $\beta^3=979146657/10^9$ exceeds that
+last linear estimate. Keeping the quadratic and cubic terms gives
+\[
+ \lambda^7\ge 1-7z+21z^2-35z^3=0.979188055
+       \qquad(z=3/1000).
+\]
+Indeed the omitted terms are $z^4(35-21z+7z^2-z^3)\ge0$.
+It follows that
+\[
+ N(G)^6\le102^n\lambda^{84w+4(p-w)+7s}
+        =102^n\lambda^{80w+4p+7s}
+        \le102^n\lambda^{b(G)} .
+\]
+The direction of the final inequality uses $0<\lambda<1$ and
+Lemma~\ref{lem:charge}. Also $(2499/2500)^6\ge 1-6/2500>\lambda$,
+which gives the second assertion after taking sixth roots.
+
+If $b(G)>0$ the bound is strict relative to $102^n$.
+If $b(G)=0$, every component is a block, and~\eqref{eq:block}
+and multiplicativity give equality. This completes Theorem~\ref{th:main}.
+\end{proof}
+
+\section{An eventual recurrence}\label{sec:rec}
+The stability bound forces a block in a large maximizer once we can
+give a uniform lower bound on $M(n)^6/102^n$. We use two small graphs
+besides $\K$. The counts below also have direct Lean proofs by
+enumerating their edge assignments.
+
+\begin{lemma}\label{lem:wit}
+Let $F_7$ be obtained by subdividing one edge of $\K$ once, and let
+$F_8$ be $K_{4,4}$ with a perfect matching removed. Then
+\[
+ N(F_7)=194,\qquad N(F_8)=450.
+\]
+\end{lemma}
+\begin{proof}
+For $F_7$ the new vertex has degree two. The graph on the six cubic
+vertices is $\K$ with one edge deleted. In the full $\K$ there are
+$\binom32^2=9$ four-cycles, of which $2\cdot2=4$ contain the deleted
+edge. There are two surviving six-cycles. Indeed the complement of a
+six-cycle in $\K$ is a perfect matching, and the complement of every
+perfect matching is a six-cycle since a simple bipartite 2-regular
+graph on six vertices cannot split into two cycles. Exactly two
+perfect matchings contain the deleted edge. No two disjoint cycles fit
+on six vertices. By~\eqref{eq:id} and~\eqref{eq:cycles},
+\[
+ N(F_7)=2^{10}(3/4)^6(1+5/3^4+2/3^6)=194.
+\]
+
+Label both sides of $F_8$ by $1,2,3,4$, with the missing matching
+joining equal labels. Each pair on the left has exactly two common
+neighbors, so there are six four-cycles. A six-cycle omits one
+vertex from each side. For every one of the $4^2$ choices the
+remaining graph is $\K$ with either two or three disjoint edges
+removed. Those edges extend uniquely to a perfect matching of $\K$.
+Its complement is the unique available six-cycle, giving sixteen
+six-cycles.
+
+The graph $F_8$ is connected, since every two left vertices have a
+common neighbor and every right vertex has a left neighbor. A spanning
+tree uses seven of its twelve edges. Any subset of the five edges
+outside the tree extends uniquely to an even edge set. Starting at the
+leaves of the tree, include the edge to the parent exactly when the
+current degree is odd. The last vertex then has even degree because
+the degree sum is even. Thus there are $2^5=32$ even edge sets.
+In this subcubic bipartite graph nonempty even edge sets are disjoint
+unions of even cycles. The $32-1-6-16=9$ remaining sets all have
+eight edges, including possible pairs of disjoint four-cycles. Hence
+\[
+ N(F_8)=2^{12}(3/4)^8(1+6/3^4+16/3^6+9/3^8)=450.
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:residue}
+For $n\ge23$ we have $M(n)^6>(23/100)\,102^n$.
+\end{lemma}
+\begin{proof}
+For the residue $j\in\{0,\ldots,5\}$ of $n$ modulo six, take $a$
+copies of $F_7$ and $b$ copies of $F_8$ as in Table~\ref{tab:residue}.
+They have total order $r=7a+8b\equiv j\pmod6$ and count
+$x=194^a450^b$. In each row $100x^6>23\cdot102^r$.
+For an explicit check, the respective sixth-power ratios of $F_7$
+and $F_8$ exceed $464/1000$ and $708/1000$, as one sees by raising
+194 and 450 to the sixth power and multiplying through by the
+denominators. Their products over the table are bounded below by
+$(464/1000)(708/1000)^2=0.232586496>23/100$.
+Since $r\le23\le n$, we may append $(n-r)/6$ blocks. Each multiplies
+the count by 102 and leaves the ratio unchanged.
+\end{proof}
 
 \begin{table}[ht]
-\caption{Formal results in the \texttt{Stars} namespace.}
-\centering\small
-\begin{tabular}{@{}ll@{}}
+\caption{Graphs covering the six residue classes. The first row uses
+the empty graph.}\label{tab:residue}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
 \toprule
-Mathematical step & Lean theorem\\
+$j$ & $a$ & $b$ & $r$ & $x$\\
 \midrule
-Delete an edge forced at a vertex & \texttt{Host.deletion}\\
-Local factors and the identity & \texttt{Host.identity}\\
-Double cover and product bound & \texttt{cover}, \texttt{holder}, \texttt{moment}\\
-Sharp finite bound & \texttt{Host.sharp\_upper}\\
-Copies and isolated vertices & \texttt{copies\_count}\\
-Exact maximum and growth rate & \texttt{exact\_multiple}, \texttt{growth}\\
+0&0&0&0&1\\
+1&1&0&7&194\\
+2&0&1&8&450\\
+3&1&1&15&87\,300\\
+4&0&2&16&202\,500\\
+5&1&2&23&39\,285\,000\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection*{Independent counting algorithms}
-As a finite check, \texttt{geng} from nauty~\cite{nauty} generated all
-995,432 nonisomorphic simple graphs of orders 1 through 11 with maximum
-degree at most four. For orders 12 through 14 it generated the 609,946
-graphs of maximum degree at most three, sufficient by the deletion step.
-The resulting maxima in order are
+\begin{proof}[Proof of Theorem~\ref{th:rec}]
+For a maximizer $G$ of order $m\ge23$, Theorem~\ref{th:stab} and
+Lemma~\ref{lem:residue} give $\lambda^{b(G)}>23/100$.
+But
 \[
- (1,2,8,18,38,102,194,450,878,2022,4002,10404,19788,45900).
+ \lambda^{500} = \big((997/1000)^{50}\big)^{10}
+ \le (861/1000)^{10}<23/100.
 \]
-Direct edge assignments and the sum~\eqref{eq:cycles} agree on all
-626,281 inputs of maximum degree at most three. The proof of
-Theorem~\ref{th:main} does not use this enumeration.
+The two integer comparisons are $997^{50}\le861\cdot1000^{49}$
+and $100\cdot861^{10}<23\cdot1000^{10}$. Thus $b(G)<500$.
+When $m\ge500$ at least one vertex lies in a block.
+
+Now let $m=n+6$ with $n\ge494$. Remove a block from a maximizer
+on $m$ vertices. Its remainder $H$ has $n$ vertices and
+$M(n+6)=102 N(H)\le102M(n)$. Appending a block to any maximizer on
+$n$ vertices gives $M(n+6)\ge102M(n)$. Hence equality holds and
+$N(H)=M(n)$. Conversely every such appended graph attains $M(n+6)$.
+\end{proof}
+We make no claim that $494$ is the least possible threshold.
+
+\section{Formal verification}\label{sec:proof}
+The \href{https://github.com/desenyon/SolvedMath/tree/main/verified}{accompanying Lean 4 project}
+uses finite vertex and edge types and endpoint maps. The endpoints
+of an edge are distinct and their unordered pair determines the edge.
+Thus every finite simple graph can be represented by choosing an
+ordering for the two ends of each edge. A coloring is a Boolean
+function on edges. The predicate \texttt{monochromatic} asks for one
+center and a set of three distinct leaves, with the center outside the
+set, joined to it in a single color. The theorem
+\texttt{Host.forbidden\_iff} identifies the absence of this configuration
+with the incidence bounds used to define the count.
+
+For a subset of the edges, the formal calculation multiplies the
+validity probability by two to the power of the subset size. Each
+assignment to the subset has exactly $2^{|E|-|E'|}$ completions on
+the full edge set, where $E'$ denotes the subset. Thus this quantity
+counts the assignments to $E'$ itself. For a block, the predicate
+\texttt{cell} asks for disjoint sets of size three such that the full
+open neighborhood of each vertex on either side is the other side.
+This is exactly a $\K$ component. The count is invariant under vertex
+relabeling. Adjacency preservation induces a bijection on edges by
+simplicity and hence a bijection of valid assignments.
+
+\begin{table}[ht]
+\caption{Principal formal results in the \texttt{Stars} namespace.
+The prefix \texttt{Host.} denotes a result for an arbitrary graph.}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Lean declarations\\
+\midrule
+Reduction & \texttt{Host.deletion}, \texttt{Host.reduction}\\
+Local identity and cover & \texttt{Host.identity}, \texttt{cover}\\
+Product and moments & \texttt{holder}, \texttt{moment\_exact}\\
+Bound and sharpness & \texttt{Host.sharp\_upper}, \texttt{copies\_count}\\
+Maximum and growth & \texttt{exact\_multiple}, \texttt{growth}\\
+Loss and iteration & \texttt{total\_loss}, \texttt{packed\_bound}\\
+Counting exceptional vertices & \texttt{Host.charge}\\
+Stability and equality & \texttt{Host.stability}, \texttt{Host.equality}\\
+Finite examples & \texttt{block\_count}, \texttt{count7}, \texttt{count8}\\
+Uniform lower bound & \texttt{uniform\_lower}\\
+Removal and extremizers & \texttt{Host.remove\_block}, \texttt{Host.extremizers}\\
+Recurrence & \texttt{recurrence}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The direct proof of \texttt{Host.sharp\_upper} repeats the forced-edge
+deletion by induction. The stronger proof of \texttt{Host.stability}
+uses the minimal subgraph of Lemma~\ref{lem:reduction}. In the double cover
+calculation Lean keeps the factors on the negative class in the form
+$10/9\pm(2/3)x_i x_j$. Dividing by $10/9$ gives the coefficients
+$\pm3/5$ of Lemma~\ref{lem:cover}. A sign flip cancels the terms of odd
+incidence in the expansion.
+
+For the three fixed graphs Lean computes the counts directly from
+the definitions by kernel reduction. The hand counts give another
+way of checking these inputs. No external graph enumeration enters
+the formal proof. The audit of the stated results reports only
+propositional extensionality, classical choice and quotient soundness.
 
 \subsection*{Provenance}
-OpenAI ChatGPT developed the argument, manuscript, computation and
-formalization. This draft has received no independent human review.
-The formalization verifies the stated theorem. Priority remains unconfirmed.
+OpenAI ChatGPT developed the argument, manuscript, computations
+and Lean formalization. This draft has received no independent human
+review. Priority remains unconfirmed.
 
 \begin{thebibliography}{9}
 \bibitem{CGM}
@@ -309,9 +735,5 @@ linear Tur\'an number}, \emph{European J. Combin.} \textbf{35} (2014), 354--373.
 \bibitem{LZ}
 E. Lubetzky and Y. Zhao, On replica symmetry of large deviations in random
 graphs, \arx{1210.7013}.
-\bibitem{nauty}
-B. D. McKay and A. Piperno, \href{https://doi.org/10.1016/j.jsc.2013.09.003}{Practical graph isomorphism, II},
-\emph{J. Symbolic Comput.} \textbf{60} (2014), 94--112.
-\href{https://pallini.di.uniroma1.it/}{nauty and Traces}.
 \end{thebibliography}
 \end{document}

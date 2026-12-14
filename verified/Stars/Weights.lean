@@ -1,6 +1,6 @@
 import Stars.Average
 
-/-! Lemma 3. Compare two copies and the double cover by conditioning
+/-! Compare two copies and the double cover by conditioning
 on their pointwise disagreement. Odd Fourier characters cancel by a flip. -/
 noncomputable section
 namespace Stars

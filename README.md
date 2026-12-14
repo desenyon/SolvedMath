@@ -25,14 +25,14 @@ These unsigned AI-generated drafts are separate from the ten preprints reviewed 
 
 | No. | Paper | Materials | Verification |
 | --- | --- | --- | --- |
-| 10 | [Counting Two-Edge-Colorings Without a Monochromatic Three-Edge Star](papers/10-stars/main.pdf) | [Notes](papers/10-stars/) · [Source](papers/10-stars/source.zip) | [Sharp bound, construction and exact growth rate in Lean](verified/Stars/) |
+| 10 | [Counting Two-Edge-Colorings Without a Monochromatic Three-Edge Star](papers/10-stars/main.pdf) | [Notes](papers/10-stars/) · [Source](papers/10-stars/source.zip) | [Sharp bound, equality, stability, growth and recurrence in Lean](verified/Stars/) |
 | 11 | [Color-Avoiding Ramsey Numbers of Double Stars](papers/11-double-stars/main.pdf) | [Notes](papers/11-double-stars/) · [Source](papers/11-double-stars/source.zip) | [Limit and infinite families in Lean](verified/Ramsey/) · [Finite SAT checks](papers/11-double-stars/checks/) |
 
 ## Scope and prior work
 
 The collection includes proposed solutions, refinements and counterexamples. These are preprints. The literature searches cannot rule out earlier work. No journal peer review is claimed.
 
-- Theorem 1 in [00](papers/00-gaps/) and the binary criterion in [01](papers/01-parity/) have Lean proofs starting from their definitions. In the other papers the formalizations cover parts of the argument. Some results require hypotheses established in the text.
+- Theorem 1 in [00](papers/00-gaps/) and the binary criterion in [01](papers/01-parity/) have Lean proofs starting from their definitions. For papers 02–09 the formalizations cover parts of the argument. Some results require hypotheses established in the text.
 - [03](calculus/) proves the exponential bound over the reals assuming the paper’s two spectral estimates. The supplementary Lean proof follows the integral and derivative argument in Section 4.
 - [05](papers/05-weighted/) covers the weighted rows in the two source tables. Positivity for arbitrary longer shifts remains open. [06](papers/06-golden/) treats unit weights for every positive shift.
 - [08](papers/08-coefficients/) builds on Singh’s counterexample to Stanley’s original conjecture. [09](papers/09-radius/) credits the earlier trureturing counterexamples and studies a smaller tree and asymptotic bounds.

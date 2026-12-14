@@ -1,1 +1,1 @@
-import Stars.Rate
+import Stars.Forbidden

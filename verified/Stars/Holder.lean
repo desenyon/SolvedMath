@@ -27,7 +27,7 @@ private lemma few (s : Finset J) (hs : s.card ≤ 3) (f : J → ℝ) (h : ∀ i,
     simp [ab,ac,bc]
     linarith [ag _ _ _ (h a).le (h b).le (h c).le]
 
-private lemma localHolder (s : Finset J) (hs : s.card ≤ 3) (x y z : J → ℝ)
+lemma localHolder (s : Finset J) (hs : s.card ≤ 3) (x y z : J → ℝ)
     (hx : ∀ j, 0 < x j) (hy : ∀ j, 0 < y j) (hz : ∀ j, 0 < z j)
     (he : ∀ j, x j ^ 3 + y j ^ 3 = 2 * z j ^ 3)
     (ho : ∀ j, j ∉ s → x j = y j) :

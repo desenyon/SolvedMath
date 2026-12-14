@@ -1,7 +1,7 @@
 import Stars.Graph
 import Stars.Weights
 
-/-! Lemma 2 in a factored form. The auxiliary scalar t with t² = -1/3
+/-! The factored local identity. The auxiliary scalar t with t² = -1/3
 splits each edge weight between its two ends. Averaging a sign removes
 all odd terms, exactly as in the even-subgraph expansion. -/
 noncomputable section

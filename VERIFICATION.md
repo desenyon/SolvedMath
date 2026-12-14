@@ -19,7 +19,7 @@ Each row links to the hypotheses, theorem names and limits of one Lean file. The
 
 Use the [separate Lean and Mathlib build](verified/). The original root Makefile covers papers 00–09.
 
-- [10](papers/10-stars/) proves the bound on arbitrary finite simple graphs and the limit. [Ten axiom checks](verified/audit.txt) include the intermediate spin identities and counting argument. The enumeration is a cross-check.
+- [10](papers/10-stars/) proves the sharp bound, both directions of equality, the growth constant, quantitative stability and the recurrence for every n ≥ 494. The [31 axiom checks](verified/audit.txt) include the equivalence with the forbidden star and the characterization of all large maximizers. The separate graph enumeration is a cross-check.
 - [11](papers/11-double-stars/) proves the limit, linear gap, infinite families and spanning criterion. [Twenty axiom checks](verified/ramsey-audit.txt) audit the Lean development. The exact first failure also uses a cited case and [41 externally checked refutations](papers/11-double-stars/verification.txt). The paper gives the Boolean reduction and symmetry argument.
 
 ## Project Diderot
