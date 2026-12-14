@@ -1,0 +1,34 @@
+Section 4 calculus proof for paper 03
+https://github.com/desenyon/SolvedMath/actions/runs/49232602978/job/151459829109
+https://github.com/desenyon/SolvedMath/commit/100527bf73b28a120a77c632deda8a42c28923d9
+
+Selected output lines in UTC from a successful sandboxed GitHub Actions run.
+The workflow ran bash check.sh with Lean and Mathlib 4.35.0. It compared nine
+targets and audited the solution including generated helpers. The replay
+counts include dependencies from Lean and Mathlib.
+
+2026-12-14T07:07:50.6188156Z 100527bf73b28a120a77c632deda8a42c28923d9
+2026-12-14T07:07:50.6649696Z 100527bf73b28a120a77c632deda8a42c28923d9
+2026-12-14T07:08:09.4989721Z lean.tar.zst: OK
+2026-12-14T07:09:07.2103369Z Building Challenge
+2026-12-14T07:09:16.7046643Z Building ExponentialBound
+2026-12-14T07:10:50.7110009Z Lean paranoid kernel accepts the solution
+2026-12-14T07:11:51.2957391Z checked 42891 declarations
+2026-12-14T07:11:51.3031663Z lean4lean kernel accepts the solution
+2026-12-14T07:12:02.9978655Z nanoda kernel accepts the solution
+2026-12-14T07:12:24.9660722Z con-leche: accepted 42894 declarations (--verified)
+2026-12-14T07:12:24.9762323Z con-leche kernel accepts the solution
+2026-12-14T07:12:35.4633270Z con-ron: accepted 42894 declarations (--verified)
+2026-12-14T07:12:35.4809554Z con-ron kernel accepts the solution
+2026-12-14T07:13:26.8191894Z Lean default kernel accepts the solution
+2026-12-14T07:13:26.8192255Z Your solution is okay!
+2026-12-14T07:13:29.9766556Z Passed axiom audit for 13 theorem declarations including helpers.
+2026-12-14T07:13:29.9767506Z 'SolvedMath.Eigenvalues.Calculus.tangent_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-14T07:13:29.9768771Z 'SolvedMath.Eigenvalues.Calculus.log_ratio_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-14T07:13:29.9770023Z 'SolvedMath.Eigenvalues.Calculus.log_ratio_slope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-14T07:13:29.9771194Z 'SolvedMath.Eigenvalues.Calculus.ratio_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-14T07:13:29.9772366Z 'SolvedMath.Eigenvalues.Calculus.rational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-14T07:13:29.9773700Z 'SolvedMath.Eigenvalues.Calculus.real_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-14T07:13:29.9774803Z 'SolvedMath.Eigenvalues.Calculus.ordinary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-14T07:13:29.9775963Z 'SolvedMath.Eigenvalues.Calculus.exceptional_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-14T07:13:29.9777145Z 'SolvedMath.Eigenvalues.Calculus.exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

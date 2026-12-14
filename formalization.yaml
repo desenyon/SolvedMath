@@ -532,6 +532,7 @@ fidelity:
     and asymptotics remain outside Lean.
 review:
   status: agent-reviewed
-  notes: The original eight configurations passed GitHub Actions run 49230057569. The supplementary calculus
-    proof compiled and passed the solution axiom audit locally. Its nine targets are separate from the
-    earlier certificates. No new human review of this supplement is asserted.
+  notes: GitHub Actions runs 49230057569 and 49232602978 passed sandboxed comparison for the original
+    eight configurations and the nine supplemental calculus targets, respectively. Naitik Gupta confirmed
+    reviewing the supplemental statements, imports and argument for fidelity to Section 4. The machine
+    checks do not cover the graph-theoretic derivation of the spectral inputs.

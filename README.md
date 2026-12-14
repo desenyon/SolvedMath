@@ -24,12 +24,13 @@ Each title opens a PDF. The notes give the source question, the result, the comp
 The collection includes proposed solutions, refinements and counterexamples. These are preprints. The literature searches cannot rule out earlier work. No journal peer review is claimed.
 
 - Theorem 1 in [00](papers/00-gaps/) and the binary criterion in [01](papers/01-parity/) have Lean proofs starting from their definitions. In the other papers the formalizations cover parts of the argument. Some results require hypotheses established in the text.
+- [03](calculus/) proves the exponential bound over the reals assuming the paper’s two spectral estimates. The supplementary Lean proof follows the integral and derivative argument in Section 4.
 - [05](papers/05-weighted/) covers the weighted rows in the two source tables. Positivity for arbitrary longer shifts remains open. [06](papers/06-golden/) treats unit weights for every positive shift.
 - [08](papers/08-coefficients/) builds on Singh’s counterexample to Stanley’s original conjecture. [09](papers/09-radius/) credits the earlier trureturing counterexamples and studies a smaller tree and asymptotic bounds.
 
 ## Reproduce the results
 
-Use Python 3.12 with NumPy, pdfLaTeX and Lean 4.19.0. The file `lean-toolchain` pins the Lean version. No mathlib download is needed. With these prerequisites installed, run the following commands from the root.
+Use Python 3.12 with NumPy, pdfLaTeX and Lean 4.19.0. The file `lean-toolchain` pins the Lean version. These root checks use Lean’s standard library. The [Section 4 supplement for paper 03](calculus/) has its own project with Lean and Mathlib 4.35.0. With these prerequisites installed, run the following commands from the root.
 
 ```sh
 make check
