@@ -41,7 +41,7 @@ with at most $k$ edges of each color at any vertex. For fixed $q$ we
 determine $B_{q,k}$ up to relative error $O_q((\log k)/k)$ as $k$ grows.
 For fixed $k$ and growing $q$ we determine its logarithm up to
 $O_k(\log^2 q)$, including a correction of order $\sqrt q$.
-Both lower bounds follow by matching colored half-edges. The first
+Both lower bounds use a finite hypercube construction. The first
 upper bound uses a Fourier estimate on prescribed incidence counts.
 For the second, a random order of the colors measures the cost of
 missing incidences at the far end of each edge.
@@ -110,35 +110,40 @@ independence of different vertices.
 For every such $d$, $\bk\ge W(d)q^{-d/2}$.
 \end{lemma}
 \begin{proof}
-The case $d=0$ is immediate. Take two sides of $L$ vertices, each with
-$d$ labeled half-edges, and write $m=Ld$. On each side the $W(d)^L$
-assignments have at most $(m+1)^q$ different vectors of total color
-counts. Choose a vector $(t_c)$ with at least $W(d)^L/(m+1)^q$
-assignments and use this same class on both sides.
-
-For each pair of assignments there are $\prod_c t_c!$ bijections of
-the two sets of half-edges respecting the colors. In a uniform such
-bijection consider two left half-edges at the same vertex with colors
-$c,b$. If $c=b$ and $t_b\ge2$, after the first match at most $d-1$
-of the other $t_b-1$ choices meet the same right vertex. If $c\ne b$
-at most $d$ of $t_b$ choices do. Both probabilities are at most
-$2d/t_b$. There are at most $(d-1)t_b$ ordered pairs with second
-color $b$. Thus the expected number of colliding ordered pairs is
-at most $2qd(d-1)$. At least half the bijections have at most
-$K=4qd(d-1)$ collisions, also when $d=1$.
-
-Sum over the assignment pairs and average over all $m!$ bijections.
-The inequality $m!/\prod_c t_c!\le q^m$ shows that some bijection
-with at most $K$ collisions supports at least
+The $d$-dimensional cube already gives the bound. To see why,
+let $f$ be any nonnegative function of a vector of $q$ nonnegative
+integer counts. Write $a(x)$ for the vector of multiplicities of
+the colors in a word $x$. Put
 \[
-   \frac{W(d)^{2L}}{2(m+1)^{2q}q^m}
+ T_d(f)=\sum_{x\in\{1,\ldots,q\}^d} f(a(x)),\qquad
+ Z_d(f)=\sum_{\chi}\prod_{v} f(a_v(\chi)),
 \]
-valid colorings. For a fixed bijection each assignment pair specifies
-a distinct coloring of its labeled edges. Delete all but one edge in
-each parallel class. This removes at most $K$ edges, so at most $q^K$
-colorings merge into any one restriction. The resulting graph is simple
-and restrictions remain valid. Taking $2L$th roots and sending $L$
-to infinity proves the claim.
+where $\chi$ runs over all edge-colorings of the cube and $a_v$
+counts the colors incident to $v$. For $n=2^d$ and $m=dn/2$ we claim
+\begin{equation}\label{eq:cube}
+  T_d(f)^n\le q^m Z_d(f).
+\end{equation}
+For $d=0$ both sides are $f(0)$. Given the assertion in dimension $d$,
+join two copies of the cube by a matching between corresponding
+vertices. This gives a simple graph with $2n$ vertices and $2m+n$ edges.
+Fix the colors $y_v$ of the matching edges. With $e_c$ the $c$th
+coordinate vector, put
+\[
+ L(y)=\sum_{\chi}\prod_v f(a_v(\chi)+e_{y_v}).
+\]
+The two copies can now be colored independently, so
+$Z_{d+1}(f)=\sum_y L(y)^2$. On the other hand, if
+$g(a)=\sum_c f(a+e_c)$, summing over $y$ gives
+$\sum_y L(y)=Z_d(g)$, and $T_d(g)=T_{d+1}(f)$ by summing over the
+first letter. The induction hypothesis and Cauchy--Schwarz give
+\[
+ T_{d+1}(f)^{2n}\le q^{2m}\Big(\sum_y L(y)\Big)^2
+ \le q^{2m+n}Z_{d+1}(f).
+\]
+This proves~\eqref{eq:cube}. Take $f$ to be the indicator that each
+count is at most $k$. Then $T_d(f)=W(d)$ and $Z_d(f)$ counts valid
+colorings. Taking $n$th roots and using the supremum formula proves
+the lemma.
 \end{proof}
 
 \section{A fixed number of colors}
@@ -381,13 +386,16 @@ formula. This proves Theorem~\ref{th:many}. \hfill$\square$
 \enlargethispage{2\baselineskip}
 \subsection*{Verification and authorship}
 The \href{https://github.com/desenyon/SolvedMath/tree/main/verified/Frontiers}{Lean supplement}
-proves existence of the growth constant. It checks Fourier extraction
-for a prescribed profile, the sum over vertex deficits, the maximizer
-in $D_q$, and the incidence identity for graph colorings. Both
-asymptotic formulas remain outside Lean. The construction, the
-companion integral estimate and the matching and probability
-arguments are proved in the text or its companion. OpenAI ChatGPT
-developed this work. Neither human review nor priority is asserted.
+proves the growth limit, Lemma~\ref{lem:lower} and both bounds in
+Theorem~\ref{th:fixed}, including the two-color formula. The lower
+estimate in Lean uses $(k-s)^s$ as a uniform lower bound on the
+product of the $s$ falling-factorial terms. It also proves the lower
+bound in Theorem~\ref{th:many} with an explicit logarithmic loss.
+The matching and entropy argument for the upper bound in that
+theorem remains only partly formalized. OpenAI ChatGPT developed
+the proofs and draft. No independent human review or priority
+certification is claimed.
+
 
 \begin{thebibliography}{9}
 \bibitem{AF} N. Alon and S. Friedland, The maximum number of perfect

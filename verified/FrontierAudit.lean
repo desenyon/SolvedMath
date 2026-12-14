@@ -176,9 +176,191 @@ import Lean
 #print axioms Torus.orientation_quadratic
 #print axioms Torus.color_quadratic
 #print axioms Ice.principal
+#print Ice.chord
+#print Ice.J
+#print Ice.site
+#print Ice.price
+#print Ice.SiteBound
+#print Ice.binaryConstant
+#print Ice.minor
+#print Ice.Reduced
+#print Ice.logCost
+#print Ice.lead
+#print Ice.allowance
+#print Ice.multiB
+#print Ice.multiL
+#print Ice.wave
+#print Ice.embed
+#print Ice.feature
+#print Ice.dev
+#print Ice.pin
+#print Ice.signedIntegral
+#print Ice.integrandS
+#print Ice.edgeValue
+#print Ice.pad
+#print Ice.cq
+#print Ice.siteLog
+#print Ice.complete
+#print Ice.RT
+#print Ice.baseline
+#print Ice.TournamentInput
+#print Palette.localBound
+#print Palette.trim
+#print Palette.baseLog
+#print Palette.scale
+#print Palette.margin
+#print Cube.double
+#print Cube.counts
+#print Cube.Z
+#print Cube.marginal
+#print Cube.hist
+#print Cube.total
+#print Cube.W
+#print Cube.center
+#print Cube.penalty
+#print Cube.distinctTerm
+#print Cube.logLoss
+#check Ice.chord_moment
+#print axioms Ice.chord_moment
+#check Ice.central_upper
+#print axioms Ice.central_upper
+#check Ice.series_bound
+#print axioms Ice.series_bound
+#check Ice.chord_bound
+#print axioms Ice.chord_bound
+#check Ice.one_site
+#print axioms Ice.one_site
+#check Ice.minor_step
+#print axioms Ice.minor_step
+#check Ice.Reduced.advance
+#print axioms Ice.Reduced.advance
+#check Ice.graph_funded
+#print axioms Ice.graph_funded
+#check Ice.spend
+#print axioms Ice.spend
+#check Ice.Pair.step
+#print axioms Ice.Pair.step
+#check Ice.complete_square
+#print axioms Ice.complete_square
+#check Ice.plane_step
+#print axioms Ice.plane_step
+#check Ice.single_integral
+#print axioms Ice.single_integral
+#check Ice.eliminate
+#print axioms Ice.eliminate
+#check Ice.graph_energy
+#print axioms Ice.graph_energy
+#check Ice.graph_integral
+#print axioms Ice.graph_integral
+#check Ice.integral_binary
+#print axioms Ice.integral_binary
+#check Ice.pauling
+#print axioms Ice.pauling
+#check Ice.pauling_limit
+#print axioms Ice.pauling_limit
+#check Ice.variance
+#print axioms Ice.variance
+#check Ice.scatter
+#print axioms Ice.scatter
+#check Ice.phase_reduce
+#print axioms Ice.phase_reduce
+#check Ice.unit_site
+#print axioms Ice.unit_site
+#check Ice.project_all
+#print axioms Ice.project_all
+#check Ice.any_site
+#print axioms Ice.any_site
+#check Ice.multi_site
+#print axioms Ice.multi_site
+#check Ice.pinned_site
+#print axioms Ice.pinned_site
+#check Ice.wave_cost
+#print axioms Ice.wave_cost
+#check Ice.principal_pos
+#print axioms Ice.principal_pos
+#check Ice.signed_integral
+#print axioms Ice.signed_integral
+#check Ice.gauge_integral
+#print axioms Ice.gauge_integral
+#check Ice.theorem_two
+#print axioms Ice.theorem_two
+#check Ice.leading
+#print axioms Ice.leading
+#check Ice.complete_degree
+#print axioms Ice.complete_degree
+#check Ice.comparison
+#print axioms Ice.comparison
+#check Palette.flatten
+#print axioms Palette.flatten
+#check Palette.color_bound
+#print axioms Palette.color_bound
+#check Palette.prescribed
+#print axioms Palette.prescribed
+#check Palette.finite_upper
+#print axioms Palette.finite_upper
+#check Palette.trim_count
+#print axioms Palette.trim_count
+#check Palette.trim_positive
+#print axioms Palette.trim_positive
+#check Palette.host_upper
+#print axioms Palette.host_upper
+#check Palette.growth_upper
+#print axioms Palette.growth_upper
+#check Palette.scale_large
+#print axioms Palette.scale_large
+#check Palette.large_deficit
+#print axioms Palette.large_deficit
+#check Palette.small_deficit
+#print axioms Palette.small_deficit
+#check Palette.scale_eq
+#print axioms Palette.scale_eq
+#check Palette.fixed_upper
+#print axioms Palette.fixed_upper
+#check Cube.reflected
+#print axioms Cube.reflected
+#check Cube.collapse
+#print axioms Cube.collapse
+#check Cube.doubling
+#print axioms Cube.doubling
+#check Cube.witness
+#print axioms Cube.witness
+#check Cube.Z_allowed
+#print axioms Cube.Z_allowed
+#check Cube.finite_lower
+#print axioms Cube.finite_lower
+#check Cube.common_lower
+#print axioms Cube.common_lower
+#check Cube.factorial_words
+#print axioms Cube.factorial_words
+#check Cube.word_bound
+#print axioms Cube.word_bound
+#check Cube.bulk
+#print axioms Cube.bulk
+#check Cube.stirling_error
+#print axioms Cube.stirling_error
+#check Cube.center_log
+#print axioms Cube.center_log
+#check Cube.scaled_words
+#print axioms Cube.scaled_words
+#check Cube.fixed_lower
+#print axioms Cube.fixed_lower
+#check Palette.fixed_palette
+#print axioms Palette.fixed_palette
+#check Palette.binary_scale
+#print axioms Palette.binary_scale
+#check Palette.binary_palette
+#print axioms Palette.binary_palette
+#check Cube.distinct_words
+#print axioms Cube.distinct_words
+#check Cube.distinct_lower
+#print axioms Cube.distinct_lower
+#check Cube.sqrt_gain
+#print axioms Cube.sqrt_gain
+#check Cube.many_lower
+#print axioms Cube.many_lower
 /- Inspect the actual dependencies of the compiled theorems, including
    private declarations and theorems generated by the elaborator. -/
-set_option maxHeartbeats 30000000 in
+set_option maxHeartbeats 60000000 in
 open Lean in
 run_cmd do
   let env ← getEnv
@@ -196,7 +378,7 @@ run_cmd do
             unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
               throwError m!"{decl} depends on {ax}"
           counts := counts.insert mod (counts.getD mod 0 + 1)
-  unless counts.size = 39 do
-    throwError m!"Expected 39 Frontiers modules with theorems. Found {counts.size}."
+  unless counts.size = 75 do
+    throwError m!"Expected 75 Frontiers modules with theorems. Found {counts.size}."
   let total := counts.toList.foldl (fun n p => n + p.2) 0
   logInfo m!"All {total} theorem declarations in {counts.size} Frontiers modules passed, including generated helpers."

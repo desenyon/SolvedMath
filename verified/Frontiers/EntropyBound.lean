@@ -2,7 +2,7 @@ import Frontiers.Wallis
 import Frontiers.Profiles
 
 /-! From the binary integral estimate to the graph entropy theorem.
-The integral inequality is an explicit hypothesis, not a proved input. -/
+Pauling.lean discharges the integral hypothesis for every eligible graph. -/
 noncomputable section
 namespace Ice
 open Finset Real Stars Filter Topology

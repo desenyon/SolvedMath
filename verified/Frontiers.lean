@@ -9,3 +9,9 @@ import Frontiers.Star
 import Frontiers.Principal
 import Frontiers.Optimizer
 import Frontiers.Kernel
+import Frontiers.Pauling
+import Frontiers.Positive
+import Frontiers.PinnedSite
+import Frontiers.Tournament
+import Frontiers.FixedPalette
+import Frontiers.ManyLower

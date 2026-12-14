@@ -423,18 +423,116 @@ Theorem~\ref{th:paul}. The logarithmic terms cancel and exponentiating
 gives the assertion.
 \end{proof}
 
+\appendix
+\section{An alternative proof of Lemma~\ref{lem:site}}\label{app:circle}
+The formal proof uses a second elimination, this time on the colors.
+We give the details because they also explain how to retain the
+normalizing constant without computing a local Taylor expansion.
+All integrals below use probability measure. We may integrate over
+all $q$ angles whenever the integrand depends only on differences.
+Indeed, for fixed $x_q$ translate the first $q-1$ angles by $-x_q$
+and then integrate out $x_q$.
+
+\subsection*{One circle}
+Let $U$ be uniform on the unit circle. For $p>0$ and $z\in\C$ we claim
+\begin{equation}\label{eq:circle}
+ \E e^{-p|U-z|^2/8}\le
+ \sqrt{\frac{2}{\pi p}}\exp\left(\frac{2048}{1+p}\right).
+\end{equation}
+Write $z=bv$ with $b\ge0$, $|v|=1$, and let $Y=|U+v|^2/4$.
+Expanding the two conjugate powers and retaining the constant term gives
+$m_j=\E Y^j=4^{-j}\binom{2j}{j}$. The lower Wallis product bound
+$\pi(2j+1)^2m_j^2\le 4(j+1)$ gives
+\[
+  \pi m_j^2\le\frac1{j+1}+\frac6{(j+1)(j+2)}.
+\]
+For $a>0$ apply Cauchy--Schwarz with weights $e^{-a}a^j/j!$.
+Each denominator shifts the exponential series by one or two places, so
+\[
+ \pi\big(\E e^{a(Y-1)}\big)^2
+ \le e^{-a}\sum_{j\ge0}\frac{a^j}{j!}\pi m_j^2
+ \le \frac1a+\frac6{a^2}.
+\]
+The expansion under the integral is justified by $0\le Y\le1$.
+
+Suppose $p\ge1$ and $b\ge1/2$. Since
+$|U-bv|^2=(b-1)^2+4b(1-Y)$, take $a=pb/2$. The logarithm of the
+square of the left side of~\eqref{eq:circle} divided by $2/(\pi p)$
+is at most
+\[
+ -p(b-1)^2/4+\log(1+12/(pb))-\log b\le28/p .
+\]
+Indeed, $-\log b\le 1/b-1\le 2\max(1-b,0)$, and completing the
+square costs at most $4/p$. This proves~\eqref{eq:circle} in this case.
+If $p\ge1$ and $b<1/2$, the integral is at most $e^{-p/32}$.
+Here $\pi p/2\le2p\le(p/32)^2\,4096/(1+p)\le
+\exp(p/16+4096/(1+p))$. For $p<1$ the bound follows from the
+trivial estimate one.
+
+\subsection*{Eliminating one color}
+Let $u_j=e^{\mathrm i x_j}$ and first suppose all the targets
+$z_{ij}$, $i<j$, have modulus one. Put
+\[
+ A_z(u)=\sum_{i<j}|u_i-z_{ij}u_j|^2,\qquad
+ P_q(t)=\left(\frac{2}{\pi t}\right)^{(q-1)/2}
+ q^{-(q-2)/2}\exp\left(\frac{2048(q-1)}{1+t}\right).
+\]
+We show $\E\exp(-t A_z/8)\le P_q(t)$ by induction starting at
+$q=1$. Write $q=m+1$ and $v=m^{-1}\sum_{j>1}z_{1j}u_j$.
+The variance identity gives
+\[
+ A_z=m|u_1-v|^2+A+A'/m,
+\]
+where $A$ uses the remaining $m$ colors and $A'$ uses those same
+colors with targets $\overline{z_{1j}}z_{1k}$ for $1<j<k$.
+Integrating $u_1$ costs at most the right side of~\eqref{eq:circle}
+at $p=tm$. Set $t'=t(m+1)/m$. By convexity,
+\[
+ e^{-t(A+A'/m)/8}\le \frac m{m+1} e^{-t'A/8}
+                 +\frac1{m+1}e^{-t'A'/8}.
+\]
+Each expectation on the right is at most $P_m(t')$.
+Multiplying by the cost of the first integration gives $P_{m+1}(t)$
+as an upper bound. The power of $m$ cancels exactly, and both
+$tm$ and $t'$ are at least $t$.
+
+\subsection*{Moving the center}
+For arbitrary $z$ put $\delta=\max_{i<j}|1-|z_{ij}||$ and take $v_{ij}$
+to be the unit direction of $z_{ij}$, choosing any direction at zero.
+The identity $|u-z|^2=(1-|z|)^2+|z|\,|u-v|^2$ for $|u|=1$
+gives $\norm{F(x)-z}^2\ge\delta^2$ and, when $\delta\le1/2$,
+\[
+ \norm{F(x)-z}^2\ge\delta^2+(1-\delta)A_v.
+\]
+For $t\ge1$ and $\delta\le1/2$ the integral is thus at most
+$e^{-t\delta^2/8}P_q(t(1-\delta))$. The change in the logarithm of
+the power of $t$, together with the radial penalty, costs at most
+\[
+ -t\delta^2/8-\tfrac{q-1}{2}\log(1-\delta)
+ \le -t\delta^2/8+(q-1)\delta\le 2(q-1)^2/t.
+\]
+The exponential remainder is bounded by $4096(q-1)/(1+t)$ in
+the logarithm. If $t\le1$ or $\delta\ge1/2$, the integral is at most
+$e^{(1-t)/32}$. After division by the power factor in $P_q(t)$,
+the logarithm of this last bound times $1+t$ is bounded above on
+$t>0$, since it tends to $-\infty$ at both ends for $q\ge2$.
+Finally take $t=4a/q^2$. The power factor is exactly
+$c_q a^{-(q-1)/2}$, and $(1+t)^{-1}\le(q^2/4)(1+a)^{-1}$.
+This proves Lemma~\ref{lem:site}.
+
 \subsection*{Verification and authorship}
 The \href{https://github.com/desenyon/SolvedMath/tree/main/verified/Frontiers}{Lean supplement}
-proves the lower bound by a Walsh expansion. For the upper bound
-it checks Fourier extraction, quadratic majorization, the determinant
-estimate on induced vertex sets, and the weighted pivot calculation
-given the prefix bounds. A Wallis product estimate replaces Stirling's
-formula in the deduction of Theorem~\ref{th:paul} from the binary
-integral bound. That integral bound remains an explicit hypothesis in
-Lean. The uniform one-site estimate, full elimination argument and
-tournament comparison are proved only in the text. OpenAI ChatGPT
-developed the proofs and draft. No independent human review or
-priority certification is claimed.
+proves Theorems~\ref{th:paul} and~\ref{th:int}, including convergence,
+and the probability bound of Section~6. It uses the argument above,
+a Walsh expansion for the orientation lower bound, and Wallis
+inequalities for the central binomial coefficient. The finite
+entropy estimate holds with $C=49165/8$. The comparison of Section~7
+is formalized assuming the lower side of the displayed tournament
+estimate there. The external tournament asymptotic and the sharpness
+calculation are outside the formal proof. OpenAI ChatGPT developed
+the proofs and draft. No independent human review or priority
+certification is claimed.
+
 
 \begin{thebibliography}{9}
 \bibitem{HIMZ} M. Hasheminezhad, M. Isaev, B. D. McKay and R.-R. Zhang,

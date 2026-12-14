@@ -322,11 +322,11 @@ Torus.rotation (a b c d : ℂ) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1) :
   ‖a * c - b * d‖ = ‖a * (starRingEnd ℂ) b - d * (starRingEnd ℂ) c‖
 Torus.majorize {C : Type} [Fintype C] [Nonempty C] (f : C → ℂ) (h : ∀ (a : C), ‖f a‖ = 1) :
   ‖(∑ a, f a) / ↑(Fintype.card C)‖ ≤ Real.exp (-Torus.cost f)
-Torus.quadratic_integral {C E : Type} [Fintype C] [Fintype E] {I : Type} [Fintype I] [Nonempty C]
-  (f : (I → Torus.T) → E → C → ℂ) (h : ∀ (z : I → Torus.T) (e : E) (c : C), ‖f z e c‖ = 1)
+Torus.quadratic_integral {C E : Type} [Fintype C] [Fintype E] {X : Type} [TopologicalSpace X] [CompactSpace X]
+  [MeasureTheory.MeasureSpace X] [BorelSpace X] [MeasureTheory.IsFiniteMeasure MeasureTheory.volume] [Nonempty C]
+  (f : X → E → C → ℂ) (h : ∀ (z : X) (e : E) (c : C), ‖f z e c‖ = 1)
   (hc : ∀ (e : E) (c : C), Continuous fun z => f z e c) :
-  ∫ (z : I → Torus.T), ∏ e, ‖(∑ c, f z e c) / ↑(Fintype.card C)‖ ≤
-    ∫ (z : I → Torus.T), Real.exp (-∑ e, Torus.cost (f z e))
+  ∫ (z : X), ∏ e, ‖(∑ c, f z e c) / ↑(Fintype.card C)‖ ≤ ∫ (z : X), Real.exp (-∑ e, Torus.cost (f z e))
 Torus.orientation_quadratic {V E : Type} [Fintype V] [Fintype E] (G : Stars.Host V E) :
   Torus.orientIntegral G ≤
     ∫ (z : V → Torus.T), Real.exp (-∑ e, ‖Torus.unitZ (z (G.a e)) - Torus.unitZ (z (G.b e))‖ ^ 2 / 8)
@@ -386,4 +386,395 @@ Ice.principal {V E : Type} [DecidableEq V] [Fintype E] (G : Stars.Host V E) (hd 
 'Torus.orientation_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.color_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ice.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
-All 489 theorem declarations in 39 Frontiers modules passed, including generated helpers.
+def Ice.chord : ℂ → Torus.T → ℝ :=
+fun v x => ‖Torus.unitZ x + v‖ ^ 2 / 4
+def Ice.J : ℂ → ℝ → ℝ :=
+fun v a => ∫ (x : Torus.T), Real.exp (a * (Ice.chord v x - 1))
+def Ice.site : ℝ → ℂ → ℝ :=
+fun p z => ∫ (x : Torus.T), Real.exp (-p * ‖Torus.unitZ x - z‖ ^ 2 / 8)
+def Ice.price : ℝ → ℝ :=
+fun p => Ice.gaussian p * Real.exp (2048 / (1 + p))
+def Ice.SiteBound : {X : Type} →
+  [inst : MeasureTheory.MeasureSpace X] → {C : Type} → [inst : Fintype C] → (C → X → ℂ) → ℝ → ℝ → ℝ → Prop :=
+fun {X} [MeasureTheory.MeasureSpace X] {C} [Fintype C] U L r B =>
+  ∀ (p : ℝ), 0 < p → ∀ (z : C → ℂ), ∫ (y : X), Ice.siteDensity U p z y ≤ Real.exp (Ice.logCost L r B p)
+def Ice.binaryConstant : ℝ :=
+1 + 3 * 2048 + 1 / 8
+def Ice.minor : {V : Type} → [inst : DecidableEq V] → Matrix V V ℝ → Finset V → ℝ :=
+fun {V} [DecidableEq V] A S => (A.submatrix (fun i => ↑i) fun j => ↑j).det
+def Ice.Reduced : {V : Type} → [inst : DecidableEq V] → Matrix V V ℝ → Matrix V V ℝ → Finset V → Prop :=
+fun {V} [DecidableEq V] A M S => ∀ (R : Finset V), Disjoint S R → Ice.minor A (S ∪ R) = Ice.minor A S * Ice.minor M R
+def Ice.logCost : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun L r B p => L - r / 2 * Real.log p + B / (1 + p)
+def Ice.lead : ℝ → ℝ :=
+fun q => (q - 1) * Ice.binaryL - (q - 2) / 2 * Real.log q
+def Ice.allowance : ℝ → ℝ :=
+fun q => Ice.coarse q * (1 + 64 * Ice.coarse q) + 4 * (q - 1) ^ 2 + 4096 * (q - 1)
+def Ice.multiB : ℝ → ℝ :=
+fun q => Ice.allowance q / (2 / q) ^ 2
+def Ice.multiL : ℝ → ℝ :=
+fun q => q / 2 * Real.log q - (q - 1) / 2 * Real.log (2 * Real.pi)
+def Ice.wave : {C : Type} → ℝ → (C → Torus.T) → (C → Torus.T) → C → ℂ :=
+fun {C} s x y i => Torus.unitZ (x i) * if s = 1 then (starRingEnd ℂ) (Torus.unitZ (y i)) else Torus.unitZ (y i)
+def Ice.embed : {C : Type} → [inst : LinearOrder C] → C × C → (C → Torus.T) → ℂ :=
+fun {C} [LinearOrder C] a x => if a.1 < a.2 then Torus.unitZ (x a.1) * (starRingEnd ℂ) (Torus.unitZ (x a.2)) else 0
+def Ice.feature : {C : Type} → [inst : LinearOrder C] → [inst : Fintype C] → C × C → (C → Torus.T) → ℂ :=
+fun {C} [LinearOrder C] [Fintype C] a x => ↑(Ice.weightC C) * Ice.embed a x
+def Ice.dev : {C : Type} → [inst : LinearOrder C] → [inst : Fintype C] → (C × C → ℂ) → (C → Torus.T) → ℝ :=
+fun {C} [LinearOrder C] [Fintype C] z x => ∑ a, ‖Ice.embed a x - z a‖ ^ 2
+def Ice.pin : {C : Type} → [inst : LinearOrder C] → (o : C) → ({ j // j ≠ o } → Torus.T) → C → Torus.T :=
+fun {C} [LinearOrder C] o y c => if h : c ≠ o then y ⟨c, h⟩ else 0
+def Ice.signedIntegral : {V E : Type} →
+  [inst : Fintype V] → [inst : Fintype E] → Stars.Host V E → (C : Type) → [inst : Fintype C] → (E → ℝ) → ℝ :=
+fun {V E} [Fintype V] [Fintype E] G C [Fintype C] σ => ∫ (x : V → C → Torus.T), Ice.integrandS G σ x
+def Ice.integrandS : {C V E : Type} →
+  [inst : Fintype C] → [inst : Fintype E] → Stars.Host V E → (E → ℝ) → (V → C → Torus.T) → ℝ :=
+fun {C V E} [Fintype C] [Fintype E] G σ x => ∏ e, Ice.edgeValue (σ e) (x (G.a e)) (x (G.b e))
+def Ice.edgeValue : {C : Type} → [inst : Fintype C] → ℝ → (C → Torus.T) → (C → Torus.T) → ℝ :=
+fun {C} [Fintype C] s x y => ‖(∑ c, Ice.wave s x y c) / ↑(Fintype.card C)‖
+def Ice.pad : {C V : Type} → [inst : DecidableEq C] → (o : C) → (V → { c // c ≠ o } → Torus.T) → V → C → Torus.T :=
+fun {C V} [DecidableEq C] o y i c => if h : c ≠ o then y i ⟨c, h⟩ else 0
+def Ice.cq : ℝ → ℝ :=
+fun q => q - 1 + 3 * Ice.multiB q + 1 / 2
+def Ice.siteLog : ℝ → ℝ → ℝ :=
+fun q d => Ice.multiL q - (q - 1) / 2 * Real.log d + ((q - 1) * Real.log d + Ice.cq q) / d
+def Ice.complete : (n : ℕ) → Stars.Host (Fin n) (Ice.Pairs n) :=
+fun n => { a := fun e => (↑e).1, b := fun e => (↑e).2, loopless := ⋯, simple := ⋯ }
+def Ice.RT : ℕ → ℕ :=
+fun n => Ice.EO (Ice.complete n)
+def Ice.baseline : ℕ → ℝ :=
+fun d => Real.log (↑(d.choose (d / 2)) / 2 ^ (d / 2))
+def Ice.TournamentInput : ℝ → Prop :=
+fun A => ∀ (d : ℕ), 0 < d → d % 2 = 0 → Ice.baseline d + (Real.log ↑d - A) / ↑d ≤ Real.log ↑(Ice.RT (d + 1)) / (↑d + 1)
+def Palette.localBound : ℕ → ℕ → ℕ → ℝ :=
+fun q Q d => √↑q ^ Q * Palette.term q (Q - d) * Real.exp (Ice.siteLog ↑q ↑d)
+def Palette.trim : {V E : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype E] → (G : Stars.Host V E) → Stars.Host (Palette.active G) E :=
+fun {V E} [DecidableEq V] [Fintype E] G =>
+  { a := fun e => ⟨G.a e, ⋯⟩, b := fun e => ⟨G.b e, ⋯⟩, loopless := ⋯, simple := ⋯ }
+def Palette.baseLog : ℝ → ℝ → ℝ :=
+fun q Q => Ice.multiL q - (q - 1) / 2 * Real.log Q
+def Palette.scale : ℕ → ℕ → ℝ :=
+fun q Q => √↑q ^ Q * (Palette.term q (Palette.peak q) * Real.exp (Palette.baseLog ↑q ↑Q))
+def Palette.margin : ℝ → ℝ → ℝ :=
+fun q S => (q - 1) / 2 * S + (q - 1) * (1 + Real.log q) + Ice.cq q
+def Cube.double : {V E : Type} → Stars.Host V E → Stars.Host (V ⊕ V) (V ⊕ E ⊕ E) :=
+fun {V E} G => { a := Sum.elim Sum.inl (G.join G).a, b := Sum.elim Sum.inr (G.join G).b, loopless := ⋯, simple := ⋯ }
+def Cube.counts : {V E C : Type} →
+  Stars.Host V E → [inst : DecidableEq V] → [inst : Fintype E] → [inst : DecidableEq C] → (E → C) → V → C → ℕ :=
+fun {V E C} G [DecidableEq V] [Fintype E] [DecidableEq C] x i c =>
+  ∑ e, if (i = G.a e ∨ i = G.b e) ∧ x e = c then 1 else 0
+def Cube.Z : {V E C : Type} →
+  [inst : Fintype V] →
+    [inst : DecidableEq V] →
+      [inst : Fintype E] →
+        [inst : DecidableEq E] → [inst : Fintype C] → [inst : DecidableEq C] → Stars.Host V E → ((C → ℕ) → ℝ) → ℝ :=
+fun {V E C} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] [Fintype C] [DecidableEq C] G f =>
+  ∑ x, ∏ i, f (Cube.counts G x i)
+def Cube.marginal : {C : Type} → [inst : Fintype C] → [inst : DecidableEq C] → ((C → ℕ) → ℝ) → (C → ℕ) → ℝ :=
+fun {C} [Fintype C] [DecidableEq C] f a => ∑ c, f (Cube.bump c a)
+def Cube.hist : {C : Type} → [inst : DecidableEq C] → {d : ℕ} → (Fin d → C) → C → ℕ :=
+fun {C} [DecidableEq C] {d} x c => ∑ j, if x j = c then 1 else 0
+def Cube.total : {C : Type} → [inst : Fintype C] → [inst : DecidableEq C] → ((C → ℕ) → ℝ) → ℕ → ℝ :=
+fun {C} [Fintype C] [DecidableEq C] f d => ∑ x, f (Cube.hist x)
+def Cube.W : (C : Type) → [inst : Fintype C] → [inst : DecidableEq C] → ℕ → ℕ → ℕ :=
+fun C [Fintype C] [DecidableEq C] k d => {x | ∀ (c : C), Cube.hist x c ≤ k}.card
+def Cube.center : ℕ → ℕ → ℝ :=
+fun q k => ↑(k * q).factorial / (↑k.factorial ^ q * √↑q ^ (k * q))
+def Cube.penalty : ℕ → ℝ :=
+fun q => ↑q + 2 * ↑(Palette.peak q) ^ 2
+def Cube.distinctTerm : ℕ → ℕ → ℝ :=
+fun q s => ↑(q.choose s) / √↑q ^ s
+def Cube.logLoss : ℕ → ℝ :=
+fun q => 4 + Real.log √Real.pi + 1 / 2 * Real.log (2 * ↑q)
+Ice.chord_moment {v : ℂ} (hv : ‖v‖ = 1) (n : ℕ) : ∫ (x : Torus.T), Ice.chord v x ^ n = Ice.prob (2 * n)
+'Ice.chord_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.central_upper (n : ℕ) : Real.pi * Ice.prob (2 * n) ^ 2 ≤ 1 / (↑n + 1) + 6 / ((↑n + 1) * (↑n + 2))
+'Ice.central_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.series_bound {a : ℝ} (ha : 0 < a) (n : ℕ) :
+  Real.pi * (∑ i ∈ Finset.range n, Ice.wt a i * Ice.prob (2 * i)) ^ 2 ≤ Real.exp a ^ 2 * (1 / a + 6 / a ^ 2)
+'Ice.series_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.chord_bound {a : ℝ} (ha : 0 < a) {v : ℂ} (hv : ‖v‖ = 1) : Real.pi * Ice.J v a ^ 2 ≤ 1 / a + 6 / a ^ 2
+'Ice.chord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.one_site (p : ℝ) (hp : 0 < p) (z : ℂ) : Ice.site p z ≤ Ice.price p
+'Ice.one_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.minor_step {V : Type} [DecidableEq V] (M : Matrix V V ℝ) (S : Finset V) (i : V) (hi : i ∉ S) (p : 0 < M i i) :
+  Ice.minor M (insert i S) = M i i * Ice.minor (Ice.update M i) S
+'Ice.minor_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.Reduced.advance {V : Type} [DecidableEq V] {A M : Matrix V V ℝ} {S : Finset V} {i : V} (h : Ice.Reduced A M S)
+  (hi : i ∉ S) (hp : 0 < M i i) : Ice.Reduced A (Ice.update M i) (insert i S)
+'Ice.Reduced.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.graph_funded {V E : Type} [DecidableEq V] [Fintype E] (G : Stars.Host V E) (hd : ∀ (i : V), 0 < Ice.degree G i) :
+  Ice.Funded (Ice.pinnedGraph G) (Ice.D G)
+'Ice.graph_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.spend {V : Type} [DecidableEq V] {A M : Matrix V V ℝ} {d : V → ℝ} {S : Finset V} {i : V} (b : Ice.Funded A d)
+  (h : Ice.Reduced A M S) (hi : i ∉ S) (cap : M i i ≤ Ice.diagCost (d i)) (L r B u : ℝ) (hr : 0 ≤ r) (hb : 0 ≤ B)
+  (hu : 1 / Ice.w (d i) ≤ u) :
+  Ice.logCost L r B (M i i) + Ice.charge r B (1 / Ice.w (d i)) * Ice.credit A d (insert i S) ≤
+    Ice.target L r B (d i) + Ice.charge r B u * Ice.credit A d S
+'Ice.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.Pair.step {V : Type} [DecidableEq V] {S : Finset V} {i : V} {M N : Matrix V V ℝ} (h : Ice.Pair M N (insert i S))
+  (hi : i ∉ S) (p : 0 < M i i) : Ice.Pair (Ice.update M i) (Ice.update N i) S
+'Ice.Pair.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.complete_square {V : Type} [DecidableEq V] {S : Finset V} {i : V} {M : Matrix V V ℝ} (h : Ice.Symm M) (hi : i ∉ S)
+  (hp : 0 < M i i) (x y : V → ℝ) (he : ∀ j ∈ S, y j = x j) :
+  Ice.quad (insert i S) M y = M i i * (y i - Ice.centerR S M i x) ^ 2 + Ice.quad S (Ice.update M i) x
+'Ice.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.plane_step {V : Type} [DecidableEq V] {S : Finset V} {i : V} {M N : Matrix V V ℝ} (h : Ice.Pair M N (insert i S))
+  (hi : i ∉ S) (hp : 0 < M i i) (x y : V → ℂ) (he : ∀ j ∈ S, y j = x j) :
+  M i i * ‖y i - Ice.center S M N i x‖ ^ 2 + Ice.plane S (Ice.update M i) (Ice.update N i) x ≤
+    Ice.plane (insert i S) M N y
+'Ice.plane_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.single_integral {X : Type} [AddCommGroup X] [TopologicalSpace X] [IsTopologicalAddGroup X] [CompactSpace X]
+  [SecondCountableTopology X] [MeasureTheory.MeasureSpace X] [BorelSpace X] [MeasureTheory.volume.IsAddHaarMeasure]
+  [MeasureTheory.IsProbabilityMeasure MeasureTheory.volume] {V C : Type} [DecidableEq V] [Fintype V] [Fintype C]
+  (U : C → X → ℂ) (hc : ∀ (c : C), Continuous (U c)) {L r B : ℝ} (siteB : Ice.SiteBound U L r B) {M N : Matrix V V ℝ}
+  {S : Finset V} {i : V} (h : Ice.Pair M N (insert i S)) (hi : i ∉ S) (p : 0 < M i i) :
+  ∫ (x : V → X), Ice.density U (insert i S) M N x ≤
+    Real.exp (Ice.logCost L r B (M i i)) * ∫ (x : V → X), Ice.density U S (Ice.update M i) (Ice.update N i) x
+'Ice.single_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.eliminate {X : Type} [AddCommGroup X] [TopologicalSpace X] [IsTopologicalAddGroup X] [CompactSpace X]
+  [SecondCountableTopology X] [MeasureTheory.MeasureSpace X] [BorelSpace X] [MeasureTheory.volume.IsAddHaarMeasure]
+  [MeasureTheory.IsProbabilityMeasure MeasureTheory.volume] {V C : Type} [DecidableEq V] [Fintype V] [Fintype C]
+  {A : Matrix V V ℝ} {d : V → ℝ} {L r B : ℝ} {U : C → X → ℂ} (fund : Ice.Funded A d) (hc : ∀ (c : C), Continuous (U c))
+  (siteB : Ice.SiteBound U L r B) (hr : 0 ≤ r) (hb : 0 ≤ B) (N : Matrix V V ℝ) (pair : Ice.Pair A N Finset.univ) :
+  ∫ (x : V → X), Ice.density U Finset.univ A N x ≤ Real.exp (∑ i, Ice.target L r B (d i))
+'Ice.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.graph_energy {V E C : Type} [DecidableEq V] [Fintype V] [Fintype E] (G : Stars.Host V E) [Fintype C] {X : Type}
+  (U : C → X → ℂ) (K : ℝ) (uk : ∀ (y : X), ∑ c, ‖U c y‖ ^ 2 = K) (σ : V → V → ℝ) (sy : ∀ (i j : V), σ i j = σ j i)
+  (un : ∀ (i j : V), |σ i j| = 1) (x : V → X) :
+  Ice.energy U Finset.univ (Ice.pinnedGraph G) (Ice.twist G σ) x =
+    ∑ i, K / Ice.D G i + ∑ e, ∑ c, Ice.gap (σ (G.a e) (G.b e)) (U c (x (G.a e))) (U c (x (G.b e)))
+'Ice.graph_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.graph_integral {X : Type} [AddCommGroup X] [TopologicalSpace X] [IsTopologicalAddGroup X] [CompactSpace X]
+  [SecondCountableTopology X] [MeasureTheory.MeasureSpace X] [BorelSpace X] [MeasureTheory.volume.IsAddHaarMeasure]
+  [MeasureTheory.IsProbabilityMeasure MeasureTheory.volume] {V E C : Type} [DecidableEq V] [Fintype V] [Fintype E]
+  [Fintype C] (G : Stars.Host V E) (hd : ∀ (i : V), 0 < Ice.degree G i) {L r B : ℝ} {U : C → X → ℂ}
+  (hc : ∀ (c : C), Continuous (U c)) (siteB : Ice.SiteBound U L r B) (hr : 0 ≤ r) (hb : 0 ≤ B) (K : ℝ)
+  (uk : ∀ (y : X), ∑ c, ‖U c y‖ ^ 2 = K) (σ : V → V → ℝ) (sy : ∀ (i j : V), σ i j = σ j i)
+  (un : ∀ (i j : V), |σ i j| = 1) :
+  ∫ (x : V → X), Real.exp ((-∑ e, ∑ c, Ice.gap (σ (G.a e) (G.b e)) (U c (x (G.a e))) (U c (x (G.b e)))) / 8) ≤
+    Real.exp (∑ i, (K / Ice.D G i / 8 + Ice.target L r B (Ice.D G i)))
+'Ice.graph_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.integral_binary {V E : Type} [DecidableEq V] [Fintype V] [Fintype E] (G : Stars.Host V E)
+  (hd : ∀ (i : V), 0 < Ice.degree G i) : Ice.IntegralBound G Ice.binaryConstant
+'Ice.integral_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.pauling {V E : Type} [DecidableEq V] [Fintype V] [Fintype E] [DecidableEq E] [Nonempty V] (G : Stars.Host V E)
+  (he : Ice.evenDegrees G) (hd : ∀ (i : V), 0 < Ice.degree G i) :
+  0 ≤ Ice.rho G - Ice.estimate G ∧
+    Ice.rho G - Ice.estimate G ≤ (∑ v, Ice.loss (Ice.D G v) (Ice.binaryConstant + 1 / 2)) / ↑(Fintype.card V) ∧
+      (∑ v, Ice.loss (Ice.D G v) (Ice.binaryConstant + 1 / 2)) / ↑(Fintype.card V) ≤
+        Ice.loss (Ice.H G) (Ice.binaryConstant + 1 / 2)
+'Ice.pauling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.pauling_limit {W J : ℕ → Type} [(n : ℕ) → Fintype (W n)] [∀ (n : ℕ), Nonempty (W n)] [(n : ℕ) → DecidableEq (W n)]
+  [(n : ℕ) → Fintype (J n)] [(n : ℕ) → DecidableEq (J n)] (A : (n : ℕ) → Stars.Host (W n) (J n))
+  (he : ∀ (n : ℕ), Ice.evenDegrees (A n)) (hd : ∀ (n : ℕ) (v : W n), 0 < Ice.degree (A n) v)
+  (hg : Filter.Tendsto (fun n => Ice.H (A n)) Filter.atTop Filter.atTop) :
+  Filter.Tendsto (fun n => Ice.rho (A n) - Ice.estimate (A n)) Filter.atTop (nhds 0)
+'Ice.pauling_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.variance {C : Type} [LinearOrder C] (s : Finset C) (h : s.Nonempty) (x : ℂ) (y : C → ℂ) :
+  ∑ j ∈ s, ‖x - y j‖ ^ 2 = ↑s.card * ‖x - Ice.bary s y‖ ^ 2 + (Ice.halfSum s fun j k => ‖y j - y k‖ ^ 2) / ↑s.card
+'Ice.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.scatter {C : Type} [LinearOrder C] {z : Ice.Phases C} (hz : Ice.UnitaryPhase z) {i : C} {s : Finset C}
+  (ne : s.Nonempty) (hi : ∀ j ∈ s, i < j) (x : C → Torus.T) (t : Torus.T) :
+  Ice.angles (insert i s) z (Ice.shiftAt i x t) =
+    ↑s.card * ‖Torus.unitZ (x i + t) - Ice.bary s (Ice.points z i x)‖ ^ 2 +
+      (Ice.angles s z x + Ice.angles s (Ice.induced z i) x / ↑s.card)
+'Ice.scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.phase_reduce {C : Type} [LinearOrder C] [Fintype C] {s : Finset C} (ne : s.Nonempty) {i : C} (hi : ∀ j ∈ s, i < j)
+  {z : Ice.Phases C} (hz : Ice.UnitaryPhase z) {t : ℝ} (ht : 0 < t) :
+  let m := ↑s.card;
+  ∫ (x : C → Torus.T), Ice.phi (insert i s) z t x ≤
+    Ice.price (t * m) *
+      ((m / (m + 1) * ∫ (x : C → Torus.T), Ice.phi s z (Ice.amplify m t) x) +
+        1 / (m + 1) * ∫ (x : C → Torus.T), Ice.phi s (Ice.induced z i) (Ice.amplify m t) x)
+'Ice.phase_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.unit_site {C : Type} [LinearOrder C] [Fintype C] (s : Finset C) (ne : s.Nonempty) (z : Ice.Phases C)
+  (hz : Ice.UnitaryPhase z) (t : ℝ) (ht : 0 < t) :
+  ∫ (x : C → Torus.T), Ice.phi s z t x ≤ Real.exp (Ice.phaseLog (↑s.card) t)
+'Ice.unit_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.project_all {C : Type} [LinearOrder C] [Fintype C] [Nonempty C] (z : C × C → ℂ) :
+  ∃ a v,
+    0 ≤ a ∧ Ice.UnitaryPhase v ∧ ∀ (x : C → Torus.T), a ^ 2 + max 0 (1 - a) * Ice.angles Finset.univ v x ≤ Ice.dev z x
+'Ice.project_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.any_site {C : Type} [LinearOrder C] [Fintype C] (hq : 1 ≤ ↑(Fintype.card C)) (z : C × C → ℂ) {t : ℝ} (ht : 0 < t) :
+  ∫ (x : C → Torus.T), Real.exp (-t * Ice.dev z x / 8) ≤
+    Real.exp (Ice.logCost (Ice.lead ↑(Fintype.card C)) (↑(Fintype.card C) - 1) (Ice.allowance ↑(Fintype.card C)) t)
+'Ice.any_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.multi_site {C : Type} [LinearOrder C] [Fintype C] (hq : 2 ≤ ↑(Fintype.card C)) :
+  Ice.SiteBound Ice.feature (Ice.multiL ↑(Fintype.card C)) (↑(Fintype.card C) - 1) (Ice.multiB ↑(Fintype.card C))
+'Ice.multi_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.pinned_site {C : Type} [Fintype C] [LinearOrder C] (o : C) (hq : 2 ≤ ↑(Fintype.card C)) {p : ℝ} (hp : 0 < p)
+  (z : C × C → ℂ) :
+  let q := ↑(Fintype.card C);
+  ∫ (y : { j // j ≠ o } → Torus.T), Real.exp (-p / (2 * q ^ 2) * Ice.dev z (Ice.pin o y)) ≤
+    q ^ (q / 2) / (2 * Real.pi) ^ ((q - 1) / 2) * p ^ (-(q - 1) / 2) * Real.exp (Ice.multiB q / (1 + p))
+'Ice.pinned_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.wave_cost {C : Type} [LinearOrder C] [Fintype C] (s : ℝ) (hs : |s| = 1) (x y : C → Torus.T) :
+  Torus.cost (Ice.wave s x y) = (∑ a, Ice.gap s (Ice.feature a x) (Ice.feature a y)) / 8
+'Ice.wave_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.principal_pos {V E : Type} [DecidableEq V] [Fintype E] (G : Stars.Host V E) (hd : ∀ (i : V), 0 < Ice.degree G i)
+  (S : Finset V) (σ : V → V → ℝ) (sym : ∀ (i j : V), σ i j = σ j i) (unit : ∀ (i j : V), |σ i j| = 1) :
+  let d := fun i => Ice.D G ↑i;
+  let B := Ice.normAdj (Ice.signedPart G S σ) d;
+  (1 - B).PosDef
+'Ice.principal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.signed_integral {V E : Type} [Fintype V] [Fintype E] (G : Stars.Host V E) [DecidableEq V] (C : Type) [Fintype C]
+  [LinearOrder C] (hq : 2 ≤ Fintype.card C) (hd : ∀ (i : V), 0 < Ice.degree G i) (σ : E → ℝ)
+  (hs : ∀ (e : E), |σ e| = 1) : Ice.signedIntegral G C σ ≤ Real.exp (∑ i, Ice.siteLog (↑(Fintype.card C)) (Ice.D G i))
+'Ice.signed_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.gauge_integral {C V E : Type} [Fintype C] [Fintype V] [Fintype E] (G : Stars.Host V E) [DecidableEq C] (o : C)
+  (σ : E → ℝ) : Ice.signedIntegral G C σ = ∫ (y : V → { c // c ≠ o } → Torus.T), Ice.integrandS G σ (Ice.pad o y)
+'Ice.gauge_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.theorem_two {C V E : Type} [Fintype C] [Fintype V] [Fintype E] (G : Stars.Host V E) [DecidableEq C] (o : C)
+  [DecidableEq V] (hq : 2 ≤ Fintype.card C) (hd : ∀ (i : V), 0 < Ice.degree G i) (σ : E → ℝ)
+  (hs : ∀ (e : E), |σ e| = 1) :
+  let q := ↑(Fintype.card C);
+  ∫ (y : V → { c // c ≠ o } → Torus.T), Ice.integrandS G σ (Ice.pad o y) ≤
+    Real.exp (∑ i, ((q - 1) * Real.log (Ice.D G i) + Ice.cq q) / Ice.D G i) *
+      ∏ i, q ^ (q / 2) / (2 * Real.pi) ^ ((q - 1) / 2) * Ice.D G i ^ (-(q - 1) / 2)
+'Ice.theorem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.leading (q d : ℝ) (hq : 2 ≤ q) (hd : 0 < d) :
+  Real.exp (Ice.siteLog q d) =
+    Real.exp (((q - 1) * Real.log d + Ice.cq q) / d) *
+      (q ^ (q / 2) / (2 * Real.pi) ^ ((q - 1) / 2) * d ^ (-(q - 1) / 2))
+'Ice.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.complete_degree (d : ℕ) (i : Fin (d + 1)) : Ice.degree (Ice.complete (d + 1)) i = d
+'Ice.complete_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.comparison {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) [Nonempty V]
+  (he : Ice.evenDegrees G) (hd : ∀ (v : V), 0 < Ice.degree G v) {A : ℝ} (input : Ice.TournamentInput A) :
+  ↑(Ice.EO G) ≤
+    Real.exp ((Ice.binaryConstant + 1 / 2 + A) * ∑ v, 1 / Ice.D G v) *
+      ∏ v, ↑(Ice.RT (Ice.degree G v + 1)) ^ (1 / (Ice.D G v + 1))
+'Ice.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.flatten {V E : Type} [Fintype V] [Fintype E] (C : Type) [Fintype C] (G : Stars.Host V E) :
+  Torus.colorIntegral G C = Ice.signedIntegral G C fun x => -1
+'Palette.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.color_bound {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (C : Type) [Fintype C] (G : Stars.Host V E)
+  (hq : 2 ≤ Fintype.card C) (hd : ∀ (i : V), 0 < Ice.degree G i) :
+  Torus.colorIntegral G C ≤ Real.exp (∑ i, Ice.siteLog (↑(Fintype.card C)) (Ice.D G i))
+'Palette.color_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.prescribed {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (C : Type) [Fintype C]
+  [DecidableEq C] (G : Stars.Host V E) (hq : 2 ≤ Fintype.card C) (hd : ∀ (i : V), 0 < Ice.degree G i) (t : V × C → ℕ) :
+  ↑(Torus.fiber G t).card / ↑(Fintype.card C) ^ Fintype.card E ≤
+    Real.exp (∑ i, Ice.siteLog (↑(Fintype.card C)) (Ice.D G i))
+'Palette.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.finite_upper {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (C : Type) [Fintype C]
+  [DecidableEq C] (k : ℕ) (G : Stars.Host V E) (hq : 2 ≤ Fintype.card C) (hd : ∀ (i : V), 0 < Ice.degree G i) :
+  ↑(Palette.count C k G) ≤ ∏ i, Palette.localBound (Fintype.card C) (k * Fintype.card C) (Ice.degree G i)
+'Palette.finite_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.trim_count {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (C : Type) [Fintype C]
+  [DecidableEq C] (k : ℕ) (G : Stars.Host V E) : Palette.count C k G ≤ Palette.count C k (Palette.trim G)
+'Palette.trim_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.trim_positive {V E : Type} [DecidableEq V] [Fintype E] (G : Stars.Host V E) (i : Palette.active G) :
+  0 < Ice.degree (Palette.trim G) i
+'Palette.trim_positive' depends on axioms: [propext, Quot.sound]
+Palette.host_upper {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (C : Type) [Fintype C]
+  [DecidableEq C] (k : ℕ) (G : Stars.Host V E) (hq : 2 ≤ Fintype.card C) {u : ℝ} (hu : 1 ≤ u)
+  (b : ∀ (d : ℕ), 0 < d → d ≤ k * Fintype.card C → Palette.localBound (Fintype.card C) (k * Fintype.card C) d ≤ u) :
+  ↑(Palette.count C k G) ≤ u ^ Fintype.card V
+'Palette.host_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.growth_upper (C : Type) [Fintype C] [DecidableEq C] (k : ℕ) [Nonempty C] (hq : 2 ≤ Fintype.card C) {u : ℝ}
+  (hu : 1 ≤ u)
+  (b : ∀ (d : ℕ), 0 < d → d ≤ k * Fintype.card C → Palette.localBound (Fintype.card C) (k * Fintype.card C) d ≤ u) :
+  Palette.B C k ≤ u
+'Palette.growth_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.scale_large {q : ℕ} (hq : 2 ≤ q) : ∀ᶠ (Q : ℕ) in Filter.atTop, 1 ≤ Palette.scale q Q
+'Palette.scale_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.large_deficit {q : ℕ} (hq : 2 ≤ q) :
+  ∀ᶠ (s : ℕ) in Filter.atTop, ∀ (d : ℕ), 0 < d → Palette.localBound q (d + s) d ≤ Palette.scale q (d + s)
+'Palette.large_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.small_deficit {q S k s d : ℕ} (hq : 2 ≤ q) (hk : 0 < ↑k) (hl : 1 ≤ Real.log ↑k) (hkS : S ≤ k) (hs : s ≤ S)
+  (e : k * q = d + s) :
+  Palette.localBound q (k * q) d ≤ Palette.scale q (k * q) * Real.exp (Palette.margin ↑q ↑S * (Real.log ↑k / ↑k))
+'Palette.small_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.scale_eq {q Q : ℕ} (hq : 2 ≤ q) (hQ : 0 < Q) :
+  Palette.scale q Q =
+    ↑q ^ (↑Q / 2) * (↑q ^ (↑q / 2) / (2 * Real.pi * ↑Q) ^ ((↑q - 1) / 2)) * Palette.term q (Palette.peak q)
+'Palette.scale_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.fixed_upper (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] (hq : 2 ≤ Fintype.card C) :
+  ∃ A,
+    0 < A ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        Palette.B C k ≤ Palette.scale (Fintype.card C) (k * Fintype.card C) * (1 + A * (Real.log ↑k / ↑k))
+'Palette.fixed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.reflected {V E C : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] [Fintype C] [DecidableEq C]
+  (G : Stars.Host V E) (f : (C → ℕ) → ℝ) : Cube.Z (Cube.double G) f = ∑ y, Cube.layer G f y ^ 2
+'Cube.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.collapse {V E C : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] [Fintype C] [DecidableEq C]
+  (G : Stars.Host V E) (f : (C → ℕ) → ℝ) : ∑ y, Cube.layer G f y = Cube.Z G (Cube.marginal f)
+'Cube.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.doubling {V E C : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] [Fintype C] [DecidableEq C]
+  (G : Stars.Host V E) (f : (C → ℕ) → ℝ) :
+  Cube.Z G (Cube.marginal f) ^ 2 ≤ ↑(Fintype.card C) ^ Fintype.card V * Cube.Z (Cube.double G) f
+'Cube.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.witness (C : Type) [Fintype C] [DecidableEq C] (d : ℕ) :
+  ∃ V E x x_1 x_2 x_3 G,
+    Fintype.card V = 2 ^ d ∧
+      2 * Fintype.card E = d * Fintype.card V ∧
+        ∀ (f : (C → ℕ) → ℝ),
+          (∀ (a : C → ℕ), 0 ≤ f a) → Cube.total f d ^ Fintype.card V ≤ ↑(Fintype.card C) ^ Fintype.card E * Cube.Z G f
+'Cube.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.Z_allowed (C : Type) [Fintype C] [DecidableEq C] {V E : Type} [Fintype V] [DecidableEq V] [Fintype E]
+  [DecidableEq E] (G : Stars.Host V E) (k : ℕ) : Cube.Z G (Cube.allowed C k) = ↑(Palette.count C k G)
+'Cube.Z_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.finite_lower (C : Type) [Fintype C] [DecidableEq C] (k d : ℕ) :
+  ∃ V E x x_1 x_2 x_3 G,
+    Fintype.card V = 2 ^ d ∧ (↑(Cube.W C k d) / √↑(Fintype.card C) ^ d) ^ Fintype.card V ≤ ↑(Palette.count C k G)
+'Cube.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.common_lower (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] (k d : ℕ) :
+  ↑(Cube.W C k d) / √↑(Fintype.card C) ^ d ≤ Palette.B C k
+'Cube.common_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.factorial_words {C : Type} [Fintype C] [DecidableEq C] (d : ℕ) (a : C → ℕ) (ha : ∑ c, a c = d) :
+  d.factorial ≤ (Cube.words a d).card * Cube.fac a
+'Cube.factorial_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.word_bound {s : ℕ} (C : Type) [Fintype C] [DecidableEq C] {k d : ℕ} (hs : s ≤ k)
+  (he : k * Fintype.card C = d + s) :
+  (Fintype.card C + s - 1).choose s * (d.factorial * (k - s) ^ s) ≤ Cube.W C k d * k.factorial ^ Fintype.card C
+'Cube.word_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.bulk {s : ℕ} (C : Type) [Fintype C] [DecidableEq C] {k d : ℕ} (hs : s ≤ k) (he : k * Fintype.card C = d + s) :
+  (Fintype.card C + s - 1).choose s * ((k * Fintype.card C).factorial * (k - s) ^ s) ≤
+    Cube.W C k d * k.factorial ^ Fintype.card C * (k * Fintype.card C) ^ s
+'Cube.bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.stirling_error {k : ℕ} (hk : 0 < k) :
+  Real.log √Real.pi ≤ Real.log (Stirling.stirlingSeq k) ∧ Real.log (Stirling.stirlingSeq k) ≤ Real.log √Real.pi + 1 / ↑k
+'Cube.stirling_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.center_log {q k : ℕ} (hq : 0 < q) (hk : 0 < k) :
+  Real.log (Cube.center q k) =
+    Real.log (√↑q ^ (k * q)) + Palette.baseLog ↑q ↑(k * q) +
+        (Real.log (Stirling.stirlingSeq (k * q)) - Real.log √Real.pi) -
+      ↑q * (Real.log (Stirling.stirlingSeq k) - Real.log √Real.pi)
+'Cube.center_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.scaled_words (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] {k s : ℕ} (hs : s ≤ k) (hk : 0 < k) :
+  Palette.term (Fintype.card C) s * Cube.center (Fintype.card C) k * ((↑k - ↑s) / ↑k) ^ s ≤ Palette.B C k
+'Cube.scaled_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.fixed_lower (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] (hq : 2 ≤ Fintype.card C) {k : ℕ} (hk : 0 < k)
+  (hs : 2 * Palette.peak (Fintype.card C) ≤ k) :
+  Palette.scale (Fintype.card C) (k * Fintype.card C) * (1 - Cube.penalty (Fintype.card C) / ↑k) ≤ Palette.B C k
+'Cube.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.fixed_palette (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] (hq : 2 ≤ Fintype.card C) :
+  ∃ A,
+    0 < A ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        |Palette.B C k / Palette.scale (Fintype.card C) (k * Fintype.card C) - 1| ≤ A * (Real.log ↑k / ↑k)
+'Palette.fixed_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.binary_scale (k : ℕ) (hk : 1 ≤ k) : Palette.scale 2 (k * 2) = 3 * 2 ^ (k - 1) / √(Real.pi * ↑k)
+'Palette.binary_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Palette.binary_palette :
+  ∃ A,
+    0 < A ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop, |Palette.B Bool k / (3 * 2 ^ (k - 1) / √(Real.pi * ↑k)) - 1| ≤ A * (Real.log ↑k / ↑k)
+'Palette.binary_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.distinct_words (C : Type) [Fintype C] [DecidableEq C] {k d s : ℕ} (hk : 0 < k) (he : k * Fintype.card C = d + s) :
+  (Fintype.card C).choose s * (d.factorial * k ^ s) ≤ Cube.W C k d * k.factorial ^ Fintype.card C
+'Cube.distinct_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.distinct_lower (C : Type) [Fintype C] [DecidableEq C] {k s : ℕ} [Nonempty C] (hk : 0 < k)
+  (hs : s ≤ Fintype.card C) : Cube.distinctTerm (Fintype.card C) s * Cube.center (Fintype.card C) k ≤ Palette.B C k
+'Cube.distinct_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.sqrt_gain {q : ℕ} (hq : 4 ≤ q) : √↑q - Cube.logLoss q ≤ Real.log (Cube.distinctTerm q q.sqrt)
+'Cube.sqrt_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cube.many_lower (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] {k : ℕ} (hq : 4 ≤ Fintype.card C) (hk : 0 < k) :
+  let q := Fintype.card C;
+  Real.log (Cube.center q k) + √↑q - Cube.logLoss q ≤ Real.log (Palette.B C k)
+'Cube.many_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 843 theorem declarations in 75 Frontiers modules passed, including generated helpers.

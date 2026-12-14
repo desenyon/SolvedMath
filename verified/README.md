@@ -28,12 +28,12 @@ lake exe cache get
 bash check-frontiers.sh
 ~~~
 
-The script scans the Frontiers and Stars sources for proof holes and undeclared shortcuts, builds [Frontiers](Frontiers.lean) and compares the output of [FrontierAudit.lean](FrontierAudit.lean) with the [saved transcript](frontiers-audit.txt). It prints the dependencies of 74 selected results. Its final pass checks the transitive axiom dependencies of all 489 theorem declarations across 39 Frontiers modules, including automatically generated helpers. Only propositional extensionality, classical choice and quotient soundness are allowed. Counts of declarations measure the scope of this check. They do not measure mathematical completeness.
+The script scans the Frontiers and Stars sources for proof holes and undeclared shortcuts, builds [Frontiers](Frontiers.lean) and compares the output of [FrontierAudit.lean](FrontierAudit.lean) with the [saved transcript](frontiers-audit.txt). It prints the dependencies of 143 selected results. Its final pass checks the transitive axiom dependencies of all 843 theorem declarations across 75 Frontiers modules, including automatically generated helpers. Only propositional extensionality, classical choice and quotient soundness are allowed. Counts of declarations measure the scope of this check. They do not measure mathematical completeness.
 
 | Paper | Entry points | Status |
 | --- | --- | --- |
-| [12](../papers/12-pauling/) | [Orientation](Frontiers/Orientation.lean), [Principal](Frontiers/Principal.lean), [EntropyBound](Frontiers/EntropyBound.lean) | `Ice.entropy_lower` holds for even degrees. The upper bound and convergence require an explicit integral bound. |
+| [12](../papers/12-pauling/) | [Pauling](Frontiers/Pauling.lean), [Gauge](Frontiers/Gauge.lean), [Tournament](Frontiers/Tournament.lean) | `Ice.pauling`, `Ice.pauling_limit` and `Ice.theorem_two` prove both theorems from their graph hypotheses. `Ice.comparison` assumes `Ice.TournamentInput` for Section 7. |
 | [13](../papers/13-four-star/) | [Star](Frontiers/Star.lean), [Equality](Frontiers/Equality.lean), [Block](Frontiers/Block.lean) | `Four.main` proves all four assertions of Theorem 1. The only input is a finite simple graph. |
-| [14](../papers/14-star-asymptotics/) | [Growth](Frontiers/Growth.lean), [Deficits](Frontiers/Deficits.lean), [Optimizer](Frontiers/Optimizer.lean) | `Palette.limit` proves existence of the growth constant. The asymptotic estimates as one parameter varies remain partial. |
+| [14](../papers/14-star-asymptotics/) | [Hypercube](Frontiers/Hypercube.lean), [FixedPalette](Frontiers/FixedPalette.lean), [ManyLower](Frontiers/ManyLower.lean) | `Palette.fixed_palette` and `Palette.binary_palette` prove Theorem 1 with relative error. `Cube.many_lower` proves the lower side of Theorem 2. The upper side is partial. |
 
 [Star](Frontiers/Star.lean) also proves `Palette.forbidden_iff` for every finite palette and every cap. [Torus](Frontiers/Torus.lean), [Profiles](Frontiers/Profiles.lean) and [Kernel](Frontiers/Kernel.lean) supply the common Fourier argument for 12 and 14. Each paper directory gives its proof map and remaining hypotheses.

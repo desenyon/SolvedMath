@@ -1,4 +1,4 @@
-"""Verify the random-order and factorial steps independently. Python 3.10+."""
+"""Check ranks, word counts and cube colorings independently. Python 3.10+."""
 from fractions import Fraction as F
 from math import factorial,comb,isqrt,prod
 from itertools import product,permutations
@@ -61,8 +61,38 @@ def lower():
             tests+=1
     print('Incidence polynomial and deficit tests passed',tests)
 
+def cubes():
+    """Enumerate simple cube graphs by bit flips, independently of the Lean recursion."""
+    tests=0
+    for d in range(4):
+        n=1<<d
+        edges=[(v,v^(1<<j)) for v in range(n) for j in range(d) if not (v>>j)&1]
+        m=len(edges)
+        assert 2*m==d*n and len(set(edges))==m
+        incident=[[e for e,pair in enumerate(edges) if v in pair] for v in range(n)]
+        assert all(len(row)==d for row in incident)
+        for q in (2,3):
+            colors=range(q)
+            def peak(word):
+                return max(word.count(c) for c in colors)
+            table={w:peak(w) for w in product(colors,repeat=d)}
+            hist=[0]*(d+1)
+            for x in product(colors,repeat=m):
+                hist[max(table[tuple(x[e] for e in row)] for row in incident)]+=1
+            assert sum(hist)==q**m
+            for k in range(1, max(1,d)+1):
+                W=sum(t<=k for t in table.values())
+                Z=sum(hist[:k+1])
+                assert W**n<=q**m*Z
+                if (d,q,k)==(3,3,1):assert Z==24
+                if (d,q,k)==(3,2,2):assert Z==450
+                tests+=1
+    print('Direct hypercube coloring tests passed',tests)
+
+
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Enable assertions')
     ranks()
     penalties()
     lower()
+    cubes()

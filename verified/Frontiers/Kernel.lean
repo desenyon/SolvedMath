@@ -47,10 +47,11 @@ lemma rotation (a b c d : ℂ) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1) :
       _ = _ := by rw [eb,ec,mul_one,mul_one]
   rw [← z,norm_mul,norm_mul (conj b),Complex.norm_conj,Complex.norm_conj,hb,hc,mul_one,mul_one]
 
-lemma quadratic_integral {I : Type} [Fintype I] [Nonempty C] (f : (I → T) → E → C → ℂ)
+lemma quadratic_integral {X : Type} [TopologicalSpace X] [CompactSpace X] [MeasureSpace X]
+    [BorelSpace X] [IsFiniteMeasure (volume : Measure X)] [Nonempty C] (f : (X) → E → C → ℂ)
     (h : ∀ z e c, ‖f z e c‖ = 1) (hc : ∀ e c, Continuous (fun z => f z e c)) :
-    (∫ z : I → T, ∏ e, ‖(∑ c, f z e c)/(Fintype.card C : ℂ)‖) ≤
-      ∫ z : I → T, exp (-(∑ e, cost (f z e))) := by
+    (∫ z : X, ∏ e, ‖(∑ c, f z e c)/(Fintype.card C : ℂ)‖) ≤
+      ∫ z : X, exp (-(∑ e, cost (f z e))) := by
   have cont : Continuous (fun z => exp (-(∑ e, cost (f z e)))) := by
     apply Continuous.rexp;apply Continuous.neg;apply continuous_finset_sum
     intro e _

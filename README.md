@@ -27,9 +27,9 @@ These unsigned AI-generated drafts are separate from the ten preprints reviewed 
 | --- | --- | --- | --- |
 | 10 | [Counting Two-Edge-Colorings Without a Monochromatic Three-Edge Star](papers/10-stars/main.pdf) | [Notes](papers/10-stars/) · [Source](papers/10-stars/source.zip) | [Sharp bound, equality, stability, growth and recurrence in Lean](verified/Stars/) |
 | 11 | [Color-Avoiding Ramsey Numbers of Double Stars](papers/11-double-stars/main.pdf) | [Notes](papers/11-double-stars/) · [Source](papers/11-double-stars/source.zip) | [Limit and infinite families in Lean](verified/Ramsey/) · [Finite SAT checks](papers/11-double-stars/checks/) |
-| 12 | [Pauling’s Estimate at Growing Harmonic Mean Degree](papers/12-pauling/main.pdf) | [Notes](papers/12-pauling/) · [Source](papers/12-pauling/source.zip) | [Entropy lower bound in Lean, upper bound conditional on a torus integral](papers/12-pauling/#proof-and-verification) |
+| 12 | [Pauling’s Estimate at Growing Harmonic Mean Degree](papers/12-pauling/main.pdf) | [Notes](papers/12-pauling/) · [Source](papers/12-pauling/source.zip) | [Both theorems in Lean, including the signed integral and convergence](papers/12-pauling/#proof-and-verification) |
 | 13 | [The Exact Growth Constant for Two-Colorings Without Monochromatic Four-Edge Stars](papers/13-four-star/main.pdf) | [Notes](papers/13-four-star/) · [Source](papers/13-four-star/source.zip) | [Full Theorem 1 in Lean, including equality and growth](papers/13-four-star/#formal-verification) |
-| 14 | [Edge Colorings Avoiding a Monochromatic Star in Two Asymptotic Regimes](papers/14-star-asymptotics/main.pdf) | [Notes](papers/14-star-asymptotics/) · [Source](papers/14-star-asymptotics/source.zip) | [Growth limit, profile bound and deficit estimates in Lean](papers/14-star-asymptotics/#formal-verification) |
+| 14 | [Edge Colorings Avoiding a Monochromatic Star in Two Asymptotic Regimes](papers/14-star-asymptotics/main.pdf) | [Notes](papers/14-star-asymptotics/) · [Source](papers/14-star-asymptotics/source.zip) | [Full fixed-color theorem and growing-color lower bound in Lean](papers/14-star-asymptotics/#formal-verification) |
 
 ## Scope and prior work
 

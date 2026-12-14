@@ -24,13 +24,13 @@ Use the [separate Lean and Mathlib build](verified/). The original root Makefile
 
 ## Graph drafts 12–14
 
-Paper 13 has a complete Lean proof of Theorem 1. Papers 12 and 14 remain partial. The [audit](verified/frontiers-audit.txt) reports statements and axiom dependencies. Each directory lists the steps proved only on paper and the role of the finite checks.
+Lean proves both main theorems of paper 12, Theorem 1 of paper 13 and Theorem 1 of paper 14. The growing-color upper bound in paper 14 and the external tournament estimate in paper 12 remain outside the complete proofs. The [audit](verified/frontiers-audit.txt) reports statements and axiom dependencies. Each directory lists the steps proved only on paper and the role of the finite checks.
 
 | Paper | Lean coverage | Independent computations |
 | --- | --- | --- |
-| [12 · Pauling’s estimate](papers/12-pauling/) | Graph entropy lower bound, Fourier integral, quadratic bound, signed principal determinants, pivot estimates, Wallis bound. Upper bound and convergence assume `Ice.IntegralBound`. | [Signed matrices, prefixes, exact orientation counts](papers/12-pauling/verification.txt) |
+| [12 · Pauling’s estimate](papers/12-pauling/) | [Finite entropy bounds and convergence](verified/Frontiers/Pauling.lean) and [signed integral](verified/Frontiers/Gauge.lean) for every permitted graph. Only the [tournament comparison](verified/Frontiers/Tournament.lean) uses a separate estimate. | [Signed matrices, prefixes, exact orientation counts](papers/12-pauling/verification.txt) |
 | [13 · Four-edge stars](papers/13-four-star/) | [Theorem 1](verified/Frontiers/Star.lean) from the graph definitions, including the K₅,₅ equality characterization, exact maxima at orders 10n and the growth constant. | [Truth tables, rational moments and direct block count](papers/13-four-star/verification.txt) |
-| [14 · Asymptotics for stars](papers/14-star-asymptotics/) | Existence of the growth constant, integral bound on the actual count, maximizing deficit, incidence identity and scalar estimates. The two asymptotic formulas are open formalization tasks. | [Permutation, penalty and incidence checks](papers/14-star-asymptotics/verification.txt) |
+| [14 · Asymptotics for stars](papers/14-star-asymptotics/) | [Two-sided relative error for fixed colors](verified/Frontiers/FixedPalette.lean), [finite cube construction](verified/Frontiers/Hypercube.lean) and [growing-color lower estimate](verified/Frontiers/ManyLower.lean). The upper estimate for growing palettes remains partial. | [Permutation, penalty, incidence and hypercube checks](papers/14-star-asymptotics/verification.txt) |
 
 Run with Python 3 and NumPy from the repository root, with Lean 4.19.0 available via elan.
 
