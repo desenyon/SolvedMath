@@ -15,6 +15,13 @@ Each row links to the hypotheses, theorem names and limits of one Lean file. The
 | [08 · Stanley’s coefficient problem](papers/08-coefficients/#formal-verification) | [Finite coefficient counts, local error and overlap inequalities](SolvedMath/Coefficients.lean) | [Output](papers/08-coefficients/verification.txt) |
 | [09 · Order and the Randić index](papers/09-radius/#formal-verification) | [The explicit tree’s radius and eigenvector, plus arithmetic inequalities](SolvedMath/Radius.lean) | [Output](papers/09-radius/verification.txt) |
 
+## Graph drafts 10 and 11
+
+Use the [separate Lean and Mathlib build](verified/). The original root Makefile covers papers 00–09.
+
+- [10](papers/10-stars/) proves the bound on arbitrary finite simple graphs and the limit. [Ten axiom checks](verified/audit.txt) include the intermediate spin identities and counting argument. The enumeration is a cross-check.
+- [11](papers/11-double-stars/) proves the limit, linear gap, infinite families and spanning criterion. [Twenty axiom checks](verified/ramsey-audit.txt) audit the Lean development. The exact first failure also uses a cited case and [41 externally checked refutations](papers/11-double-stars/verification.txt). The paper gives the Boolean reduction and symmetry argument.
+
 ## Project Diderot
 
 [Paper 03, Section 4](calculus/) has a separate Lean and Mathlib proof of the exponential bound from the two spectral estimates. Its nine additional statements include the integral for the logarithm bound and the derivative argument for all real x ≥ 11.

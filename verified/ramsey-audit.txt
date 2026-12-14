@@ -1,0 +1,76 @@
+structure DoubleStar.Coloring (V C : Type) : Type
+number of parameters: 2
+fields:
+  DoubleStar.Coloring.col : V → V → C
+  DoubleStar.Coloring.symm : ∀ (i j : V), self.col i j = self.col j i
+constructor:
+  DoubleStar.Coloring.mk {V C : Type} (col : V → V → C) (symm : ∀ (i j : V), col i j = col j i) : Coloring V C
+def DoubleStar.Contains : {V C : Type} → Coloring V C → ℕ → ℕ → Prop :=
+fun {V C} G a b =>
+  ∃ c x y S T,
+    x ≠ y ∧
+      G.col x y ≠ c ∧
+        S.card = a ∧
+          T.card = b ∧ Disjoint S T ∧ (∀ z ∈ S, z ≠ x ∧ z ≠ y ∧ G.col x z ≠ c) ∧ ∀ z ∈ T, z ≠ x ∧ z ≠ y ∧ G.col y z ≠ c
+def DoubleStar.Bad : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun t a b n => ∃ V x G, Fintype.card V = n ∧ ¬Contains G a b
+def DoubleStar.HasStar : {V : Type} → {t : ℕ} → Coloring V (Fin t) → ℕ → Prop :=
+fun {V} {t} G b => ∃ x c S, S.card = b + 1 ∧ ∀ z ∈ S, z ≠ x ∧ G.col x z ≠ c
+DoubleStar.balanced_large (a : ℕ) (h : 6 ≤ a) : Bad 3 a a (2 * a + 2)
+DoubleStar.linear (a b : ℕ) : Bad 3 a b (16 * ((a + b + 1) / 14))
+DoubleStar.balanced (a : ℕ) : Bad 3 a a (16 * (a / 7))
+DoubleStar.star_regime (r : ℕ) (hr : 1 ≤ r) :
+  Bad 3 (14 * r - 1) (28 * r + 2) (48 * r) ∧
+    14 * r - 1 + (28 * r + 2) + 2 < 42 * r + 4 ∧
+      Fintype.card (Fin 3 × Fin (14 * r + 1)) = 42 * r + 3 ∧
+        ¬HasStar (thirds (14 * r)) (28 * r + 2) ∧
+          (∀ (G : Coloring (Fin (42 * r + 5)) (Fin 3)), HasStar G (28 * r + 2)) ∧ 42 * r + 5 < 48 * r
+DoubleStar.all_colors (t : ℕ) (ht : 4 ≤ t) :
+  ∃ p,
+    Nat.Prime p ∧
+      2 * t ≤ p ∧ ∀ (r : ℕ), 2 ≤ r → ∃ a n, a = (p * p - 1) * r ∧ n = p * p * (2 * r) ∧ 2 * a + 2 < n ∧ Bad t a a n
+DoubleStar.balanced_star (t a : ℕ) (ht : 2 ≤ t) (G : Coloring (Fin (2 * a + 2)) (Fin t)) : HasStar G a
+'DoubleStar.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.large_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.balanced_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.star_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.all_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.balanced_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+def DoubleStar.Fails : {V : Type} → [inst : DecidableEq V] → [inst : Fintype V] → Coloring V (Fin 3) → ℕ → Prop :=
+fun {V} [DecidableEq V] [Fintype V] G a =>
+  ∀ (x y : V) (c : Fin 3),
+    x ≠ y → G.col x y ≠ c → (D G x c).card ≤ a ∨ (D G y c).card ≤ a ∨ (D G x c ∪ D G y c).card ≤ 2 * a + 1
+def DoubleStar.R : ℕ → ℕ :=
+fun a => maxBad a + 1
+def DoubleStar.L : ℝ :=
+sSup ratios
+DoubleStar.criterion {V : Type} [DecidableEq V] [Fintype V] (G : Coloring V (Fin 3)) (a : ℕ) :
+  ¬Contains G a a ↔ Fails G a
+DoubleStar.scaling {a n : ℕ} (h : Bad 3 a a n) (r A : ℕ) (hr : 1 ≤ r) (size : (a + 1) * r ≤ A + 1) : Bad 3 A A (n * r)
+DoubleStar.ramsey {a n : ℕ} : Bad 3 a a n ↔ n < R a
+DoubleStar.converges : Filter.Tendsto (fun a => ↑(R a) / ↑a) Filter.atTop (nhds L)
+DoubleStar.lowerL : 16 / 7 ≤ L
+DoubleStar.upperL : L ≤ 3
+'DoubleStar.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.lowerL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.upperL' depends on axioms: [propext, Classical.choice, Quot.sound]
+def DoubleStar.heavy : {V : Type} →
+  [inst : DecidableEq V] → [inst : Fintype V] → Coloring V (Fin 3) → V → Fin 3 → ℕ → Prop :=
+fun {V} [DecidableEq V] [Fintype V] G x c a => a + 1 ≤ {y ∈ Finset.univ.erase x | G.col x y = c}.card
+DoubleStar.spanning {V : Type} [DecidableEq V] [Fintype V] (G : Coloring V (Fin 3)) (a : ℕ)
+  (size : Fintype.card V = 2 * a + 2) :
+  ¬Contains G a a ↔
+    ∀ (x y : V) (c : Fin 3), x ≠ y → G.col x y = c ∨ heavy G x c a ∨ heavy G y c a ∨ ∃ z, Common G x y c z
+DoubleStar.supremum : L = sSup (Set.range fun a => (↑(R a) - 1) / (↑a + 1))
+DoubleStar.gap (δ : ℝ) (hd : δ < 2 / 7) : ∀ᶠ (a : ℕ) in Filter.atTop, (2 + δ) * ↑a < ↑(R a)
+'DoubleStar.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleStar.gap' depends on axioms: [propext, Classical.choice, Quot.sound]

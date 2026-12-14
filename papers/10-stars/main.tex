@@ -1,0 +1,317 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Counting two-edge-colorings without a monochromatic three-edge star},pdfauthor={Research draft},pdfsubject={Extremal graph theory}}
+\setlength{\textwidth}{6.05in}
+\setlength{\oddsidemargin}{.225in}
+\setlength{\evensidemargin}{.225in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\K}{K_{3,3}}
+\newcommand{\NN}{\Gamma}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Two-edge-colorings without a monochromatic star]{Counting two-edge-colorings without\\a monochromatic three-edge star}
+\date{14 December 2026. Research draft with a Lean 4 formalization.}
+\begin{document}
+\begin{abstract}
+We prove that an $n$-vertex simple graph has at most $102^{n/6}$ red-blue
+edge-colorings in which neither color occurs three times at a vertex.
+Equality is attained by disjoint unions of $\K$. This gives the growth
+constant conjectured by Colucci, Gy\H{o}ri and Methuku.
+The proof converts the constraints at vertices of degree three into
+an Ising partition function on the graph they induce. A formal proof in Lean 4 starts
+from the set of valid edge-colorings and proves both the upper bound
+and the limiting statement over all finite simple graphs.
+\end{abstract}
+\maketitle
+\section{The problem and the bound}\label{sec:intro}
+
+Color each edge of a finite simple graph $G$ red or blue. A coloring is
+\emph{valid} if at most two edges of each color meet at any vertex. Equivalently,
+there is no monochromatic copy of the three-edge star $S_3=K_{1,3}$ as a
+subgraph. Edges between the leaves do not matter. Write $N(G)$ for the
+number of valid colorings, with the two colors distinguished, and set
+\[
+ M(n)=\max_{|V(G)|=n}N(G),\qquad R=102^{1/6}.
+\]
+The count multiplies over connected components.
+
+To see where 102 comes from, represent a coloring of the complete bipartite
+graph $\K$ by a $3\times 3$ binary matrix. Each row has six nonconstant
+choices. Among these matrices, a specified column is constant in
+$2\cdot 3^3$ cases. Two specified columns are constant in $2+2\cdot 2^3$
+cases, according as their entries agree or differ. All three are constant
+in six cases. Inclusion-exclusion gives
+\[
+ N(\K)=6^3-3\cdot54+3\cdot18-6=102.
+\]
+
+Hoppen, Kohayakawa and Lefmann~\cite{HKL} studied this extremal problem
+for forbidden graphs with linear Tur\'an number. Colucci, Gy\H{o}ri and
+Methuku~\cite[Theorem 4 and \S7]{CGM} proved that the growth rate
+$b_{2,S_3}=\lim_{n\to\infty}M(n)^{1/n}$ is at most $18^{3/10}$.
+They conjectured that $b_{2,S_3}=R$.
+
+\begin{theorem}\label{th:main}
+Every $n$-vertex simple graph satisfies $N(G)\le R^n$. Equality holds
+when every component of $G$ is isomorphic to $\K$. In particular,
+\[
+ M(6k)=102^k,\qquad \lim_{n\to\infty} M(n)^{1/n}=102^{1/6}.
+\]
+\end{theorem}
+
+The difficulty is to account for dependence. With fair independent edge
+colors, the chance of avoiding a monochromatic triple at a vertex of
+degree three is $3/4$. Simply multiplying these probabilities would give
+$2^9(3/4)^6=729/8$ colorings of $\K$, fewer than the 102 just counted.
+In Section~\ref{sec:identity} we identify the correction factor. The
+cycles on the degree-three vertices account for the entire discrepancy.
+
+\section{From edge colors to vertex signs}\label{sec:identity}
+If $G$ has a vertex of degree at least five, then $N(G)=0$. If $v$ has
+degree four, restriction to $G-e$ is injective on valid colorings for any
+edge $e$ incident with $v$. Indeed, the remaining three edges at $v$ must
+split two to one, and $e$ must take the minority color. Iterating this
+observation of Colucci, Gy\H{o}ri and Methuku~\cite[Lemma 1]{CGM} gives
+a spanning subgraph $H$ of maximum degree at most three with $N(G)\le N(H)$.
+
+Write $m=|E(H)|$, let $U$ consist of the vertices of degree three in $H$,
+and put $u=|U|$, $w=n-u$ and $J=H[U]$. For any graph $L$ define
+\begin{equation}\label{eq:spin}
+ Z(L)=\E_{\sigma}\prod_{ij\in E(L)}
+ \left(1-\frac{\sigma_i\sigma_j}{3}\right),
+\end{equation}
+where the signs $\sigma_i$ are independent and uniform on $\{-1,1\}$.
+Equal signs across an edge receive half the weight of opposite signs.
+Thus $Z$ is a normalized antiferromagnetic Ising partition function.
+
+\begin{lemma}\label{lem:identity}
+With this notation,
+\begin{equation}\label{eq:id}
+ N(H)=2^m(3/4)^u Z(J)\le 2^w(3/\sqrt{2})^u Z(J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Give the edges independent fair signs. At a vertex with incident signs
+$x,y,z$, the indicator of validity is
+\[
+ \frac34\left(1-\frac{xy+xz+yz}{3}\right).
+\]
+All vertices outside $U$ are automatically valid. Expand the product of
+these indicators over $U$. After removing $(3/4)^u$, each term chooses
+either no edges or a pair of incident edges at each vertex. Its expectation
+vanishes unless each edge is chosen at both ends or neither. The surviving
+choices are in bijection with the even edge sets $F\subseteq E(J)$, meaning
+that every vertex has even degree in $F$. Since $J$ has maximum degree
+at most three, each such $F$ is a union of vertex-disjoint cycles. Hence
+exactly $|F|$ vertices chose a pair. The remaining sum is
+\begin{equation}\label{eq:cycles}
+ \sum_{F\subseteq E(J)\text{ even}}(-1/3)^{|F|}=Z(J),
+\end{equation}
+where the equality follows by expanding~\eqref{eq:spin} and averaging
+the vertex signs. Multiply the probability by $2^m$, then use $2m\le3u+2w$.
+\end{proof}
+
+For the double cover inequality used below see Csikv\'ari~\cite{Csi}, and for the bipartite bound see
+Galvin and Tetali~\cite{GT} and the H\"older proof of Lubetzky and
+Zhao~\cite{LZ}. For cubic graphs the spin bound also follows from the
+Potts model results discussed in Davies et al.~\cite[Theorem 10 and
+\S6.2]{DJPR}. We give the argument for graphs of maximum degree three
+to keep track of the loss at individual vertices, including those that
+lose neighbors on passing from $H$ to $J$.
+
+\section{The sharp bound}\label{sec:bound}
+Let $B$ be the bipartite double cover of $J$. It has a left and a right
+copy of each vertex, and the edges $i_Lj_R,j_Li_R$ for every $ij\in E(J)$.
+
+\begin{lemma}\label{lem:cover}
+We have $Z(J)^2\le Z(B)$.
+\end{lemma}
+\begin{proof}
+Use independent signs $x_i,y_i$ for the two copies in both expressions.
+Condition on all $\epsilon_i=x_i y_i$. The $x_i$ remain independent fair
+signs and $y_i=\epsilon_i x_i$. For an edge $ij$, set $t=x_ix_j/3$.
+Each edge contributes the following pair of weights.
+\[
+\begin{array}{c|ccc}
+(\epsilon_i,\epsilon_j)&(+,+)&\epsilon_i\ne\epsilon_j&(-,-)\\ \hline
+ Z(J)^2 &(1-t)^2& 8/9 &(1-t)^2\\
+ Z(B)   &(1-t)^2& 8/9 &(1+t)^2
+\end{array}
+\]
+The middle column is constant, so the two sign classes can be averaged
+separately. On the negative class write
+$(1\pm t)^2=(10/9)(1\pm 3x_ix_j/5)$. After averaging, only even edge
+sets remain, as in~\eqref{eq:cycles}. Replacing $(-3/5)^{|F|}$ by
+$(3/5)^{|F|}$ cannot decrease any term. The common factors are positive.
+Averaging over $\epsilon$ proves the claim.
+\end{proof}
+
+Write $\NN(v)$ for the neighborhood of $v$ in $J$, and $d_v=|\NN(v)|$.
+Denote the left signs by $\xi_i$. Averaging the right signs of $B$ first yields
+\begin{equation}\label{eq:f}
+ Z(B)=\E_{\xi}\prod_{v\in U} f_v,\qquad
+ f_v=1+\frac19\sum_{\{i,j\}\subseteq\NN(v)}\xi_i\xi_j.
+\end{equation}
+The sum is over unordered pairs. There are no higher even terms since
+$d_v\le3$. Each sign occurs in at most three factors. Thus
+\begin{equation}\label{eq:holder}
+ \E\prod_v f_v\le\prod_v(\E f_v^3)^{1/3}.
+\end{equation}
+Indeed, average over one sign at a time. Apply H\"older with three
+exponents equal to three to the factors involving this sign, inserting
+ones if necessary. Replace each affected factor by its conditional
+$L^3$ norm. It acquires no new variables. Repeating the step gives
+\eqref{eq:holder}, since successive cubed norms average the original cube.
+
+For $d_v=0,1$ we have $f_v=1$. For $d_v=2$ its values are $10/9$ and $8/9$
+with equal probability. For $d_v=3$ it equals $4/3$ when the three
+signs agree and $8/9$ otherwise. Consequently
+\begin{equation}\label{eq:norms}
+ \E f_v^3=
+ \begin{cases}
+ 1& d_v\le1,\\
+ 28/27& d_v=2,\\
+ A:=272/243&d_v=3.
+ \end{cases}
+\end{equation}
+
+\begin{proof}[Proof of the bound and limit in Theorem~\ref{th:main}]
+Lemmas~\ref{lem:identity} and~\ref{lem:cover} and
+\eqref{eq:holder}--\eqref{eq:norms} give
+\begin{equation}\label{eq:main}
+ N(G)\le N(H)\le 2^w(3/\sqrt2)^u A^{u/6}
+       =2^w R^u\le R^n ,
+\end{equation}
+since $(3/\sqrt2)^6 A=102$. Disjoint copies of $\K$ and at most five
+isolated vertices give $M(n)\ge102^{\lfloor n/6\rfloor}$. This proves the
+claim for $6\mid n$ and the limit.
+\end{proof}
+
+
+\section{Formal proof and checks}
+\label{sec:lean}
+The accompanying Lean development uses a vertex type $V$, an edge type
+$E$, and two endpoint maps $a,b\colon E\to V$. The endpoints of each edge
+are distinct. The unordered endpoint pair determines the edge. Thus an
+arbitrary ordering of the ends of each edge represents any finite simple
+graph. A coloring is a function from $E$ to the two Boolean values.
+The count is the cardinality of the set of functions meeting the two
+bounds at every vertex.
+
+\subsection*{A factored version of Lemma~\ref{lem:identity}}
+The formalization performs the same cancellation of odd powers by
+factoring the local polynomial first. Take $t\in\mathbb C$ with $t^2=-1/3$.
+For an incident edge $e$ at $v$, write
+\[
+ B_{ve}=1+t_v X_e\sigma_v,\qquad
+ t_v=\begin{cases}t&v\in U,\\0&v\notin U,\end{cases}
+\]
+where $X_e$ is the edge sign and $\sigma_v$ is an independent vertex sign.
+For $v\in U$ with edge signs $x,y,z$,
+\[
+ \E_{\sigma_v}\prod_{e\ni v}B_{ve}=1-\frac{xy+xz+yz}{3}.
+\]
+For $v\notin U$ the product equals one. Multiply over the vertices and
+then average over all edge signs. Equivalently, change the order of
+averaging. Each edge $e=ij$ contributes
+\[
+ \E_{X_e}B_{ie}B_{je}=1+t_it_j\sigma_i\sigma_j.
+\]
+This equals one off $J$ and the factor in~\eqref{eq:spin} on $J$.
+The factors $3/4$ at vertices of $U$ give precisely~\eqref{eq:id}.
+Thus both expansions use the same local identity and the same surviving
+terms. The calculation in $\mathbb C$ avoids a separate enumeration of
+the cycles in Lean.
+
+\subsection*{The comparison and the count}
+The double-cover proof flips signs in the negative class. Each surviving
+monomial has nonnegative mean, since any monomial that changes sign
+under such a flip has mean zero. In~\eqref{eq:holder} the formalization
+normalizes the affected functions by their conditional cubic means and
+applies the arithmetic-geometric mean inequality with at most three
+inputs. The proof of~\eqref{eq:norms} uses the finite sum over the three
+copies in the cube. All comparisons up to~\eqref{eq:main} can then be
+made in sixth powers.
+
+The Lean kernel computes the count of $\K$. The proof for multiple
+copies separates the colorings by component. The maximum is a supremum
+of a nonempty bounded set of natural numbers, so it is attained. Finally
+the bounds $102^{\lfloor n/6\rfloor}\le M(n)\le 102^{n/6}$ squeeze
+$M(n)^{1/n}$ to the asserted limit.
+
+\begin{table}[ht]
+\caption{Formal results in the \texttt{Stars} namespace.}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean theorem\\
+\midrule
+Delete an edge forced at a vertex & \texttt{Host.deletion}\\
+Local factors and the identity & \texttt{Host.identity}\\
+Double cover and product bound & \texttt{cover}, \texttt{holder}, \texttt{moment}\\
+Sharp finite bound & \texttt{Host.sharp\_upper}\\
+Copies and isolated vertices & \texttt{copies\_count}\\
+Exact maximum and growth rate & \texttt{exact\_multiple}, \texttt{growth}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Independent counting algorithms}
+As a finite check, \texttt{geng} from nauty~\cite{nauty} generated all
+995,432 nonisomorphic simple graphs of orders 1 through 11 with maximum
+degree at most four. For orders 12 through 14 it generated the 609,946
+graphs of maximum degree at most three, sufficient by the deletion step.
+The resulting maxima in order are
+\[
+ (1,2,8,18,38,102,194,450,878,2022,4002,10404,19788,45900).
+\]
+Direct edge assignments and the sum~\eqref{eq:cycles} agree on all
+626,281 inputs of maximum degree at most three. The proof of
+Theorem~\ref{th:main} does not use this enumeration.
+
+\subsection*{Provenance}
+OpenAI ChatGPT developed the argument, manuscript, computation and
+formalization. This draft has received no independent human review.
+The formalization verifies the stated theorem. Priority remains unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{CGM}
+L. Colucci, E. Gy\H{o}ri and A. Methuku,
+\href{https://doi.org/10.1016/j.disc.2020.112140}{Edge colorings of graphs without monochromatic stars},
+\emph{Discrete Math.} \textbf{343} (2020), 112140. \arx{1903.04541}.
+\bibitem{Csi}
+P. Csikv\'ari, Extremal regular graphs: the case of the infinite regular
+tree, \arx{1612.01295}.
+\bibitem{DJPR}
+E. Davies, M. Jenssen, W. Perkins and B. Roberts,
+Tight bounds on the coefficients of partition functions via stability,
+\arx{1704.07784}.
+\bibitem{GT}
+D. Galvin and P. Tetali, On weighted graph homomorphisms, \arx{1206.3160}.
+\bibitem{HKL}
+C. Hoppen, Y. Kohayakawa and H. Lefmann,
+\href{https://doi.org/10.1016/j.ejc.2013.06.027}{Edge-colorings of graphs avoiding fixed monochromatic subgraphs with
+linear Tur\'an number}, \emph{European J. Combin.} \textbf{35} (2014), 354--373.
+\bibitem{LZ}
+E. Lubetzky and Y. Zhao, On replica symmetry of large deviations in random
+graphs, \arx{1210.7013}.
+\bibitem{nauty}
+B. D. McKay and A. Piperno, \href{https://doi.org/10.1016/j.jsc.2013.09.003}{Practical graph isomorphism, II},
+\emph{J. Symbolic Comput.} \textbf{60} (2014), 94--112.
+\href{https://pallini.di.uniroma1.it/}{nauty and Traces}.
+\end{thebibliography}
+\end{document}

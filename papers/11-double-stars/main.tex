@@ -1,0 +1,395 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Color-avoiding Ramsey numbers of double stars},pdfauthor={Research draft},pdfsubject={Ramsey theory}}
+\setlength{\textwidth}{6.05in}
+\setlength{\oddsidemargin}{.225in}
+\setlength{\evensidemargin}{.225in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title[Color-avoiding Ramsey numbers of double stars]{Color-avoiding Ramsey numbers of double stars}
+\date{14 December 2026. Research draft with Lean 4 and finite certificates.}
+\begin{document}
+\begin{abstract}
+Write $R(a)$ for the least order of a complete graph in which every
+three-edge-coloring contains a double star with $a$ leaves at each
+center and at least one color absent. We show that $R(a)/a$ converges
+and that its limit lies in $[16/7,3]$. The proof gives a rule for
+replacing each vertex of an arbitrary extremal coloring by a cluster.
+We also show that the first positive integer $a$ for which $R(a)>2a+2$
+is six. Four small cases use computer-assisted proofs. Finally we give
+infinite families of counterexamples to the proposed formula of Khamseh
+and Safareh for every number of colors at least four, and for three
+colors when the star bound strictly exceeds the order of the double star.
+\end{abstract}
+\maketitle
+\section{Questions and results}
+The double star $D(a,b)$ consists of an edge $xy$, a set of $a$ leaves
+adjacent to $x$ and a disjoint set of $b$ leaves adjacent to $y$.
+Let $R_t(a,b)$ be the least $n$ such that every coloring of the edges
+of $K_n$ from a palette of $t$ colors contains a copy of $D(a,b)$
+missing at least one color. A copy need not be induced. In the notation
+of Khamseh and Safareh~\cite{KS}, this is
+$R^t_{t-1}(D(a,b))$. Write $S_t(b)$ for the analogous number for
+$K_{1,b+1}$. Throughout, $t\ge3$ and $1\le a\le b$ unless stated otherwise.
+
+Since $D(a,b)$ has $a+b+2$ vertices and contains $K_{1,b+1}$,
+\begin{equation}\label{eq:question}
+ R_t(a,b)\ge \max\{a+b+2,S_t(b)\}.
+\end{equation}
+Khamseh and Safareh~\cite[Question 1.2]{KS} ask when equality holds.
+They prove it for $a=1$. Writing $R(a)=R_3(a,a)$, they obtain
+$R(a)>2a+2$ for $a\in\{10,15\}$ and for all $a\ge28$.
+Their Problems 9.1 and 9.2 concern the remaining cases and the
+possible size of the gap.
+
+\begin{theorem}\label{th:lim}
+The limit $L=\lim_{a\to\infty}R(a)/a$ exists and satisfies
+\[
+ L=\sup_{a\ge 0}\frac{R(a)-1}{a+1},\qquad
+ \frac{16}{7}\le L\le 3.
+\]
+In particular, for every $0<\delta<2/7$ one has
+$R(a)>(2+\delta)a$ for all sufficiently large $a$.
+\end{theorem}
+For the supremum we allow $D(0,0)=K_2$, so $R(0)=2$.
+The exact value of $L$ remains open. The lower bound comes from
+a coloring on sixteen vertices. The convergence argument must also
+work for colorings that have none of its regularity.
+
+\begin{theorem}\label{th:least}
+For positive integers $a$ one has $R(a)=2a+2$ exactly when $a\le5$.
+More generally, $R_3(a,b)>a+b+2$ whenever $a+b\ge11$.
+\end{theorem}
+
+\begin{theorem}\label{th:more}
+For every $t\ge4$, inequality~\eqref{eq:question} is strict for
+infinitely many balanced pairs $a=b$. For $t=3$ and
+$(a,b)=(14r-1,28r+2)$, $r\ge1$ an integer, we have
+\[
+ a+b+2=42r+3 < S_3(b)\le 42r+5 < 48r < R_3(a,b).
+\]
+\end{theorem}
+
+\section{Replacing the vertices of an arbitrary coloring}
+Call a coloring \emph{bad} for $D(a,b)$ if every copy uses all $t$ colors.
+In a coloring $\chi$ put
+\[
+ D_c(x)=\{z\ne x:\chi(xz)\ne c\},\qquad d_c(x)=|D_c(x)|.
+\]
+Thus $d_c(x)$ counts edges available when color $c$ is forbidden.
+An edge at $x$ contributes to $t-1$ of these degrees. Consequently
+$\sum_c d_c(x)=(t-1)(n-1)$.
+
+\begin{lemma}[Two centers, cf.\ {\cite[Lemma 2.2]{KS}}]\label{lem:criterion}
+A coloring is bad for $D(a,a)$ if and only if, for every $x\ne y$
+and color $c$ with $\chi(xy)\ne c$, at least one of
+\begin{equation}\label{eq:fails}
+ d_c(x)\le a,\qquad d_c(y)\le a,\qquad
+ |D_c(x)\cup D_c(y)|\le 2a+1
+\end{equation}
+holds.
+\end{lemma}
+\begin{proof}
+For such an edge the sets of possible leaves are
+$A=D_c(x)\setminus\{y\}$ and $B=D_c(y)\setminus\{x\}$.
+The two centers belong to the original union and neither belongs to
+$A\cup B$. If none of~\eqref{eq:fails} holds, then
+$|A|,|B|\ge a$ and $|A\cup B|\ge2a$.
+Choose $a$ leaves from $A$, using $A\setminus B$ first. At least $a$
+vertices of $B$ remain, since either no vertex of $B$ was used or all
+of $A\setminus B$ was used. Conversely, disjoint choices of that size
+force all three inequalities in~\eqref{eq:fails} to fail.
+\end{proof}
+
+The difficulty with replacing vertices by clusters is a new central
+edge inside one cluster. The next lemma tells us what color to give
+that edge. For the rest of this section take $t=3$ and allow $a=0$.
+
+\begin{lemma}\label{lem:safe}
+In a bad coloring for $D(a,a)$, at each vertex $x$ at most one color
+$c$ has $d_c(x)>2a$. Moreover the coloring has order $n\le3a+2$.
+\end{lemma}
+\begin{proof}
+Call $c$ large at $x$ if $d_c(x)>2a$. Then every $y\in D_c(x)$
+has $d_c(y)\le a$. Indeed, $D_c(y)$ adds at least $x$ to $D_c(x)$,
+so only the middle alternative of~\eqref{eq:fails} is possible.
+
+Suppose $c$ and $d$ are distinct large colors at $x$. Their sets
+$D_c(x)$ and $D_d(x)$ are disjoint. Otherwise a common member $y$
+would satisfy $n-1\le d_c(y)+d_d(y)\le2a$, contradicting
+$d_c(x)>2a$. Here the first inequality holds because each edge at $y$
+avoids at least one of $c,d$. Disjointness implies that every edge at
+$x$ has color $c$ or $d$. For the third color $e$, the set $D_e(x)$
+then contains all other vertices. Thus $e$ is also large at $x$,
+contradicting the same disjointness argument for $c,e$.
+
+If $n>3a+2$, the sum of the three degrees at a vertex $x$ exceeds
+$6a$. Choose a large color $c$ and $y\in D_c(x)$. Each of the other
+two degrees at $y$ is at least $n-1-d_c(y)\ge n-1-a>2a$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:scaling}
+Suppose $K_n$ admits a bad coloring for $D(a,a)$. For integers
+$r\ge1$ and $A+1\ge r(a+1)$, the graph $K_{nr}$ admits a bad
+coloring for $D(A,A)$.
+\end{lemma}
+\begin{proof}
+Replace each $x$ by $r$ vertices. Between clusters retain the old
+colors. Inside the cluster of $x$ use its unique large color if there
+is one, and any fixed color otherwise. Consider a proposed central
+edge that avoids $c$.
+
+For distinct original vertices $x,y$, if $d_c(x)\le a$, a clone of
+$x$ has at most $ra+r-1\le A$ available neighbors. The same holds at
+$y$ under the corresponding hypothesis. In the third alternative of
+\eqref{eq:fails} the old union contains $x,y$, so the new union fits
+in at most $2a+1$ clusters. Its size is at most
+$r(2a+1)\le2A+2-r\le2A+1$.
+
+For two clones of $x$, the internal color differs from $c$. By our
+choice, $d_c(x)\le2a$. Both neighborhoods fit inside the clusters
+indexed by $D_c(x)\cup\{x\}$. The same union bound applies.
+Lemma~\ref{lem:criterion} finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of convergence in Theorem~\ref{th:lim}]
+A bad coloring restricts to every smaller order, so the largest bad
+order is $R(a)-1$. Write $L$ for the supremum in the theorem, finite
+and at most three by Lemma~\ref{lem:safe}. For $A>0$,
+\[
+ \frac{R(A)}{A}\le L+\frac{L+1}{A}.
+\]
+Conversely, fix a bad coloring on $n$ vertices for $D(a,a)$.
+For $A\ge a+1$ put $r=\lfloor A/(a+1)\rfloor$. Lemma~\ref{lem:scaling}
+gives
+\[
+ \frac{R(A)}{A}>\frac{nr}{A}
+ \ge \frac{n}{a+1}-\frac nA.
+\]
+Taking the lower limit with $a,n$ fixed and then the supremum over
+such pairs gives the reverse bound on the lower limit.
+\end{proof}
+
+\section{Colorings with excluded leaves}
+A vertex joined to both centers by color $c$ cannot be a leaf if the
+copy is to avoid $c$. This gives a way to rule out even those pairs
+of centers that have many available neighbors individually.
+
+\begin{lemma}\label{lem:frame}
+Suppose a coloring on $q$ labels has the following property. Whenever
+$i=j$ or $ij$ has color different from $c$, there are at least $m$
+labels distinct from $i,j$ joined to both by color $c$. Then
+\[
+ R_t(a,b)>qr\qquad\text{if}\qquad (q-m)r\le a+b+1
+\]
+for every positive integer $r$.
+\end{lemma}
+\begin{proof}
+Replace each label by $r$ vertices. Use the label colors between
+clusters and any colors inside them. For a proposed central edge
+avoiding $c$, all $mr$ vertices in the witness clusters are unavailable.
+This leaves at most $(q-m)r$ vertices including the centers, fewer than
+the required $a+b+2$. Equal labels in the hypothesis cover the case
+of two centers in the same cluster.
+\end{proof}
+
+\subsection{Sixteen labels}
+Identify $0,\ldots,15$ with four-bit strings and write $\oplus$ for
+bitwise addition modulo two. Color $ij$ by the class of $i\oplus j$ in
+\[
+ C_0=\{1,2,4,8,15\},\quad C_1=\{3,5,7,10,11\},\quad
+ C_2=\{6,9,12,13,14\}.
+\]
+This is a three-coloring of the classical triangle-free type on
+sixteen vertices~\cite{GG}. For each $C_k$, the ten sums of two
+distinct elements are distinct and exhaust the other two classes,
+as can be checked from the displayed sets. For example the sums
+for $C_0$ are the six strings of weight two and the four of weight
+three. If $i\oplus j=s\oplus t$ with $s,t\in C_k$ distinct, then
+$i\oplus s$ and $i\oplus t$ are distinct common neighbors in color $k$.
+A repeated label has five neighbors of each color. Thus
+Lemma~\ref{lem:frame} applies with $q=16$ and $m=2$, giving
+\begin{equation}\label{eq:sixteen}
+ R_3(a,b)>16\left\lfloor\frac{a+b+1}{14}\right\rfloor,\qquad
+ R(a)>16\lfloor a/7\rfloor .
+\end{equation}
+The bounds are trivial when the floor is zero. Taking $a=7r$ and
+letting $r$ tend to infinity proves the lower bound in
+Theorem~\ref{th:lim}.
+
+\subsection{When the star bound is larger}
+For any $t$, if $(t-1)(n-1)>tb$ then at any vertex some $d_c(x)$
+is at least $b+1$, giving $S_t(b)\le n$. In particular
+$S_t(a)\le2a+2$.
+
+Take $a=14r-1$ and $b=28r+2$. By~\eqref{eq:sixteen},
+$R_3(a,b)>48r$, while the degree sum at $n=42r+5$ gives
+$S_3(b)\le42r+5$. To see why the star alone needs more than $42r+3$
+vertices, divide $42r+3$ vertices into three equal classes indexed by
+$\Z/3\Z$. Color each edge by the sum of its endpoint indices, including
+edges within a class. At a vertex with index $i$, the entire class
+$c-i$ is unavailable when seeking leaves avoiding $c$. Hence
+$d_c(x)\le 2(14r+1)=b$. This proves the second assertion of
+Theorem~\ref{th:more}.
+
+\subsection{More colors}
+Fix $t\ge4$ and a prime $p\ge2t$. Label the vertices by
+$\mathbb F_p^2$. For a nonvertical edge use the representative of
+its slope in $\{0,\ldots,p-1\}$ reduced modulo $t$ as its color.
+Color vertical edges zero. Each color $c\in\{0,\ldots,t-1\}$ has
+two distinct slopes $c,c+t$.
+
+Suppose $xy$ avoids $c$. Intersect the line of slope $c$ through
+$x$ with the line of slope $c+t$ through $y$. The intersection cannot
+be $x$ or $y$, since then the original edge would have color $c$.
+It gives a common neighbor in color $c$. For equal labels use any other
+point on the line of slope $c$. Therefore Lemma~\ref{lem:frame} applies
+with $q=p^2$ and $m=1$. Put $a=(p^2-1)r$ and take $2r$ clones per
+label. For $r\ge2$ we obtain
+\[
+ R_t(a,a)>2p^2r>2a+2\ge S_t(a).
+\]
+This finishes Theorem~\ref{th:more}.
+
+\section{The first failure of the order bound}
+\subsection{Thirteen labels}
+For the spanning case, one unavailable vertex suffices. We use the
+connection with decompositions into factors of diameter two
+\cite{BER,SU}. On $\Z/13\Z$ color an edge by the class of its
+difference in
+\[
+ \{\pm1,\pm5\},\qquad \{\pm2,\pm3\},\qquad\{\pm4,\pm6\}.
+\]
+Each class $C$ is symmetric and $C+C$ contains every residue outside
+$C$. For the first class the sums are $0,\pm2,\pm3,\pm4,\pm6$.
+Multiplication by two cycles the classes. Thus a difference outside
+$C$ yields a common neighbor in its color by writing that difference
+as a sum of two members of $C$. The case of difference zero is included.
+
+For $a+b+2\ge13$, use each label once and distribute any remaining
+vertices among the labels. Every pair of centers avoiding a given
+color still has at least one unavailable vertex, so the double star
+cannot span. This proves the second assertion of Theorem~\ref{th:least}
+and handles every balanced $a\ge6$.
+
+\subsection{A finite obstruction test}
+The case $a=1$ follows from \cite[Theorem 3.1]{KS}. For $2\le a\le5$
+put $n=2a+2$. Call $i$ \emph{heavy in $c$} if at least $a+1$ of
+its incident edges have color $c$. This is exactly $d_c(i)\le a$.
+For an edge $ij$ avoiding $c$, the union in~\eqref{eq:fails} has
+size at most $n-1$ exactly when there is a common neighbor in color $c$.
+Thus a bad coloring must satisfy the following disjunction for each
+unordered pair $ij$ and each $c$.
+\begin{equation}\label{eq:clause}
+ X_{ijc}\ \lor\ H_{ic}\ \lor\ H_{jc}\ \lor\
+ \bigvee_{k\ne i,j} W_{ijkc}.
+\end{equation}
+Here $X_{ijc}$ asserts that $ij$ has color $c$, $H_{ic}$ asserts
+heaviness, and $W_{ijkc}$ asserts that $k$ is a common neighbor
+in color $c$. This last alternative alone for non-$c$ edges would give
+a diameter-two condition. Results on diameter-two decompositions
+alone do not account for the two heavy alternatives.
+
+We encode exactly one color on each edge by a disjunction and the
+three pairwise exclusions. Each $W_{ijkc}$ implies both $X_{ikc}$
+and $X_{jkc}$. For every $(a+1)$-subset $U$ of the other $2a+1$
+vertices we impose
+\[
+ \neg H_{ic}\ \lor\ \bigvee_{j\in U} X_{ijc}.
+\]
+Indeed, a heavy vertex has at most $a$ edges avoiding $c$.
+These one-way implications suffice. A bad coloring sets all true
+witnesses, and any satisfying assignment provides a valid obstruction
+for every pair by~\eqref{eq:clause}.
+
+\subsection{Coverage of the reductions}
+Choose vertex $0$ and a color realizing the minimum incident color
+count over all vertices and colors. Permute colors at once throughout
+the graph so that the three counts at $0$ satisfy
+$d_1\le d_2\le d_3$. These counts refer to edges of each color.
+We enumerate every nonnegative sorted triple summing to $n-1$.
+Requiring every color count to be at least $d_1$ means that every
+$(n-d_1)$-subset of the other vertices contains an edge from the
+chosen vertex of that color. This is vacuous for $d_1=0$.
+
+Arrange vertices other than $0$ in consecutive groups by their color
+at $0$. Within the groups take the lexicographically least symmetric
+color matrix in row-major order, with a fixed diagonal. For consecutive
+$i,i+1$ in one group, row $i$ cannot exceed row $i+1$ in lexicographic
+order after omitting columns $i,i+1$. Otherwise swap the vertices.
+If the first difference is in column $j<i$, the first change in the
+matrix is a decrease at $(j,i)$ by symmetry. If $j>i+1$, the first
+decrease is at $(i,j)$. This contradicts minimality in either case.
+
+To enforce this order, each compared column has a bit forced false
+when the entries agree. A larger left entry requires some earlier bit
+to be true. The bits can be set true exactly at unequal entries, so
+this encoding retains every ordered matrix.
+
+\begin{table}[ht]
+\caption{The spanning cases with finite proof traces.}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$a$ & $n$ & Sorted triples & Satisfiable & Verified refutations\\
+\midrule
+2& 6 &5&0&5\\
+3& 8 &8&0&8\\
+4&10 &12&0&12\\
+5&12 &16&0&16\\
+\bottomrule
+\end{tabular}
+\end{table}
+CaDiCaL produced a proof of unsatisfiability in DRAT format for each
+of the 41 formulas. DRAT-trim checked each proof against its formula.
+The reductions above cover every bad coloring, so none exists for these
+four orders. Together with the order bound and the constructions, this
+proves Theorem~\ref{th:least}.
+
+\section{Verification and provenance}
+The Lean development begins with symmetric colorings and disjoint
+finite sets of leaves. It proves Theorems~\ref{th:lim} and~\ref{th:more}
+by the arguments above. For Theorem~\ref{th:least}, it proves the
+thirteen-label construction and the equivalence behind
+\eqref{eq:clause}. The invocation of \cite[Theorem 3.1]{KS},
+the Boolean encoding and its symmetry reductions, and the DRAT checks
+are outside Lean. The accompanying scripts regenerate all formulas
+and check fresh proofs against them. Neither of the other theorems
+uses these finite refutations.
+
+OpenAI ChatGPT developed the arguments, computation, formalization
+and manuscript. This is a research draft without independent human
+review. The basic finite colorings have classical precedents. Priority
+for the applications here remains unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{BER}
+J. Bos\'ak, P. Erd\H{o}s and A. Rosa,
+\href{https://users.renyi.hu/~p_erdos/1971-04.pdf}{Decompositions of complete graphs into factors with diameter two},
+\emph{Mat. \v Casopis} \textbf{21} (1971).
+\bibitem{GG}
+R. E. Greenwood and A. M. Gleason,
+\href{https://doi.org/10.4153/CJM-1955-001-4}{Combinatorial relations and chromatic graphs},
+\emph{Canad. J. Math.} \textbf{7} (1955), 1--7.
+\bibitem{KS}
+A. Khamseh and M. H. Safareh, On $(t-1)$-chromatic Ramsey number of
+double stars, \href{https://arxiv.org/abs/2612.18292v1}{arXiv:2612.18292v1} (2026).
+\bibitem{SU}
+L. Stacho and E. Urland,
+\href{https://combinatorialpress.com/article/jcmcc/Volume\%20021/vol-21-paper\%2010.pdf}{The nonexistence of a decomposition of complete graph $K_{12}$
+into three factors with diameter two},
+\emph{J. Combin. Math. Combin. Comput.} \textbf{21} (1996).
+\end{thebibliography}
+\end{document}

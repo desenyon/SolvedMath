@@ -1,0 +1,7 @@
+13 labels, all equal and unequal pairs passed with multiplicity 1
+16 labels, all equal and unequal pairs passed with multiplicity 2
+a=1: 16 row pairs agree with direct leaf selection
+a=2: 256 row pairs agree with direct leaf selection
+a=3: 4096 row pairs agree with direct leaf selection
+a=4: 65536 row pairs agree with direct leaf selection
+a=5: 1048576 row pairs agree with direct leaf selection

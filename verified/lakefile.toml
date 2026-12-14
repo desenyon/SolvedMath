@@ -1,0 +1,14 @@
+name = "verified"
+version = "1.0.0"
+defaultTargets = ["Stars", "Ramsey"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Stars"
+
+[[lean_lib]]
+name = "Ramsey"

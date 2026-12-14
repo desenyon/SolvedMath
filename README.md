@@ -19,6 +19,15 @@ Each title opens a PDF. The notes give the source question, the result, the comp
 | 08 | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf) | [Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) | [Coefficients](SolvedMath/Coefficients.lean) |
 | 09 | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf) | [Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) | [Radius](SolvedMath/Radius.lean) |
 
+## Graph theory drafts · December 14, 2026
+
+These unsigned AI-generated drafts are separate from the ten preprints reviewed by Naitik Gupta. They have [their own Lean and Mathlib project](verified/). Historical priority and independent human review remain outstanding.
+
+| No. | Paper | Materials | Verification |
+| --- | --- | --- | --- |
+| 10 | [Counting Two-Edge-Colorings Without a Monochromatic Three-Edge Star](papers/10-stars/main.pdf) | [Notes](papers/10-stars/) · [Source](papers/10-stars/source.zip) | [Sharp bound, construction and exact growth rate in Lean](verified/Stars/) |
+| 11 | [Color-Avoiding Ramsey Numbers of Double Stars](papers/11-double-stars/main.pdf) | [Notes](papers/11-double-stars/) · [Source](papers/11-double-stars/source.zip) | [Limit and infinite families in Lean](verified/Ramsey/) · [Finite SAT checks](papers/11-double-stars/checks/) |
+
 ## Scope and prior work
 
 The collection includes proposed solutions, refinements and counterexamples. These are preprints. The literature searches cannot rule out earlier work. No journal peer review is claimed.
@@ -40,7 +49,7 @@ make lean
 
 `make all` runs all three steps. To work on one paper, for example the parity paper, use `python3 scripts/reproduce.py all --only 1` and `lake build SolvedMath.Parity`. The [verification guide](VERIFICATION.md) describes the checks and the assumptions that remain.
 
-## Authorship and methodology
+## Authorship and methodology for papers 00–09
 
 OpenAI’s ChatGPT identified the questions, searched the literature and developed the original proofs, manuscript drafts and verification programs. Naitik Gupta independently reviewed the proofs and calculations in those drafts. OpenAI Codex assisted with revision, additional checks and Lean formalization. Six AI reviewers checked the nine follow-up papers separately from the author’s review. Each paper directory describes what has been formalized.
 

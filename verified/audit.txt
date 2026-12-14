@@ -1,0 +1,40 @@
+structure Stars.Host (V E : Type) : Type
+number of parameters: 2
+fields:
+  Stars.Host.a : E → V
+  Stars.Host.b : E → V
+  Stars.Host.loopless : ∀ (e : E), self.a e ≠ self.b e
+  Stars.Host.simple : ∀ (e f : E), {self.a e, self.b e} = {self.a f, self.b f} → e = f
+constructor:
+  Stars.Host.mk {V E : Type} (a b : E → V) (loopless : ∀ (e : E), a e ≠ b e)
+    (simple : ∀ (e f : E), {a e, b e} = {a f, b f} → e = f) : Stars.Host V E
+def Stars.Host.inc : {V E : Type} → [inst : DecidableEq V] → Stars.Host V E → Finset E → V → Finset E :=
+fun {V E} [DecidableEq V] G s i => {e ∈ s | i = G.a e ∨ i = G.b e}
+def Stars.Host.good : {E : Type} → Finset E → (E → Bool) → Prop :=
+fun {E} s x => {e ∈ s | x e = true}.card ≤ 2 ∧ {e ∈ s | x e = false}.card ≤ 2
+def Stars.Host.valid : {V E : Type} →
+  [inst : Fintype V] → [inst : DecidableEq V] → Stars.Host V E → Finset E → (E → Bool) → Prop :=
+fun {V E} [Fintype V] [DecidableEq V] G s x => ∀ i ∈ Finset.univ, Stars.Host.good (G.inc s i) x
+def Stars.Host.count : {V E : Type} →
+  [inst : Fintype V] → [inst : DecidableEq V] → [inst : Fintype E] → [inst : DecidableEq E] → Stars.Host V E → ℕ :=
+fun {V E} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] G =>
+  (Finset.filter (G.valid Finset.univ) Finset.univ).card
+def Stars.attainable : ℕ → Set ℕ :=
+fun n => {z | ∃ V E x x_1 x_2 x_3 G, Fintype.card V = n ∧ G.count = z}
+def Stars.M : ℕ → ℕ :=
+fun n => sSup (Stars.attainable n)
+Stars.Host.sharp_upper {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) :
+  G.count ^ 6 ≤ 102 ^ Fintype.card V
+Stars.copies_count (k r : ℕ) : (Stars.copies k r).count = 102 ^ k
+Stars.exact_multiple (k : ℕ) : Stars.M (6 * k) = 102 ^ k
+Stars.growth : Filter.Tendsto (fun n => ↑(Stars.M n) ^ (1 / ↑n)) Filter.atTop (nhds (102 ^ (1 / 6)))
+'Stars.Host.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.copies_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.exact_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.growth' depends on axioms: [propext, Classical.choice, Quot.sound]

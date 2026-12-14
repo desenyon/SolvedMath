@@ -1,0 +1,22 @@
+Local identities, norm ratios, and numerical inequalities passed.
+K3,3 matrices: 102 with minority disagreements: 60
+Order 7 even sets [(0, 1), (4, 5), (6, 2)] valid colorings 194
+Order 8 even sets [(0, 1), (4, 6), (6, 16), (8, 9)] valid colorings 450
+Order 9 even sets [(0, 1), (4, 5), (6, 6), (8, 4)] valid colorings 878
+Order 10 even sets [(0, 1), (4, 6), (6, 12), (8, 33), (10, 12)] valid colorings 2022
+Order 11 even sets [(0, 1), (4, 6), (6, 6), (8, 13), (10, 6)] valid colorings 4002
+1 1 1 1 1 0 @
+2 2 2 2 1 0 A_
+3 4 4 8 1 0 Bw
+4 11 11 18 2 0 C^
+5 34 23 38 1 0 D]w
+6 122 62 102 1 1 EFz_
+7 510 150 194 1 0 FCxv?
+8 2590 424 450 1 0 G?zTb_
+9 15471 1165 878 1 0 H?`reQo
+10 108376 3547 2022 1 0 I?BeeOwM?
+11 868311 10946 4002 1 0 J?ABb`gbCo?
+12 36327 36327 10404 1 1 K??FFB_F?wB_
+13 124380 124380 19788 1 0 L??CB`o[CW@ob?
+14 449239 449239 45900 1 0 M???FB_w?wBOD_B_?
+All graph counts match.
