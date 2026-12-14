@@ -1,0 +1,10 @@
+Passed axiom audit for 13 theorem declarations including helpers.
+'SolvedMath.Eigenvalues.Calculus.tangent_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolvedMath.Eigenvalues.Calculus.log_ratio_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolvedMath.Eigenvalues.Calculus.log_ratio_slope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolvedMath.Eigenvalues.Calculus.ratio_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolvedMath.Eigenvalues.Calculus.rational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolvedMath.Eigenvalues.Calculus.real_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolvedMath.Eigenvalues.Calculus.ordinary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolvedMath.Eigenvalues.Calculus.exceptional_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SolvedMath.Eigenvalues.Calculus.exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

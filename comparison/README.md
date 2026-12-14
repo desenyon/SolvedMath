@@ -13,6 +13,8 @@ These are **partial formalizations** of the published first versions. Each paper
 | [08 · Coefficients](P08/) | 43 | Finite coefficient counts, the conditional local error estimate, overlap loss and separated digit windows. | The identification with the product and the infinite arguments for nonrationality and analytic continuation remain outside Lean. |
 | [09 · Radius](P09/) | 19 | Radius four and a positive eigenvector of eigenvalue eight for the explicit 270,881-vertex tree, plus arithmetic inequalities. | The spectral and rank arguments, the full Randić comparison, the general graph construction and asymptotics remain outside Lean. |
 
+For paper 03 there is also a [separate calculus proof](../calculus/) with nine targets. It uses the manuscript’s derivative argument and is separate from the 214 targets in this table.
+
 ## Verification conditions
 
 **Sandboxed run passed.** [GitHub Actions run 49230057569](https://github.com/desenyon/SolvedMath/actions/runs/49230057569) checked [commit 23a6fa4](https://github.com/desenyon/SolvedMath/tree/23a6fa4b91c10b8ce70e3a4aa35f66ea0b603c26) with Lean 4.35.0. The [archived output](sandboxed-run.txt) records each paper and kernel. The [workflow](../.github/workflows/lean-comparison.yml) also ran the proof audit. All eight configurations passed statement comparison and replay by the default Lean kernel, the paranoid Lean checker, lean4lean, nanoda, con-leche and con-ron. In a disposable copy of each challenge, replacing the first target by `False` produced a statement mismatch in every case. The [audit](Audit.lean) examined 1,280 proof declarations including private and generated helpers. Each proof used a subset of `propext`, `Quot.sound` and `Classical.choice`.

@@ -17,6 +17,8 @@ Each row links to the hypotheses, theorem names and limits of one Lean file. The
 
 ## Project Diderot
 
+[Paper 03, Section 4](calculus/) has a separate Lean and Mathlib proof of the exponential bound from the two spectral estimates. Its nine additional statements include the integral for the logarithm bound and the derivative argument for all real x ≥ 11.
+
 The [comparison project](comparison/) covers 214 explicit Lean statements across papers 02–09. It records the scope of each partial formalization, the successful [sandboxed six-kernel run](comparison/sandboxed-run.txt), and instructions for independent replay.
 
 ## Where finite computations enter the proof

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "ExponentialBound",
+  "theorem_names": [
+    "SolvedMath.Eigenvalues.Calculus.tangent_log_two",
+    "SolvedMath.Eigenvalues.Calculus.log_ratio_derivative",
+    "SolvedMath.Eigenvalues.Calculus.log_ratio_slope_pos",
+    "SolvedMath.Eigenvalues.Calculus.ratio_strictMono",
+    "SolvedMath.Eigenvalues.Calculus.rational_bound",
+    "SolvedMath.Eigenvalues.Calculus.real_tail",
+    "SolvedMath.Eigenvalues.Calculus.ordinary_bound",
+    "SolvedMath.Eigenvalues.Calculus.exceptional_bounds",
+    "SolvedMath.Eigenvalues.Calculus.exponential_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

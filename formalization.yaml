@@ -30,9 +30,9 @@ sources:
   type: preprint
   location: Sections 2–4
   relationship: formalizes
-  note: Integer energy and determinant inequalities, the boundary quadratic form and integer power comparisons.
-    The graph construction, real variational argument, ceiling step and asymptotic result remain outside
-    Lean.
+  note: The integer checks cover energy and determinant estimates. The calculus project proves the real
+    exponential comparison in Section 4 from the two spectral estimates. The graph-theoretic derivations
+    and asymptotic result remain outside Lean.
 - title: Coincidences Between Consecutive Shifts of a Complementary Equation
   authors:
   - Naitik Gupta
@@ -104,13 +104,14 @@ automation:
   - method: agent
     framework: OpenAI Codex
     tool_setup: Lean 4.19.0 for the original modules and Lean 4.35.0 with Lake comparator for the comparison
-      project.
+      project. The separate calculus project uses Lean and Mathlib 4.35.0.
   notes: ChatGPT developed the initial mathematics and drafts. Codex assisted with revision, formalization
     and machine checks. Challenge signatures were extracted from the formalization and are frozen separately
     for review.
 status:
   scope: Selected results from papers 02–09 only. See comparison/README.md for hypotheses and omissions.
-    Deliberate challenge holes are outside the proof development.
+    Deliberate challenge holes are outside the proof development. See calculus/README.md for the additional
+    Section 4 proof for paper 03.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -442,24 +443,95 @@ status:
     - Classical.choice
     - Quot.sound
     comparator_config: comparison/P09/comparator.json
+  - declaration: SolvedMath.Eigenvalues.Calculus.tangent_log_two
+    file: calculus/ExponentialBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: calculus/comparator.json
+  - declaration: SolvedMath.Eigenvalues.Calculus.log_ratio_derivative
+    file: calculus/ExponentialBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: calculus/comparator.json
+  - declaration: SolvedMath.Eigenvalues.Calculus.log_ratio_slope_pos
+    file: calculus/ExponentialBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: calculus/comparator.json
+  - declaration: SolvedMath.Eigenvalues.Calculus.ratio_strictMono
+    file: calculus/ExponentialBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: calculus/comparator.json
+  - declaration: SolvedMath.Eigenvalues.Calculus.rational_bound
+    file: calculus/ExponentialBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: calculus/comparator.json
+  - declaration: SolvedMath.Eigenvalues.Calculus.real_tail
+    file: calculus/ExponentialBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: calculus/comparator.json
+  - declaration: SolvedMath.Eigenvalues.Calculus.ordinary_bound
+    file: calculus/ExponentialBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: calculus/comparator.json
+  - declaration: SolvedMath.Eigenvalues.Calculus.exceptional_bounds
+    file: calculus/ExponentialBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: calculus/comparator.json
+  - declaration: SolvedMath.Eigenvalues.Calculus.exponential_bound
+    file: calculus/ExponentialBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: calculus/comparator.json
 fidelity:
   divergences: Paper 02. Deriving the necessary coefficient identities from Kurkov’s triangle via the
-    generating function remains a paper argument. Paper 03. The graph construction, real variational argument,
-    ceiling step and asymptotic result remain outside Lean. The formal variables are integers. For k ≥
-    35 the power comparison uses integer square-root estimates in place of the manuscript’s calculus argument.
-    Review this difference separately from the determinant computation. Paper 04. The derivation of the
-    rows from complementarity, signs, limiting densities and other offsets remain outside Lean. Check
-    the two explicit row formulas and the stopping rule. The formal counting proof splits arithmetic progressions.
-    The manuscript counts by depth. This difference affects the argument-faithfulness question. Paper
-    05. The passage from the sequences to the graph, logarithmic extrema and general shifts remain outside
-    Lean. Paper 06. The original complementary sequence, grid argument, finite small-shift verification,
-    final extrema and automaton remain outside Lean. Paper 07. Existence and uniqueness of the complementary
-    pair, derivation of the block laws and frequency results remain outside Lean. Paper 08. The identification
-    with the product and the infinite arguments for nonrationality and analytic continuation remain outside
-    Lean. Paper 09. The spectral and rank arguments, the full Randić comparison, the general graph construction
+    generating function remains a paper argument. Paper 03. The original integer proof uses a square estimate
+    for k ≥ 35. The separate calculus project uses the manuscript’s integral and derivative proof. It
+    assumes the spectral inputs of Section 4. Paper 04. The derivation of the rows from complementarity,
+    signs, limiting densities and other offsets remain outside Lean. Check the two explicit row formulas
+    and the stopping rule. The formal counting proof splits arithmetic progressions. The manuscript counts
+    by depth. This difference affects the argument-faithfulness question. Paper 05. The passage from the
+    sequences to the graph, logarithmic extrema and general shifts remain outside Lean. Paper 06. The
+    original complementary sequence, grid argument, finite small-shift verification, final extrema and
+    automaton remain outside Lean. Paper 07. Existence and uniqueness of the complementary pair, derivation
+    of the block laws and frequency results remain outside Lean. Paper 08. The identification with the
+    product and the infinite arguments for nonrationality and analytic continuation remain outside Lean.
+    Paper 09. The spectral and rank arguments, the full Randić comparison, the general graph construction
     and asymptotics remain outside Lean.
 review:
   status: agent-reviewed
-  notes: GitHub Actions run 49230057569 passed the sandboxed comparator with six kernels for each configuration
-    and the full solution axiom audit. See comparison/sandboxed-run.txt. The earlier local run lacked
-    the inner sandbox. No human assessment of challenge or argument fidelity is declared.
+  notes: The original eight configurations passed GitHub Actions run 49230057569. The supplementary calculus
+    proof compiled and passed the solution axiom audit locally. Its nine targets are separate from the
+    earlier certificates. No new human review of this supplement is asserted.

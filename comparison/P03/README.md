@@ -2,6 +2,8 @@
 
 [Project Diderot v1](https://projectdiderot.com/papers/8491b3e5-906f-43fe-b777-b4a0576776eb) · [PDF](../../papers/03-eigenvalues/main.pdf) · [Detailed proof guide](../../papers/03-eigenvalues/#formal-verification) · [Comparator configuration](comparator.json)
 
+**Separate calculus proof.** The [Mathlib supplement](../../calculus/) now proves the real-variable argument of Section 4 under the two spectral estimates. The 14 targets below describe the original integer project.
+
 ## Sections 2–4
 
 **Checked scope.** Integer energy and determinant inequalities, the boundary quadratic form and integer power comparisons.

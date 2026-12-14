@@ -1,0 +1,14 @@
+name = "eigenvalue_calculus"
+version = "1.0.0"
+defaultTargets = ["ExponentialBound"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "ExponentialBound"
+
+[[lean_lib]]
+name = "Challenge"
