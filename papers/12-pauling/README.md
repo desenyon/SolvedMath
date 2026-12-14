@@ -20,13 +20,18 @@ Complete graphs of odd order show that the coefficient 1 on the logarithm is nec
 
 The Fourier integral is estimated one vertex at a time after adding a diagonal term $1/d_i$. Even when the center of the resulting Gaussian moves off the embedded torus, Lemma 3 controls its mass. Eliminating vertices in increasing degree order lets us use the determinant bound on each initial principal submatrix. Summing these bounds with decreasing weights keeps the accumulated error from changing the leading coefficient.
 
+**Partial formalization.** The lower bound is unconditional for even degrees. The [upper bound and convergence](../../verified/Frontiers/EntropyBound.lean) have an explicit hypothesis, `Ice.IntegralBound G C`. This is the binary, positive-sign case of Theorem 2. The limit requires a single constant for the entire sequence of graphs.
+
 | Step | What Lean checks |
 | --- | --- |
-| Lemma 4 | [Entropy](../../verified/Frontiers/Entropy.lean), [Pin](../../verified/Frontiers/Pin.lean) and [Signed](../../verified/Frontiers/Signed.lean) prove determinant positivity and the logarithmic bound with factor 2. Row sums of the unsigned support may be strictly less than the supplied degrees, as needed for principal submatrices. |
-| Section 5 | `Ice.schur` checks the simultaneous scalar updates. [Pivots](../../verified/Frontiers/Pivots.lean) proves `Ice.remainders` and `Ice.sharpLoss` from ordered degrees, positive bounded pivots and the prefix estimates. |
-| Theorem 1 | `Ice.harmonic` treats the weight $1+\log d$. Changing its constant adds the same multiple of $\sum_i1/d_i=n/h$ on both sides. `Ice.convergence` gives the limit from an error bound. |
+| Orientation count | [Orientation](../../verified/Frontiers/Orientation.lean) counts choices of the tail of each edge. `Ice.tail_count` identifies outgoing edges. `Ice.entropy_identity` proves the exact logarithmic identity. |
+| Lower bound | [Balance](../../verified/Frontiers/Balance.lean) proves the sign rule for the Walsh coefficients of the balance indicator. [Incidence](../../verified/Frontiers/Incidence.lean) gives the cancellation on the graph. This route proves `Ice.pauling_lower` and `Ice.entropy_lower`. The text uses pairings. |
+| Integral reduction | [Torus](../../verified/Frontiers/Torus.lean) proves coefficient extraction by orthogonality on a product of circles. [Profiles](../../verified/Frontiers/Profiles.lean) specializes it to the orientation count. [Kernel](../../verified/Frontiers/Kernel.lean) bounds the resulting integral by the quadratic exponential integral with coefficient $1/8$. |
+| Lemma 4 | [Entropy](../../verified/Frontiers/Entropy.lean), [Pin](../../verified/Frontiers/Pin.lean) and [Signed](../../verified/Frontiers/Signed.lean) prove the determinant estimate. [Principal](../../verified/Frontiers/Principal.lean) applies it to each induced vertex set using the original graph degrees. |
+| Section 5 | `Ice.schur` checks the scalar updates. [Pivots](../../verified/Frontiers/Pivots.lean) proves `Ice.sharpLoss` assuming ordered degrees, pivot bounds and estimates on all prefixes. |
+| Theorem 1 | [Wallis](../../verified/Frontiers/Wallis.lean) bounds the log difference between the Gaussian factor and the exact central probability above by $1/(2d)$. This replaces the use of Stirling in the upper bound. `Ice.pauling_of_integral` gives the inequalities with constant $C+1/2$. `Ice.limit_of_integrals` handles graph sequences of varying orders. |
 
-The Fourier and pairing identities, the uniform integral estimate, construction of the pivots and their principal determinant products, Stirling estimates and tournament comparison are written arguments. The formalization is partial.
+**Remaining work.** Prove the uniform one-site estimate and the successive integrations, including the construction of the paired pivots and the determinant product for each prefix. These are needed to discharge the integral hypothesis. The full signed, multicolor version of Theorem 2 and the comparison with regular tournaments also remain outside Lean.
 
 [check.py](check.py) requires NumPy. It tests 56,306 signed adjacency matrices without isolated vertices through order five, including every sorted prefix and comparison with the unsigned pivots. These are floating-point checks. An exact dynamic program separately checks the lower bound on the 772 labeled simple positive even-degree graphs through order six.
 
@@ -42,4 +47,4 @@ lake exe cache get
 bash check-frontiers.sh
 ```
 
-The [transcript](../../verified/frontiers-audit.txt) gives the actual hypotheses and axiom dependencies. The scripts in each paper are independent checks. The arguments for arbitrary graphs are in the paper. This unsigned AI-generated research draft has had no independent human review. Historical priority is unconfirmed.
+The [transcript](../../verified/frontiers-audit.txt) gives the actual hypotheses and axiom dependencies. The scripts in each paper are independent checks. This unsigned AI-generated research draft has had no independent human review. Historical priority is unconfirmed.

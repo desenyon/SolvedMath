@@ -118,4 +118,272 @@ Palette.cancel (q k s : ℝ) (hq : 0 < q) (hk : 0 < k) :
 'Palette.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Palette.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Palette.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
-All 85 theorem declarations in 8 Frontiers modules passed, including generated helpers.
+def Ice.orientations : {V E : Type} →
+  [inst : Fintype V] →
+    [inst : DecidableEq V] → [inst : Fintype E] → [inst : DecidableEq E] → Stars.Host V E → Finset (E → Bool) :=
+fun {V E} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] G =>
+  {x | ∀ i ∈ Finset.univ, 2 * Ice.outgoing G x i = Ice.degree G i}
+def Ice.rho : {V E : Type} →
+  [inst : Fintype V] → [inst : DecidableEq V] → [inst : Fintype E] → [inst : DecidableEq E] → Stars.Host V E → ℝ :=
+fun {V E} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] G => Real.log ↑(Ice.EO G) / ↑(Fintype.card V)
+def Ice.estimate : {V E : Type} →
+  [inst : Fintype V] → [inst : DecidableEq V] → [inst : Fintype E] → Stars.Host V E → ℝ :=
+fun {V E} [Fintype V] [DecidableEq V] [Fintype E] G =>
+  (∑ i, Real.log (↑((Ice.degree G i).choose (Ice.degree G i / 2)) / 2 ^ (Ice.degree G i / 2))) / ↑(Fintype.card V)
+def Palette.valid : {V E : Type} →
+  [inst : Fintype V] →
+    [inst : Fintype E] →
+      [inst : DecidableEq V] →
+        (C : Type) → [inst : Fintype C] → [inst : DecidableEq C] → ℕ → Stars.Host V E → (E → C) → Prop :=
+fun {V E} [Fintype V] [Fintype E] [DecidableEq V] C [Fintype C] [DecidableEq C] k G x =>
+  ∀ i ∈ Finset.univ, ∀ c ∈ Finset.univ, {e ∈ G.inc Finset.univ i | x e = c}.card ≤ k
+def Palette.count : {V E : Type} →
+  [inst : Fintype V] →
+    [inst : Fintype E] →
+      [inst : DecidableEq V] →
+        [inst : DecidableEq E] → (C : Type) → [inst : Fintype C] → [inst : DecidableEq C] → ℕ → Stars.Host V E → ℕ :=
+fun {V E} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] C [Fintype C] [DecidableEq C] k G =>
+  (Finset.filter (Palette.valid C k G) Finset.univ).card
+def Palette.rate : (C : Type) → [inst : Fintype C] → [inst : DecidableEq C] → ℕ → ℕ → ℝ :=
+fun C [Fintype C] [DecidableEq C] k n => ↑(Palette.M C k n) ^ (1 / ↑n)
+def Palette.M : (C : Type) → [inst : Fintype C] → [inst : DecidableEq C] → ℕ → ℕ → ℕ :=
+fun C [Fintype C] [DecidableEq C] k n => sSup (Palette.attainable C k n)
+def Palette.B : (C : Type) → [inst : Fintype C] → [inst : DecidableEq C] → ℕ → ℝ :=
+fun C [Fintype C] [DecidableEq C] k => sSup (Palette.rate C k '' Set.Ici 1)
+def Four.cell : {V : Type} → (V → Finset V) → Finset V → Finset V → Prop :=
+fun {V} N A B => A.card = 5 ∧ B.card = 5 ∧ Disjoint A B ∧ (∀ i ∈ A, N i = B) ∧ ∀ i ∈ B, N i = A
+def Four.covered : {V : Type} → (V → Finset V) → V → Prop :=
+fun {V} N i => ∃ A B, i ∈ A ∧ Four.cell N A B
+def Four.block : Stars.Host Four.BV5 (Four.B5 × Four.B5) :=
+{ a := fun e => Sum.inl e.1, b := fun e => Sum.inr e.2, loopless := Four.block._proof_1, simple := Four.block._proof_2 }
+def Torus.orientIntegral : {V E : Type} → [inst : Fintype V] → [inst : Fintype E] → Stars.Host V E → ℝ :=
+fun {V E} [Fintype V] [Fintype E] G => ∫ (z : V → Torus.T), ∏ e, ‖Torus.orientKernel G z e‖
+def Torus.colorIntegral : {V E : Type} →
+  [inst : Fintype V] → [inst : Fintype E] → Stars.Host V E → (C : Type) → [inst : Fintype C] → ℝ :=
+fun {V E} [Fintype V] [Fintype E] G C [Fintype C] => ∫ (z : V × C → Torus.T), ∏ e, ‖Torus.colorKernel G z e‖
+structure Stars.Host (V E : Type) : Type
+number of parameters: 2
+fields:
+  Stars.Host.a : E → V
+  Stars.Host.b : E → V
+  Stars.Host.loopless : ∀ (e : E), self.a e ≠ self.b e
+  Stars.Host.simple : ∀ (e f : E), {self.a e, self.b e} = {self.a f, self.b f} → e = f
+constructor:
+  Stars.Host.mk {V E : Type} (a b : E → V) (loopless : ∀ (e : E), a e ≠ b e)
+    (simple : ∀ (e f : E), {a e, b e} = {a f, b f} → e = f) : Stars.Host V E
+def Palette.attainable : (C : Type) → [inst : Fintype C] → [inst : DecidableEq C] → ℕ → ℕ → Set ℕ :=
+fun C [Fintype C] [DecidableEq C] k n => {z | ∃ W T x x_1 x_2 x_3 A, Fintype.card W = n ∧ Palette.count C k A = z}
+def Palette.monochromatic : {V E C : Type} → Stars.Host V E → ℕ → (E → C) → Prop :=
+fun {V E C} G k x => ∃ i c L, L.card = k + 1 ∧ i ∉ L ∧ ∀ j ∈ L, ∃ e, G.links e i j ∧ x e = c
+def Palette.slack : {V E : Type} →
+  [inst : DecidableEq V] → [inst : Fintype E] → (C : Type) → [inst : Fintype C] → ℕ → Stars.Host V E → V → ℕ :=
+fun {V E} [DecidableEq V] [Fintype E] C [Fintype C] k G i => k * Fintype.card C - (G.inc Finset.univ i).card
+def Palette.ways : {V E : Type} →
+  [inst : DecidableEq V] → [inst : Fintype E] → (C : Type) → [inst : Fintype C] → ℕ → Stars.Host V E → V → ℕ :=
+fun {V E} [DecidableEq V] [Fintype E] C [Fintype C] k G i =>
+  (Fintype.card C + Palette.slack C k G i - 1).choose (Palette.slack C k G i)
+def Palette.term : ℕ → ℕ → ℝ :=
+fun q s => ↑((q + s - 1).choose s) / √↑q ^ s
+def Palette.peak : ℕ → ℕ :=
+fun q => ⌈√↑q⌉₊
+def Torus.cost : {C : Type} → [inst : Fintype C] → (C → ℂ) → ℝ :=
+fun {C} [Fintype C] f => Torus.dispersion f / (4 * ↑(Fintype.card C) ^ 2)
+def Ice.loss : ℝ → ℝ → ℝ :=
+fun d C => (Real.log d + C) / d
+def Ice.H : {V E : Type} → [inst : Fintype V] → [inst : DecidableEq V] → [inst : Fintype E] → Stars.Host V E → ℝ :=
+fun {V E} [Fintype V] [DecidableEq V] [Fintype E] G => ↑(Fintype.card V) / ∑ v, 1 / Ice.D G v
+def Ice.IntegralBound : {V E : Type} →
+  [inst : Fintype V] → [inst : DecidableEq V] → [inst : Fintype E] → Stars.Host V E → ℝ → Prop :=
+fun {V E} [Fintype V] [DecidableEq V] [Fintype E] G C =>
+  Torus.orientIntegral G ≤ Real.exp (∑ v, Ice.loss (Ice.D G v) C) * ∏ v, Ice.gaussian (Ice.D G v)
+Ice.tail_count {V E : Type} [DecidableEq V] [Fintype E] (G : Stars.Host V E) (x : E → Bool) (v : V) :
+  Ice.outgoing G x v = {e | (if x e = true then G.a e else G.b e) = v}.card
+Ice.pauling_lower {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (he : Ice.evenDegrees G) : ∏ v, Ice.prob (Ice.degree G v) ≤ Ice.probability G
+Ice.exists_orientation {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (he : Ice.evenDegrees G) : ∃ x, ∀ (v : V), 2 * Ice.outgoing G x v = Ice.degree G v
+Ice.entropy_identity {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (he : Ice.evenDegrees G) :
+  Ice.rho G - Ice.estimate G =
+    (Real.log (Ice.probability G) - ∑ v, Real.log (Ice.prob (Ice.degree G v))) / ↑(Fintype.card V)
+Ice.entropy_lower {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (he : Ice.evenDegrees G) : Ice.estimate G ≤ Ice.rho G
+Four.switch_graph {E V : Type} [DecidableEq E] [Fintype E] [Fintype V] [DecidableEq V] (G : Stars.Host V E)
+  (f g : V → (E → Bool) → ℝ) (support : ∀ (i : V) (s : Finset E), ¬s ⊆ G.inc Finset.univ i → Four.coeff (g i) s = 0)
+  (odd : ∀ (i : V) (s : Finset E), s.card % 2 ≠ 0 → Four.coeff (g i) s = 0)
+  (rule : ∀ (i : V) (s : Finset E), |Four.coeff (f i) s| = (-1) ^ (s.card / 2) * Four.coeff (g i) s) :
+  (Stars.av fun x => ∏ i, f i x) ≤ Stars.av fun x => ∏ i, g i (Stars.shift (Four.endFlip G i) x)
+Stars.Host.lifted4 {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) :
+  ∃ s,
+    (∀ (i : V), (G.inc s i).card ≤ 5) ∧
+      4 ^ Fintype.card V * ↑(Palette.count Bool 3 G) ^ 2 ≤
+        (2 ^ s.card) ^ 2 * Stars.av fun x => Stars.av (Four.correction G s x)
+Four.major_bound {E V : Type} [DecidableEq E] [Fintype E] [DecidableEq V] [Fintype V] (G : Stars.Host V E)
+  (s : Finset E) (hd : ∀ (i : V), (G.inc s i).card ≤ 5) :
+  (Stars.av fun x => Stars.av (Four.correction G s x)) ≤ Four.crossed (Four.endFlip G) fun i => Four.major (G.inc s i)
+Four.transfer {V E : Type} [DecidableEq V] [Fintype V] [DecidableEq E] [Fintype E] (G : Stars.Host V E) (s : Finset E) :
+  (Four.crossed (Four.endFlip G) fun i => Four.major (G.inc s i)) =
+    (∏ i, Four.A (G.inc s i).card) * Stars.av fun x => ∏ i, Four.L (G.nb s i) i x
+Four.fifth_moment {V : Type} [Fintype V] [DecidableEq V] (s : Finset V) (i : V) (hi : i ∉ s) :
+  (Stars.av fun x => Four.L s i x ^ 5) = ↑(Four.mom (s.card == 4) s.card 1 1) / (10 ^ (s.card + 1) * 20 ^ 5)
+Four.sharp_upper {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) :
+  Palette.count Bool 3 G ^ 10 ≤ 384080 ^ Fintype.card V
+Four.extremal_upper (n : ℕ) : Palette.M Bool 3 n ^ 10 ≤ 384080 ^ n
+Four.block_count : Palette.count Bool 3 Four.block = 384080
+Four.exact_multiple (n : ℕ) : Palette.M Bool 3 (10 * n) = 384080 ^ n
+Four.growth : Filter.Tendsto (fun n => ↑(Palette.M Bool 3 n) ^ (1 / ↑n)) Filter.atTop (nhds (384080 ^ (1 / 10)))
+Four.readStrict {J X V : Type} [Fintype J] [Fintype V] [Fintype X] [Nonempty X] [DecidableEq V] [DecidableEq J]
+  (f : J → (V → X) → ℝ) (hf : ∀ (j : J) (x : V → X), 0 < f j x) (L : V → Finset J) (hL : ∀ (i : V), (L i).card ≤ 5)
+  (loc : ∀ (i : V), ∀ j ∉ L i, ∀ (x y : V → X), (∀ (k : V), k ≠ i → x k = y k) → f j x = f j y) (i : V)
+  (hi : (L i).card = 5) (j k : J) (hj : j ∈ L i) (hk : k ∈ L i) (x a b : V → X)
+  (minor : f j (Four.mix {i} x a) * f k (Four.mix {i} x b) ≠ f j (Four.mix {i} x b) * f k (Four.mix {i} x a)) :
+  (Stars.av fun x => ∏ j, f j x) ^ 5 < ∏ j, Stars.av fun x => f j x ^ 5
+Four.reduced_blocks {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (s : Finset E) (hd : ∀ (i : V), (G.inc s i).card ≤ 5) (eq : 384080 ^ Fintype.card V ≤ G.mass4 s ^ 10) (i : V) :
+  Four.covered (G.nb s) i
+Four.repaint {V E : Type} [Fintype V] [DecidableEq V] (G : Stars.Host V E) (s : Finset E)
+  (d : ∀ (i : V), (G.inc s i).card = 5) (u v : V) (ne : v ≠ u) (na : v ∉ G.nb s u) (cov : Four.covered (G.nb s) u)
+  (x : E → Bool) (good : G.valid4 s x) : ∃ y, G.valid4 s y ∧ Four.reds (G.inc s u) y ≠ Four.reds (G.inc s v) y
+Four.last_edge {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) (s : Finset E)
+  (v : V) (hd : 6 ≤ (G.inc s v).card) (e : E) (he : e ∈ G.inc s v) (d : ∀ (i : V), (G.inc (s.erase e) i).card = 5)
+  (cov : Four.covered (G.nb (s.erase e)) (G.a e)) (x : E → Bool) (hx : G.valid4 (s.erase e) x) :
+  G.mass4 s < G.mass4 (s.erase e)
+Four.equality {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) :
+  Palette.count Bool 3 G ^ 10 = 384080 ^ Fintype.card V ↔ ∀ (i : V), Four.covered (G.nb Finset.univ) i
+Palette.multiply {V E U J : Type} [Fintype V] [Fintype E] [Fintype U] [Fintype J] [DecidableEq V] [DecidableEq U]
+  [DecidableEq E] [DecidableEq J] (C : Type) [Fintype C] [DecidableEq C] (k : ℕ) (G : Stars.Host V E)
+  (H : Stars.Host U J) : Palette.count C k (G.join H) = Palette.count C k G * Palette.count C k H
+Palette.degree_cap {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] (C : Type) [Fintype C] [DecidableEq C] (k : ℕ)
+  (G : Stars.Host V E) (x : E → C) (hx : Palette.valid C k G x) (v : V) :
+  (G.inc Finset.univ v).card ≤ k * Fintype.card C
+Palette.maximum (C : Type) [Fintype C] [DecidableEq C] (k : ℕ) [Nonempty C] (n : ℕ) :
+  Palette.M C k n ∈ Palette.attainable C k n
+Palette.limit (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] (k : ℕ) :
+  Filter.Tendsto (Palette.rate C k) Filter.atTop (nhds (Palette.B C k))
+Palette.graph_le (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] (k : ℕ) {V E : Type} [Fintype V] [DecidableEq V]
+  [Fintype E] [DecidableEq E] [Nonempty V] (G : Stars.Host V E) :
+  ↑(Palette.count C k G) ^ (1 / ↑(Fintype.card V)) ≤ Palette.B C k
+Torus.extraction {I C E : Type} [Fintype I] [Fintype C] [Fintype E] [DecidableEq E] (P : E → C → I → ℕ) (t : I → ℕ)
+  (W : Finset (E → C)) (ok : ∀ (a : E → C), a ∈ W ↔ ∀ (i : I), Torus.total P a i = t i) :
+  ∫ (x : I → Torus.T), Torus.integrand P t x = ↑W.card / ↑(Fintype.card C) ^ Fintype.card E
+Torus.orientation_integral {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (h : Ice.evenDegrees G) : Ice.probability G ≤ Torus.orientIntegral G
+Torus.profile_integral {V E C : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] [Fintype C]
+  [DecidableEq C] (G : Stars.Host V E) (t : V × C → ℕ) :
+  ↑(Torus.fiber G t).card / ↑(Fintype.card C) ^ Fintype.card E ≤ Torus.colorIntegral G C
+Palette.forbidden_iff {V E C : Type} [Fintype V] [DecidableEq V] [Fintype E] [Fintype C] [DecidableEq C]
+  (G : Stars.Host V E) (k : ℕ) (x : E → C) : Palette.valid C k G x ↔ ¬Palette.monochromatic G k x
+Four.finite_lower (n : ℕ) : 384080 ^ (n / 10) ≤ Palette.M Bool 3 n
+Four.main {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) :
+  Palette.count Bool 3 G ^ 10 ≤ 384080 ^ Fintype.card V ∧
+    (Palette.count Bool 3 G ^ 10 = 384080 ^ Fintype.card V ↔ ∀ (i : V), Four.covered (G.nb Finset.univ) i) ∧
+      (∀ (n : ℕ), Palette.M Bool 3 (10 * n) = 384080 ^ n) ∧
+        Filter.Tendsto (fun n => ↑(Palette.M Bool 3 n) ^ (1 / ↑n)) Filter.atTop (nhds (384080 ^ (1 / 10)))
+Ice.wallis_identity (n : ℕ) : Real.Wallis.W n * Ice.prob (2 * n) ^ 2 * (2 * ↑n + 1) = 1
+Ice.central_lower (d : ℕ) (hd : 0 < d) (he : d % 2 = 0) :
+  Real.log (Ice.gaussian ↑d) - Real.log (Ice.prob d) ≤ 1 / 2 / ↑d
+Ice.entropy_of_integral {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (he : Ice.evenDegrees G) (hd : ∀ (v : V), 0 < Ice.degree G v) (C : ℝ) (h : Ice.IntegralBound G C) :
+  Ice.rho G - Ice.estimate G ≤ (∑ v, Ice.loss (Ice.D G v) (C + 1 / 2)) / ↑(Fintype.card V)
+Ice.harmonic_bound {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (G : Stars.Host V E) [Nonempty V]
+  (hd : ∀ (v : V), 0 < Ice.degree G v) (C : ℝ) :
+  (∑ v, Ice.loss (Ice.D G v) C) / ↑(Fintype.card V) ≤ Ice.loss (Ice.H G) C
+Ice.pauling_of_integral {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  [Nonempty V] (he : Ice.evenDegrees G) (hd : ∀ (v : V), 0 < Ice.degree G v) (C : ℝ) (h : Ice.IntegralBound G C) :
+  0 ≤ Ice.rho G - Ice.estimate G ∧
+    Ice.rho G - Ice.estimate G ≤ (∑ v, Ice.loss (Ice.D G v) (C + 1 / 2)) / ↑(Fintype.card V) ∧
+      (∑ v, Ice.loss (Ice.D G v) (C + 1 / 2)) / ↑(Fintype.card V) ≤ Ice.loss (Ice.H G) (C + 1 / 2)
+Ice.limit_of_integrals {W J : ℕ → Type} [(n : ℕ) → Fintype (W n)] [∀ (n : ℕ), Nonempty (W n)]
+  [(n : ℕ) → DecidableEq (W n)] [(n : ℕ) → Fintype (J n)] [(n : ℕ) → DecidableEq (J n)]
+  (A : (n : ℕ) → Stars.Host (W n) (J n)) (he : ∀ (n : ℕ), Ice.evenDegrees (A n))
+  (hd : ∀ (n : ℕ) (v : W n), 0 < Ice.degree (A n) v) (C : ℝ) (h : ∀ (n : ℕ), Ice.IntegralBound (A n) C)
+  (hg : Filter.Tendsto (fun n => Ice.H (A n)) Filter.atTop Filter.atTop) :
+  Filter.Tendsto (fun n => Ice.rho (A n) - Ice.estimate (A n)) Filter.atTop (nhds 0)
+Palette.record_exists {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (C : Type) [Fintype C] [DecidableEq C]
+  (k : ℕ) (G : Stars.Host V E) (x : E → C) (h : Palette.valid C k G x) :
+  ∃ z, ∀ (ic : V × C), Torus.freq G x ic = Palette.decode C k G z ic
+Palette.count_integral {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (C : Type) [Fintype C]
+  [DecidableEq C] (k : ℕ) (G : Stars.Host V E) [Nonempty C] :
+  ↑(Palette.count C k G) ≤
+    (∏ i, ↑(Palette.ways C k G i)) * (Torus.colorIntegral G C * ↑(Fintype.card C) ^ Fintype.card E)
+Palette.incidence_graph {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (C : Type) [Fintype C] [DecidableEq C]
+  (k : ℕ) (G : Stars.Host V E) (x : E → C) (h : Palette.valid C k G x) :
+  let A := Palette.adjacent G;
+  let δ := fun i c => ↑(Palette.deficit C k G x i c);
+  let s := fun i => ↑(Palette.slack C k G i);
+  ∑ i, ∑ j, A i j * ∑ c, (↑k - δ i c) * δ j c =
+    ↑k * (↑k * ↑(Fintype.card C) * ∑ j, s j - ∑ j, s j ^ 2) - ∑ i, ∑ j, A i j * ∑ c, δ i c * δ j c
+Palette.step_sign {q : ℕ} (h : 2 ≤ q) (s : ℕ) :
+  (Palette.term q s < Palette.term q (s + 1) ↔ ↑s < √↑q) ∧ (Palette.term q s = Palette.term q (s + 1) ↔ ↑s = √↑q)
+Palette.peak_max {q : ℕ} (h : 2 ≤ q) (s : ℕ) : Palette.term q s ≤ Palette.term q (Palette.peak q)
+Torus.pair_identity {C : Type} [Fintype C] (f : C → ℂ) (h : ∀ (a : C), ‖f a‖ = 1) :
+  Torus.dispersion f = 2 * ↑(Fintype.card C) ^ 2 - 2 * ‖∑ a, f a‖ ^ 2
+Torus.rotation (a b c d : ℂ) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1) :
+  ‖a * c - b * d‖ = ‖a * (starRingEnd ℂ) b - d * (starRingEnd ℂ) c‖
+Torus.majorize {C : Type} [Fintype C] [Nonempty C] (f : C → ℂ) (h : ∀ (a : C), ‖f a‖ = 1) :
+  ‖(∑ a, f a) / ↑(Fintype.card C)‖ ≤ Real.exp (-Torus.cost f)
+Torus.quadratic_integral {C E : Type} [Fintype C] [Fintype E] {I : Type} [Fintype I] [Nonempty C]
+  (f : (I → Torus.T) → E → C → ℂ) (h : ∀ (z : I → Torus.T) (e : E) (c : C), ‖f z e c‖ = 1)
+  (hc : ∀ (e : E) (c : C), Continuous fun z => f z e c) :
+  ∫ (z : I → Torus.T), ∏ e, ‖(∑ c, f z e c) / ↑(Fintype.card C)‖ ≤
+    ∫ (z : I → Torus.T), Real.exp (-∑ e, Torus.cost (f z e))
+Torus.orientation_quadratic {V E : Type} [Fintype V] [Fintype E] (G : Stars.Host V E) :
+  Torus.orientIntegral G ≤
+    ∫ (z : V → Torus.T), Real.exp (-∑ e, ‖Torus.unitZ (z (G.a e)) - Torus.unitZ (z (G.b e))‖ ^ 2 / 8)
+Torus.color_quadratic {V E : Type} [Fintype V] [Fintype E] (G : Stars.Host V E) (C : Type) [Fintype C] [Nonempty C] :
+  Torus.colorIntegral G C ≤ ∫ (z : V × C → Torus.T), Real.exp (-∑ e, Torus.cost (Torus.colored G z e))
+Ice.principal {V E : Type} [DecidableEq V] [Fintype E] (G : Stars.Host V E) (hd : ∀ (i : V), 0 < Ice.degree G i)
+  (S : Finset V) (σ : V → V → ℝ) (sym : ∀ (i j : V), σ i j = σ j i) (unit : ∀ (i j : V), |σ i j| = 1) :
+  let d := fun i => Ice.D G ↑i;
+  let B := Ice.normAdj (Ice.signedPart G S σ) d;
+  0 < (1 - B).det ∧ -Real.log (1 - B).det ≤ 2 * ∑ i, Ice.w (d i) / d i
+'Ice.tail_count' depends on axioms: [propext, Quot.sound]
+'Ice.pauling_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.exists_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.entropy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.entropy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.switch_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stars.Host.lifted4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.major_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.fifth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.extremal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.exact_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.readStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.reduced_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.repaint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.last_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.degree_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.graph_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.orientation_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.profile_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.forbidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.wallis_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.central_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.entropy_of_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.pauling_of_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.limit_of_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.record_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.count_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.incidence_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.step_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.peak_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.majorize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.quadratic_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.orientation_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.color_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ice.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 489 theorem declarations in 39 Frontiers modules passed, including generated helpers.

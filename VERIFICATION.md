@@ -24,13 +24,13 @@ Use the [separate Lean and Mathlib build](verified/). The original root Makefile
 
 ## Graph drafts 12–14
 
-These three proposed proofs have **partial** formalizations. The [audit](verified/frontiers-audit.txt) reports statements and axiom dependencies. Each directory lists the steps proved only on paper and the role of the finite checks.
+Paper 13 has a complete Lean proof of Theorem 1. Papers 12 and 14 remain partial. The [audit](verified/frontiers-audit.txt) reports statements and axiom dependencies. Each directory lists the steps proved only on paper and the role of the finite checks.
 
 | Paper | Lean coverage | Independent computations |
 | --- | --- | --- |
-| [12 · Pauling’s estimate](papers/12-pauling/) | Signed determinant bound, scalar Schur updates, weighted pivot losses from prefix bounds, harmonic mean and limit | [Signed matrices, prefixes, exact orientation counts](papers/12-pauling/verification.txt) |
-| [13 · Four-edge stars](papers/13-four-star/) | Local comparisons and moments, Fourier inversion and comparison rules, Hölder for variables used by at most five functions | [Truth tables, rational moments and direct block count](papers/13-four-star/verification.txt) |
-| [14 · Asymptotics for stars](papers/14-star-asymptotics/) | Degree optimization, rank average and algebra of the incidence penalty | [Permutation, penalty and incidence checks](papers/14-star-asymptotics/verification.txt) |
+| [12 · Pauling’s estimate](papers/12-pauling/) | Graph entropy lower bound, Fourier integral, quadratic bound, signed principal determinants, pivot estimates, Wallis bound. Upper bound and convergence assume `Ice.IntegralBound`. | [Signed matrices, prefixes, exact orientation counts](papers/12-pauling/verification.txt) |
+| [13 · Four-edge stars](papers/13-four-star/) | [Theorem 1](verified/Frontiers/Star.lean) from the graph definitions, including the K₅,₅ equality characterization, exact maxima at orders 10n and the growth constant. | [Truth tables, rational moments and direct block count](papers/13-four-star/verification.txt) |
+| [14 · Asymptotics for stars](papers/14-star-asymptotics/) | Existence of the growth constant, integral bound on the actual count, maximizing deficit, incidence identity and scalar estimates. The two asymptotic formulas are open formalization tasks. | [Permutation, penalty and incidence checks](papers/14-star-asymptotics/verification.txt) |
 
 Run with Python 3 and NumPy from the repository root, with Lean 4.19.0 available via elan.
 

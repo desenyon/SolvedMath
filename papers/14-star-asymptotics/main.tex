@@ -378,13 +378,16 @@ $\frac{s}2\log q-\log(s!)+O(s^2/q)=\sqrt q+O(\log q)$,
 using the factorial estimate in the preceding section and Stirling's
 formula. This proves Theorem~\ref{th:many}. \hfill$\square$
 
+\enlargethispage{2\baselineskip}
 \subsection*{Verification and authorship}
-The \href{https://github.com/desenyon/SolvedMath/tree/main/verified/Frontiers}{supplement}
-checks the degree ratio, a factorial comparison from integral bounds,
-the rank average and the algebra of the incidence penalty in Lean. The probability, matching and asymptotic arguments are written
-proofs. Theorem~\ref{th:fixed} uses the companion integral theorem.
-Theorem~\ref{th:many} is independent of it. OpenAI ChatGPT developed
-this work. Neither human review nor priority is asserted.
+The \href{https://github.com/desenyon/SolvedMath/tree/main/verified/Frontiers}{Lean supplement}
+proves existence of the growth constant. It checks Fourier extraction
+for a prescribed profile, the sum over vertex deficits, the maximizer
+in $D_q$, and the incidence identity for graph colorings. Both
+asymptotic formulas remain outside Lean. The construction, the
+companion integral estimate and the matching and probability
+arguments are proved in the text or its companion. OpenAI ChatGPT
+developed this work. Neither human review nor priority is asserted.
 
 \begin{thebibliography}{9}
 \bibitem{AF} N. Alon and S. Friedland, The maximum number of perfect

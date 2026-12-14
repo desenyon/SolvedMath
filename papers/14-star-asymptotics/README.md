@@ -13,7 +13,16 @@ The lower bound in both regimes uses a random bijection of colored half-edges fo
 
 ## Formal verification
 
-[Palette](../../verified/Frontiers/Palette.lean) proves the ratio criterion for the maximizing deficit, its binary specialization, a tangent bound given two inequalities for the log factorial, the numerical rank average, the incidence identity and the algebraic cancellation of the linear loss. The expectation over random permutations, the entropy and matching bounds, control of the exponential moments, the lower construction and the limiting estimates are written proofs. The first theorem also depends on the analytic argument in the companion paper.
+**Both asymptotic formulas remain partial.** The graph-order limit for each fixed pair of parameters is proved.
+
+| Step | Lean coverage |
+| --- | --- |
+| Definitions and limit | [Star](../../verified/Frontiers/Star.lean) identifies the cap with avoidance of a literal monochromatic star. [Extremum](../../verified/Frontiers/Extremum.lean) proves multiplicativity under disjoint union, the degree cap and attainment of the maximum. [Growth](../../verified/Frontiers/Growth.lean) proves `Palette.limit` and the supremum formula for every nonempty finite palette. |
+| Fixed number of colors | [Profiles](../../verified/Frontiers/Profiles.lean) proves the probability bound for one prescribed profile. [Deficits](../../verified/Frontiers/Deficits.lean) encodes deficits as multisets and sums over all records in `Palette.count_integral`. [Kernel](../../verified/Frontiers/Kernel.lean) gives a quadratic integral bound. This uses all $q$ angles at each vertex with normalized circle measure. The paper fixes one common phase. |
+| Optimization | [Optimizer](../../verified/Frontiers/Optimizer.lean) proves that the summand defining $D_q$ is maximized at the ceiling of the square root of $q$. `Palette.step_sign` detects the tie exactly. |
+| Many colors | `Palette.incidence_graph` instantiates the double sum with actual graph adjacency and coloring deficits. [Palette](../../verified/Frontiers/Palette.lean) proves the scalar rank identity, the tangent comparison under its stated log-factorial hypotheses, and algebraic penalty estimates. |
+
+The common lower construction still requires the random pairing and collision estimates. The fixed-color upper bound needs the analytic argument in paper 12, including the passage to relative phases, and the uniform asymptotic estimates. The many-color proof still requires the matching and entropy bounds, the random-order expectations and the exponential-moment estimates for summing the profiles.
 
 [check.py](check.py) verifies the rank formula by enumerating all permutations for $2\le q\le8$. It checks the directed penalty on 692 incidence cases using rational arithmetic and runs 64 tests of the incidence counts and deficit calculation.
 
@@ -29,4 +38,4 @@ lake exe cache get
 bash check-frontiers.sh
 ```
 
-The [transcript](../../verified/frontiers-audit.txt) gives the actual hypotheses and axiom dependencies. The scripts in each paper are independent checks. The arguments for arbitrary graphs are in the paper. This unsigned AI-generated research draft has had no independent human review. Historical priority is unconfirmed.
+The [transcript](../../verified/frontiers-audit.txt) gives the actual hypotheses and axiom dependencies. The scripts in each paper are independent checks. This unsigned AI-generated research draft has had no independent human review. Historical priority is unconfirmed.

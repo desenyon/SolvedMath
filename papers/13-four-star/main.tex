@@ -354,12 +354,13 @@ Taking $n$th roots proves the limit and finishes Theorem~\ref{th:star}.
 
 \subsection*{Verification and authorship}
 The \href{https://github.com/desenyon/SolvedMath/tree/main/verified/Frontiers}{Lean supplement}
-checks the local coefficient comparisons, Fourier inversion, the general
-coefficient comparison rule, the fifth moments and the product inequality. The graph reductions, assembly of
-the two expansions and equality argument are written proofs. The
-accompanying Python program separately transforms the local truth tables
-and counts matrices by column sums. OpenAI ChatGPT developed the argument
-and draft. Priority remains unconfirmed. No human review is claimed.
+proves Theorem~\ref{th:star} in full. The statement \texttt{Four.main}
+in \texttt{Star.lean} includes both directions of the equality
+classification. The proof connects the forbidden star to the color
+counts, implements both Fourier comparisons and derives the block
+count and the limit. A separate Python program checks the truth tables
+and counts matrices by column sums. OpenAI ChatGPT developed the
+argument and draft. Priority remains unconfirmed. No human review is claimed.
 
 \begin{thebibliography}{9}
 \bibitem{CGM} L. Colucci, E. Gy\H{o}ri and A. Methuku,

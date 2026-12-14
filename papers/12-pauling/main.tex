@@ -424,15 +424,17 @@ gives the assertion.
 \end{proof}
 
 \subsection*{Verification and authorship}
-The files \texttt{Entropy}, \texttt{Pin}, \texttt{Signed} and \texttt{Pivots} in the
-\href{https://github.com/desenyon/SolvedMath/tree/main/verified/Frontiers}{Lean supplement}
-verify the determinant bound for signed and unsigned matrices with
-row degrees bounded by $d_i$. They check the scalar Schur update,
-the remainder sum given the prefix bounds, and the harmonic mean and
-limit estimates. The integral estimates, elimination
-and combinatorial reduction are proved in the text. This is a
-partial formalization. OpenAI ChatGPT developed the proofs and draft.
-No independent human review or priority certification is claimed.
+The \href{https://github.com/desenyon/SolvedMath/tree/main/verified/Frontiers}{Lean supplement}
+proves the lower bound by a Walsh expansion. For the upper bound
+it checks Fourier extraction, quadratic majorization, the determinant
+estimate on induced vertex sets, and the weighted pivot calculation
+given the prefix bounds. A Wallis product estimate replaces Stirling's
+formula in the deduction of Theorem~\ref{th:paul} from the binary
+integral bound. That integral bound remains an explicit hypothesis in
+Lean. The uniform one-site estimate, full elimination argument and
+tournament comparison are proved only in the text. OpenAI ChatGPT
+developed the proofs and draft. No independent human review or
+priority certification is claimed.
 
 \begin{thebibliography}{9}
 \bibitem{HIMZ} M. Hasheminezhad, M. Isaev, B. D. McKay and R.-R. Zhang,

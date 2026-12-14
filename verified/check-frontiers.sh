@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
-if grep -nE '\b(sorry|admit|axiom|native_decide|sorryAx|ofReduceBool)\b' Frontiers.lean Frontiers/*.lean Stars/Average.lean; then
+if grep -nE '\b(sorry|admit|axiom|native_decide|sorryAx|ofReduceBool)\b' Frontiers.lean Frontiers/*.lean Stars/*.lean; then
   exit 1
 fi
 lake build Frontiers

@@ -3,3 +3,9 @@ import Frontiers.Four
 import Frontiers.Fifth
 import Frontiers.Network
 import Frontiers.Palette
+import Frontiers.Profiles
+import Frontiers.Equality
+import Frontiers.Star
+import Frontiers.Principal
+import Frontiers.Optimizer
+import Frontiers.Kernel
