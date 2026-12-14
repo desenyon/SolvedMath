@@ -1,0 +1,29 @@
+{
+  "challenge_module": "P05.Challenge",
+  "solution_module": "SolvedMath.Weighted",
+  "theorem_names": [
+    "SolvedMath.Weighted.wordCount",
+    "SolvedMath.Weighted.order12",
+    "SolvedMath.Weighted.order21",
+    "SolvedMath.Weighted.counts",
+    "SolvedMath.Weighted.reach12",
+    "SolvedMath.Weighted.reach21",
+    "SolvedMath.Weighted.layerSizes",
+    "SolvedMath.Weighted.reaches_of_mem",
+    "SolvedMath.Weighted.edgeInfo",
+    "SolvedMath.Weighted.walkBound",
+    "SolvedMath.Weighted.sharp_of_checks",
+    "SolvedMath.Weighted.loop12",
+    "SolvedMath.Weighted.loop21",
+    "SolvedMath.Weighted.maxMeanOne",
+    "SolvedMath.Weighted.loopOffsets",
+    "SolvedMath.Weighted.shiftPairing",
+    "SolvedMath.Weighted.rotateCycle",
+    "SolvedMath.Weighted.lowerBound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

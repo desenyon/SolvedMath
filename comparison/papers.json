@@ -1,0 +1,58 @@
+[
+  {
+    "paper": "02",
+    "file": "../papers/02-valuation/main.pdf",
+    "sha256": "9097a2a84a73c3e45e153e9ade11d7d18eb484729feac2b3d73b04fdcf97a8b5",
+    "url": "https://projectdiderot.com/papers/ac9fd16e-807b-494e-9249-fa3bb4082444",
+    "module": "Valuation"
+  },
+  {
+    "paper": "03",
+    "file": "../papers/03-eigenvalues/main.pdf",
+    "sha256": "3fd578b0e45630fc2d164c3192a14a54f2aba803282569783e8558f129f7897f",
+    "url": "https://projectdiderot.com/papers/8491b3e5-906f-43fe-b777-b4a0576776eb",
+    "module": "Eigenvalues"
+  },
+  {
+    "paper": "04",
+    "file": "../papers/04-coincidences/main.pdf",
+    "sha256": "09dae16080e47d671c42aa6fc4375d5a119b065165cc21d4118261608b223bbe",
+    "url": "https://projectdiderot.com/papers/262b3f5a-0ca4-48b5-8ca7-a7fe1b67031e",
+    "module": "Coincidences"
+  },
+  {
+    "paper": "05",
+    "file": "../papers/05-weighted/main.pdf",
+    "sha256": "dbec7596b2dab78145b1297e0a2c6095535b4b6cda8970cf15459da6cc911c92",
+    "url": "https://projectdiderot.com/papers/16403007-3886-4c19-96ab-499491e4a5e0",
+    "module": "Weighted"
+  },
+  {
+    "paper": "06",
+    "file": "../papers/06-golden/main.pdf",
+    "sha256": "eb77fbb4398ae6a290536dc3581e58fc352f604eb52b94c729b40fb27c46d86e",
+    "url": "https://projectdiderot.com/papers/c64c136a-0af9-44a8-989c-bb7a35efa8b1",
+    "module": "Golden"
+  },
+  {
+    "paper": "07",
+    "file": "../papers/07-dilation/main.pdf",
+    "sha256": "00b854bdb58e409a2309d81d6a3c952732ab0a6e5abaebdf2e321d9c06b289d5",
+    "url": "https://projectdiderot.com/papers/9c4fa2e4-67bc-41e9-b6f1-4bbbf4d7ba6b",
+    "module": "Dilation"
+  },
+  {
+    "paper": "08",
+    "file": "../papers/08-coefficients/main.pdf",
+    "sha256": "e4e1246e51c968be96615a40503c5e6f72ec7b4eb4fe7e58d88d7651a180a948",
+    "url": "https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2",
+    "module": "Coefficients"
+  },
+  {
+    "paper": "09",
+    "file": "../papers/09-radius/main.pdf",
+    "sha256": "8e5a8c0b5619dd62659c6233b382d0c0591892bb7a3ba0b04c5d9bc617198356",
+    "url": "https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4",
+    "module": "Radius"
+  }
+]

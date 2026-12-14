@@ -15,6 +15,10 @@ Each row links to the hypotheses, theorem names and limits of one Lean file. The
 | [08 · Stanley’s coefficient problem](papers/08-coefficients/#formal-verification) | [Finite coefficient counts, local error and overlap inequalities](SolvedMath/Coefficients.lean) | [Output](papers/08-coefficients/verification.txt) |
 | [09 · Order and the Randić index](papers/09-radius/#formal-verification) | [The explicit tree’s radius and eigenvector, plus arithmetic inequalities](SolvedMath/Radius.lean) | [Output](papers/09-radius/verification.txt) |
 
+## Project Diderot
+
+The [comparison project](comparison/) covers 214 explicit Lean statements across papers 02–09. It records the scope of each partial formalization, the [local run and its sandbox limitation](comparison/results.txt), and instructions for independent replay.
+
 ## Where finite computations enter the proof
 
 [Paper 05, Section 5](papers/05-weighted/main.pdf) uses a finite graph to determine the coefficient for two orders of the weights at $q=k=3$. The [Python program](papers/05-weighted/verify.py) checks 298 and 313 paired edges. [Weighted.lean](SolvedMath/Weighted.lean) proves the bounds for walks of arbitrary length in these graphs. Connecting the graph to the original sequence uses the preceding sections of the paper.

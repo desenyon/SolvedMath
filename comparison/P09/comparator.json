@@ -1,0 +1,30 @@
+{
+  "challenge_module": "P09.Challenge",
+  "solution_module": "SolvedMath.Radius",
+  "theorem_names": [
+    "SolvedMath.Radius.symmetric",
+    "SolvedMath.Radius.parentLower",
+    "SolvedMath.Radius.loopless",
+    "SolvedMath.Radius.childIff",
+    "SolvedMath.Radius.depthParent",
+    "SolvedMath.Radius.markParent",
+    "SolvedMath.Radius.rootWalk",
+    "SolvedMath.Radius.walkVariation",
+    "SolvedMath.Radius.radiusFour",
+    "SolvedMath.Radius.neighbors",
+    "SolvedMath.Radius.indexedChild",
+    "SolvedMath.Radius.positiveEigenvector",
+    "SolvedMath.Radius.leafDegrees",
+    "SolvedMath.Radius.countsAndViolations",
+    "SolvedMath.Radius.jointBound",
+    "SolvedMath.Radius.treeProduct",
+    "SolvedMath.Radius.optimizerIdentity",
+    "SolvedMath.Radius.optimizer",
+    "SolvedMath.Radius.exponentRanges"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

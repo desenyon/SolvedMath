@@ -1,0 +1,25 @@
+{
+  "challenge_module": "P03.Challenge",
+  "solution_module": "SolvedMath.Eigenvalues",
+  "theorem_names": [
+    "SolvedMath.Eigenvalues.starEnergy",
+    "SolvedMath.Eigenvalues.pairEnergy",
+    "SolvedMath.Eigenvalues.neighborObstruction",
+    "SolvedMath.Eigenvalues.incompatibleLosses",
+    "SolvedMath.Eigenvalues.cliqueCoordinate",
+    "SolvedMath.Eigenvalues.quadratic",
+    "SolvedMath.Eigenvalues.leadingBound",
+    "SolvedMath.Eigenvalues.pairDeterminantIdentity",
+    "SolvedMath.Eigenvalues.pairDeterminant",
+    "SolvedMath.Eigenvalues.starDeterminant",
+    "SolvedMath.Eigenvalues.boundaryPlane",
+    "SolvedMath.Eigenvalues.eightComparisons",
+    "SolvedMath.Eigenvalues.ordinaryPowers",
+    "SolvedMath.Eigenvalues.exceptionalPowers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

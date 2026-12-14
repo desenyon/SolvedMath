@@ -1,0 +1,24 @@
+{
+  "challenge_module": "P04.Challenge",
+  "solution_module": "SolvedMath.Coincidences",
+  "theorem_names": [
+    "SolvedMath.Coincidences.next_hit",
+    "SolvedMath.Coincidences.arbitrarily_large",
+    "SolvedMath.Coincidences.infinitely_many",
+    "SolvedMath.Coincidences.progression_bound",
+    "SolvedMath.Coincidences.sparse",
+    "SolvedMath.Coincidences.sparse_up_to",
+    "SolvedMath.Coincidences.empty_interval",
+    "SolvedMath.Coincidences.unbounded_gaps",
+    "SolvedMath.Coincidences.same_bits",
+    "SolvedMath.Coincidences.row_equal",
+    "SolvedMath.Coincidences.row_gaps",
+    "SolvedMath.Coincidences.count_triples",
+    "SolvedMath.Coincidences.row_sparse"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

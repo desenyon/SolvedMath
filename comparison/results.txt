@@ -1,0 +1,120 @@
+Local comparison record, 2026-12-13 (Pacific time)
+Lean 4.35.0, Linux x86-64, eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+The checkers below were run locally on known sources without Lake's inner sandbox.
+Lake reported: WARNING: Sandbox disabled, this run is not trustworthy.
+The host could not run the nested bubblewrap environment. Rerun in a sandbox
+for independent assurance. These are selected output lines, not a certificate.
+The controls change only the first challenge target in a disposable copy.
+They use the same command without --paranoid, since mismatch precedes replay.
+
+[P02] The 2-adic Valuation of Kurkov's Diagonal
+Named statements: 52
+Proof declarations checked by Audit.lean (including helpers): 225
+Command: lake comparator --config P02/comparator.json --paranoid --inadvisably-no-sandbox
+Lean paranoid kernel accepts the solution
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche kernel accepts the solution
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Negative control (separate copy with first target replaced by False):
+error: Challenge and solution theorem statement do not match: 'SolvedMath.Valuation.phase_succ'
+
+[P03] A Quantitative Gap Between Second Adjacency and Laplacian Eigenvalues
+Named statements: 14
+Proof declarations checked by Audit.lean (including helpers): 71
+Command: lake comparator --config P03/comparator.json --paranoid --inadvisably-no-sandbox
+Lean paranoid kernel accepts the solution
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche kernel accepts the solution
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Negative control (separate copy with first target replaced by False):
+error: Challenge and solution theorem statement do not match: 'SolvedMath.Eigenvalues.starEnergy'
+
+[P04] Coincidences Between Consecutive Shifts of a Complementary Equation
+Named statements: 13
+Proof declarations checked by Audit.lean (including helpers): 112
+Command: lake comparator --config P04/comparator.json --paranoid --inadvisably-no-sandbox
+Lean paranoid kernel accepts the solution
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche kernel accepts the solution
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Negative control (separate copy with first target replaced by False):
+error: Challenge and solution theorem statement do not match: 'SolvedMath.Coincidences.next_hit'
+
+[P05] Logarithmic Fluctuations in Weighted Complementary Sequences
+Named statements: 18
+Proof declarations checked by Audit.lean (including helpers): 52
+Command: lake comparator --config P05/comparator.json --paranoid --inadvisably-no-sandbox
+Lean paranoid kernel accepts the solution
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche kernel accepts the solution
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Negative control (separate copy with first target replaced by False):
+error: Challenge and solution theorem statement do not match: 'SolvedMath.Weighted.wordCount'
+
+[P06] A Golden-Ratio Bound for a Shifted Complementary Equation
+Named statements: 38
+Proof declarations checked by Audit.lean (including helpers): 183
+Command: lake comparator --config P06/comparator.json --paranoid --inadvisably-no-sandbox
+Lean paranoid kernel accepts the solution
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche kernel accepts the solution
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Negative control (separate copy with first target replaced by False):
+error: Challenge and solution theorem statement do not match: 'SolvedMath.Golden.twiceQ'
+
+[P07] Dilation Errors in Complementary Sequences
+Named statements: 17
+Proof declarations checked by Audit.lean (including helpers): 184
+Command: lake comparator --config P07/comparator.json --paranoid --inadvisably-no-sandbox
+Lean paranoid kernel accepts the solution
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche kernel accepts the solution
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Negative control (separate copy with first target replaced by False):
+error: Challenge and solution theorem statement do not match: 'SolvedMath.Dilation.block'
+
+[P08] A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem
+Named statements: 43
+Proof declarations checked by Audit.lean (including helpers): 293
+Command: lake comparator --config P08/comparator.json --paranoid --inadvisably-no-sandbox
+Lean paranoid kernel accepts the solution
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche kernel accepts the solution
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Negative control (separate copy with first target replaced by False):
+error: Challenge and solution theorem statement do not match: 'SolvedMath.Coefficients.total_mono'
+
+[P09] Spectral Bounds for Order and the Randić Index at Fixed Graph Radius
+Named statements: 19
+Proof declarations checked by Audit.lean (including helpers): 160
+Command: lake comparator --config P09/comparator.json --paranoid --inadvisably-no-sandbox
+Lean paranoid kernel accepts the solution
+lean4lean kernel accepts the solution
+nanoda kernel accepts the solution
+con-leche kernel accepts the solution
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Negative control (separate copy with first target replaced by False):
+error: Challenge and solution theorem statement do not match: 'SolvedMath.Radius.symmetric'

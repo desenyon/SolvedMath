@@ -1,0 +1,28 @@
+{
+  "challenge_module": "P07.Challenge",
+  "solution_module": "SolvedMath.Dilation",
+  "theorem_names": [
+    "SolvedMath.Dilation.block",
+    "SolvedMath.Dilation.balance",
+    "SolvedMath.Dilation.small_bounds",
+    "SolvedMath.Dilation.range_one",
+    "SolvedMath.Dilation.small_range",
+    "SolvedMath.Dilation.large_missing",
+    "SolvedMath.Dilation.large_gap",
+    "SolvedMath.Dilation.border_row",
+    "SolvedMath.Dilation.border_support",
+    "SolvedMath.Dilation.border_full",
+    "SolvedMath.Dilation.border_missing",
+    "SolvedMath.Dilation.border_obstruction",
+    "SolvedMath.Dilation.pairs_one",
+    "SolvedMath.Dilation.pairs_two",
+    "SolvedMath.Dilation.initial",
+    "SolvedMath.Dilation.border_range",
+    "SolvedMath.Dilation.interval_criterion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

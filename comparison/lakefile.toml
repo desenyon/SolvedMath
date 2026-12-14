@@ -1,0 +1,39 @@
+name = "proofcomparison"
+version = "1.0.0"
+defaultTargets = ["SolvedMath"]
+
+[[lean_lib]]
+name = "SolvedMath"
+globs = ["SolvedMath.*"]
+
+[[lean_lib]]
+name = "P02"
+roots = ["P02.Challenge"]
+
+[[lean_lib]]
+name = "P03"
+roots = ["P03.Challenge"]
+
+[[lean_lib]]
+name = "P04"
+roots = ["P04.Challenge"]
+
+[[lean_lib]]
+name = "P05"
+roots = ["P05.Challenge"]
+
+[[lean_lib]]
+name = "P06"
+roots = ["P06.Challenge"]
+
+[[lean_lib]]
+name = "P07"
+roots = ["P07.Challenge"]
+
+[[lean_lib]]
+name = "P08"
+roots = ["P08.Challenge"]
+
+[[lean_lib]]
+name = "P09"
+roots = ["P09.Challenge"]

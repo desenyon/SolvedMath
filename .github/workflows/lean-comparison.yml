@@ -1,0 +1,44 @@
+name: Check the eight Lean formalizations
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lean-comparison.yml'
+      - 'comparison/**/*.lean'
+      - 'comparison/**/comparator.json'
+      - 'comparison/verify.py'
+      - 'comparison/inputs.sha256'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check release inputs
+        run: python3 comparison/verify.py --inputs-only
+      - name: Prepare Lean 4.35.0 with bubblewrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst \
+            'https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst'
+          echo '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Run sandboxed statement comparison and six kernels for each paper
+        run: python3 comparison/verify.py
+      - name: Audit all solution declarations including generated helpers
+        working-directory: comparison
+        run: |
+          lake build
+          lake env lean Audit.lean

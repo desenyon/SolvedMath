@@ -1,0 +1,464 @@
+version: v0.4
+project:
+  name: SolvedMath, selected statements from eight Project Diderot preprints
+  description: Lean proofs of the results listed here from papers 02 through 09. Each development covers
+    part of its paper.
+  authors:
+  - OpenAI Codex (AI-assisted formalization)
+  responsible_maintainers:
+  - Naitik Gupta
+  license: NOASSERTION
+repository:
+  role: substantive-development
+sources:
+- title: The 2-adic Valuation of Kurkov's Diagonal
+  authors:
+  - Naitik Gupta
+  - openai/gpt-6.3-astra
+  id: https://projectdiderot.com/papers/ac9fd16e-807b-494e-9249-fa3bb4082444
+  type: preprint
+  location: Sections 1–5, Theorem 1 and Corollary 2
+  relationship: formalizes
+  note: Folded rows, the residue table and its induction, and the diagonal valuations under the coefficient
+    identities. Deriving the necessary coefficient identities from Kurkov’s triangle via the generating
+    function remains a paper argument.
+- title: A Quantitative Gap Between Second Adjacency and Laplacian Eigenvalues
+  authors:
+  - Naitik Gupta
+  - openai/gpt-6.3-astra
+  id: https://projectdiderot.com/papers/8491b3e5-906f-43fe-b777-b4a0576776eb
+  type: preprint
+  location: Sections 2–4
+  relationship: formalizes
+  note: Integer energy and determinant inequalities, the boundary quadratic form and integer power comparisons.
+    The graph construction, real variational argument, ceiling step and asymptotic result remain outside
+    Lean.
+- title: Coincidences Between Consecutive Shifts of a Complementary Equation
+  authors:
+  - Naitik Gupta
+  - openai/gpt-6.3-astra
+  id: https://projectdiderot.com/papers/262b3f5a-0ca4-48b5-8ca7-a7fe1b67031e
+  type: preprint
+  location: Section 4, Theorem 4 and equation (7)
+  relationship: formalizes
+  note: Coincidences, a counting bound and unbounded gaps for the explicit rows at offsets 6 and 7. The
+    derivation of the rows from complementarity, signs, limiting densities and other offsets remain outside
+    Lean.
+- title: Logarithmic Fluctuations in Weighted Complementary Sequences
+  authors:
+  - Naitik Gupta
+  - openai/gpt-6.3-astra
+  id: https://projectdiderot.com/papers/16403007-3886-4c19-96ab-499491e4a5e0
+  type: preprint
+  location: Sections 4–5, especially inequality (13)
+  relationship: formalizes
+  note: The finite graph for k = q = 3, with edge checks, reachability and maximum paired cycle mean one
+    in both orders. The passage from the sequences to the graph, logarithmic extrema and general shifts
+    remain outside Lean.
+- title: A Golden-Ratio Bound for a Shifted Complementary Equation
+  authors:
+  - Naitik Gupta
+  - openai/gpt-6.3-astra
+  id: https://projectdiderot.com/papers/c64c136a-0af9-44a8-989c-bb7a35efa8b1
+  type: preprint
+  location: Section 4, periodic comparison
+  relationship: formalizes
+  note: Construction of the inverse profile, transfer under the counting hypotheses, the mean identity
+    and the oscillation bound. The original complementary sequence, grid argument, finite small-shift
+    verification, final extrema and automaton remain outside Lean.
+- title: Dilation Errors in Complementary Sequences
+  authors:
+  - Naitik Gupta
+  - openai/gpt-6.3-astra
+  id: https://projectdiderot.com/papers/9c4fa2e4-67bc-41e9-b6f1-4bbbf4d7ba6b
+  type: preprint
+  location: Theorem 1, Lemma 3 and Section 3
+  relationship: formalizes
+  note: The exact interval criterion for dilation errors under the block formula and the four bit laws.
+    Existence and uniqueness of the complementary pair, derivation of the block laws and frequency results
+    remain outside Lean.
+- title: A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem
+  authors:
+  - Naitik Gupta
+  - openai/gpt-6.3-astra
+  id: https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2
+  type: preprint
+  location: Sections 2–4, including equation (5)
+  relationship: formalizes
+  note: Finite coefficient counts, the conditional local error estimate, overlap loss and separated digit
+    windows. The identification with the product and the infinite arguments for nonrationality and analytic
+    continuation remain outside Lean.
+- title: Spectral Bounds for Order and the Randić Index at Fixed Graph Radius
+  authors:
+  - Naitik Gupta
+  - openai/gpt-6.3-astra
+  id: https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4
+  type: preprint
+  location: Proposition 1 and selected calculations in Sections 2 and 4–6
+  relationship: formalizes
+  note: Radius four and a positive eigenvector of eigenvalue eight for the explicit 270,881-vertex tree,
+    plus arithmetic inequalities. The spectral and rank arguments, the full Randić comparison, the general
+    graph construction and asymptotics remain outside Lean.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.19.0 for the original modules and Lean 4.35.0 with Lake comparator for the comparison
+      project.
+  notes: ChatGPT developed the initial mathematics and drafts. Codex assisted with revision, formalization
+    and machine checks. Challenge signatures were extracted from the formalization and are frozen separately
+    for review.
+status:
+  scope: Selected results from papers 02–09 only. See comparison/README.md for hypotheses and omissions.
+    Deliberate challenge holes are outside the proof development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+  main_results:
+  - declaration: SolvedMath.Valuation.residues
+    file: comparison/SolvedMath/Valuation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P02/comparator.json
+  - declaration: SolvedMath.Valuation.normalized
+    file: comparison/SolvedMath/Valuation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P02/comparator.json
+  - declaration: SolvedMath.Valuation.folded_rows
+    file: comparison/SolvedMath/Valuation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P02/comparator.json
+  - declaration: SolvedMath.Valuation.coefficient_bridge
+    file: comparison/SolvedMath/Valuation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P02/comparator.json
+  - declaration: SolvedMath.Valuation.kurkov_conditional
+    file: comparison/SolvedMath/Valuation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P02/comparator.json
+  - declaration: SolvedMath.Eigenvalues.starEnergy
+    file: comparison/SolvedMath/Eigenvalues.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    comparator_config: comparison/P03/comparator.json
+  - declaration: SolvedMath.Eigenvalues.pairDeterminant
+    file: comparison/SolvedMath/Eigenvalues.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P03/comparator.json
+  - declaration: SolvedMath.Eigenvalues.starDeterminant
+    file: comparison/SolvedMath/Eigenvalues.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P03/comparator.json
+  - declaration: SolvedMath.Eigenvalues.boundaryPlane
+    file: comparison/SolvedMath/Eigenvalues.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P03/comparator.json
+  - declaration: SolvedMath.Eigenvalues.eightComparisons
+    file: comparison/SolvedMath/Eigenvalues.lean
+    sorry_count: 0
+    axioms: []
+    comparator_config: comparison/P03/comparator.json
+  - declaration: SolvedMath.Eigenvalues.ordinaryPowers
+    file: comparison/SolvedMath/Eigenvalues.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P03/comparator.json
+  - declaration: SolvedMath.Eigenvalues.exceptionalPowers
+    file: comparison/SolvedMath/Eigenvalues.lean
+    sorry_count: 0
+    axioms: []
+    comparator_config: comparison/P03/comparator.json
+  - declaration: SolvedMath.Coincidences.progression_bound
+    file: comparison/SolvedMath/Coincidences.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P04/comparator.json
+  - declaration: SolvedMath.Coincidences.same_bits
+    file: comparison/SolvedMath/Coincidences.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P04/comparator.json
+  - declaration: SolvedMath.Coincidences.row_equal
+    file: comparison/SolvedMath/Coincidences.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P04/comparator.json
+  - declaration: SolvedMath.Coincidences.row_gaps
+    file: comparison/SolvedMath/Coincidences.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P04/comparator.json
+  - declaration: SolvedMath.Coincidences.row_sparse
+    file: comparison/SolvedMath/Coincidences.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P04/comparator.json
+  - declaration: SolvedMath.Weighted.counts
+    file: comparison/SolvedMath/Weighted.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    comparator_config: comparison/P05/comparator.json
+  - declaration: SolvedMath.Weighted.reach12
+    file: comparison/SolvedMath/Weighted.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    comparator_config: comparison/P05/comparator.json
+  - declaration: SolvedMath.Weighted.reach21
+    file: comparison/SolvedMath/Weighted.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    comparator_config: comparison/P05/comparator.json
+  - declaration: SolvedMath.Weighted.maxMeanOne
+    file: comparison/SolvedMath/Weighted.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P05/comparator.json
+  - declaration: SolvedMath.Weighted.loopOffsets
+    file: comparison/SolvedMath/Weighted.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    comparator_config: comparison/P05/comparator.json
+  - declaration: SolvedMath.Weighted.lowerBound
+    file: comparison/SolvedMath/Weighted.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P05/comparator.json
+  - declaration: SolvedMath.Golden.transfer
+    file: comparison/SolvedMath/Golden.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P06/comparator.json
+  - declaration: SolvedMath.Golden.meanIdentity
+    file: comparison/SolvedMath/Golden.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P06/comparator.json
+  - declaration: SolvedMath.Golden.inverseCorrect
+    file: comparison/SolvedMath/Golden.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P06/comparator.json
+  - declaration: SolvedMath.Golden.trajectoryExists
+    file: comparison/SolvedMath/Golden.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P06/comparator.json
+  - declaration: SolvedMath.Golden.constantOscillation
+    file: comparison/SolvedMath/Golden.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P06/comparator.json
+  - declaration: SolvedMath.Dilation.block
+    file: comparison/SolvedMath/Dilation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P07/comparator.json
+  - declaration: SolvedMath.Dilation.small_range
+    file: comparison/SolvedMath/Dilation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P07/comparator.json
+  - declaration: SolvedMath.Dilation.large_gap
+    file: comparison/SolvedMath/Dilation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P07/comparator.json
+  - declaration: SolvedMath.Dilation.border_range
+    file: comparison/SolvedMath/Dilation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P07/comparator.json
+  - declaration: SolvedMath.Dilation.interval_criterion
+    file: comparison/SolvedMath/Dilation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P07/comparator.json
+  - declaration: SolvedMath.Coefficients.local_quarter
+    file: comparison/SolvedMath/Coefficients.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P08/comparator.json
+  - declaration: SolvedMath.Coefficients.initial_majority
+    file: comparison/SolvedMath/Coefficients.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P08/comparator.json
+  - declaration: SolvedMath.Coefficients.overlap_cost
+    file: comparison/SolvedMath/Coefficients.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P08/comparator.json
+  - declaration: SolvedMath.Coefficients.prescribed_overlap
+    file: comparison/SolvedMath/Coefficients.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P08/comparator.json
+  - declaration: SolvedMath.Coefficients.finite_count
+    file: comparison/SolvedMath/Coefficients.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P08/comparator.json
+  - declaration: SolvedMath.Radius.radiusFour
+    file: comparison/SolvedMath/Radius.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P09/comparator.json
+  - declaration: SolvedMath.Radius.positiveEigenvector
+    file: comparison/SolvedMath/Radius.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P09/comparator.json
+  - declaration: SolvedMath.Radius.countsAndViolations
+    file: comparison/SolvedMath/Radius.lean
+    sorry_count: 0
+    axioms: []
+    comparator_config: comparison/P09/comparator.json
+  - declaration: SolvedMath.Radius.jointBound
+    file: comparison/SolvedMath/Radius.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P09/comparator.json
+  - declaration: SolvedMath.Radius.treeProduct
+    file: comparison/SolvedMath/Radius.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P09/comparator.json
+  - declaration: SolvedMath.Radius.optimizer
+    file: comparison/SolvedMath/Radius.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparison/P09/comparator.json
+  - declaration: SolvedMath.Radius.exponentRanges
+    file: comparison/SolvedMath/Radius.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparison/P09/comparator.json
+fidelity:
+  divergences: Paper 02. Deriving the necessary coefficient identities from Kurkov’s triangle via the
+    generating function remains a paper argument. Paper 03. The graph construction, real variational argument,
+    ceiling step and asymptotic result remain outside Lean. The formal variables are integers. For k ≥
+    35 the power comparison uses integer square-root estimates in place of the manuscript’s calculus argument.
+    Review this difference separately from the determinant computation. Paper 04. The derivation of the
+    rows from complementarity, signs, limiting densities and other offsets remain outside Lean. Check
+    the two explicit row formulas and the stopping rule. The formal counting proof splits arithmetic progressions.
+    The manuscript counts by depth. This difference affects the argument-faithfulness question. Paper
+    05. The passage from the sequences to the graph, logarithmic extrema and general shifts remain outside
+    Lean. Paper 06. The original complementary sequence, grid argument, finite small-shift verification,
+    final extrema and automaton remain outside Lean. Paper 07. Existence and uniqueness of the complementary
+    pair, derivation of the block laws and frequency results remain outside Lean. Paper 08. The identification
+    with the product and the infinite arguments for nonrationality and analytic continuation remain outside
+    Lean. Paper 09. The spectral and rank arguments, the full Randić comparison, the general graph construction
+    and asymptotics remain outside Lean.
+review:
+  status: agent-reviewed
+  notes: All solutions passed the axiom audit and local six-kernel comparison with the comparator sandbox
+    disabled. No human assessment of challenge or argument fidelity is declared. See comparison/results.txt.
