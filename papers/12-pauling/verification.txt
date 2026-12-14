@@ -1,0 +1,11 @@
+Signed, no isolates, vertices 2 matrices 2
+Signed, no isolates, vertices 3 matrices 20
+Signed, no isolates, vertices 4 matrices 636
+Signed, no isolates, vertices 5 matrices 55648
+Signed matrix tests passed 56306
+Sorted prefixes, signed pivot domination and weighted remainders passed
+Even graphs, no isolates, vertices 3 exact counts 1
+Even graphs, no isolates, vertices 4 exact counts 3
+Even graphs, no isolates, vertices 5 exact counts 38
+Even graphs, no isolates, vertices 6 exact counts 730
+Exact orientation tests passed 772

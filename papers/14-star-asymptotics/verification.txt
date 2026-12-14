@@ -1,0 +1,3 @@
+Random ranks, all orders for q = 2 through 8 passed
+Directed incidence penalty tests passed 692
+Incidence polynomial and deficit tests passed 64

@@ -1,0 +1,372 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\K}{K_{3,3}}
+\newcommand{\NN}{\Gamma}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\date{14 December 2026. Research draft.}
+\hypersetup{pdftitle={The exact growth constant for two-colorings without monochromatic four-edge stars},pdfauthor={Research draft}}
+\title[Two-colorings without monochromatic four-edge stars]{The exact growth constant for two-colorings\\ without monochromatic four-edge stars}
+\newcommand{\blk}{K_{5,5}}
+\newcommand{\wt}{\widehat}
+\begin{document}
+\begin{abstract}
+A simple graph on $n$ vertices has at most $384080^{n/10}$ red-blue
+edge-colorings without a monochromatic $K_{1,4}$. Equality holds
+precisely for disjoint unions of $K_{5,5}$. We compare two copies of
+the coloring problem to a weighted model on the bipartite double
+cover. At vertices of degree four the usual comparison fails at the
+fourth coefficient. A local correction restores it. The error then
+fits into a pair of correlated three-valued random variables, and
+H\"older's inequality gives the sharp bound.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Write $N(G)$ for the number of assignments of two labeled colors to the
+edges of a finite simple graph $G$ with no monochromatic four-edge star
+$S_4=K_{1,4}$ as a subgraph. Equivalently, each vertex receives at most
+three edges of either color. Put $M(n)=\max_{|V(G)|=n}N(G)$.
+The maximum exists since we can label all vertices in a common set of
+size $n$. The counts multiply under disjoint union.
+
+Hoppen, Kohayakawa and Lefmann~\cite{HKL} initiated the study of these
+constants for stars. For $S_4$, Colucci, Gy\H{o}ri and Methuku~\cite[Theorems 5--6]{CGM}
+report the lower bound $3.61$ from copies of $\blk$ and give the upper
+bound $200^{5/18}$. Their final section asks more generally whether
+copies of a fixed graph suffice for each forbidden star.
+
+\begin{theorem}\label{th:star}
+For every simple graph on $n$ vertices,
+\[
+   N(G)^{10}\le384080^n.
+\]
+Equality holds if and only if every component is isomorphic to $\blk$.
+In particular $M(10k)=384080^k$ for $k\ge0$, and
+\[
+ b_{2,S_4}=\lim_{n\to\infty} M(n)^{1/n}=384080^{1/10}
+          =3.61778013\ldots .
+\]
+\end{theorem}
+
+The proof has two comparisons. In the first, split the edges according
+to whether two colorings agree. Where they disagree, switch the two
+copies at one end of each edge. A fourth-order term obstructs the
+comparison. In the second, we pay for the necessary correction by
+letting the two random variables at a vertex have a small positive
+correlation. Only vertices of degree four need this change. This
+matters because at those vertices we can afford one extra dependence
+in an application of H\"older's inequality.
+
+\section{Reduction and a coefficient rule}
+If a vertex has degree at least seven then $N(G)=0$. At a vertex of
+degree six, each valid coloring uses each color three times. Delete
+one incident edge. Its color can be recovered as the minority color on
+the other five edges. Restriction is therefore injective, as in
+\cite[Lemma 1]{CGM}. Repeating leaves a spanning subgraph $H$ of
+maximum degree at most five with $N(G)\le N(H)$. We first work on $H$,
+with vertex set $V$, edge set $E$, $m=|E|$, and degrees $d_v$.
+
+For independent uniform signs $x_1,\ldots,x_d$, any real function on
+their assignments has the expansion
+\[
+ f(x)=\sum_{S\subseteq[d]}\wt f(S)\prod_{i\in S}x_i,\qquad
+ \wt f(S)=\E\left[f(x)\prod_{i\in S}x_i\right],
+\]
+where $[d]=\{1,\ldots,d\}$. Indeed, two distinct products are orthogonal
+since a sign occurring once has mean zero. There are $2^d$ such
+products, each of squared norm one, in a space of dimension $2^d$.
+
+We will average products of local functions, each written in its own
+sign positions. Every sign variable occurs in precisely two positions
+at different vertices. Expanding the product, only choices selecting
+both or neither of the positions of each variable survive. Their
+expectation is one. Thus the answer is a sum of products of coefficients,
+one for each vertex, subject to these shared choices. In particular
+we may bound the average from above by replacing each local coefficient
+by a nonnegative majorant of its absolute value. This rule also applies
+when the two variables assigned to an edge cross between copies.
+
+\section{The corrected double cover}
+Represent the colors by signs. Put
+\[
+ h_d(a)=\ind\left\{\left|\sum_{j=1}^d a_j\right|\le 6-d\right\},
+ \qquad
+ H_d(a,b)=h_d(a)h_d(b)+
+ \frac14\,\ind\{d=4,\ b=-a\}\prod_{j=1}^d a_j .
+\]
+Here $a,b$ are lists of $d$ signs in the same edge order. The
+correction is symmetric in the two lists since it occurs only for even
+$d$. For each edge take independent uniform signs $X_e,Y_e$, also
+independent across edges. Choose one end as its first end arbitrarily.
+At the first end give the edge the pair $(X_e,Y_e)$ and at the second
+end give it $(Y_e,X_e)$. Write $a_v,b_v$ for the resulting lists.
+Thus each copy of a vertex is joined to the opposite copy of its neighbor.
+
+\begin{lemma}\label{lem:lift}
+We have
+\[
+  \left(\frac{N(H)}{2^m}\right)^2\le
+   \E\prod_{v\in V} H_{d_v}(a_v,b_v).
+\]
+\end{lemma}
+\begin{proof}
+On the left, use the same pair $(X_e,Y_e)$ at both ends and use
+the uncorrected product $h_d(a)h_d(b)$. Condition on the set $D$ of
+edges on which $X_e\ne Y_e$, as well as the common signs on all
+other edges. The $X_e$ for $e\in D$ remain independent fair signs.
+At a vertex with $r$ edges of $D$, let $c$ be the sum of the common
+signs, and let $x$ be the list of the other $r$ signs in the first
+copy. The uncorrected function is
+\[
+  g(x)=\ind\left\{\left|\sum x_i\right|\le 6-d-|c|\right\}
+\]
+because $\max(|c+s|,|c-s|)=|c|+|s|$. The corrected function $g'$ adds
+$\frac14\prod x_i$ only if $d=r=4$.
+
+All odd coefficients vanish by sign reversal. For every even set $S$
+we claim
+\begin{equation}\label{eq:flip}
+ (-1)^{|S|/2}\wt{g'}(S)=|\wt g(S)|.
+\end{equation}
+For $d\le3$ the condition is automatic. At $d=5$, $|c|$ has parity
+$5-r$. A nonzero function requires $|c|\le1$, so it indicates sum
+zero for even $r$ and absolute sum one for odd $r$. At $d=4$ the
+allowed bound is $2-|c|$. For $r=0,1$ the function is constant, for
+$r=2$ it is constant or indicates sum zero, and for $r=3$ it indicates
+absolute sum one. Only $r=4$ remains.
+
+For clarity the entire nonconstant calculation is given below.
+Entries refer to one prescribed subset of the indicated size. A dash
+means the size exceeds $r$.
+\[
+\begin{array}{ccrrr}
+\toprule
+ r&\text{allowed absolute sums}&\wt g(\varnothing)&\wt g(2)&\wt g(4)\\
+\midrule
+ 2&0&1/2&-1/2&\text{--}\\
+ 3&1&3/4&-1/4&\text{--}\\
+ 4&0&3/8&-1/8&3/8\\
+ 5&1&5/8&-1/8&1/8\\
+ 4&0,2&7/8&-1/8&-1/8\\
+\bottomrule
+\end{array}
+\]
+For example, for a subset of size $k$, if $I$ is the set of allowed
+numbers of minus signs, each entry is
+\[
+  2^{-r}\sum_{i=0}^{k}\sum_{j=0}^{r-k}
+   (-1)^i\binom ki\binom{r-k}j\ind\{i+j\in I\}.
+\]
+This counts the minus signs inside and outside the subset separately.
+In the last row the correction changes $-1/8$ to $1/8$ in the last
+column alone, proving~\eqref{eq:flip}.
+
+Apply the coefficient rule to the signs indexed by $D$. A surviving
+term chooses a set $F\subseteq D$ of edges, with even incidences
+$k_v$ at every vertex whenever the term is nonzero. Switching at the
+second end negates $X_e$ there for each disagreement edge, and thus
+contributes $(-1)^{|F|}$. By~\eqref{eq:flip} the local coefficients
+supply the additional sign $(-1)^{\sum_v k_v/2}=(-1)^{|F|}$.
+The two cancel. Each new term equals the absolute value of the old one.
+Averaging the conditional inequalities proves the lemma.
+\end{proof}
+
+\section{A pair of three-valued variables}
+Let $\mu(0)=4/5$ and $\mu(1)=\mu(-1)=1/10$.
+For each vertex $v$ draw a pair $(X_v,Y_v)$ independently of the
+pairs at the other vertices, with joint law
+\[
+  \PP(X_v=x,Y_v=y)=\mu(x)\mu(y)(1+\theta_{d_v}xy),\qquad
+  \theta_4=1/2,\quad \theta_d=0\ (d\ne4).
+\]
+These variables are separate from the edge signs. Each marginal is
+$\mu$ since its mean is zero. Set
+$A_5=25/64$, $A_4=50/64$ and $A_d=1$ for $d\le3$.
+At a single vertex of degree $d$ define
+\[
+ P_d(a,b)=A_d\,\E\left[\prod_{j=1}^d(1+a_jX)
+                          \prod_{j=1}^d(1+b_jY)\right].
+\]
+
+\begin{lemma}\label{lem:maj}
+Every coefficient of $P_d$ dominates the absolute value of the
+corresponding coefficient of $H_d$.
+\end{lemma}
+\begin{proof}
+For subsets $S,T$ of the two lists, of sizes $k,l$, the coefficient
+of $P_d$ is $A_d\E X^kY^l$. Write $m_0=1$, $m_j=1/5$ for positive
+even $j$, and $m_j=0$ for odd $j$. Then
+$\E X^kY^l=m_km_l+\theta_d m_{k+1}m_{l+1}$. These numbers are
+nonnegative. For $d\le3$ the only nonzero coefficient of $H_d$ is
+its constant one. For $d=5$ the fourth row of the table gives
+$|\wt h_5(S)|=(5/8)m_k$, proving equality of magnitudes.
+
+For $d=4$ let $u_0=7$, $u_2=u_4=-1$ and $u_1=u_3=0$.
+The correction can be written as
+$2^{-6}\prod_{j=1}^4(a_j-b_j)$, since it vanishes if any signs agree
+and otherwise equals $\frac14\prod a_j$. Thus
+\[
+ 64\,\wt H_4(S,T)=u_ku_l+(-1)^l\ind\{T=[4]\setminus S\}.
+\]
+For $k=l=0$ the magnitude is 49. If just one size is positive even
+and the other zero, it is at most 7. For two positive even sizes it
+is at most 2. For two odd sizes it is at most 1, and opposite parities
+give zero. In the same order $64\,\wt P_4$ equals $50,10,2,1,0$.
+In particular the term with two odd sizes uses the correlation.
+\end{proof}
+
+Replace $H_d$ by $P_d$ using the coefficient rule before any conditioning.
+For an edge $ij$, averaging one shared edge sign gives
+$\E_e(1+eX_i)(1+eY_j)=1+X_iY_j$, and the other gives $1+X_jY_i$.
+Writing $L(v)$ for the neighborhood in $H$, Lemmas~\ref{lem:lift}
+and~\ref{lem:maj} therefore yield
+\begin{equation}\label{eq:avg}
+ N(H)^2\le\left(\prod_v 2^{d_v} A_{d_v}\right)\E_X\prod_v f_v(X),
+ \quad
+ f_v(X)=\E\left[\prod_{i\in L(v)}(1+X_iY_v)\,\middle|\,X_v\right].
+\end{equation}
+Here $2^{2m}=\prod_v2^{d_v}$. Conditional on all the $X$'s the $Y$'s
+are independent, with the law at $v$ depending only on $X_v$.
+Each $f_v$ is positive because $Y_v=0$ has conditional probability
+$4/5$. Each $X_i$ occurs in at most five factors. It occurs at its
+neighbors and may occur at $i$ itself only for $d_i=4$.
+
+\section{Fifth moments and equality}
+For positive functions $f_v$ of independent finite variables, with each
+variable used by at most five functions, we have
+\[
+   \left(\E\prod_v f_v\right)^5\le\prod_v\E f_v^5.
+\]
+Indeed fix all but one variable and apply H\"older to its affected
+factors, padding the list to five with ones. To see this step directly,
+divide each of the five functions by its fifth norm. The product of
+the normalized functions is at most the arithmetic mean of their
+fifth powers, and the latter averages to one. Replace the affected
+functions by their fifth norms in this variable and proceed to the
+next variable. No new dependence is introduced. The fifth powers
+of the successive norms are successive averages of the original
+fifth powers, proving the inequality.
+
+For $d=d_v$ denote the fifth moment by $M_d'$. The following table
+specifies all values needed in~\eqref{eq:avg}.
+\[
+\begin{array}{c|rrrrrr}
+ d&0&1&2&3&4&5\\ \hline
+ M_d'&1&1&3176/3125&82352/78125&2259056/1953125&2458112/1953125
+\end{array}
+\]
+Here is a direct way to check each entry. With $a$ positive, $b$ negative
+and $d-a-b$ zero neighbors, put
+$U=2^a\ind\{b=0\}$, $W=2^b\ind\{a=0\}$. For $s=X_v$ the conditional
+expectation is
+\[
+ f_v=\frac45+\frac{(1+\theta_d s)U+(1-\theta_d s)W}{10}.
+\]
+Raise this to the fifth power and sum over $s,a,b$ with weights
+$\mu(s)\binom da\binom{d-a}b8^{d-a-b}/10^d$,
+where $a,b\ge0$ and $a+b\le d$. Consequently
+\[
+ (2^d A_d)^5M_d'=
+ \begin{cases}
+ 384080 &d=5,\\
+ 705955/2 &d=4,\\
+ \le 8^5(82352/78125)<384080&d\le3 .
+ \end{cases}
+\]
+Equation~\eqref{eq:avg} and the product inequality prove the upper
+bound, strictly if any degree of $H$ is less than five.
+
+Suppose all degrees are five. If the neighbors of some $i$ have
+different neighborhoods, pick two of them $j,k$ with
+$t\in L(j)\setminus L(k)$. Necessarily $t\ne i$. Apply the product
+inequality first at $X_i$, fixing $X_t=1$ and all the other outside
+variables at zero. This event has positive probability. Then
+$f_k=1$ while $f_j=1+X_i/5$. The two functions are not proportional.
+Equality in the arithmetic-geometric mean step would require all five
+normalized functions to agree at every point of positive probability.
+Hence the first inequality is strict, as are the final bounds.
+
+It follows that equality requires every neighbor of $i$ to have the
+same neighborhood $A$, for each $i$. Put $B=L(i)$. Both sets have size
+five and they are disjoint, since a vertex of their intersection would
+be its own neighbor. Every vertex of $A$ is adjacent to all of $B$,
+exhausting its degree. Thus $A\cup B$ is a component $\blk$.
+
+It remains to count a block. Assign independent signs to the 25 entries
+of a $5\times5$ matrix. A valid coloring has two or three positive signs
+in every row and column. Expand the ten indicators $h_5$.
+The surviving choices are edge sets of even degree at all vertices.
+Their sizes are even, since the sum of the five row degrees is even.
+The signs of the coefficients therefore cancel in every surviving term.
+Each absolute coefficient is $(5/8)m_k$, so independent variables of
+law $\mu$ at the ten vertices give
+\[
+ N(\blk)=2^{25}(5/8)^{10}
+   \E\prod_{i,j=1}^5(1+X_iY_j)=2^{25}(5/8)^{10}M_5'=384080 .
+\]
+The middle equality follows by averaging the five independent $Y_j$
+first. This also gives a direct check on the leading constant.
+
+Finally, if an edge was deleted from $G$ and $H$ consists of blocks,
+restore just one deleted edge $uv$. In $H$ the two vertices have
+degree five. A coloring extends only if they have the same minority
+color. If they lie in different blocks, exchanging colors in one block
+makes them disagree if necessary. In a single block they must occupy
+the same side. Start with a cyclic binary matrix with ones in columns
+$i,i+1$ of row $i$ (indices modulo five). Change one zero in the row of
+$u$ to a one. All row and column sums are two or three, and $u,v$
+now have opposite minorities. Use the transpose if the vertices are
+columns. In both cases at least one coloring fails to extend, and
+extension is unique when possible. Every graph containing $H+uv$ and
+contained in $G$ restricts injectively to $H+uv$ because each further
+added edge joins degree-five vertices of $H$ and $G$ has maximum
+degree six. This proves strictness for $G$.
+
+For any $n$, use $\lfloor n/10\rfloor$ blocks and isolated vertices.
+This gives $384080^{\lfloor n/10\rfloor}\le M(n)\le384080^{n/10}$.
+Taking $n$th roots proves the limit and finishes Theorem~\ref{th:star}.
+\hfill$\square$
+
+\subsection*{Verification and authorship}
+The \href{https://github.com/desenyon/SolvedMath/tree/main/verified/Frontiers}{Lean supplement}
+checks the local coefficient comparisons, Fourier inversion, the general
+coefficient comparison rule, the fifth moments and the product inequality. The graph reductions, assembly of
+the two expansions and equality argument are written proofs. The
+accompanying Python program separately transforms the local truth tables
+and counts matrices by column sums. OpenAI ChatGPT developed the argument
+and draft. Priority remains unconfirmed. No human review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{CGM} L. Colucci, E. Gy\H{o}ri and A. Methuku,
+Edge colorings of graphs without monochromatic stars,
+\emph{Discrete Math.} \textbf{343} (2020), 112140. \arx{1903.04541}.
+\bibitem{HKL} C. Hoppen, Y. Kohayakawa and H. Lefmann,
+Edge-colorings of graphs avoiding fixed monochromatic subgraphs with
+linear Tur\'an number, \emph{European J. Combin.} \textbf{35} (2014), 354--373.
+\end{thebibliography}
+\end{document}

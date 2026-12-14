@@ -22,6 +22,28 @@ Use the [separate Lean and Mathlib build](verified/). The original root Makefile
 - [10](papers/10-stars/) proves the sharp bound, both directions of equality, the growth constant, quantitative stability and the recurrence for every n ≥ 494. The [31 axiom checks](verified/audit.txt) include the equivalence with the forbidden star and the characterization of all large maximizers. The separate graph enumeration is a cross-check.
 - [11](papers/11-double-stars/) proves the limit, linear gap, infinite families and spanning criterion. [Twenty axiom checks](verified/ramsey-audit.txt) audit the Lean development. The exact first failure also uses a cited case and [41 externally checked refutations](papers/11-double-stars/verification.txt). The paper gives the Boolean reduction and symmetry argument.
 
+## Graph drafts 12–14
+
+These three proposed proofs have **partial** formalizations. The [audit](verified/frontiers-audit.txt) reports statements and axiom dependencies. Each directory lists the steps proved only on paper and the role of the finite checks.
+
+| Paper | Lean coverage | Independent computations |
+| --- | --- | --- |
+| [12 · Pauling’s estimate](papers/12-pauling/) | Signed determinant bound, scalar Schur updates, weighted pivot losses from prefix bounds, harmonic mean and limit | [Signed matrices, prefixes, exact orientation counts](papers/12-pauling/verification.txt) |
+| [13 · Four-edge stars](papers/13-four-star/) | Local comparisons and moments, Fourier inversion and comparison rules, Hölder for variables used by at most five functions | [Truth tables, rational moments and direct block count](papers/13-four-star/verification.txt) |
+| [14 · Asymptotics for stars](papers/14-star-asymptotics/) | Degree optimization, rank average and algebra of the incidence penalty | [Permutation, penalty and incidence checks](papers/14-star-asymptotics/verification.txt) |
+
+Run with Python 3 and NumPy from the repository root, with Lean 4.19.0 available via elan.
+
+```sh
+set -e
+for d in papers/12-pauling papers/13-four-star papers/14-star-asymptotics; do
+  python3 "$d/check.py" | diff -u "$d/verification.txt" -
+done
+cd verified
+lake exe cache get
+bash check-frontiers.sh
+```
+
 ## Project Diderot
 
 [Paper 03, Section 4](calculus/) has a separate Lean and Mathlib proof of the exponential bound from the two spectral estimates. Its nine additional statements include the integral for the logarithm bound and the derivative argument for all real x ≥ 11.

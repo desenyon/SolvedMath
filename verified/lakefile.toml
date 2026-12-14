@@ -12,3 +12,6 @@ name = "Stars"
 
 [[lean_lib]]
 name = "Ramsey"
+
+[[lean_lib]]
+name = "Frontiers"
