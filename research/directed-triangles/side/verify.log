@@ -1,0 +1,4 @@
+Labeled diagrams {'triangle free': 30535, 'sink condition': 8864, 'internal fork': 8390} unlabeled survivors 82
+Checked {'integer contradictions': 97, 'columns': 11415, 'compression': 14}
+Nonzero terms by family {'partial': 131, 'sink': 32, 'joint': 438, 'identity': 493, 'case': 31}
+The separate Lean files check the graph reduction and all diagram proofs.

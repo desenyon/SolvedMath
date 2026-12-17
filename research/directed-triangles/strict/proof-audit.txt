@@ -1,0 +1,310 @@
+def Triangle.TriangleCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  OAI.SeymourSecondNeighborhood.IsOriented r →
+    (∀ (v : V), Fintype.card V ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) → Triangle.HasTriangle r
+def Triangle.Strict.coeff.{u_1} : {V : Type u_1} → (V → V → Prop) → V → V → ℤ :=
+fun {V} r x y => (3 * Triangle.mark r x y + if x = y then 1 else 0) - 1
+def Triangle.Strict.evalRow.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → (V → ℤ) → V → ℤ :=
+fun {V} [Fintype V] r w x => ∑ y, Triangle.Strict.coeff r x y * w y
+def Triangle.Strict.Feasible.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → Prop :=
+fun {V} [Fintype V] r => ∃ w, (∀ (v : V), 0 < w v) ∧ ∀ (v : V), 0 < Triangle.Strict.evalRow r w v
+def Triangle.Strict.Reflects.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → Prop :=
+fun {V} [Fintype V] r => ∀ (w : V → ℤ), (∀ (x : V), 0 ≤ Triangle.Strict.evalRow r w x) → ∀ (x : V), 0 ≤ w x
+def Triangle.Strict.WeightedCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  OAI.SeymourSecondNeighborhood.IsOriented r → Triangle.Strict.Feasible r → Triangle.HasTriangle r
+@[reducible] def Triangle.Strict.Copies : {V : Type} → (V → ℕ) → Type :=
+fun {V} w => (v : V) × Fin (3 * w v)
+def Triangle.Strict.Step : ℕ → ℕ → ℕ → Prop :=
+fun k i j => i < j ∧ j < i + k ∨ i < 3 * k + j ∧ 3 * k + j < i + k
+def Triangle.Strict.copiesRel : {V : Type} →
+  (V → V → Prop) → (w : V → ℕ) → Triangle.Strict.Copies w → Triangle.Strict.Copies w → Prop :=
+fun {V} r w a b => r a.fst b.fst ∨ a.fst = b.fst ∧ Triangle.Strict.Step (w a.fst) ↑a.snd ↑b.snd
+structure Triangle.Strict.Example {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+fields:
+  Triangle.Strict.Example.oriented : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.Strict.Example.free : ¬Triangle.HasTriangle r
+  Triangle.Strict.Example.good : Triangle.Strict.Feasible r
+constructor:
+  Triangle.Strict.Example.mk {V : Type} [Fintype V] {r : V → V → Prop}
+    (oriented : OAI.SeymourSecondNeighborhood.IsOriented r) (free : ¬Triangle.HasTriangle r)
+    (good : Triangle.Strict.Feasible r) : Triangle.Strict.Example r
+structure Triangle.Strict.Least {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+parents:
+  Triangle.Strict.Least.toExample : Triangle.Strict.Example r
+fields:
+  Triangle.Strict.Example.oriented : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.Strict.Example.free : ¬Triangle.HasTriangle r
+  Triangle.Strict.Example.good : Triangle.Strict.Feasible r
+  Triangle.Strict.Least.small : ∀ (W : Type) [inst : Fintype W] [Nonempty W] (s : W → W → Prop),
+      Triangle.Strict.Example s → Fintype.card V ≤ Fintype.card W
+constructor:
+  Triangle.Strict.Least.mk {V : Type} [Fintype V] {r : V → V → Prop} (toExample : Triangle.Strict.Example r)
+    (small :
+      ∀ (W : Type) [inst : Fintype W] [Nonempty W] (s : W → W → Prop),
+        Triangle.Strict.Example s → Fintype.card V ≤ Fintype.card W) :
+    Triangle.Strict.Least r
+field notation resolution order:
+  Triangle.Strict.Least, Triangle.Strict.Example
+structure Triangle.Strict.Packed {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+parents:
+  Triangle.Strict.Packed.toLeast : Triangle.Strict.Least r
+fields:
+  Triangle.Strict.Example.oriented : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.Strict.Example.free : ¬Triangle.HasTriangle r
+  Triangle.Strict.Example.good : Triangle.Strict.Feasible r
+  Triangle.Strict.Least.small : ∀ (W : Type) [inst : Fintype W] [Nonempty W] (s : W → W → Prop),
+      Triangle.Strict.Example s → Fintype.card V ≤ Fintype.card W
+  Triangle.Strict.Packed.full : ∀ (s : V → V → Prop),
+      Triangle.Strict.Example s → (∀ (x y : V), r x y → s x y) → ∀ (x y : V), s x y → r x y
+constructor:
+  Triangle.Strict.Packed.mk {V : Type} [Fintype V] {r : V → V → Prop} (toLeast : Triangle.Strict.Least r)
+    (full :
+      ∀ (s : V → V → Prop), Triangle.Strict.Example s → (∀ (x y : V), r x y → s x y) → ∀ (x y : V), s x y → r x y) :
+    Triangle.Strict.Packed r
+field notation resolution order:
+  Triangle.Strict.Packed, Triangle.Strict.Least, Triangle.Strict.Example
+def Triangle.Strict.Response.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → V → (V → ℤ) → Prop :=
+fun {V} [Fintype V] r i w =>
+  (∀ (x : V), 0 ≤ w x) ∧ 0 < Triangle.Strict.evalRow r w i ∧ ∀ (x : V), x ≠ i → Triangle.Strict.evalRow r w x = 0
+structure Triangle.Strict.Levels.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (p q : V → ℤ) (a : ℤ) : Prop
+number of parameters: 6
+fields:
+  Triangle.Strict.Levels.pos : 0 < a
+  Triangle.Strict.Levels.left : ∀ (x : V), 0 < p x
+  Triangle.Strict.Levels.right : ∀ (x : V), 0 < q x
+  Triangle.Strict.Levels.out : ∀ (x : V), Triangle.Strict.evalRow r p x = a
+  Triangle.Strict.Levels.incoming : ∀ (x : V), Triangle.Strict.evalRow (Triangle.Strict.rev r) q x = a
+  Triangle.Strict.Levels.same : ∑ v, p v = ∑ v, q v
+constructor:
+  Triangle.Strict.Levels.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ} (pos : 0 < a)
+    (left : ∀ (x : V), 0 < p x) (right : ∀ (x : V), 0 < q x) (out : ∀ (x : V), Triangle.Strict.evalRow r p x = a)
+    (incoming : ∀ (x : V), Triangle.Strict.evalRow (Triangle.Strict.rev r) q x = a) (same : ∑ v, p v = ∑ v, q v) :
+    Triangle.Strict.Levels r p q a
+def Triangle.Strict.rise : {V : Type} → (V → ℤ) → (V → ℤ) → V → ℤ :=
+fun {V} p q x => max 0 (q x - p x)
+def Triangle.Strict.dist : {V : Type} → [Fintype V] → (V → ℤ) → (V → ℤ) → ℤ :=
+fun {V} [Fintype V] p q => ∑ x, Triangle.Strict.rise p q x
+def Triangle.Strict.price : {V : Type} → (V → V → Prop) → V → V → ℤ :=
+fun {V} r u v => 3 * Triangle.mark r u v + if u = v then 1 else 0
+def Triangle.Strict.discount : {V : Type} → [Fintype V] → (V → V → Prop) → V → V → ℤ :=
+fun {V} [Fintype V] r j v => ∑ u ∈ Triangle.incoming r j, Triangle.entry r v u
+structure Triangle.Strict.Separated {V : Type} [Fintype V] (r : V → V → Prop) (p q : V → ℤ) (a : ℤ) : Prop
+number of parameters: 6
+parents:
+  Triangle.Strict.Separated.toLevels : Triangle.Strict.Levels r p q a
+fields:
+  Triangle.Strict.Levels.pos : 0 < a
+  Triangle.Strict.Levels.left : ∀ (x : V), 0 < p x
+  Triangle.Strict.Levels.right : ∀ (x : V), 0 < q x
+  Triangle.Strict.Levels.out : ∀ (x : V), Triangle.Strict.evalRow r p x = a
+  Triangle.Strict.Levels.incoming : ∀ (x : V), Triangle.Strict.evalRow (Triangle.Strict.rev r) q x = a
+  Triangle.Strict.Levels.same : ∑ v, p v = ∑ v, q v
+  Triangle.Strict.Separated.gap : a < Triangle.Strict.dist p q
+  Triangle.Strict.Separated.forward : (∀ (v : V), Triangle.Strict.dist p q - a < p v) →
+      ∀ (j : V), Triangle.Strict.rise p q j ≤ (↑(Triangle.incoming r j).card + 1) * (Triangle.Strict.dist p q - a)
+  Triangle.Strict.Separated.backward : (∀ (v : V), Triangle.Strict.dist p q - a < q v) →
+      ∀ (j : V),
+        Triangle.Strict.rise q p j ≤
+          (↑(OAI.SeymourSecondNeighborhood.firstNeighbors r j).card + 1) * (Triangle.Strict.dist p q - a)
+constructor:
+  Triangle.Strict.Separated.mk {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ}
+    (toLevels : Triangle.Strict.Levels r p q a) (gap : a < Triangle.Strict.dist p q)
+    (forward :
+      (∀ (v : V), Triangle.Strict.dist p q - a < p v) →
+        ∀ (j : V), Triangle.Strict.rise p q j ≤ (↑(Triangle.incoming r j).card + 1) * (Triangle.Strict.dist p q - a))
+    (backward :
+      (∀ (v : V), Triangle.Strict.dist p q - a < q v) →
+        ∀ (j : V),
+          Triangle.Strict.rise q p j ≤
+            (↑(OAI.SeymourSecondNeighborhood.firstNeighbors r j).card + 1) * (Triangle.Strict.dist p q - a)) :
+    Triangle.Strict.Separated r p q a
+field notation resolution order:
+  Triangle.Strict.Separated, Triangle.Strict.Levels
+structure Triangle.Strict.Candidate {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+fields:
+  Triangle.Strict.Candidate.oriented : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.Strict.Candidate.connected : Triangle.Irreducible r
+  Triangle.Strict.Candidate.prime : Triangle.PrimeSet r Finset.univ
+  Triangle.Strict.Candidate.four : Triangle.Squares r Finset.univ
+  Triangle.Strict.Candidate.paths : ∀ (x y : V), y ∈ Triangle.neutral r x → ∃ v, r x v ∧ r v y
+  Triangle.Strict.Candidate.outFork : ¬Triangle.OutTournaments r Finset.univ
+  Triangle.Strict.Candidate.inFork : ¬∀ x ∈ Finset.univ, Triangle.CompleteOn r (Triangle.leftRows r Finset.univ x)
+  Triangle.Strict.Candidate.orderTest : Triangle.Strict.Reflects r
+  Triangle.Strict.Candidate.reverseTest : Triangle.Strict.Reflects (Triangle.Strict.rev r)
+  Triangle.Strict.Candidate.responses : ∀ (i : V), ∃ w, Triangle.Strict.Response r i w
+  Triangle.Strict.Candidate.reverseResponses : ∀ (i : V), ∃ w, Triangle.Strict.Response (Triangle.Strict.rev r) i w
+  Triangle.Strict.Candidate.systems : ∃ p q a, Triangle.Strict.Separated r p q a
+constructor:
+  Triangle.Strict.Candidate.mk {V : Type} [Fintype V] {r : V → V → Prop}
+    (oriented : OAI.SeymourSecondNeighborhood.IsOriented r) (connected : Triangle.Irreducible r)
+    (prime : Triangle.PrimeSet r Finset.univ) (four : Triangle.Squares r Finset.univ)
+    (paths : ∀ (x y : V), y ∈ Triangle.neutral r x → ∃ v, r x v ∧ r v y)
+    (outFork : ¬Triangle.OutTournaments r Finset.univ)
+    (inFork : ¬∀ x ∈ Finset.univ, Triangle.CompleteOn r (Triangle.leftRows r Finset.univ x))
+    (orderTest : Triangle.Strict.Reflects r) (reverseTest : Triangle.Strict.Reflects (Triangle.Strict.rev r))
+    (responses : ∀ (i : V), ∃ w, Triangle.Strict.Response r i w)
+    (reverseResponses : ∀ (i : V), ∃ w, Triangle.Strict.Response (Triangle.Strict.rev r) i w)
+    (systems : ∃ p q a, Triangle.Strict.Separated r p q a) : Triangle.Strict.Candidate r
+structure Triangle.Strict.FinalClass {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+parents:
+  Triangle.Strict.FinalClass.toCandidate : Triangle.Strict.Candidate r
+fields:
+  Triangle.Strict.Candidate.oriented : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.Strict.Candidate.connected : Triangle.Irreducible r
+  Triangle.Strict.Candidate.prime : Triangle.PrimeSet r Finset.univ
+  Triangle.Strict.Candidate.four : Triangle.Squares r Finset.univ
+  Triangle.Strict.Candidate.paths : ∀ (x y : V), y ∈ Triangle.neutral r x → ∃ v, r x v ∧ r v y
+  Triangle.Strict.Candidate.outFork : ¬Triangle.OutTournaments r Finset.univ
+  Triangle.Strict.Candidate.inFork : ¬∀ x ∈ Finset.univ, Triangle.CompleteOn r (Triangle.leftRows r Finset.univ x)
+  Triangle.Strict.Candidate.orderTest : Triangle.Strict.Reflects r
+  Triangle.Strict.Candidate.reverseTest : Triangle.Strict.Reflects (Triangle.Strict.rev r)
+  Triangle.Strict.Candidate.responses : ∀ (i : V), ∃ w, Triangle.Strict.Response r i w
+  Triangle.Strict.Candidate.reverseResponses : ∀ (i : V), ∃ w, Triangle.Strict.Response (Triangle.Strict.rev r) i w
+  Triangle.Strict.Candidate.systems : ∃ p q a, Triangle.Strict.Separated r p q a
+  Triangle.Strict.FinalClass.triple : Triangle.HasShortcut r Finset.univ
+  Triangle.Strict.FinalClass.size : 8 ≤ Fintype.card V
+constructor:
+  Triangle.Strict.FinalClass.mk {V : Type} [Fintype V] {r : V → V → Prop} (toCandidate : Triangle.Strict.Candidate r)
+    (triple : Triangle.HasShortcut r Finset.univ) (size : 8 ≤ Fintype.card V) : Triangle.Strict.FinalClass r
+field notation resolution order:
+  Triangle.Strict.FinalClass, Triangle.Strict.Candidate
+def Triangle.Strict.FinalCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop), Triangle.Strict.FinalClass r → Triangle.HasTriangle r
+Triangle.Strict.copies_oriented {V : Type} {r : V → V → Prop} {w : V → ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) :
+  OAI.SeymourSecondNeighborhood.IsOriented (Triangle.Strict.copiesRel r w)
+'Triangle.Strict.copies_oriented' depends on axioms: [propext, Quot.sound]
+Triangle.Strict.copies_free {V : Type} {r : V → V → Prop} {w : V → ℕ} (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (ht : ¬Triangle.HasTriangle r) : ¬Triangle.HasTriangle (Triangle.Strict.copiesRel r w)
+'Triangle.Strict.copies_free' depends on axioms: [propext, Quot.sound]
+Triangle.Strict.copies_count {V : Type} [Fintype V] {r : V → V → Prop} (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (w : V → ℕ) (a : Triangle.Strict.Copies w) :
+  3 * ∑ y ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r a.fst, w y + (w a.fst - 1) ≤
+    (OAI.SeymourSecondNeighborhood.firstNeighbors (Triangle.Strict.copiesRel r w) a).card
+'Triangle.Strict.copies_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.realize {V : Type} [Fintype V] {r : V → V → Prop} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (h : Triangle.Strict.Feasible r) :
+  ∃ W x,
+    ∃ (_ : Nonempty W),
+      ∃ s,
+        OAI.SeymourSecondNeighborhood.IsOriented s ∧
+          ¬Triangle.HasTriangle s ∧
+            ∀ (u : W), Fintype.card W ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors s u).card
+'Triangle.Strict.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_weighted : Triangle.TriangleCase ↔ Triangle.Strict.WeightedCase
+'Triangle.Strict.triangle_iff_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.choose_packed (h : ¬Triangle.Strict.WeightedCase) :
+  ∃ W x, ∃ (_ : Nonempty W), ∃ s, Triangle.Strict.Packed s
+'Triangle.Strict.choose_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.proper {V : Type} [Fintype V] {r : V → V → Prop} {S : Finset V} (k : Triangle.Strict.Least r)
+  (hs : S.Nonempty) (hne : S ≠ Finset.univ) {w : V → ℤ} (hp : ∀ x ∈ S, 0 < w x) :
+  ∃ x ∈ S, ∑ y ∈ S, Triangle.Strict.coeff r x y * w y ≤ 0
+'Triangle.Strict.Least.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.reflects {V : Type} [Fintype V] {r : V → V → Prop} (k : Triangle.Strict.Least r) :
+  Triangle.Strict.Reflects r
+'Triangle.Strict.Least.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.vanish.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (S U : Finset V) (lt : S.card < U.card) :
+  ∃ w, (∃ x ∈ U, w x ≠ 0) ∧ (∀ x ∉ U, w x = 0) ∧ ∀ i ∈ S, Triangle.Strict.evalRow r w i = 0
+'Triangle.Strict.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Reflects.response.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} (h : Triangle.Strict.Reflects r)
+  (i : V) : ∃ w, Triangle.Strict.Response r i w
+'Triangle.Strict.Reflects.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Reflects.reverse.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} (h : Triangle.Strict.Reflects r) :
+  Triangle.Strict.Reflects (Triangle.Strict.rev r)
+'Triangle.Strict.Reflects.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Reflects.levels.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} (h : Triangle.Strict.Reflects r) :
+  ∃ p q a, Triangle.Strict.Levels r p q a
+'Triangle.Strict.Reflects.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Reflects.private_in {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} (h : Triangle.Strict.Reflects r)
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (e : r x y) : ∃ u, r u x ∧ ¬r u y
+'Triangle.Strict.Reflects.private_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.paths {V : Type} [Fintype V] {r : V → V → Prop} (k : Triangle.Strict.Packed r) :
+  Triangle.SquarePaths r Finset.univ
+'Triangle.Strict.Packed.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triple_score {V : Type} [Fintype V] {r : V → V → Prop} (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (v : V) (p : V → ℤ) :
+  3 * Triangle.score r v p = 2 * Triangle.Strict.evalRow r p v + Triangle.Strict.evalRow (Triangle.Strict.rev r) p v
+'Triangle.Strict.triple_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Levels.difference {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ}
+  (h : Triangle.Strict.Levels r p q a) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (v : V) :
+  3 * (Triangle.score r v p - (a - Triangle.Strict.dist p q)) =
+    ∑ u, (3 * Triangle.Strict.rise p q u - Triangle.Strict.price r u v * (q u - p u))
+'Triangle.Strict.Levels.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.discount_out {V : Type} [Fintype V] {r : V → V → Prop} (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (ht : ¬Triangle.HasTriangle r) (h : Triangle.Strict.Reflects r) {j v : V} (e : r j v) :
+  Triangle.Strict.discount r j v ≤ -1
+'Triangle.Strict.discount_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.discount_witness {V : Type} [Fintype V] {r : V → V → Prop} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (p : V → ℤ) (j : V) (n b : ℤ)
+  (hb : 0 ≤ b) (hp : ∀ (u : V), b ≤ n * p u) : ∃ v, n * Triangle.score r v p ≤ b * Triangle.Strict.discount r j v
+'Triangle.Strict.discount_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Levels.local_bound {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ}
+  (h : Triangle.Strict.Levels r p q a) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (f : Triangle.Strict.Reflects r) (j : V) (hp : ∀ (v : V), Triangle.Strict.dist p q - a < p v) :
+  Triangle.Strict.rise p q j ≤ (↑(Triangle.incoming r j).card + 1) * (Triangle.Strict.dist p q - a)
+'Triangle.Strict.Levels.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Levels.separated {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ}
+  (h : Triangle.Strict.Levels r p q a) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (f : Triangle.Strict.Reflects r) : a < Triangle.Strict.dist p q
+'Triangle.Strict.Levels.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.prime {V : Type} [Fintype V] {r : V → V → Prop} (k : Triangle.Strict.Least r) :
+  Triangle.PrimeSet r Finset.univ
+'Triangle.Strict.Least.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.forks {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop} (k : Triangle.Strict.Packed r) :
+  ¬Triangle.OutTournaments r Finset.univ ∧ ¬∀ x ∈ Finset.univ, Triangle.CompleteOn r (Triangle.leftRows r Finset.univ x)
+'Triangle.Strict.Packed.forks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.candidate {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop} (k : Triangle.Strict.Packed r) :
+  Triangle.Strict.Candidate r
+'Triangle.Strict.Packed.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_reduced : Triangle.TriangleCase ↔ Triangle.Strict.Reduced
+'Triangle.Strict.triangle_iff_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.mantel {V : Type} [Fintype V] {r : V → V → Prop} {p : V → ℤ} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (hn : ¬Triangle.HasShortcut r Finset.univ) (hp : ∀ (v : V), 0 < p v) :
+  4 * ∑ v, p v * Triangle.Strict.massOut r p v ≤ (∑ v, p v) ^ 2
+'Triangle.Strict.mantel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.disjoint_estimate {V : Type} [Fintype V] {r : V → V → Prop} {p : V → ℤ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (hn : ¬Triangle.HasShortcut r Finset.univ) (hp : ∀ (v : V), 0 < p v)
+  (he : ∀ (v : V), 0 < Triangle.Strict.evalRow r p v) (x : V) :
+  ∑ u, p u + 3 * Triangle.Strict.massOut (Triangle.Strict.rev r) p x < 7 * Triangle.Strict.massOut r p x
+'Triangle.Strict.disjoint_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.shortcut {V : Type} [Fintype V] {r : V → V → Prop} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hf : Triangle.Strict.Feasible r) :
+  Triangle.HasShortcut r Finset.univ
+'Triangle.Strict.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Reflects.shared {V : Type} [Fintype V] {r : V → V → Prop} (h : Triangle.Strict.Reflects r) {x y z : V}
+  (none : ∀ (i : V), i = x ∨ i = y ∨ i = z → ¬r i x ∧ ¬r i y ∧ ¬r i z) :
+  ∃ u, r u x ∧ r u y ∨ r u x ∧ r u z ∨ r u y ∧ r u z
+'Triangle.Strict.Reflects.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Shape.patterns {V : Type} [Fintype V] {r : V → V → Prop} {T : Finset V} {a b c d e f g : V}
+  [DecidableEq V] (k : Triangle.Strict.Shape r T) (hs : T = {a, b, c, d, e, f, g})
+  (na : a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ a ≠ e ∧ a ≠ f ∧ a ≠ g) (_nb : b ≠ c ∧ b ≠ d ∧ b ≠ e ∧ b ≠ f ∧ b ≠ g)
+  (nc : c ≠ d ∧ c ≠ e ∧ c ≠ f ∧ c ≠ g) (nd : d ≠ e ∧ d ≠ f ∧ d ≠ g) (ne : e ≠ f ∧ e ≠ g) (_nf : f ≠ g) (ab : r a b)
+  (ac : r a c) (bc : r b c) (bd : r b d) (de : r d e) (ea : r e a) (fb : r f b) (path : r c e ∧ r e f ∨ r c g ∧ r g f) :
+  Triangle.Patterns r a b c d e f g
+'Triangle.Strict.Shape.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Shape.irregular {V : Type} [Fintype V] {r : V → V → Prop} {T : Finset V} {a b c d e f g : V}
+  (k : Triangle.Strict.Shape r T) (l : Triangle.Names T a b c d e f g) (ab : r a b) (ac : r a c) (bc : r b c)
+  (_bd : r b d) (cd : r c d) (cg : r c g) (de : r d e) (ea : r e a) (eg : r e g) (fa : r f a) (fb : r f b) (fd : r f d)
+  (gf : r g f) : False
+'Triangle.Strict.Shape.irregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Shape.eight {V : Type} [Fintype V] {r : V → V → Prop} {T : Finset V} (k : Triangle.Strict.Shape r T) :
+  8 ≤ T.card
+'Triangle.Strict.Shape.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.finalClass {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (k : Triangle.Strict.Packed r) : Triangle.Strict.FinalClass r
+'Triangle.Strict.Packed.finalClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_final : Triangle.TriangleCase ↔ Triangle.Strict.FinalCase
+'Triangle.Strict.triangle_iff_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.small_infeasible {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hs : Fintype.card V ≤ 7) :
+  ¬Triangle.Strict.Feasible r
+'Triangle.Strict.small_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 228 theorem declarations including helpers in 20 modules.

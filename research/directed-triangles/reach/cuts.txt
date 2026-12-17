@@ -1,0 +1,5 @@
+cyclic 4 gain 0 cuts 16 equalities 0 disjoint steps 87 with growth 47
+unequal 4 gain -3 cuts 16 equalities 0 disjoint steps 87 with growth 47
+cyclic 7 gain 0 cuts 224 equalities 0 disjoint steps 3542 with growth 3017
+unequal 7 gain -12 cuts 224 equalities 0 disjoint steps 3542 with growth 3017
+ten vertices gain 0 cuts 2576 equalities 0 disjoint steps 95549 with growth 88289

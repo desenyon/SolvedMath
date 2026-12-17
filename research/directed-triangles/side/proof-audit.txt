@@ -1,0 +1,409 @@
+def Triangle.TriangleCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  OAI.SeymourSecondNeighborhood.IsOriented r →
+    (∀ (v : V), Fintype.card V ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) → Triangle.HasTriangle r
+def Triangle.Strict.Single : {V : Type} → (V → V → Prop) → V → V → Prop :=
+fun {V} r x y => ∀ (v : V), r x v ↔ v = y
+structure Triangle.Strict.Five.Chart {V : Type} (r : V → V → Prop) (y : V) (g : Triangle.Strict.Five.Diagram) : Type
+number of parameters: 4
+fields:
+  Triangle.Strict.Five.Chart.atV : Triangle.Strict.Five.K → V
+  Triangle.Strict.Five.Chart.inj : Function.Injective self.atV
+  Triangle.Strict.Five.Chart.onto : ∀ (v : V), r y v ↔ ∃ j, self.atV j = v
+  Triangle.Strict.Five.Chart.edges : ∀ (i j : Triangle.Strict.Five.K), g i j = true ↔ r (self.atV i) (self.atV j)
+constructor:
+  Triangle.Strict.Five.Chart.mk {V : Type} {r : V → V → Prop} {y : V} {g : Triangle.Strict.Five.Diagram}
+    (atV : Triangle.Strict.Five.K → V) (inj : Function.Injective atV) (onto : ∀ (v : V), r y v ↔ ∃ j, atV j = v)
+    (edges : ∀ (i j : Triangle.Strict.Five.K), g i j = true ↔ r (atV i) (atV j)) : Triangle.Strict.Five.Chart r y g
+structure Triangle.Strict.Five.Problem {V : Type} [Fintype V] (r : V → V → Prop) (x y : V) (p q : V → ℤ) (a : ℤ)
+  (g : Triangle.Strict.Five.Diagram) : Type
+number of parameters: 9
+parents:
+  Triangle.Strict.Five.Problem.toChart : Triangle.Strict.Five.Chart r y g
+fields:
+  Triangle.Strict.Five.Chart.atV : Triangle.Strict.Five.K → V
+  Triangle.Strict.Five.Chart.inj : Function.Injective self.atV
+  Triangle.Strict.Five.Chart.onto : ∀ (v : V), r y v ↔ ∃ j, self.atV j = v
+  Triangle.Strict.Five.Chart.edges : ∀ (i j : Triangle.Strict.Five.K), g i j = true ↔ r (self.atV i) (self.atV j)
+  Triangle.Strict.Five.Problem.one : Triangle.Strict.Single r x y
+  Triangle.Strict.Five.Problem.pack : Triangle.Strict.Packed r
+  Triangle.Strict.Five.Problem.lev : Triangle.Strict.Levels r p q a
+constructor:
+  Triangle.Strict.Five.Problem.mk {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+    {g : Triangle.Strict.Five.Diagram} (toChart : Triangle.Strict.Five.Chart r y g) (one : Triangle.Strict.Single r x y)
+    (pack : Triangle.Strict.Packed r) (lev : Triangle.Strict.Levels r p q a) :
+    Triangle.Strict.Five.Problem r x y p q a g
+field notation resolution order:
+  Triangle.Strict.Five.Problem, Triangle.Strict.Five.Chart
+def Triangle.Strict.Five.legal : Triangle.Strict.Five.Diagram → Triangle.Strict.Five.Word → Bool :=
+fun g d =>
+  Triangle.Strict.Five.every fun i =>
+    !Triangle.Strict.Five.sends d i || Triangle.Strict.Five.every fun j => !g i j || !Triangle.Strict.Five.receives d j
+def Triangle.Strict.Five.passes : Triangle.Strict.Five.Diagram → Triangle.Strict.Five.Form → Bool :=
+fun g f =>
+  (decide (0 < f Triangle.Strict.Five.Column.gain) && decide (0 ≤ f Triangle.Strict.Five.Column.loss) &&
+      Triangle.Strict.Five.every fun i => decide (0 ≤ f (Triangle.Strict.Five.Column.upper i))) &&
+    Triangle.Strict.Five.allWords fun d =>
+      !Triangle.Strict.Five.legal g d || decide (0 ≤ f (Triangle.Strict.Five.Column.lower d))
+def Triangle.Strict.Five.Problem.value : {V : Type} →
+  [inst : Fintype V] →
+    {r : V → V → Prop} →
+      {x y : V} →
+        {p q : V → ℤ} →
+          {a : ℤ} →
+            {g : Triangle.Strict.Five.Diagram} →
+              Triangle.Strict.Five.Problem r x y p q a g → Triangle.Strict.Five.Form → ℤ :=
+fun {V} [Fintype V] {r} {x y} {p q} {a} {g} b f =>
+  a * f Triangle.Strict.Five.Column.gain + Triangle.Strict.lossU r p a x y * f Triangle.Strict.Five.Column.loss +
+      ∑ j, p (b.atV j) * f (Triangle.Strict.Five.Column.upper j) +
+    ∑ i ∈ Triangle.incoming r x, p i * f (Triangle.Strict.Five.Column.lower (b.word i))
+def Triangle.Strict.Five.possible : Triangle.Strict.Five.Diagram → Bool :=
+fun g =>
+  (Triangle.Strict.Five.every fun i =>
+      Triangle.Strict.Five.every fun j => !g i j || Triangle.Strict.Five.every fun k => !g j k || !g k i) &&
+    (Triangle.Strict.Five.every (Triangle.Strict.Five.live g) ||
+      Triangle.Strict.Five.someBit fun i =>
+        Triangle.Strict.Five.away g i &&
+          Triangle.Strict.Five.someBit fun j => decide (i ≠ j) && Triangle.Strict.Five.away g j)
+def Triangle.Strict.Five.presents : Triangle.Strict.Five.Diagram →
+  Triangle.Strict.Five.Diagram → (Triangle.Strict.Five.K → Triangle.Strict.Five.K) → Bool :=
+fun g h f =>
+  (Triangle.Strict.Five.every fun i => Triangle.Strict.Five.someBit fun j => decide (f j = i)) &&
+    Triangle.Strict.Five.every fun i => Triangle.Strict.Five.every fun j => decide (h i j = g (f i) (f j))
+def Triangle.Strict.Five.face : Bool →
+  Bool →
+    Triangle.Strict.Five.Way →
+      Triangle.Strict.Five.Way →
+        Triangle.Strict.Five.Way →
+          Triangle.Strict.Five.Way →
+            Triangle.Strict.Five.Way → Triangle.Strict.Five.Way → Triangle.Strict.Five.Diagram :=
+fun a b c d e f g h =>
+  Triangle.Strict.Five.five
+    (Triangle.Strict.Five.five false a true (Triangle.Strict.Five.forward c) (Triangle.Strict.Five.forward d))
+    (Triangle.Strict.Five.five false false true (Triangle.Strict.Five.forward e) (Triangle.Strict.Five.forward f))
+    (Triangle.Strict.Five.five false false false (Triangle.Strict.Five.forward g) (Triangle.Strict.Five.forward h))
+    (Triangle.Strict.Five.five (Triangle.Strict.Five.backward c) (Triangle.Strict.Five.backward e)
+      (Triangle.Strict.Five.backward g) false b)
+    (Triangle.Strict.Five.five (Triangle.Strict.Five.backward d) (Triangle.Strict.Five.backward f)
+      (Triangle.Strict.Five.backward h) false false)
+def Triangle.Strict.Five.Forbidden : Triangle.Strict.Five.Diagram → Prop :=
+fun g =>
+  ∀ {V : Type} [inst : Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+    (a : Triangle.Strict.Five.Problem r x y p q a g), False
+structure Triangle.Strict.SideLimits {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+parents:
+  Triangle.Strict.SideLimits.toMergeLimits : Triangle.Strict.MergeLimits r
+fields:
+  Triangle.Strict.Restrictions.nonneighbors : ∀ (x : V), 2 ≤ (Triangle.neutral r x).card
+  Triangle.Strict.Restrictions.singles : ∀ {x y u v : V},
+      Triangle.Strict.Single r x y → Triangle.Strict.Single r u v → x = u
+  Triangle.Strict.Restrictions.paired : ∀ {x y : V},
+      Triangle.Strict.Single r x y → Triangle.Strict.Single (Triangle.Strict.rev r) y x ∧ Triangle.Strict.Residual r x y
+  Triangle.Strict.Restrictions.moment : ∀ (w : V → ℤ) (b : ℤ),
+      (∀ (i : V), 0 ≤ w i) →
+        (∀ (i : V), b ≤ Triangle.Strict.evalRow r w i) →
+          4 * ∑ v, w v ^ 2 + 5 * ∑ v, w v * Triangle.Strict.evalRow r w v + (3 * ∑ i, w i) * b ≤ (∑ v, w v) ^ 2
+  Triangle.Strict.Restrictions.localMass : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → ∀ (x : V), 2 * (∑ v, p v + a) + p x ≤ 9 * ∑ v ∈ Triangle.neutral r x, p v
+  Triangle.Strict.Restrictions.concentration : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → 4 * ∑ v, p v ^ 2 + 8 * a * ∑ i, p i ≤ (∑ v, p v) ^ 2
+  Triangle.Strict.Restrictions.gap : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → (↑(Fintype.card V) - 3) * a ≤ (↑(Fintype.card V) - 4) * Triangle.Strict.dist p q
+  Triangle.Strict.Restrictions.adaptive : ∀ (p q : V → ℤ) (a K : ℤ),
+      Triangle.Strict.Levels r p q a → Triangle.Strict.PriceCap r p q K → K * a ≤ (K - 1) * Triangle.Strict.dist p q
+  Triangle.Strict.Restrictions.joint : ∀ (p q b : V → ℤ) (a m : ℤ),
+      Triangle.Strict.Levels r p q a →
+        Triangle.Strict.Admissible r p q b m →
+          (∀ (i : V), Triangle.Strict.massOut r b i ≤ m * p i) → ∑ j, b j ≤ m * (Triangle.Strict.dist p q - a)
+  Triangle.Strict.Restrictions.pairGap : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a →
+        ∀ {x y : V},
+          Triangle.Strict.Single r x y →
+            9 * a ≤ 5 * (q x - p x) ∧ 9 * a ≤ 5 * (p y - q y) ∧ 9 * a ≤ 5 * Triangle.Strict.dist p q
+  Triangle.Strict.Limits.sharper : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → (↑(Fintype.card V) - 4) * a ≤ (↑(Fintype.card V) - 5) * Triangle.Strict.dist p q
+  Triangle.Strict.Limits.branch : Fintype.card V ≤ 9 → Triangle.Strict.Branches r
+  Triangle.Strict.Limits.sides : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        4 ≤ (Triangle.incoming r x).card ∧ 4 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card
+  Triangle.Strict.Limits.escape : ∀ {x y : V}, Triangle.Strict.Single r x y → Triangle.Strict.Escape r x y
+  Triangle.Strict.Limits.many : ∀ {x y u : V},
+      Triangle.Strict.Single r x y →
+        (Triangle.Strict.sinks r y).Nonempty →
+          Triangle.Strict.Outside r x y (Triangle.Strict.sinks r y) u →
+            ∃ w, Triangle.Strict.Outside r x y (Triangle.Strict.sinks r y) w ∧ w ≠ u
+  Triangle.Strict.Limits.cost : ∀ {x y : V} {S : Finset V},
+      Triangle.Strict.Single r x y →
+        S ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y →
+          Triangle.Strict.Guards r x y S →
+            ∀ (p q : V → ℤ) (a : ℤ),
+              Triangle.Strict.Levels r p q a →
+                Triangle.Strict.excessL r p a x + 8 * a +
+                    2 * Triangle.Strict.weight p (OAI.SeymourSecondNeighborhood.firstNeighbors r y) ≤
+                  2 * Triangle.Strict.weight p S +
+                    6 * ∑ v ∈ S, Triangle.Strict.weight p (Triangle.Strict.localOut r y v)
+  Triangle.Strict.CrossLimits.multi : Fintype.card V ≤ 11 → Triangle.Strict.Branches r
+  Triangle.Strict.CrossLimits.size : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        5 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card ∧ 5 ≤ (Triangle.incoming r x).card
+  Triangle.Strict.CrossLimits.fork : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        ∃ u ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r y, 2 ≤ (Triangle.Strict.withinIn r y u).card
+  Triangle.Strict.CrossLimits.noSplit : ∀ {x y t u v w z : V},
+      Triangle.Strict.Single r x y → ¬Triangle.Strict.SplitCycle r y t u v w z
+  Triangle.Strict.CrossLimits.growth : ∀ {p q : V → ℤ} {a : ℤ} {x y : V} {n : ℕ},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          Triangle.Strict.sourcesAt r x y (OAI.SeymourSecondNeighborhood.firstNeighbors r y) n ≠ Triangle.incoming r x →
+            (3 ^ n - 2 ^ n) * Triangle.Strict.excessL r p a x ≤
+              2 ^ n *
+                Triangle.Strict.weight p
+                  (Triangle.Strict.sourcesAt r x y (OAI.SeymourSecondNeighborhood.firstNeighbors r y) n)
+  Triangle.Strict.CrossLimits.costD : ∀ {p q : V → ℤ} {a : ℤ} {x y : V} {D : Finset V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          D ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y →
+            4 * Triangle.Strict.excessL r p a x + Triangle.Strict.lossU r p a x y ≤ Triangle.Strict.charge r p x y D
+  Triangle.Strict.CrossLimits.internal : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          Triangle.Strict.weight p (OAI.SeymourSecondNeighborhood.firstNeighbors r y) <
+            ∑ u ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r y, ↑(Triangle.Strict.withinIn r y u).card * p u
+  Triangle.Strict.MergeLimits.common : ∀ {p q : V → ℤ} {a : ℤ} {B M : Finset V},
+      Triangle.Strict.Levels r p q a →
+        2 ≤ B.card → (∀ i ∈ B, ∀ j ∈ M, r i j) → Triangle.Strict.weight p B + 3 * Triangle.Strict.weight p M ≤ ∑ i, p i
+  Triangle.Strict.MergeLimits.pairs : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Levels r p q a →
+        x ≠ y →
+          ∑ i, p i + 2 * a ≤
+            3 *
+              Triangle.Strict.weight p
+                (OAI.SeymourSecondNeighborhood.firstNeighbors r x ∪ OAI.SeymourSecondNeighborhood.firstNeighbors r y)
+  Triangle.Strict.MergeLimits.spread : ∀ {p q : V → ℤ} {a : ℤ} {x y z : V},
+      Triangle.Strict.Levels r p q a →
+        r x y →
+          r x z →
+            y ≠ z →
+              4 * a + max (p x) (q x) + |p x - q x| ≤
+                3 * Triangle.Strict.dist p q + 3 * Triangle.Strict.weight p (Triangle.Strict.localUnion r x y z)
+  Triangle.Strict.MergeLimits.sinkCount : ∀ {p q : V → ℤ} {a : ℤ},
+      Triangle.Strict.Levels r p q a →
+        2 * Triangle.Strict.dist p q < 3 * a → ∀ (x : V), (Triangle.Strict.sinks r x).card ≤ 1
+  Triangle.Strict.MergeLimits.merge : ∀ {p q : V → ℤ} {a c : ℤ} {x y : V} {S D : Finset V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          S ⊆ Triangle.incoming r x →
+            (∀ i ∈ S, Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i ⊆ D) →
+              (∀ i ∈ S,
+                  Triangle.Strict.weight p
+                      (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i) ≤
+                    c) →
+                Triangle.Strict.excessL r p a x ≤ c + 2 * Triangle.Strict.weight p (Triangle.incoming r x \ S) ∨
+                  3 * Triangle.Strict.weight p (Triangle.Strict.commonReceivers r S D) ≤ Triangle.Strict.weight p S
+  Triangle.Strict.MergeLimits.cap : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          let b := Triangle.Strict.excessL r p a x;
+          b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 3
+  Triangle.Strict.MergeLimits.strongCap : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          Triangle.Strict.weight p (Triangle.incoming r x) <
+              3 * Triangle.Strict.weight p (Triangle.Strict.allReceive r x y) →
+            let b := Triangle.Strict.excessL r p a x;
+            b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 1
+  Triangle.Strict.SideLimits.both : Fintype.card V ≤ 13 → Triangle.Strict.Branches r
+  Triangle.Strict.SideLimits.six : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        6 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card ∧ 6 ≤ (Triangle.incoming r x).card
+  Triangle.Strict.SideLimits.order : ∀ {x y : V}, Triangle.Strict.Single r x y → 14 ≤ Fintype.card V
+constructor:
+  Triangle.Strict.SideLimits.mk {V : Type} [Fintype V] {r : V → V → Prop}
+    (toMergeLimits : Triangle.Strict.MergeLimits r) (both : Fintype.card V ≤ 13 → Triangle.Strict.Branches r)
+    (six :
+      ∀ {x y : V},
+        Triangle.Strict.Single r x y →
+          6 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card ∧ 6 ≤ (Triangle.incoming r x).card)
+    (order : ∀ {x y : V}, Triangle.Strict.Single r x y → 14 ≤ Fintype.card V) : Triangle.Strict.SideLimits r
+field notation resolution order:
+  Triangle.Strict.SideLimits, Triangle.Strict.MergeLimits, Triangle.Strict.CrossLimits, Triangle.Strict.Limits, Triangle.Strict.Restrictions
+def Triangle.Strict.SideCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  11 ≤ Fintype.card V →
+    Triangle.Strict.FinalClass r →
+      Triangle.Strict.SideLimits r → Triangle.Strict.SideLimits (Triangle.Strict.rev r) → Triangle.HasTriangle r
+Triangle.Strict.Five.Chart.legal_word {V : Type} {r : V → V → Prop} {y : V} {g : Triangle.Strict.Five.Diagram}
+  (b : Triangle.Strict.Five.Chart r y g) (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (nf : ¬Triangle.HasTriangle r) (v : V) : Triangle.Strict.Five.legal g (b.word v) = true
+'Triangle.Strict.Five.Chart.legal_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.Problem.impossible {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {g : Triangle.Strict.Five.Diagram} (b : Triangle.Strict.Five.Problem r x y p q a g) {f : Triangle.Strict.Five.Form}
+  (u : b.Holds f) (check : Triangle.Strict.Five.passes g f = true) : False
+'Triangle.Strict.Five.Problem.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.Problem.level {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {g : Triangle.Strict.Five.Diagram} (b : Triangle.Strict.Five.Problem r x y p q a g) (i : Triangle.Strict.Five.K) :
+  b.value (Triangle.Strict.Five.levelRow g i) = 0
+'Triangle.Strict.Five.Problem.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.Problem.joint {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {g : Triangle.Strict.Five.Diagram} (b : Triangle.Strict.Five.Problem r x y p q a g) (m : Triangle.Strict.Five.Mask) :
+  b.Holds (Triangle.Strict.Five.jointRow m)
+'Triangle.Strict.Five.Problem.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.Problem.partialCost {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {g : Triangle.Strict.Five.Diagram} (b : Triangle.Strict.Five.Problem r x y p q a g) (m : Triangle.Strict.Five.Mask) :
+  b.Holds (Triangle.Strict.Five.partialRow m)
+'Triangle.Strict.Five.Problem.partialCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.Problem.sink {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {g : Triangle.Strict.Five.Diagram} (b : Triangle.Strict.Five.Problem r x y p q a g) (i : Triangle.Strict.Five.K) :
+  b.Holds (Triangle.Strict.Five.sinkRow g i)
+'Triangle.Strict.Five.Problem.sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.Problem.merge {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {g : Triangle.Strict.Five.Diagram} (b : Triangle.Strict.Five.Problem r x y p q a g) (m : Triangle.Strict.Five.Mask) :
+  b.Holds (Triangle.Strict.Five.commonRow m (Triangle.Strict.Five.fits m)) ∨
+    b.Holds (Triangle.Strict.Five.costRow m (Triangle.Strict.Five.fits m))
+'Triangle.Strict.Five.Problem.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.Problem.splitMerge {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {g : Triangle.Strict.Five.Diagram} (b : Triangle.Strict.Five.Problem r x y p q a g)
+  (m n : Triangle.Strict.Five.Mask) :
+  b.Holds (Triangle.Strict.Five.commonRow (Triangle.Strict.Five.together m n) (Triangle.Strict.Five.fitsEither m n)) ∨
+    b.Holds (Triangle.Strict.Five.costRow m (Triangle.Strict.Five.fitsEither m n)) ∨
+      b.Holds (Triangle.Strict.Five.costRow n (Triangle.Strict.Five.fitsEither m n))
+'Triangle.Strict.Five.Problem.splitMerge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.Problem.passes_filter {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {g : Triangle.Strict.Five.Diagram} (b : Triangle.Strict.Five.Problem r x y p q a g) :
+  Triangle.Strict.Five.possible g = true
+'Triangle.Strict.Five.Problem.passes_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.Problem.relabel {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {g : Triangle.Strict.Five.Diagram} (b : Triangle.Strict.Five.Problem r x y p q a g) {h : Triangle.Strict.Five.Diagram}
+  {f : Triangle.Strict.Five.K → Triangle.Strict.Five.K} (pr : Triangle.Strict.Five.presents g h f = true) :
+  Triangle.Strict.Five.Problem r x y p q a h
+'Triangle.Strict.Five.Problem.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.choose_labels {V : Type} [Fintype V] {r : V → V → Prop} {x y : V}
+  (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r)
+  (n : (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card = 5) :
+  ∃ u v w z t, OAI.SeymourSecondNeighborhood.firstNeighbors r y = {u, v, w, z, t} ∧ r u w ∧ r v w ∧ ¬r v u ∧ ¬r t z
+'Triangle.Strict.Five.choose_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.place {V : Type} [Fintype V] {r : V → V → Prop} {x y u v w z t : V} {p q : V → ℤ} {a : ℤ}
+  (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a)
+  (n : (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card = 5)
+  (cover : OAI.SeymourSecondNeighborhood.firstNeighbors r y = {u, v, w, z, t}) (uw : r u w) (vw : r v w) (vu : ¬r v u)
+  (tz : ¬r t z) : Triangle.Strict.Five.Problem r x y p q a (Triangle.Strict.Five.placed r u v w z t)
+'Triangle.Strict.Five.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Five.all_faces (a b : Bool) (c d e u v w : Triangle.Strict.Five.Way) :
+  Triangle.Strict.Five.Forbidden (Triangle.Strict.Five.face a b c d e u v w)
+'Triangle.Strict.Five.all_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.not_five {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} (h : Triangle.Strict.Single r x y)
+  (k : Triangle.Strict.Packed r) : (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card ≠ 5
+'Triangle.Strict.Single.not_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.six_out {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} (h : Triangle.Strict.Single r x y)
+  (k : Triangle.Strict.Packed r) : 6 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card
+'Triangle.Strict.Single.six_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.six_in {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} (h : Triangle.Strict.Single r x y)
+  (k : Triangle.Strict.Packed r) : 6 ≤ (Triangle.incoming r x).card
+'Triangle.Strict.Single.six_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.fourteen {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} (h : Triangle.Strict.Single r x y)
+  (k : Triangle.Strict.Packed r) : 14 ≤ Fintype.card V
+'Triangle.Strict.Single.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.through_thirteen {V : Type} [Fintype V] {r : V → V → Prop} (k : Triangle.Strict.Packed r)
+  (small : Fintype.card V ≤ 13) : Triangle.Strict.Branches r
+'Triangle.Strict.Packed.through_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.side_limits {V : Type} [Fintype V] {r : V → V → Prop} [Nonempty V]
+  (k : Triangle.Strict.Packed r) : Triangle.Strict.SideLimits r
+'Triangle.Strict.Packed.side_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_side : Triangle.TriangleCase ↔ Triangle.Strict.SideCase
+'Triangle.Strict.triangle_iff_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject03' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject06' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject08' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.reject81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers03' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers06' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers08' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 448 theorem declarations including helpers in 22 modules.

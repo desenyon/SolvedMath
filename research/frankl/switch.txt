@@ -1,0 +1,9 @@
+Every family on 2 to 4 active elements, three increasing weights
+families 4640
+pivot and test pairs 165180
+signed comparisons 493824
+with a decrease 48160
+strict savings 131626
+strict savings with a decrease 36246
+positive test score 118822
+Marginal example verified with total 14, single weights 6, overlaps 2 and 3.

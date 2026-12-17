@@ -1,0 +1,32 @@
+Compiled Slope
+Compiled Eliminate
+Compiled FiniteDual
+Compiled Expansion
+Compiled Interior
+Compiled Third
+Compiled Spread
+Compiled Shortfall
+Compiled Decrease
+Compiled Minimum
+Compiled Improved
+'Triangle.capped_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_triangle_of_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_triangle_of_one_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Frontier.strong_shortages' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 86 theorem declarations including helpers in 11 modules.
+replaying Improved
+replaying Minimum
+replaying Decrease
+replaying Shortfall
+replaying Spread
+replaying Third
+replaying Interior
+replaying Expansion
+replaying FiniteDual
+replaying Eliminate
+replaying Slope
+replaying Improved with --fresh
+All kernel replays passed.

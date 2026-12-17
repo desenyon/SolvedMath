@@ -1,0 +1,109 @@
+def Triangle.TriangleCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  OAI.SeymourSecondNeighborhood.IsOriented r →
+    (∀ (v : V), Fintype.card V ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) → Triangle.HasTriangle r
+structure Triangle.Strict.Nine.Board : Type 1
+number of parameters: 0
+fields:
+  Triangle.Strict.Nine.Board.V : Type
+  Triangle.Strict.Nine.Board.fin : Fintype self.V
+  Triangle.Strict.Nine.Board.r : self.V → self.V → Prop
+  Triangle.Strict.Nine.Board.pack : Triangle.Strict.Packed self.r
+  Triangle.Strict.Nine.Board.order : Fintype.card self.V = 9
+  Triangle.Strict.Nine.Board.x : ℕ → self.V
+  Triangle.Strict.Nine.Board.all : ∀ (v : self.V),
+      v = self.x 0 ∨
+        v = self.x 1 ∨
+          v = self.x 2 ∨ v = self.x 3 ∨ v = self.x 4 ∨ v = self.x 5 ∨ v = self.x 6 ∨ v = self.x 7 ∨ v = self.x 8
+  Triangle.Strict.Nine.Board.ab : self.r (self.x 0) (self.x 1)
+  Triangle.Strict.Nine.Board.ac : self.r (self.x 0) (self.x 2)
+  Triangle.Strict.Nine.Board.bc : self.r (self.x 1) (self.x 2)
+  Triangle.Strict.Nine.Board.bd : self.r (self.x 1) (self.x 3)
+  Triangle.Strict.Nine.Board.de : self.r (self.x 3) (self.x 4)
+  Triangle.Strict.Nine.Board.ea : self.r (self.x 4) (self.x 0)
+  Triangle.Strict.Nine.Board.fb : self.r (self.x 5) (self.x 1)
+  Triangle.Strict.Nine.Board.cg : self.r (self.x 2) (self.x 6)
+  Triangle.Strict.Nine.Board.gf : self.r (self.x 6) (self.x 5)
+constructor:
+  Triangle.Strict.Nine.Board.mk (V : Type) (fin : Fintype V) (r : V → V → Prop) (pack : Triangle.Strict.Packed r)
+    (order : Fintype.card V = 9) (x : ℕ → V)
+    (all : ∀ (v : V), v = x 0 ∨ v = x 1 ∨ v = x 2 ∨ v = x 3 ∨ v = x 4 ∨ v = x 5 ∨ v = x 6 ∨ v = x 7 ∨ v = x 8)
+    (ab : r (x 0) (x 1)) (ac : r (x 0) (x 2)) (bc : r (x 1) (x 2)) (bd : r (x 1) (x 3)) (de : r (x 3) (x 4))
+    (ea : r (x 4) (x 0)) (fb : r (x 5) (x 1)) (cg : r (x 2) (x 6)) (gf : r (x 6) (x 5)) : Triangle.Strict.Nine.Board
+def Triangle.Strict.Nine.Board.arc : Triangle.Strict.Nine.Board → ℕ → ℕ → Prop :=
+fun b i j => b.r (b.x i) (b.x j)
+def Triangle.Strict.Nine.Board.heavy : Triangle.Strict.Nine.Board → Bool → ℕ → List ℕ → ℕ → Prop :=
+fun b d k s i =>
+  k < {x ∈ OAI.SeymourSecondNeighborhood.firstNeighbors (b.way d) (b.x i) | x ∈ Finset.image b.x s.toFinset}.card
+def Triangle.Strict.Nine.Board.via : Triangle.Strict.Nine.Board → ℕ → ℕ → Prop :=
+fun b i j => ∃ v, b.r (b.x i) v ∧ b.r v (b.x j)
+def Triangle.Strict.Nine.Board.none9 : (ℕ → Prop) → Prop :=
+fun P => ¬P 0 → ¬P 1 → ¬P 2 → ¬P 3 → ¬P 4 → ¬P 5 → ¬P 6 → ¬P 7 → ¬P 8 → False
+def Triangle.Strict.Nine.Board.except : ℕ → (ℕ → Prop) → Prop :=
+fun j P =>
+  Triangle.Strict.Nine.Board.skip j 0 (P 0) →
+    Triangle.Strict.Nine.Board.skip j 1 (P 1) →
+      Triangle.Strict.Nine.Board.skip j 2 (P 2) →
+        Triangle.Strict.Nine.Board.skip j 3 (P 3) →
+          Triangle.Strict.Nine.Board.skip j 4 (P 4) →
+            Triangle.Strict.Nine.Board.skip j 5 (P 5) →
+              Triangle.Strict.Nine.Board.skip j 6 (P 6) →
+                Triangle.Strict.Nine.Board.skip j 7 (P 7) → Triangle.Strict.Nine.Board.skip j 8 (P 8) → False
+theorem Triangle.Strict.Nine.Proof.empty : ∀ (b : Triangle.Strict.Nine.Board), False :=
+fun b =>
+  let h := Classical.byContradiction fun h => Triangle.Strict.Nine.Proof.c10419 b h;
+  let h_1 := Classical.byContradiction fun h => Triangle.Strict.Nine.Proof.c10420 b h;
+  Triangle.Strict.Nine.Proof.c9030 b h h_1
+def Triangle.Strict.TenCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  10 ≤ Fintype.card V →
+    Triangle.Strict.FinalClass r →
+      Triangle.Strict.Limits r → Triangle.Strict.Limits (Triangle.Strict.rev r) → Triangle.HasTriangle r
+Triangle.Strict.Nine.anchor {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop} (k : Triangle.Strict.Packed r)
+  (hn : Fintype.card V = 9) : Nonempty Triangle.Strict.Nine.Board
+'Triangle.Strict.Nine.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.Board.inj (b : Triangle.Strict.Nine.Board) {i j : ℕ} (hi : i < 9) (hj : j < 9)
+  (h : b.x i = b.x j) : i = j
+'Triangle.Strict.Nine.Board.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.Board.path (b : Triangle.Strict.Nine.Board) (i j : ℕ)
+  (ok : decide (i < 9 ∧ j < 9 ∧ i ≠ j) = true) : ¬b.arc i j → ¬b.arc j i → ¬b.via i j → False
+'Triangle.Strict.Nine.Board.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.Board.square (b : Triangle.Strict.Nine.Board) (i j : ℕ) (h : b.arc j i) :
+  Triangle.Strict.Nine.Board.none9 fun k => b.arc i k ∧ b.via k j
+'Triangle.Strict.Nine.Board.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.Board.up (b : Triangle.Strict.Nine.Board) (i j : ℕ) :
+  Triangle.Strict.Nine.Board.except j fun t => b.arc t i
+'Triangle.Strict.Nine.Board.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.Board.dn (b : Triangle.Strict.Nine.Board) (i j : ℕ) :
+  Triangle.Strict.Nine.Board.except j fun t => b.arc i t
+'Triangle.Strict.Nine.Board.dn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.hits {V : Type} [Fintype V] {r : V → V → Prop} (f : Triangle.Strict.Reflects r) (S : Finset V)
+  (k : ℕ) (n : S.card = 3 * k + 1) : ∃ v, k < {x ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r v | x ∈ S}.card
+'Triangle.Strict.Nine.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.Board.hit (b : Triangle.Strict.Nine.Board) (d : Bool) (k : ℕ) (s : List ℕ)
+  (size : s.toFinset.card = 3 * k + 1) (ok : (s.all fun i => decide (i < 9)) = true) :
+  Triangle.Strict.Nine.Board.none9 (b.heavy d k s)
+'Triangle.Strict.Nine.Board.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.Board.cost (b : Triangle.Strict.Nine.Board) (d : Bool) (k : ℕ) (s : List ℕ) (i : ℕ) (exc : List ℕ)
+  (len : exc.length = k) (h : b.heavy d k s i) :
+  Triangle.Strict.Nine.Board.zeros (fun j => b.way d (b.x i) (b.x j)) (List.filter (fun j => !exc.contains j) s)
+'Triangle.Strict.Nine.Board.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.Proof.empty (b : Triangle.Strict.Nine.Board) : False
+'Triangle.Strict.Nine.Proof.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Nine.impossible (b : Triangle.Strict.Nine.Board) : False
+'Triangle.Strict.Nine.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.ten {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop} (k : Triangle.Strict.Packed r) :
+  10 ≤ Fintype.card V
+'Triangle.Strict.Packed.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.nine_infeasible {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hs : Fintype.card V ≤ 9) :
+  ¬Triangle.Strict.Feasible r
+'Triangle.Strict.nine_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.nine_bound {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hs : Fintype.card V ≤ 9) (w : V → ℤ)
+  (hw : ∀ (i : V), 0 < w i) : ∃ v, 3 * ∑ u ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r v, w u + w v ≤ ∑ u, w u
+'Triangle.Strict.nine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_ten : Triangle.TriangleCase ↔ Triangle.Strict.TenCase
+'Triangle.Strict.triangle_iff_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 5251 generated clause proofs.
+Passed 5310 theorem declarations including helpers in 8 modules.

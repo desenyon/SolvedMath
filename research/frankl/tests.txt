@@ -1,0 +1,6 @@
+261792 endpoint identities, 1190 products, 86394 tuples checked
+10748 rows, all 72 cross pairs certified by injections
+520 rows, all 72 cross pairs certified by injections
+11268 rows, all 72 cross pairs certified by injections
+8720 weight and law tests, 3182 negative averages with strict crossings
+Three base inequalities and exact binomial checks through t = 10 passed

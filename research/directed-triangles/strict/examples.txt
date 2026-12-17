@@ -1,0 +1,5 @@
+Enumerations {'circle realizations': 788, 'local degree tests': 2396, 'score identities': 309906, 'triangle-free orientations': 31113, 'weighted Mantel checks': 13074}
+Tournaments, nonnegative inverses, unequal level vectors 1099 2 0
+Asymmetric five-vertex algebra test with triangles [130, 40, 70, 130, 70] [70, 40, 130, 70, 130] surplus 20 distance 120
+Seven-vertex completions, survivors, integer tests 447 7 [(1, 1, 4, 1, 1, 4, 4), (0, 1, 0, 0, 1, 0, 1), (0, 0, 1, 0, 1, 1, 0), (1, 1, 1, 1, 1, 1, 1), (1, 0, 0, 1, 0, 1, 0), (1, 0, 0, 1, 0, 0, 1), (4, 1, 1, 4, 4, 1, 1)]
+Full two-way expansion fails by integer sum [1, 1, 1, 1, 1, 1] one-way plus successor bound (1, 1, 1, 0, 1, 0)

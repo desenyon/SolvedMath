@@ -1,0 +1,44 @@
+def Triangle.Strict.wave : {V : Type} → [Fintype V] → (V → V → Prop) → Finset V → Finset V → ℕ → Finset V :=
+fun {V} [Fintype V] r B S x => Nat.brecOn x (Triangle.Strict.wave._f r B S)
+def Triangle.Strict.deficit : {V : Type} → [Fintype V] → (V → ℤ) → ℤ → Finset V → Finset V → ℤ :=
+fun {V} [Fintype V] p a B S => ∑ i, p i + a - 3 * Triangle.Strict.weight p B - Triangle.Strict.weight p S
+def Triangle.Strict.toll : {V : Type} → (V → ℤ) → (V → ℤ) → Finset V → ℤ :=
+fun {V} p q B =>
+  2 * (Triangle.Strict.weight p B + Triangle.Strict.weight q B) + Triangle.Strict.weight (fun i => min (p i) (q i)) B
+Triangle.Strict.Levels.step_bound {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ} {B S T : Finset V}
+  (l : Triangle.Strict.Levels r p q a) (k : Triangle.Strict.Least r) (ns : S.Nonempty) (ne : S ≠ Finset.univ)
+  (inc : S ⊆ T) (out : ∀ i ∈ S, ∀ (j : V), r i j → j ∈ T ∨ j ∈ B) :
+  3 * Triangle.Strict.deficit p a B T ≤ 2 * Triangle.Strict.deficit p a B S
+'Triangle.Strict.Levels.step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Levels.wave_bound {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ} {B S : Finset V}
+  (l : Triangle.Strict.Levels r p q a) (k : Triangle.Strict.Least r) (ns : S.Nonempty) (n : ℕ)
+  (ne : Triangle.Strict.wave r B S n ≠ Finset.univ) :
+  3 ^ n * Triangle.Strict.deficit p a B (Triangle.Strict.wave r B S n) ≤ 2 ^ n * Triangle.Strict.deficit p a B S
+'Triangle.Strict.Levels.wave_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Levels.load {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ} {B S T : Finset V}
+  (l : Triangle.Strict.Levels r p q a) (ds : Disjoint S B) (dt : Disjoint T B) (st : Disjoint S T) :
+  ∑ i, p i + 2 * a ≤
+    Triangle.Strict.dist p q + Triangle.Strict.toll p q B + Triangle.Strict.deficit p a B S +
+      Triangle.Strict.deficit q a B T
+'Triangle.Strict.Levels.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Levels.separator {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ} {B S T : Finset V}
+  (l : Triangle.Strict.Levels r p q a) (k : Triangle.Strict.Packed r) (ns : S.Nonempty) (nt : T.Nonempty)
+  (ds : Disjoint S B) (dt : Disjoint T B) (st : Disjoint S T) (cover : ∀ (i : V), i ∈ S ∨ i ∈ T ∨ i ∈ B)
+  (cut : ∀ i ∈ S, ∀ j ∈ T, ¬r i j) : ∑ i, p i + 2 * a ≤ Triangle.Strict.dist p q + Triangle.Strict.toll p q B
+'Triangle.Strict.Levels.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Levels.two_waves {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ} {B S T : Finset V}
+  (l : Triangle.Strict.Levels r p q a) (k : Triangle.Strict.Packed r) (n : ℕ) (ns : S.Nonempty) (nt : T.Nonempty)
+  (ds : Disjoint S B) (dt : Disjoint T B)
+  (sep : Disjoint (Triangle.Strict.wave r B S n) (Triangle.Strict.wave (Triangle.Strict.rev r) B T n)) :
+  3 ^ n * (∑ i, p i + 2 * a - Triangle.Strict.dist p q - Triangle.Strict.toll p q B) ≤
+    2 ^ n * (Triangle.Strict.deficit p a B S + Triangle.Strict.deficit q a B T)
+'Triangle.Strict.Levels.two_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Levels.cut_weight {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ} {B S T : Finset V}
+  (l : Triangle.Strict.Levels r p q a) (k : Triangle.Strict.Packed r) (ns : S.Nonempty) (nt : T.Nonempty)
+  (ds : Disjoint S B) (dt : Disjoint T B) (st : Disjoint S T) (cover : ∀ (i : V), i ∈ S ∨ i ∈ T ∨ i ∈ B)
+  (cut : ∀ i ∈ S, ∀ j ∈ T, ¬r i j) :
+  Triangle.Strict.weight (fun i => min (p i) (q i)) (Finset.univ \ B) + 2 * a ≤
+      2 * (Triangle.Strict.weight p B + Triangle.Strict.weight q B) ∧
+    (↑(Finset.univ \ B).card + 4) * a ≤ 4 * (Triangle.Strict.weight p B + Triangle.Strict.weight q B)
+'Triangle.Strict.Levels.cut_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 24 theorem declarations including helpers in 3 modules.

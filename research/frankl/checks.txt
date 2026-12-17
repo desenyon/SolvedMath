@@ -1,0 +1,3 @@
+Exhaustive through four active coordinates, two weights: {'families': 4642, 'projections': 36912, 'with drops': 14445, 'drops': 25734, 'unit cover tests': 8285, 'strict savings over endpoint halves': 3254, 'strict cuts with drops': 9866}
+6436343 blue product rows checked, red and blue scores (P,B,T): {(-279841, 1, 2): 15, (3637901, -31, -30): 15}
+All 30 separating inequalities hold for both tests.

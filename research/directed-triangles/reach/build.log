@@ -1,0 +1,9 @@
+Compiled Reach
+Compiled Separator
+Compiled CutWeight
+replaying CutWeight
+replaying Separator
+replaying Reach
+    (↑(Finset.univ \ B).card + 4) * a ≤ 4 * (Triangle.Strict.weight p B + Triangle.Strict.weight q B)
+'Triangle.Strict.Levels.cut_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 24 theorem declarations including helpers in 3 modules.

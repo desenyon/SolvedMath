@@ -1,0 +1,72 @@
+Compiled Slope
+Compiled Eliminate
+Compiled FiniteDual
+Compiled Expansion
+Compiled Interior
+Compiled Third
+Compiled Spread
+Compiled Shortfall
+Compiled Decrease
+Compiled Minimum
+Compiled Improved
+Compiled Threshold
+Compiled Circle
+Compiled Realize
+Compiled Least
+Compiled Response
+Compiled Levels
+Compiled Paths
+Compiled Contrast
+Compiled Discount
+Compiled Separation
+Compiled Indivisible
+Compiled Forks
+Compiled Reduction
+Compiled Density
+Compiled Shortcut
+Compiled Three
+Compiled Classify
+Compiled Small
+Compiled Size
+Compiled FinalForm
+'Triangle.Strict.Packed.finalClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_final : Triangle.TriangleCase ↔ Triangle.Strict.FinalCase
+'Triangle.Strict.triangle_iff_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.small_infeasible {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hs : Fintype.card V ≤ 7) :
+  ¬Triangle.Strict.Feasible r
+'Triangle.Strict.small_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 228 theorem declarations including helpers in 20 modules.
+replaying FinalForm
+replaying Size
+replaying Small
+replaying Classify
+replaying Three
+replaying Shortcut
+replaying Density
+replaying Reduction
+replaying Forks
+replaying Indivisible
+replaying Separation
+replaying Discount
+replaying Contrast
+replaying Paths
+replaying Levels
+replaying Response
+replaying Least
+replaying Realize
+replaying Circle
+replaying Threshold
+replaying Improved
+replaying Minimum
+replaying Decrease
+replaying Shortfall
+replaying Spread
+replaying Third
+replaying Interior
+replaying Expansion
+replaying FiniteDual
+replaying Eliminate
+replaying Slope
+replaying FinalForm with --fresh
+All kernel replays passed.

@@ -1,0 +1,127 @@
+structure Triangle.Expansion.{u_1} {V : Type u_1} (r : V → V → Prop) (T : Finset V) (q : V → ℤ) : Prop
+number of parameters: 4
+fields:
+  Triangle.Expansion.pos : ∀ v ∈ T, 0 < q v
+  Triangle.Expansion.bound : ∀ (z : V), ∀ D ⊆ T, (∀ u ∈ D, r u z) → ∑ u ∈ D, q u ≤ ∑ u ∈ Triangle.entering r T D, q u
+constructor:
+  Triangle.Expansion.mk.{u_1} {V : Type u_1} {r : V → V → Prop} {T : Finset V} {q : V → ℤ} (pos : ∀ v ∈ T, 0 < q v)
+    (bound : ∀ (z : V), ∀ D ⊆ T, (∀ u ∈ D, r u z) → ∑ u ∈ D, q u ≤ ∑ u ∈ Triangle.entering r T D, q u) :
+    Triangle.Expansion r T q
+def Triangle.entering.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → Finset V → Finset V :=
+fun {V} r T D => {v ∈ T | v ∉ D ∧ ∃ u ∈ D, r v u}
+def Triangle.excess.{u_1} : {V : Type u_1} → [Fintype V] → [DecidableEq V] → (V → V → Prop) → V → ℤ :=
+fun {V} [Fintype V] [DecidableEq V] r v =>
+  ↑(OAI.SeymourSecondNeighborhood.secondNeighbors r v).card - ↑(OAI.SeymourSecondNeighborhood.firstNeighbors r v).card
+def Triangle.spreadCost.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → ℤ → V → ℤ :=
+fun {V} [Fintype V] r c v => max 0 (c - Triangle.margin r v)
+def Triangle.shortage.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → ℕ → ℕ :=
+fun {V} [Fintype V] r b => ∑ v, (b - (Triangle.incoming r v).card)
+Triangle.ArcDual.max_ratio.{u_1} {I : Type u_1} (S : Finset I) (a b : I → ℤ) (hs : S.Nonempty) (hb : ∀ i ∈ S, 0 < b i) :
+  ∃ i ∈ S, ∀ j ∈ S, b i * a j ≤ b j * a i
+Triangle.ArcDual.restore.{u_1} {V : Type u_1} {T : Finset V} (x : V) (hx : x ∈ T) (F : Finset (V → ℤ)) (q : V → ℤ)
+  (hq : ∀ v ∈ T, 0 < q v) (keep : ∀ f ∈ F, 0 ≤ f x → Triangle.ArcDual.dot T q f ≤ 0)
+  (pair : ∀ f ∈ F, 0 < f x → ∀ g ∈ F, g x < 0 → Triangle.ArcDual.dot T q (Triangle.ArcDual.cancelAt x f g) ≤ 0) :
+  ∃ p, (∀ v ∈ T, 0 < p v) ∧ ∀ f ∈ F, Triangle.ArcDual.dot T p f ≤ 0
+Triangle.Residual.finite_dual.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V}
+  (h : Triangle.Residual r T) (F : Finset (V → ℤ)) (ha : ∀ f ∈ F, Triangle.Attains r f) :
+  ∃ q, (∀ v ∈ T, 0 < q v) ∧ ∀ f ∈ F, Triangle.ArcDual.dot T q f ≤ 0
+Triangle.Residual.expansion.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V}
+  (h : Triangle.Residual r T) : ∃ q, Triangle.Expansion r T q
+Triangle.simultaneous_expansion.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) : ∃ T, T.Nonempty ∧ ∃ q, Triangle.Expansion r T q
+Triangle.internal_expansion.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ho : ∀ (u : V), ∃ v, r u v) :
+  ∃ T, T.Nonempty ∧ (∀ u ∈ T, ∃ v ∈ T, r u v) ∧ ∃ q, Triangle.Expansion r T q
+Triangle.Expansion.budget.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {q : V → ℤ}
+  (h : Triangle.Expansion r T q) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  {x y : V} (hx : x ∈ T) (e : r x y) : 3 * q x + ∑ u ∈ Triangle.rightRows r T x, q u ≤ ∑ u ∈ T, q u
+Triangle.Expansion.third.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {q : V → ℤ}
+  (h : Triangle.Expansion r T q) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  {x : V} (hx : x ∈ T) (out : ∃ y ∈ T, r x y) : 3 * q x < ∑ u ∈ T, q u
+Triangle.Expansion.total_margin.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {q : V → ℤ}
+  (h : Triangle.Expansion r T q) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) :
+  ∑ v ∈ T, q v * Triangle.margin r v ≤ 0
+Triangle.Expansion.total_excess.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {q : V → ℤ}
+  [DecidableEq V] (h : Triangle.Expansion r T q) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) :
+  0 ≤ ∑ v ∈ T, q v * Triangle.excess r v
+Triangle.spread_exact.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {c : ℤ} [DecidableEq V] [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (ho : ∀ (v : V), 0 < (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) (hc : 0 < c) :
+  3 * c < ∑ v, max 0 (c + Triangle.excess r v)
+Triangle.spread.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {c : ℤ} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (ho : ∀ (v : V), 0 < (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) (hc : 0 < c) :
+  3 * c < ∑ v, Triangle.spreadCost r c v
+Triangle.shortage_bound.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d b : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hd : 0 < d)
+  (ho : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) (hb : Fintype.card V ≤ 2 * d + b) :
+  3 * (2 * d + b + 1 - Fintype.card V) < Triangle.shortage r b
+Triangle.triangle_of_shortage.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card)
+  (hs : Triangle.shortage r d ≤ 3 * (3 * d + 1 - Fintype.card V)) : Triangle.HasTriangle r
+Triangle.triangle_of_one_shortage.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) {x : V}
+  (hi : ∀ (v : V), v ≠ x → d ≤ (Triangle.incoming r v).card)
+  (hx : d ≤ (Triangle.incoming r x).card + 3 * (3 * d + 1 - Fintype.card V)) : Triangle.HasTriangle r
+Triangle.Frontier.shortages {d : ℕ} {W : Type} [Fintype W] [Nonempty W] {s : W → W → Prop} (k : Triangle.Frontier s d)
+  (ht : ¬Triangle.HasTriangle s) :
+  (∀ (b : ℕ), Fintype.card W ≤ 2 * d + b → 3 * (2 * d + b + 1 - Fintype.card W) < Triangle.shortage s b) ∧
+    (Fintype.card W = 3 * d → 4 ≤ Triangle.shortage s d) ∧ (Fintype.card W < 3 * d → 7 ≤ Triangle.shortage s d)
+'Triangle.spread_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.shortage_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.triangle_of_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.triangle_of_one_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Frontier.shortages' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Expansion.reserve.{u_1} {V : Type u_1} {r : V → V → Prop} {T D : Finset V} {q : V → ℤ} {x z : V}
+  (h : Triangle.Expansion r T q) (hs : D ⊆ T) (hz : ∀ u ∈ D, r u z) (hx : x ∈ Triangle.entering r T D) :
+  ∑ v ∈ D, q v + q x ≤ ∑ v ∈ Triangle.entering r T D, q v + 2 * ∑ v ∈ Triangle.rightRows r T x, q v
+Triangle.Expansion.decrease.{u_1} {V : Type u_1} {r : V → V → Prop} {T : Finset V} {q : V → ℤ} {x : V}
+  (h : Triangle.Expansion r T q) [DecidableEq V] (hx : 1 < q x) (hb : 2 * ∑ v ∈ Triangle.rightRows r T x, q v < q x) :
+  Triangle.Expansion r T fun v => q v - if v = x then 1 else 0
+Triangle.Expansion.minimum.{u_1} {V : Type u_1} {r : V → V → Prop} {T : Finset V} {p : V → ℤ}
+  (h : Triangle.Expansion r T p) (ht : T.Nonempty) (ho : ∀ x ∈ T, ∃ y ∈ T, r x y) :
+  ∃ q, Triangle.Expansion r T q ∧ ∀ x ∈ T, q x ≤ 2 * ∑ y ∈ Triangle.rightRows r T x, q y
+Triangle.capped_expansion.{u_1} {V : Type u_1} {r : V → V → Prop} [Fintype V] [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (ho : ∀ (v : V), 0 < (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) :
+  ∃ T,
+    T.Nonempty ∧
+      ∃ q,
+        Triangle.Expansion r T q ∧
+          (∀ x ∈ T, q x ≤ 2 * ∑ y ∈ Triangle.rightRows r T x, q y) ∧ ∀ x ∈ T, 7 * q x ≤ 2 * ∑ y ∈ T, q y
+Triangle.seven_exact.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {c : ℤ} [DecidableEq V] [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (ho : ∀ (v : V), 0 < (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) (hc : 0 < c) :
+  7 * c ≤ 2 * ∑ v, max 0 (c + Triangle.excess r v)
+Triangle.seven_spread.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {c : ℤ} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (ho : ∀ (v : V), 0 < (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) (hc : 0 < c) :
+  7 * c ≤ 2 * ∑ v, Triangle.spreadCost r c v
+Triangle.seven_shortage.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} [Nonempty V] {d b : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hd : 0 < d)
+  (ho : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) (hb : Fintype.card V ≤ 2 * d + b) :
+  7 * (2 * d + b + 1 - Fintype.card V) ≤ 2 * Triangle.shortage r b
+Triangle.seven_triangle_of_shortage.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} [Nonempty V] {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card)
+  (hs : 2 * Triangle.shortage r d < 7 * (3 * d + 1 - Fintype.card V)) : Triangle.HasTriangle r
+Triangle.seven_triangle_of_one_shortage.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} [Nonempty V] {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) {x : V}
+  (hi : ∀ (v : V), v ≠ x → d ≤ (Triangle.incoming r v).card)
+  (hx : 2 * d < 2 * (Triangle.incoming r x).card + 7 * (3 * d + 1 - Fintype.card V)) : Triangle.HasTriangle r
+Triangle.Frontier.strong_shortages {d : ℕ} {W : Type} [Fintype W] [Nonempty W] {s : W → W → Prop}
+  (k : Triangle.Frontier s d) (ht : ¬Triangle.HasTriangle s) :
+  (∀ (b : ℕ), Fintype.card W ≤ 2 * d + b → 7 * (2 * d + b + 1 - Fintype.card W) ≤ 2 * Triangle.shortage s b) ∧
+    (Fintype.card W = 3 * d → 4 ≤ Triangle.shortage s d) ∧ (Fintype.card W < 3 * d → 7 ≤ Triangle.shortage s d)
+'Triangle.capped_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_triangle_of_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.seven_triangle_of_one_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Frontier.strong_shortages' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 86 theorem declarations including helpers in 11 modules.

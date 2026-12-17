@@ -1,0 +1,1407 @@
+def Frankl.Conjecture : Prop :=
+∀ (V : Type) [inst : DecidableEq V] (F : Finset (Finset V)), Frankl.Closed F → Frankl.Active F → Frankl.Abundant F
+def Frankl.Closed.{u_1} : {V : Type u_1} → [DecidableEq V] → Finset (Finset V) → Prop :=
+fun {V} [DecidableEq V] F => ∀ ⦃A : Finset V⦄, A ∈ F → ∀ ⦃B : Finset V⦄, B ∈ F → A ∪ B ∈ F
+def Frankl.Active.{u_1} : {V : Type u_1} → Finset (Finset V) → Prop :=
+fun {V} F => ∃ S ∈ F, ∃ x, x ∈ S
+def Frankl.Abundant.{u_1} : {V : Type u_1} → [DecidableEq V] → Finset (Finset V) → Prop :=
+fun {V} [DecidableEq V] F => ∃ x, 0 < (Frankl.hit F x).card ∧ F.card ≤ 2 * (Frankl.hit F x).card
+structure Frankl.Table {X V : Type} [DecidableEq V] (r : X → Finset V) : Prop
+number of parameters: 4
+fields:
+  Frankl.Table.inj : Function.Injective r
+  Frankl.Table.join : ∀ (a b : X), ∃ c, r c = r a ∪ r b
+  Frankl.Table.live : ∃ a y, y ∈ r a
+constructor:
+  Frankl.Table.mk {X V : Type} [DecidableEq V] {r : X → Finset V} (inj : Function.Injective r)
+    (join : ∀ (a b : X), ∃ c, r c = r a ∪ r b) (live : ∃ a y, y ∈ r a) : Frankl.Table r
+def Frankl.Rising : {X V : Type} → (X → Finset V) → (X → ℕ) → Prop :=
+fun {X V} r w => ∀ ⦃a b : X⦄, r a ⊆ r b → w a ≤ w b
+def Frankl.Weighted : Prop :=
+∀ (V X : Type) [inst : DecidableEq V] [inst_1 : Fintype X] (r : X → Finset V) (w : X → ℕ),
+  Frankl.Table r → Frankl.Rising r w → (∀ (a : X), 0 < w a) → ∃ y, 0 ≤ ∑ a, ↑(w a) * Frankl.sign y (r a)
+def Frankl.RealVersion : Prop :=
+∀ (V X : Type) [inst : DecidableEq V] [inst_1 : Fintype X] (r : X → Finset V) (w : X → ℝ),
+  Frankl.Table r → Frankl.Mass r w → ∃ y ∈ Frankl.ground r, 0 ≤ Frankl.score r w y
+structure Frankl.Mass {V X : Type} (r : X → Finset V) (w : X → ℝ) : Prop
+number of parameters: 4
+fields:
+  Frankl.Mass.pos : ∀ (a : X), 0 ≤ w a
+  Frankl.Mass.inc : ∀ ⦃a b : X⦄, r a ⊆ r b → w a ≤ w b
+constructor:
+  Frankl.Mass.mk {V X : Type} {r : X → Finset V} {w : X → ℝ} (pos : ∀ (a : X), 0 ≤ w a)
+    (inc : ∀ ⦃a b : X⦄, r a ⊆ r b → w a ≤ w b) : Frankl.Mass r w
+structure Frankl.Common {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (p : V → ℝ) : Prop
+number of parameters: 6
+parents:
+  Frankl.Common.toLaw : Frankl.Law r p
+fields:
+  Frankl.Law.pos : ∀ (y : V), 0 ≤ p y
+  Frankl.Law.norm : ∑ y ∈ Frankl.ground r, p y = 1
+  Frankl.Common.safe : ∀ (w : X → ℝ), Frankl.Mass r w → 0 ≤ ∑ y ∈ Frankl.ground r, p y * Frankl.score r w y
+constructor:
+  Frankl.Common.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {p : V → ℝ} (toLaw : Frankl.Law r p)
+    (safe : ∀ (w : X → ℝ), Frankl.Mass r w → 0 ≤ ∑ y ∈ Frankl.ground r, p y * Frankl.score r w y) : Frankl.Common r p
+field notation resolution order:
+  Frankl.Common, Frankl.Law
+def Frankl.Universal : Prop :=
+∀ (V X : Type) [inst : DecidableEq V] [inst_1 : Fintype X] (r : X → Finset V),
+  Frankl.Table r →
+    ∃ p, Frankl.Law r p ∧ ∀ (w : X → ℝ), Frankl.Mass r w → 0 ≤ ∑ y ∈ Frankl.ground r, p y * Frankl.score r w y
+def Frankl.Simultaneous : Prop :=
+∀ (V X : Type) [inst : DecidableEq V] [inst_1 : Fintype X] (r : X → Finset V),
+  Frankl.Table r →
+    ∃ p,
+      Frankl.Law r p ∧
+        ∀ (s : Finset X), Frankl.UpperRows r s → 0 ≤ ∑ y ∈ Frankl.ground r, p y * Frankl.idealsScore r s y
+structure Frankl.Reversal {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (w : X → ℝ) (K : Finset V)
+  (p : V → ℝ) (A B : Finset V) : Prop
+number of parameters: 10
+fields:
+  Frankl.Reversal.lower : A ∈ Frankl.traces r K
+  Frankl.Reversal.upper : B ∈ Frankl.traces r K
+  Frankl.Reversal.sub : A ⊂ B
+  Frankl.Reversal.low : Frankl.tiltScore K p A < 0
+  Frankl.Reversal.high : 0 < Frankl.tiltScore K p B
+  Frankl.Reversal.drop : Frankl.pushMass r w K B < Frankl.pushMass r w K A
+constructor:
+  Frankl.Reversal.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {K : Finset V} {p : V → ℝ}
+    {A B : Finset V} (lower : A ∈ Frankl.traces r K) (upper : B ∈ Frankl.traces r K) (sub : A ⊂ B)
+    (low : Frankl.tiltScore K p A < 0) (high : 0 < Frankl.tiltScore K p B)
+    (drop : Frankl.pushMass r w K B < Frankl.pushMass r w K A) : Frankl.Reversal r w K p A B
+structure Frankl.BrokenPair {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (w : X → ℝ) (x : V)
+  (A B : Finset V) : Prop
+number of parameters: 9
+fields:
+  Frankl.BrokenPair.base : 0 < Frankl.atRow r w A
+  Frankl.BrokenPair.twin : 0 < Frankl.atRow r w (insert x A)
+  Frankl.BrokenPair.top : ∃ l, r l = insert x B
+  Frankl.BrokenPair.hole : ¬∃ j, r j = B
+  Frankl.BrokenPair.limit : Frankl.atRow r w (insert x B) < Frankl.atRow r w A + Frankl.atRow r w (insert x A)
+constructor:
+  Frankl.BrokenPair.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {A B : Finset V}
+    (base : 0 < Frankl.atRow r w A) (twin : 0 < Frankl.atRow r w (insert x A)) (top : ∃ l, r l = insert x B)
+    (hole : ¬∃ j, r j = B)
+    (limit : Frankl.atRow r w (insert x B) < Frankl.atRow r w A + Frankl.atRow r w (insert x A)) :
+    Frankl.BrokenPair r w x A B
+structure Frankl.Constrained {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (w : X → ℝ) : Prop
+number of parameters: 6
+fields:
+  Frankl.Constrained.table : Frankl.Table r
+  Frankl.Constrained.mass : Frankl.Mass r w
+  Frankl.Constrained.no_single : ∀ x ∈ Frankl.ground r, ¬∃ i, r i = {x}
+  Frankl.Constrained.cuts : ∀ (K : Finset V),
+      K.Nonempty →
+        K ⊂ Frankl.ground r →
+          (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+            ∀ (p : V → ℝ), Frankl.Common (Frankl.traceRow r K) p → ∃ A B, Frankl.Reversal r w K p A B
+  Frankl.Constrained.deletes : ∀ x ∈ Frankl.ground r,
+      let K := (Frankl.ground r).erase x;
+      (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+        ∀ (p : V → ℝ),
+          Frankl.Common (Frankl.traceRow r K) p →
+            ∃ A B,
+              A.Nonempty ∧
+                x ∉ B ∧ A ⊂ B ∧ 2 * ∑ y ∈ K ∩ A, p y < 1 ∧ 1 < 2 * ∑ y ∈ K ∩ B, p y ∧ Frankl.BrokenPair r w x A B
+constructor:
+  Frankl.Constrained.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (table : Frankl.Table r)
+    (mass : Frankl.Mass r w) (no_single : ∀ x ∈ Frankl.ground r, ¬∃ i, r i = {x})
+    (cuts :
+      ∀ (K : Finset V),
+        K.Nonempty →
+          K ⊂ Frankl.ground r →
+            (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+              ∀ (p : V → ℝ), Frankl.Common (Frankl.traceRow r K) p → ∃ A B, Frankl.Reversal r w K p A B)
+    (deletes :
+      ∀ x ∈ Frankl.ground r,
+        let K := (Frankl.ground r).erase x;
+        (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+          ∀ (p : V → ℝ),
+            Frankl.Common (Frankl.traceRow r K) p →
+              ∃ A B,
+                A.Nonempty ∧
+                  x ∉ B ∧ A ⊂ B ∧ 2 * ∑ y ∈ K ∩ A, p y < 1 ∧ 1 < 2 * ∑ y ∈ K ∩ B, p y ∧ Frankl.BrokenPair r w x A B) :
+    Frankl.Constrained r w
+def Frankl.Restricted : Prop :=
+∀ (V X : Type) [inst : DecidableEq V] [inst_1 : Fintype X] (r : X → Finset V) (w : X → ℝ),
+  Frankl.Constrained r w → ∃ y ∈ Frankl.ground r, 0 ≤ Frankl.score r w y
+structure Frankl.Allowance {Y V : Type} (s : Y → Finset V) (m e : Y → ℝ) : Prop
+number of parameters: 5
+fields:
+  Frankl.Allowance.pos : ∀ (i : Y), 0 ≤ e i
+  Frankl.Allowance.cover : ∀ ⦃i j : Y⦄, s i ⊆ s j → m i ≤ m j + e i + e j
+constructor:
+  Frankl.Allowance.mk {Y V : Type} {s : Y → Finset V} {m e : Y → ℝ} (pos : ∀ (i : Y), 0 ≤ e i)
+    (cover : ∀ ⦃i j : Y⦄, s i ⊆ s j → m i ≤ m j + e i + e j) : Frankl.Allowance s m e
+structure Frankl.CutCost {V Y : Type} [DecidableEq V] [Fintype Y] (s : Y → Finset V) (m : Y → ℝ) (p : V → ℝ)
+  (e : Y → ℝ) : Prop
+number of parameters: 8
+fields:
+  Frankl.CutCost.pos : ∀ (i : Y), 0 ≤ e i
+  Frankl.CutCost.cover : ∀ ⦃i j : Y⦄,
+      s i ⊆ s j → Frankl.value s p i < 0 → 0 < Frankl.value s p j → m i ≤ m j + e i + e j
+constructor:
+  Frankl.CutCost.mk {V Y : Type} [DecidableEq V] [Fintype Y] {s : Y → Finset V} {m : Y → ℝ} {p : V → ℝ} {e : Y → ℝ}
+    (pos : ∀ (i : Y), 0 ≤ e i)
+    (cover : ∀ ⦃i j : Y⦄, s i ⊆ s j → Frankl.value s p i < 0 → 0 < Frankl.value s p j → m i ≤ m j + e i + e j) :
+    Frankl.CutCost s m p e
+def Frankl.CostRule : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r w =>
+  ∀ K ⊆ Frankl.ground r,
+    ∀ (p : V → ℝ),
+      Frankl.Common (Frankl.traceRow r K) p →
+        ∀ (e : ↥(Frankl.traces r K) → ℝ),
+          Frankl.CutCost (Frankl.traceRow r K) (fun a => Frankl.pushMass r w K ↑a) p e →
+            ∑ y ∈ K, p y * (Frankl.size w - 2 * Frankl.freq r w y) ≤ ∑ i, e i * |Frankl.tiltScore K p ↑i|
+structure Frankl.Narrow {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (w : X → ℝ) : Prop
+number of parameters: 6
+parents:
+  Frankl.Narrow.toConstrained : Frankl.Constrained r w
+fields:
+  Frankl.Constrained.table : Frankl.Table r
+  Frankl.Constrained.mass : Frankl.Mass r w
+  Frankl.Constrained.no_single : ∀ x ∈ Frankl.ground r, ¬∃ i, r i = {x}
+  Frankl.Constrained.cuts : ∀ (K : Finset V),
+      K.Nonempty →
+        K ⊂ Frankl.ground r →
+          (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+            ∀ (p : V → ℝ), Frankl.Common (Frankl.traceRow r K) p → ∃ A B, Frankl.Reversal r w K p A B
+  Frankl.Constrained.deletes : ∀ x ∈ Frankl.ground r,
+      let K := (Frankl.ground r).erase x;
+      (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+        ∀ (p : V → ℝ),
+          Frankl.Common (Frankl.traceRow r K) p →
+            ∃ A B,
+              A.Nonempty ∧
+                x ∉ B ∧ A ⊂ B ∧ 2 * ∑ y ∈ K ∩ A, p y < 1 ∧ 1 < 2 * ∑ y ∈ K ∩ B, p y ∧ Frankl.BrokenPair r w x A B
+  Frankl.Narrow.top : 0 < Frankl.atRow r w (Frankl.ground r)
+  Frankl.Narrow.costs : Frankl.CostRule r w
+  Frankl.Narrow.per_element : ∀ x ∈ Frankl.ground r,
+      ∀ (e : ↥(Frankl.traces r (Frankl.kept r x)) → ℝ),
+        Frankl.Allowance (Frankl.traceRow r (Frankl.kept r x)) (Frankl.massAt r w x) e →
+          ∃ y ∈ Frankl.kept r x, Frankl.size w ≤ 2 * Frankl.freq r w y + ∑ i, e i
+  Frankl.Narrow.minimum : ∀ (x : V),
+      Frankl.Lowest r w x →
+        (∃ i, r i = Frankl.kept r x) ∧
+          ∃ y ∈ Frankl.kept r x,
+            2 * Frankl.size w + Frankl.atRow r w (Frankl.ground r) ≤ 4 * Frankl.freq r w y + Frankl.freq r w x
+  Frankl.Narrow.density : ∃ y ∈ Frankl.ground r, 2 * Frankl.size w < 5 * Frankl.freq r w y
+constructor:
+  Frankl.Narrow.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+    (toConstrained : Frankl.Constrained r w) (top : 0 < Frankl.atRow r w (Frankl.ground r))
+    (costs : Frankl.CostRule r w)
+    (per_element :
+      ∀ x ∈ Frankl.ground r,
+        ∀ (e : ↥(Frankl.traces r (Frankl.kept r x)) → ℝ),
+          Frankl.Allowance (Frankl.traceRow r (Frankl.kept r x)) (Frankl.massAt r w x) e →
+            ∃ y ∈ Frankl.kept r x, Frankl.size w ≤ 2 * Frankl.freq r w y + ∑ i, e i)
+    (minimum :
+      ∀ (x : V),
+        Frankl.Lowest r w x →
+          (∃ i, r i = Frankl.kept r x) ∧
+            ∃ y ∈ Frankl.kept r x,
+              2 * Frankl.size w + Frankl.atRow r w (Frankl.ground r) ≤ 4 * Frankl.freq r w y + Frankl.freq r w x)
+    (density : ∃ y ∈ Frankl.ground r, 2 * Frankl.size w < 5 * Frankl.freq r w y) : Frankl.Narrow r w
+field notation resolution order:
+  Frankl.Narrow, Frankl.Constrained
+def Frankl.DenseCase : Prop :=
+∀ (V X : Type) [inst : DecidableEq V] [inst_1 : Fintype X] (r : X → Finset V) (w : X → ℝ),
+  Frankl.Narrow r w → ∃ y ∈ Frankl.ground r, Frankl.size w ≤ 2 * Frankl.freq r w y
+structure Frankl.Obstacle.Deletion (H : Frankl.Obstacle.Extended) (proj avoid both : Frankl.Obstacle.Family) : Prop
+number of parameters: 4
+fields:
+  Frankl.Obstacle.Deletion.closed : Frankl.Closed H
+  Frankl.Obstacle.Deletion.live : Frankl.Active H
+  Frankl.Obstacle.Deletion.pivot : 0 < (Frankl.hit H none).card
+  Frankl.Obstacle.Deletion.full : Finset.univ ∈ proj
+  Frankl.Obstacle.Deletion.projected : ∀ (S : Finset Frankl.Obstacle.U),
+      S ∈ proj ↔ Frankl.Obstacle.tag false S ∈ H ∨ Frankl.Obstacle.tag true S ∈ H
+  Frankl.Obstacle.Deletion.absent : ∀ (S : Finset Frankl.Obstacle.U), S ∈ avoid ↔ Frankl.Obstacle.tag false S ∈ H
+  Frankl.Obstacle.Deletion.paired : ∀ (S : Finset Frankl.Obstacle.U),
+      S ∈ both ↔ Frankl.Obstacle.tag false S ∈ H ∧ Frankl.Obstacle.tag true S ∈ H
+constructor:
+  Frankl.Obstacle.Deletion.mk {H : Frankl.Obstacle.Extended} {proj avoid both : Frankl.Obstacle.Family}
+    (closed : Frankl.Closed H) (live : Frankl.Active H) (pivot : 0 < (Frankl.hit H none).card)
+    (full : Finset.univ ∈ proj)
+    (projected :
+      ∀ (S : Finset Frankl.Obstacle.U), S ∈ proj ↔ Frankl.Obstacle.tag false S ∈ H ∨ Frankl.Obstacle.tag true S ∈ H)
+    (absent : ∀ (S : Finset Frankl.Obstacle.U), S ∈ avoid ↔ Frankl.Obstacle.tag false S ∈ H)
+    (paired :
+      ∀ (S : Finset Frankl.Obstacle.U), S ∈ both ↔ Frankl.Obstacle.tag false S ∈ H ∧ Frankl.Obstacle.tag true S ∈ H) :
+    Frankl.Obstacle.Deletion H proj avoid both
+def Frankl.Obstacle.Shares : Frankl.Obstacle.Family → Frankl.Obstacle.Family → Prop :=
+fun G H =>
+  ∃ p,
+    (∀ (y : Frankl.Obstacle.U), 0 ≤ p y) ∧
+      ∑ y, p y = 1 ∧ 0 ≤ ∑ y, p y * ↑(Frankl.Obstacle.gap G y) ∧ 0 ≤ ∑ y, p y * ↑(Frankl.Obstacle.gap H y)
+structure Frankl.Least {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (w : X → ℝ) : Prop
+number of parameters: 6
+parents:
+  Frankl.Least.toFailure : Frankl.Failure r w
+fields:
+  Frankl.Failure.table : Frankl.Table r
+  Frankl.Failure.mass : Frankl.Mass r w
+  Frankl.Failure.rare : ∀ y ∈ Frankl.ground r, Frankl.score r w y < 0
+  Frankl.Least.least : ∀ (m : ℕ), Frankl.Defeat V m → (Frankl.ground r).card ≤ m
+constructor:
+  Frankl.Least.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+    (toFailure : Frankl.Failure r w) (least : ∀ (m : ℕ), Frankl.Defeat V m → (Frankl.ground r).card ≤ m) :
+    Frankl.Least r w
+field notation resolution order:
+  Frankl.Least, Frankl.Failure
+structure Frankl.Boundary {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (w : X → ℝ) : Prop
+number of parameters: 6
+parents:
+  Frankl.Boundary.toLeast : Frankl.Least r w
+fields:
+  Frankl.Failure.table : Frankl.Table r
+  Frankl.Failure.mass : Frankl.Mass r w
+  Frankl.Failure.rare : ∀ y ∈ Frankl.ground r, Frankl.score r w y < 0
+  Frankl.Least.least : ∀ (m : ℕ), Frankl.Defeat V m → (Frankl.ground r).card ≤ m
+  Frankl.Boundary.cap : ∀ x ∈ Frankl.ground r, 7 * Frankl.freq r w x ≤ 3 * Frankl.size w
+constructor:
+  Frankl.Boundary.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+    (toLeast : Frankl.Least r w) (cap : ∀ x ∈ Frankl.ground r, 7 * Frankl.freq r w x ≤ 3 * Frankl.size w) :
+    Frankl.Boundary r w
+field notation resolution order:
+  Frankl.Boundary, Frankl.Least, Frankl.Failure
+structure Frankl.ChoiceAt {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (w : X → ℝ) (x y : V) : Prop
+number of parameters: 8
+fields:
+  Frankl.ChoiceAt.head : x ∈ Frankl.ground r
+  Frankl.ChoiceAt.other : y ∈ Frankl.kept r x
+  Frankl.ChoiceAt.test : 0 ≤ Frankl.score (Frankl.lowerRow r x) (Frankl.testWeight r w x) y
+constructor:
+  Frankl.ChoiceAt.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+    (head : x ∈ Frankl.ground r) (other : y ∈ Frankl.kept r x)
+    (test : 0 ≤ Frankl.score (Frankl.lowerRow r x) (Frankl.testWeight r w x) y) : Frankl.ChoiceAt r w x y
+def Frankl.Triggers : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → V → V → V → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r x y z => z ∈ (Frankl.kept r x).erase y ∧ ∀ (i : X), z ∈ r i → x ∈ r i ∨ y ∈ r i
+def Frankl.Pattern : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → V → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r w x =>
+  ∃ y z,
+    Frankl.ChoiceAt r w x y ∧
+      7 * Frankl.joint r w x y ≤ Frankl.size w ∧
+        3 * Frankl.size w ≤ 14 * Frankl.joint r w x z ∧
+          Frankl.Triggers r x y z ∧
+            (¬∃ i, r i = (Frankl.kept r x).erase y) ∧
+              (∃ i, r i = (Frankl.kept r x).erase z) ∧
+                (∀ (i : Frankl.Views r x),
+                    Frankl.Original r x i →
+                      y ∉ ↑i → 0 < Frankl.upperAt r w x i → Frankl.lowerAt r w x i = Frankl.upperAt r w x i) ∧
+                  ∀ (i : Frankl.Views r x), ¬Frankl.Original r x i → y ∈ ↑i → 0 < Frankl.upperAt r w x i → z ∈ ↑i
+structure Frankl.Refined {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (w : X → ℝ) : Prop
+number of parameters: 6
+parents:
+  Frankl.Refined.toNarrow : Frankl.Narrow r w
+fields:
+  Frankl.Constrained.table : Frankl.Table r
+  Frankl.Constrained.mass : Frankl.Mass r w
+  Frankl.Constrained.no_single : ∀ x ∈ Frankl.ground r, ¬∃ i, r i = {x}
+  Frankl.Constrained.cuts : ∀ (K : Finset V),
+      K.Nonempty →
+        K ⊂ Frankl.ground r →
+          (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+            ∀ (p : V → ℝ), Frankl.Common (Frankl.traceRow r K) p → ∃ A B, Frankl.Reversal r w K p A B
+  Frankl.Constrained.deletes : ∀ x ∈ Frankl.ground r,
+      let K := (Frankl.ground r).erase x;
+      (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+        ∀ (p : V → ℝ),
+          Frankl.Common (Frankl.traceRow r K) p →
+            ∃ A B,
+              A.Nonempty ∧
+                x ∉ B ∧ A ⊂ B ∧ 2 * ∑ y ∈ K ∩ A, p y < 1 ∧ 1 < 2 * ∑ y ∈ K ∩ B, p y ∧ Frankl.BrokenPair r w x A B
+  Frankl.Narrow.top : 0 < Frankl.atRow r w (Frankl.ground r)
+  Frankl.Narrow.costs : Frankl.CostRule r w
+  Frankl.Narrow.per_element : ∀ x ∈ Frankl.ground r,
+      ∀ (e : ↥(Frankl.traces r (Frankl.kept r x)) → ℝ),
+        Frankl.Allowance (Frankl.traceRow r (Frankl.kept r x)) (Frankl.massAt r w x) e →
+          ∃ y ∈ Frankl.kept r x, Frankl.size w ≤ 2 * Frankl.freq r w y + ∑ i, e i
+  Frankl.Narrow.minimum : ∀ (x : V),
+      Frankl.Lowest r w x →
+        (∃ i, r i = Frankl.kept r x) ∧
+          ∃ y ∈ Frankl.kept r x,
+            2 * Frankl.size w + Frankl.atRow r w (Frankl.ground r) ≤ 4 * Frankl.freq r w y + Frankl.freq r w x
+  Frankl.Narrow.density : ∃ y ∈ Frankl.ground r, 2 * Frankl.size w < 5 * Frankl.freq r w y
+  Frankl.Refined.quantitative : ∀ x ∈ Frankl.ground r,
+      ∀ y ∈ Frankl.kept r x,
+        ∃ z ∈ Frankl.kept r x,
+          3 * Frankl.size w + Frankl.savings r w x y + Frankl.score (Frankl.lowerRow r x) (Frankl.testWeight r w x) y ≤
+            Frankl.freq r w x + 2 * Frankl.freq r w y + 4 * Frankl.freq r w z
+  Frankl.Refined.bound : ∃ y ∈ Frankl.ground r, 3 * Frankl.size w ≤ 7 * Frankl.freq r w y
+  Frankl.Refined.alternatives : (∃ y ∈ Frankl.ground r, 3 * Frankl.size w < 7 * Frankl.freq r w y) ∨
+      ∀ x ∈ Frankl.ground r, 7 * Frankl.freq r w x = 3 * Frankl.size w ∧ Frankl.Pattern r w x
+constructor:
+  Frankl.Refined.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+    (toNarrow : Frankl.Narrow r w)
+    (quantitative :
+      ∀ x ∈ Frankl.ground r,
+        ∀ y ∈ Frankl.kept r x,
+          ∃ z ∈ Frankl.kept r x,
+            3 * Frankl.size w + Frankl.savings r w x y +
+                Frankl.score (Frankl.lowerRow r x) (Frankl.testWeight r w x) y ≤
+              Frankl.freq r w x + 2 * Frankl.freq r w y + 4 * Frankl.freq r w z)
+    (bound : ∃ y ∈ Frankl.ground r, 3 * Frankl.size w ≤ 7 * Frankl.freq r w y)
+    (alternatives :
+      (∃ y ∈ Frankl.ground r, 3 * Frankl.size w < 7 * Frankl.freq r w y) ∨
+        ∀ x ∈ Frankl.ground r, 7 * Frankl.freq r w x = 3 * Frankl.size w ∧ Frankl.Pattern r w x) :
+    Frankl.Refined r w
+field notation resolution order:
+  Frankl.Refined, Frankl.Narrow, Frankl.Constrained
+def Frankl.SeventhsCase : Prop :=
+∀ (V X : Type) [inst : DecidableEq V] [inst_1 : Fintype X] (r : X → Finset V) (w : X → ℝ),
+  Frankl.Refined r w → ∃ y ∈ Frankl.ground r, Frankl.size w ≤ 2 * Frankl.freq r w y
+def Frankl.variation : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → V → ℝ :=
+fun {V X} [DecidableEq V] [Fintype X] r w x => ∑ i, Frankl.pairGap r w x i
+def Frankl.pairGap : {V X : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype X] → (r : X → Finset V) → (X → ℝ) → (x : V) → Frankl.Views r x → ℝ :=
+fun {V X} [DecidableEq V] [Fintype X] r w x i =>
+  if Frankl.Original r x i then Frankl.upperAt r w x i - Frankl.cheap r w x i else 0
+def Frankl.pairedTest : {V X : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype X] → (r : X → Finset V) → (X → ℝ) → (x : V) → Frankl.Lower r x → ℝ :=
+fun {V X} [DecidableEq V] [Fintype X] r w x i =>
+  Frankl.lowerAt r w x ↑i + Frankl.upperAt r w x ↑i + Frankl.cheap r w x ↑i
+def Frankl.Flat : {V X : Type} → [DecidableEq V] → (X → Finset V) → (X → ℝ) → Prop :=
+fun {V X} [DecidableEq V] r w => ∀ (i j : X) (x : V), r j = insert x (r i) → w i = w j
+structure Frankl.Bottom {V X : Type} (r : X → Finset V) (w : X → ℝ) (d : ℝ) : Prop
+number of parameters: 5
+fields:
+  Frankl.Bottom.attained : ∃ i, Frankl.RealRow r w i ∧ w i = d
+  Frankl.Bottom.least : ∀ (i : X), Frankl.RealRow r w i → d ≤ w i
+constructor:
+  Frankl.Bottom.mk {V X : Type} {r : X → Finset V} {w : X → ℝ} {d : ℝ} (attained : ∃ i, Frankl.RealRow r w i ∧ w i = d)
+    (least : ∀ (i : X), Frankl.RealRow r w i → d ≤ w i) : Frankl.Bottom r w d
+def Frankl.Avoids : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → V → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r w x =>
+  ∃ i, r i ≠ ∅ ∧ x ∉ r i ∧ w i = Frankl.atRow r w ∅ ∧ ¬∃ j, r j = insert x (r i)
+structure Frankl.Pinned {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (x : V) (p : V → ℝ) : Prop
+number of parameters: 7
+parents:
+  Frankl.Pinned.toLaw : Frankl.Law r p
+fields:
+  Frankl.Law.pos : ∀ (y : V), 0 ≤ p y
+  Frankl.Law.norm : ∑ y ∈ Frankl.ground r, p y = 1
+  Frankl.Pinned.at_pivot : 7 * p x = 1
+  Frankl.Pinned.safe : ∀ (u : X → ℝ),
+      Frankl.Mass r u →
+        3 * Frankl.size u + Frankl.variation r u x ≤ 7 * Frankl.mean (Frankl.ground r) p (Frankl.freq r u)
+constructor:
+  Frankl.Pinned.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {p : V → ℝ}
+    (toLaw : Frankl.Law r p) (at_pivot : 7 * p x = 1)
+    (safe :
+      ∀ (u : X → ℝ),
+        Frankl.Mass r u →
+          3 * Frankl.size u + Frankl.variation r u x ≤ 7 * Frankl.mean (Frankl.ground r) p (Frankl.freq r u)) :
+    Frankl.Pinned r x p
+field notation resolution order:
+  Frankl.Pinned, Frankl.Law
+structure Frankl.Anchored {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (x : V) (p : V → ℝ) : Prop
+number of parameters: 7
+parents:
+  Frankl.Anchored.toLaw : Frankl.Law r p
+fields:
+  Frankl.Law.pos : ∀ (y : V), 0 ≤ p y
+  Frankl.Law.norm : ∑ y ∈ Frankl.ground r, p y = 1
+  Frankl.Anchored.atom : 1 ≤ 7 * p x
+  Frankl.Anchored.safe : ∀ (u : X → ℝ),
+      Frankl.Mass r u →
+        3 * Frankl.size u + Frankl.variation r u x ≤ 7 * Frankl.mean (Frankl.ground r) p (Frankl.freq r u)
+constructor:
+  Frankl.Anchored.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {p : V → ℝ}
+    (toLaw : Frankl.Law r p) (atom : 1 ≤ 7 * p x)
+    (safe :
+      ∀ (u : X → ℝ),
+        Frankl.Mass r u →
+          3 * Frankl.size u + Frankl.variation r u x ≤ 7 * Frankl.mean (Frankl.ground r) p (Frankl.freq r u)) :
+    Frankl.Anchored r x p
+field notation resolution order:
+  Frankl.Anchored, Frankl.Law
+structure Frankl.Everywhere {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (p : V → ℝ) : Prop
+number of parameters: 6
+parents:
+  Frankl.Everywhere.toLaw : Frankl.Law r p
+fields:
+  Frankl.Law.pos : ∀ (y : V), 0 ≤ p y
+  Frankl.Law.norm : ∑ y ∈ Frankl.ground r, p y = 1
+  Frankl.Everywhere.floor : ∀ x ∈ Frankl.ground r, 1 ≤ 7 * ↑(Frankl.ground r).card * p x
+  Frankl.Everywhere.margin : ∀ (u : X → ℝ),
+      Frankl.Mass r u →
+        ↑(Frankl.ground r).card * (3 * Frankl.size u) + Frankl.totalGap r u ≤
+          7 * ↑(Frankl.ground r).card * Frankl.mean (Frankl.ground r) p (Frankl.freq r u)
+constructor:
+  Frankl.Everywhere.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {p : V → ℝ} (toLaw : Frankl.Law r p)
+    (floor : ∀ x ∈ Frankl.ground r, 1 ≤ 7 * ↑(Frankl.ground r).card * p x)
+    (margin :
+      ∀ (u : X → ℝ),
+        Frankl.Mass r u →
+          ↑(Frankl.ground r).card * (3 * Frankl.size u) + Frankl.totalGap r u ≤
+            7 * ↑(Frankl.ground r).card * Frankl.mean (Frankl.ground r) p (Frankl.freq r u)) :
+    Frankl.Everywhere r p
+field notation resolution order:
+  Frankl.Everywhere, Frankl.Law
+def Frankl.NoSmaller : (V : Type) → [DecidableEq V] → ℕ → Prop :=
+fun V [DecidableEq V] n => ∀ (m : ℕ), Frankl.Defeat V m → n ≤ m
+def Frankl.UpperRows : {V X : Type} → (X → Finset V) → Finset X → Prop :=
+fun {V X} r s => ∀ ⦃i j : X⦄, i ∈ s → r i ⊆ r j → j ∈ s
+def Frankl.entries : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → Finset X → V → ℝ :=
+fun {V X} [DecidableEq V] [Fintype X] r s x => ↑(Finset.filter (Frankl.crosses r s x) Finset.univ).card
+def Frankl.TestAll : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (V → ℝ) → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r p =>
+  ∀ (s : Finset X),
+    Frankl.UpperRows r s →
+      ↑(Frankl.ground r).card * (3 * ↑s.card) + ∑ x ∈ Frankl.ground r, Frankl.entries r s x ≤
+        7 * ↑(Frankl.ground r).card * Frankl.mean (Frankl.ground r) p (Frankl.countIn r s)
+def Frankl.TestOne : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → V → (V → ℝ) → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r x p =>
+  ∀ (s : Finset X),
+    Frankl.UpperRows r s → 3 * ↑s.card + Frankl.entries r s x ≤ 7 * Frankl.mean (Frankl.ground r) p (Frankl.countIn r s)
+structure Frankl.Screened {V X : Type} [DecidableEq V] [Fintype X] (r : X → Finset V) (w : X → ℝ) : Prop
+number of parameters: 6
+parents:
+  Frankl.Screened.toRefined : Frankl.Refined r w
+fields:
+  Frankl.Constrained.table : Frankl.Table r
+  Frankl.Constrained.mass : Frankl.Mass r w
+  Frankl.Constrained.no_single : ∀ x ∈ Frankl.ground r, ¬∃ i, r i = {x}
+  Frankl.Constrained.cuts : ∀ (K : Finset V),
+      K.Nonempty →
+        K ⊂ Frankl.ground r →
+          (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+            ∀ (p : V → ℝ), Frankl.Common (Frankl.traceRow r K) p → ∃ A B, Frankl.Reversal r w K p A B
+  Frankl.Constrained.deletes : ∀ x ∈ Frankl.ground r,
+      let K := (Frankl.ground r).erase x;
+      (∃ p, Frankl.Common (Frankl.traceRow r K) p) ∧
+        ∀ (p : V → ℝ),
+          Frankl.Common (Frankl.traceRow r K) p →
+            ∃ A B,
+              A.Nonempty ∧
+                x ∉ B ∧ A ⊂ B ∧ 2 * ∑ y ∈ K ∩ A, p y < 1 ∧ 1 < 2 * ∑ y ∈ K ∩ B, p y ∧ Frankl.BrokenPair r w x A B
+  Frankl.Narrow.top : 0 < Frankl.atRow r w (Frankl.ground r)
+  Frankl.Narrow.costs : Frankl.CostRule r w
+  Frankl.Narrow.per_element : ∀ x ∈ Frankl.ground r,
+      ∀ (e : ↥(Frankl.traces r (Frankl.kept r x)) → ℝ),
+        Frankl.Allowance (Frankl.traceRow r (Frankl.kept r x)) (Frankl.massAt r w x) e →
+          ∃ y ∈ Frankl.kept r x, Frankl.size w ≤ 2 * Frankl.freq r w y + ∑ i, e i
+  Frankl.Narrow.minimum : ∀ (x : V),
+      Frankl.Lowest r w x →
+        (∃ i, r i = Frankl.kept r x) ∧
+          ∃ y ∈ Frankl.kept r x,
+            2 * Frankl.size w + Frankl.atRow r w (Frankl.ground r) ≤ 4 * Frankl.freq r w y + Frankl.freq r w x
+  Frankl.Narrow.density : ∃ y ∈ Frankl.ground r, 2 * Frankl.size w < 5 * Frankl.freq r w y
+  Frankl.Refined.quantitative : ∀ x ∈ Frankl.ground r,
+      ∀ y ∈ Frankl.kept r x,
+        ∃ z ∈ Frankl.kept r x,
+          3 * Frankl.size w + Frankl.savings r w x y + Frankl.score (Frankl.lowerRow r x) (Frankl.testWeight r w x) y ≤
+            Frankl.freq r w x + 2 * Frankl.freq r w y + 4 * Frankl.freq r w z
+  Frankl.Refined.bound : ∃ y ∈ Frankl.ground r, 3 * Frankl.size w ≤ 7 * Frankl.freq r w y
+  Frankl.Refined.alternatives : (∃ y ∈ Frankl.ground r, 3 * Frankl.size w < 7 * Frankl.freq r w y) ∨
+      ∀ x ∈ Frankl.ground r, 7 * Frankl.freq r w x = 3 * Frankl.size w ∧ Frankl.Pattern r w x
+  Frankl.Screened.positive : ∀ (i : X), 0 < w i
+  Frankl.Screened.empty : ∃ i j, r i = ∅ ∧ r j ≠ ∅ ∧ w i = w j
+  Frankl.Screened.tests : ∃ p,
+      Frankl.Law r p ∧ (∀ x ∈ Frankl.ground r, 1 ≤ 7 * ↑(Frankl.ground r).card * p x) ∧ Frankl.TestAll r p
+  Frankl.Screened.pivots : ∀ x ∈ Frankl.ground r, ∃ p, Frankl.Law r p ∧ 7 * p x = 1 ∧ Frankl.TestOne r x p
+  Frankl.Screened.quantitative_gap : ∀ (a : ℝ),
+      Frankl.Capped r w a →
+        ∀ x ∈ Frankl.ground r,
+          ∃ d,
+            Frankl.Bottom (Frankl.lowerRow r x) (Frankl.pairedTest r w x) d ∧
+              a - Frankl.freq r w x + Frankl.variation r w x + (d - Frankl.atRow r w ∅) ≤ 7 * a - 3 * Frankl.size w
+  Frankl.Screened.equality : (∀ x ∈ Frankl.ground r, 7 * Frankl.freq r w x ≤ 3 * Frankl.size w) →
+      Frankl.Flat r w ∧
+        (∀ x ∈ Frankl.ground r, Frankl.Avoids r w x) ∧
+          ∀ (p : V → ℝ),
+            Frankl.Everywhere r p →
+              7 * Frankl.mean (Frankl.ground r) p (Frankl.countIn r Finset.univ) = 3 * ↑Finset.univ.card
+constructor:
+  Frankl.Screened.mk {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+    (toRefined : Frankl.Refined r w) (positive : ∀ (i : X), 0 < w i) (empty : ∃ i j, r i = ∅ ∧ r j ≠ ∅ ∧ w i = w j)
+    (tests : ∃ p, Frankl.Law r p ∧ (∀ x ∈ Frankl.ground r, 1 ≤ 7 * ↑(Frankl.ground r).card * p x) ∧ Frankl.TestAll r p)
+    (pivots : ∀ x ∈ Frankl.ground r, ∃ p, Frankl.Law r p ∧ 7 * p x = 1 ∧ Frankl.TestOne r x p)
+    (quantitative_gap :
+      ∀ (a : ℝ),
+        Frankl.Capped r w a →
+          ∀ x ∈ Frankl.ground r,
+            ∃ d,
+              Frankl.Bottom (Frankl.lowerRow r x) (Frankl.pairedTest r w x) d ∧
+                a - Frankl.freq r w x + Frankl.variation r w x + (d - Frankl.atRow r w ∅) ≤ 7 * a - 3 * Frankl.size w)
+    (equality :
+      (∀ x ∈ Frankl.ground r, 7 * Frankl.freq r w x ≤ 3 * Frankl.size w) →
+        Frankl.Flat r w ∧
+          (∀ x ∈ Frankl.ground r, Frankl.Avoids r w x) ∧
+            ∀ (p : V → ℝ),
+              Frankl.Everywhere r p →
+                7 * Frankl.mean (Frankl.ground r) p (Frankl.countIn r Finset.univ) = 3 * ↑Finset.univ.card) :
+    Frankl.Screened r w
+field notation resolution order:
+  Frankl.Screened, Frankl.Refined, Frankl.Narrow, Frankl.Constrained
+def Frankl.ScreenedCase : Prop :=
+∀ (V X : Type) [inst : DecidableEq V] [inst_1 : Fintype X] (r : X → Finset V) (w : X → ℝ),
+  Frankl.Screened r w → ∃ y ∈ Frankl.ground r, Frankl.size w ≤ 2 * Frankl.freq r w y
+def Frankl.Palette.P : (d n : ℕ) → Frankl.Palette.Family d n :=
+fun d n => Frankl.Palette.box n (Frankl.Palette.low d) ∪ Frankl.Palette.box n (Frankl.Palette.high d)
+def Frankl.Palette.F : (d n : ℕ) → Frankl.Palette.Ext d n :=
+fun d n =>
+  Finset.image (Frankl.Palette.tag false) (Frankl.Palette.B d n) ∪
+    Finset.image (Frankl.Palette.tag true) (Frankl.Palette.extra d n)
+structure Frankl.Palette.Counter (d n : ℕ) (t : ℝ) : Prop
+number of parameters: 3
+fields:
+  Frankl.Palette.Counter.union_closed : Frankl.Closed (Frankl.Palette.F d n)
+  Frankl.Palette.Counter.empty : ∅ ∈ Frankl.Palette.F d n
+  Frankl.Palette.Counter.nontrivial : ∀ (y : Option (Frankl.Palette.U d n)), {y} ∉ Frankl.Palette.F d n
+  Frankl.Palette.Counter.pivot : 0 < (Frankl.hit (Frankl.Palette.F d n) none).card ∧
+      Finset.card (Frankl.Palette.F d n) ≤ 2 * (Frankl.hit (Frankl.Palette.F d n) none).card
+  Frankl.Palette.Counter.avoid : ∀ (S : Finset (Frankl.Palette.U d n)),
+      Frankl.Palette.tag false S ∈ Frankl.Palette.F d n ↔ S ∈ Frankl.Palette.B d n
+  Frankl.Palette.Counter.projection : ∀ (S : Finset (Frankl.Palette.U d n)),
+      S ∈ Frankl.Palette.P d n ↔
+        Frankl.Palette.tag false S ∈ Frankl.Palette.F d n ∨ Frankl.Palette.tag true S ∈ Frankl.Palette.F d n
+  Frankl.Palette.Counter.repeated : Frankl.Palette.tag false (Frankl.Palette.red d n) ∈ Frankl.Palette.F d n ∧
+      Frankl.Palette.tag true (Frankl.Palette.red d n) ∈ Frankl.Palette.F d n
+  Frankl.Palette.Counter.laws : (∃ q, Frankl.Common (Frankl.Palette.rows (Frankl.Palette.B d n)) q) ∧
+      ∃ p, Frankl.Common (Frankl.Palette.rows (Frankl.Palette.P d n)) p
+  Frankl.Palette.Counter.loss : ∀ (q p : Frankl.Palette.U d n → ℝ),
+      Frankl.Law (Frankl.Palette.rows (Frankl.Palette.B d n)) q →
+        Frankl.Law (Frankl.Palette.rows (Frankl.Palette.P d n)) p →
+          t * Frankl.mean (Frankl.ground (Frankl.Palette.rows (Frankl.Palette.B d n))) q (Frankl.Palette.gap d n) +
+              (1 - t) *
+                Frankl.mean (Frankl.ground (Frankl.Palette.rows (Frankl.Palette.P d n))) p (Frankl.Palette.gap d n) <
+            0
+constructor:
+  Frankl.Palette.Counter.mk {d n : ℕ} {t : ℝ} (union_closed : Frankl.Closed (Frankl.Palette.F d n))
+    (empty : ∅ ∈ Frankl.Palette.F d n) (nontrivial : ∀ (y : Option (Frankl.Palette.U d n)), {y} ∉ Frankl.Palette.F d n)
+    (pivot :
+      0 < (Frankl.hit (Frankl.Palette.F d n) none).card ∧
+        Finset.card (Frankl.Palette.F d n) ≤ 2 * (Frankl.hit (Frankl.Palette.F d n) none).card)
+    (avoid :
+      ∀ (S : Finset (Frankl.Palette.U d n)),
+        Frankl.Palette.tag false S ∈ Frankl.Palette.F d n ↔ S ∈ Frankl.Palette.B d n)
+    (projection :
+      ∀ (S : Finset (Frankl.Palette.U d n)),
+        S ∈ Frankl.Palette.P d n ↔
+          Frankl.Palette.tag false S ∈ Frankl.Palette.F d n ∨ Frankl.Palette.tag true S ∈ Frankl.Palette.F d n)
+    (repeated :
+      Frankl.Palette.tag false (Frankl.Palette.red d n) ∈ Frankl.Palette.F d n ∧
+        Frankl.Palette.tag true (Frankl.Palette.red d n) ∈ Frankl.Palette.F d n)
+    (laws :
+      (∃ q, Frankl.Common (Frankl.Palette.rows (Frankl.Palette.B d n)) q) ∧
+        ∃ p, Frankl.Common (Frankl.Palette.rows (Frankl.Palette.P d n)) p)
+    (loss :
+      ∀ (q p : Frankl.Palette.U d n → ℝ),
+        Frankl.Law (Frankl.Palette.rows (Frankl.Palette.B d n)) q →
+          Frankl.Law (Frankl.Palette.rows (Frankl.Palette.P d n)) p →
+            t * Frankl.mean (Frankl.ground (Frankl.Palette.rows (Frankl.Palette.B d n))) q (Frankl.Palette.gap d n) +
+                (1 - t) *
+                  Frankl.mean (Frankl.ground (Frankl.Palette.rows (Frankl.Palette.P d n))) p (Frankl.Palette.gap d n) <
+              0) :
+    Frankl.Palette.Counter d n t
+def Frankl.Palette.Works : ℕ → ℕ → ℝ → Prop :=
+fun d n t =>
+  ∃ q p,
+    Frankl.Common (Frankl.Palette.rows (Frankl.Palette.B d n)) q ∧
+      Frankl.Common (Frankl.Palette.rows (Frankl.Palette.P d n)) p ∧
+        ∀ (w : ↥(Frankl.Palette.F d n) → ℝ),
+          Frankl.Mass (Frankl.Palette.rows (Frankl.Palette.F d n)) w →
+            0 ≤
+              (t *
+                  Frankl.mean (Frankl.ground (Frankl.Palette.rows (Frankl.Palette.B d n))) q fun y =>
+                    Frankl.score (Frankl.Palette.rows (Frankl.Palette.F d n)) w (some y)) +
+                (1 - t) *
+                  Frankl.mean (Frankl.ground (Frankl.Palette.rows (Frankl.Palette.P d n))) p fun y =>
+                    Frankl.score (Frankl.Palette.rows (Frankl.Palette.F d n)) w (some y)
+def Frankl.Joint.Fixed : {W V X Y : Type} →
+  [DecidableEq V] →
+    [Fintype X] → [Fintype Y] → (X → Finset V) → (Y → Finset V) → (W → Prop) → (W → V → ℝ) → (W → V → ℝ) → Prop :=
+fun {W V X Y} [DecidableEq V] [Fintype X] [Fintype Y] r s C g h =>
+  ∃ p q,
+    Frankl.Common r p ∧
+      Frankl.Common s q ∧
+        ∀ (w : W), C w → 0 ≤ Frankl.mean (Frankl.ground r) p (g w) + Frankl.mean (Frankl.ground s) q (h w)
+def Frankl.Joint.Adaptive : {W V X Y : Type} →
+  [DecidableEq V] →
+    [Fintype X] → [Fintype Y] → (X → Finset V) → (Y → Finset V) → (W → Prop) → (W → V → ℝ) → (W → V → ℝ) → Prop :=
+fun {W V X Y} [DecidableEq V] [Fintype X] [Fintype Y] r s C g h =>
+  ∀ (w : W),
+    C w →
+      ∃ p q,
+        Frankl.Common r p ∧
+          Frankl.Common s q ∧ 0 ≤ Frankl.mean (Frankl.ground r) p (g w) + Frankl.mean (Frankl.ground s) q (h w)
+def Frankl.Joint.Certificate : {W V X Y : Type} →
+  [DecidableEq V] →
+    [Fintype X] → [Fintype Y] → (X → Finset V) → (Y → Finset V) → (W → Prop) → (W → V → ℝ) → (W → V → ℝ) → Prop :=
+fun {W V X Y} [DecidableEq V] [Fintype X] [Fintype Y] r s C g h =>
+  ∃ w u v,
+    C w ∧
+      Frankl.Mass r u ∧
+        Frankl.Mass s v ∧
+          ∀ i ∈ Frankl.ground r, ∀ j ∈ Frankl.ground s, g w i + Frankl.score r u i + (h w j + Frankl.score s v j) < 0
+def Frankl.Joint.Possible : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → V → ℝ → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r x k =>
+  ∃ p q,
+    Frankl.Common (Frankl.Joint.leftRows r x) p ∧
+      Frankl.Common (Frankl.Joint.rightRows r x) q ∧ ∀ (w : X → ℝ), Frankl.Mass r w → Frankl.Joint.Meets r x k p q w
+def Frankl.Joint.FailureTest : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → V → ℝ → (X → ℝ) → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r x k w =>
+  ∃ u v,
+    Frankl.Mass (Frankl.Joint.leftRows r x) u ∧
+      Frankl.Mass (Frankl.Joint.rightRows r x) v ∧
+        ∀ i ∈ Frankl.ground (Frankl.Joint.leftRows r x),
+          ∀ j ∈ Frankl.ground (Frankl.Joint.rightRows r x),
+            Frankl.Joint.first r x k w i + Frankl.score (Frankl.Joint.leftRows r x) u i +
+                (Frankl.Joint.second r k w j + Frankl.score (Frankl.Joint.rightRows r x) v j) <
+              0
+def Frankl.Joint.Transfer : {V X Y : Type} →
+  [DecidableEq V] → [Fintype X] → [Fintype Y] → (X → Finset V) → (Y → Finset V) → Prop :=
+fun {V X Y} [DecidableEq V] [Fintype X] [Fintype Y] r s =>
+  ∃ p, Frankl.Common s p ∧ ∀ (w : X → ℝ), Frankl.Mass r w → 0 ≤ Frankl.mean (Frankl.ground s) p (Frankl.score r w)
+def Frankl.Joint.Block : {V X Y : Type} →
+  [DecidableEq V] → [Fintype X] → [Fintype Y] → (X → Finset V) → (Y → Finset V) → Prop :=
+fun {V X Y} [DecidableEq V] [Fintype X] [Fintype Y] r s =>
+  ∃ w v, Frankl.Mass r w ∧ Frankl.Mass s v ∧ ∀ y ∈ Frankl.ground s, Frankl.score r w y + Frankl.score s v y < 0
+def Frankl.Twins.Twin : {V X : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype X] → (r : X → Finset V) → (x : V) → Frankl.Views r x → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r x i => Frankl.Original r x i ∧ ∃ j, r j = insert x ↑i
+def Frankl.Twins.One : {V X : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype X] → (r : X → Finset V) → (x : V) → Frankl.Views r x → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r x s => Frankl.Twins.bothRows r x = {s}
+def Frankl.Twins.Deficit : {V : Type} → [DecidableEq V] → {Y : Type} → [Fintype Y] → (Y → Finset V) → Y → Prop :=
+fun {V} [DecidableEq V] {Y} [Fintype Y] p j =>
+  ∃ g e, Frankl.Mass p g ∧ 0 ≤ e ∧ e ≤ g j ∧ ∀ y ∈ Frankl.ground p, Frankl.score p g y + e * ↑(Frankl.sign y (p j)) < 0
+def Frankl.Twins.UnitCost : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → X → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r j =>
+  ∃ g,
+    Frankl.Mass r g ∧
+      1 ≤ g j ∧ (∀ y ∈ r j, Frankl.score r g y < -1) ∧ ∀ y ∈ Frankl.ground r, y ∉ r j → Frankl.score r g y < 1
+def Frankl.Twins.Full : {V X : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype X] → (r : X → Finset V) → (x : V) → Frankl.Views r x → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r x k => Frankl.Twins.Twin r x k ∧ ↑k = Frankl.kept r x
+def Frankl.Twins.Light : {V X : Type} →
+  [inst : DecidableEq V] →
+    [inst_1 : Fintype X] → (r : X → Finset V) → (X → ℝ) → (x : V) → (V → ℝ) → Frankl.Views r x → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r w x q i =>
+  Frankl.Twins.Twin r x i ∧ 0 < Frankl.cheap r w x i ∧ 2 * Frankl.Twins.load q i < 1
+def Frankl.Cube.edges : {V X : Type} → [DecidableEq V] → (X → Finset V) → Finset X → Finset V → ℕ :=
+fun {V X} [DecidableEq V] r s D => ∑ y ∈ D, (Frankl.Cube.starts r s y).card
+def Frankl.Cube.N : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → ℕ :=
+fun {V X} [DecidableEq V] [Fintype X] r => (Frankl.Cube.alive r Finset.univ).card
+def Frankl.Cube.rebate : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → V → ℝ :=
+fun {V X} [DecidableEq V] [Fintype X] r w x => Frankl.atRow r w (Frankl.kept r x)
+def Frankl.Cube.Stable : {V X Y : Type} → [DecidableEq V] → (X → Finset V) → Finset X → Finset V → (X → Y) → Prop :=
+fun {V X Y} [DecidableEq V] r s D f => ∀ x ∈ D, ∀ i ∈ s, ∀ j ∈ s, r j = insert x (r i) → f i = f j
+def Frankl.Cube.middle : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → Finset X :=
+fun {V X} [DecidableEq V] [Fintype X] r w => {i | 0 < w i ∧ r i ≠ ∅ ∧ r i ≠ Frankl.ground r}
+Frankl.dyadic {X V : Type} [DecidableEq V] {r : X → Finset V} {k : X → ℕ} [Fintype X] (hf : Frankl.Conjecture)
+  (t : Frankl.Table r) (m : Frankl.Rising r k) (z : ∃ a, k a = 0) : ∃ y, 0 ≤ ∑ a, 2 ^ k a * Frankl.sign y (r a)
+'Frankl.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.rounded {X V : Type} [Fintype X] [DecidableEq V] {r : X → Finset V} {w : X → ℕ} (hf : Frankl.Conjecture)
+  (t : Frankl.Table r) (m : Frankl.Rising r w) : ∃ y, 0 ≤ ∑ a, Frankl.down (w a) * Frankl.sign y (r a)
+'Frankl.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.all_copies {X V I : Type} [Fintype I] [DecidableEq I] [DecidableEq V] {r : X → Finset V} {w : X → ℕ} [Fintype X]
+  [Nonempty I] (hf : Frankl.Conjecture) (t : Frankl.Table r) (m : Frankl.Rising r w) :
+  ∃ y, ∀ (i : I), 0 ≤ ∑ u, Frankl.down (Frankl.volume w u) * Frankl.sign y (r (u i))
+'Frankl.all_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.variance {X I : Type} [Fintype X] [Fintype I] [DecidableEq I] (w : X → ℕ) (d : X → ℤ)
+  (hd : ∀ (a : X), d a ^ 2 = 1) :
+  ∑ u, ↑(Frankl.volume w u) * (∑ i, Frankl.center w d (u i)) ^ 2 =
+    ↑(Fintype.card I) * ((Frankl.total w ^ 2 - Frankl.bias w d ^ 2) * ∑ u, ↑(Frankl.volume w u))
+'Frankl.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.endpoints {a v n L : ℤ} (lo : a ≤ v) (hi : v ≤ 2 * a) :
+  24 * n * a * (L - n) ≤ v * L ^ 2 + 16 * n * (v * L) - 8 * n ^ 2 * v
+'Frankl.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.large_loss {X I : Type} [Fintype X] [Fintype I] [DecidableEq I] (w : X → ℕ) (d : X → ℤ) (hp : ∀ (x : X), 0 < w x)
+  (bad : Frankl.bias w d < 0) (hd : ∀ (a : X), d a ^ 2 = 1)
+  (win : ∀ (i : I), 0 ≤ ∑ u, Frankl.down (Frankl.volume w u) * d (u i)) :
+  8 * ↑(Fintype.card I) ^ 2 * ∑ u, ↑(Frankl.volume w u) ≤
+    ↑(Fintype.card I) * ((Frankl.total w ^ 2 - Frankl.bias w d ^ 2) * ∑ u, ↑(Frankl.volume w u))
+'Frankl.large_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.stable_sign {X : Type} [Fintype X] {w : X → ℕ} (hp : ∀ (a : X), 0 < w a) (d : X → ℤ)
+  (hd : ∀ (a : X), d a ^ 2 = 1) {n : ℕ} (hn : 0 < n) (sz : Frankl.total w ^ 2 ≤ 8 * ↑n)
+  (win : ∀ (i : Fin n), 0 ≤ ∑ u, Frankl.down (Frankl.volume w u) * d (u i)) : 0 ≤ Frankl.bias w d
+'Frankl.stable_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.weighted_iff : Frankl.Conjecture ↔ Frankl.Weighted
+'Frankl.weighted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.real_iff : Frankl.Conjecture ↔ Frankl.RealVersion
+'Frankl.real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.tilt {W : Type} {C : W → Prop} {f g : W → ℝ} (mix : Frankl.Combine C f g)
+  (good : ∀ (v : W), C v → f v < 0 → 0 ≤ g v) (loss : ∃ v, C v ∧ f v < 0) :
+  ∃ k, 0 ≤ k ∧ ∀ (u : W), C u → 0 ≤ k * f u + g u
+'Frankl.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.ConeOfTests.distribution {W V : Type} [DecidableEq V] {C : W → Prop} {f : W → V → ℝ} (s : Finset V)
+  (h : Frankl.ConeOfTests C f) (ne : ∃ w, C w) (wins : ∀ (w : W), C w → ∃ y ∈ s, 0 ≤ f w y) :
+  ∃ p, (∀ (y : V), 0 ≤ p y) ∧ ∑ y ∈ s, p y = 1 ∧ ∀ (w : W), C w → 0 ≤ ∑ y ∈ s, p y * f w y
+'Frankl.ConeOfTests.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.universal_iff : Frankl.Conjecture ↔ Frankl.Universal
+'Frankl.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.simultaneous_iff : Frankl.Conjecture ↔ Frankl.Simultaneous
+'Frankl.simultaneous_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.choose_least (hn : ¬Frankl.Conjecture) : ∃ V X x x_1 r w, Frankl.Least r w
+'Frankl.choose_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Common.cross {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {p : V → ℝ} (c : Frankl.Common r p)
+  (u : X → ℝ) (pos : ∀ (i : X), 0 ≤ u i) (bad : ∀ y ∈ Frankl.ground r, Frankl.score r u y < 0) (t : Frankl.Table r) :
+  ∃ i j, r i ⊂ r j ∧ Frankl.value r p i < 0 ∧ 0 < Frankl.value r p j ∧ u j < u i
+'Frankl.Common.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Failure.reversal {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {K : Finset V}
+  (b : Frankl.Failure r w) (ne : K.Nonempty) (s : K ⊆ Frankl.ground r) {p : V → ℝ}
+  (c : Frankl.Common (Frankl.traceRow r K) p) : ∃ A B, Frankl.Reversal r w K p A B
+'Frankl.Failure.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Reversal.pair {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {A B : Finset V} {x : V}
+  {p : V → ℝ} (e : Frankl.Reversal r w ((Frankl.ground r).erase x) p A B) (b : Frankl.Failure r w) :
+  Frankl.BrokenPair r w x A B
+'Frankl.Reversal.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.one_drop {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) :
+  have K := (Frankl.ground r).erase x;
+  (∃ q, Frankl.Common (Frankl.traceRow r K) q) ∧
+    ∀ (q : V → ℝ),
+      Frankl.Common (Frankl.traceRow r K) q →
+        ∃ A B,
+          A.Nonempty ∧ x ∉ B ∧ A ⊂ B ∧ 2 * ∑ y ∈ K ∩ A, q y < 1 ∧ 1 < 2 * ∑ y ∈ K ∩ B, q y ∧ Frankl.BrokenPair r w x A B
+'Frankl.Least.one_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.restricted_iff : Frankl.Conjecture ↔ Frankl.Restricted
+'Frankl.restricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.allowance_iff {Y V : Type} [DecidableEq V] [Fintype Y] {s : Y → Finset V} {m e : Y → ℝ}
+  (pos : ∀ (i : Y), 0 ≤ m i) :
+  Frankl.Allowance s m e ↔ ∃ g, Frankl.Mass s g ∧ ∀ (i : Y), m i - e i ≤ g i ∧ g i ≤ m i + e i
+'Frankl.allowance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Allowance.transfer {Y V : Type} [DecidableEq V] [Fintype Y] {s : Y → Finset V} {m e : Y → ℝ} {p : V → ℝ}
+  (a : Frankl.Allowance s m e) (pos : ∀ (i : Y), 0 ≤ m i) (t : Frankl.Table s) (c : Frankl.Common s p) :
+  0 ≤ ∑ y ∈ Frankl.ground s, p y * Frankl.score s m y + ∑ i, e i ∧
+    ∃ y ∈ Frankl.ground s, 0 ≤ Frankl.score s m y + ∑ i, e i
+'Frankl.Allowance.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Rows.charge {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} (b : Frankl.Rows r w)
+  (i j : Frankl.Views r x) (s : ↑i ⊆ ↑j) (d : Frankl.massAt r w x j < Frankl.massAt r w x i) :
+  Frankl.massAt r w x i - Frankl.massAt r w x j ≤ Frankl.atRow r w ↑i ∧
+    Frankl.atRow r w ↑i ≤ Frankl.upperAt r w x i ∧ Frankl.upperAt r w x i ≤ Frankl.upperAt r w x j ∧ ¬∃ l, r l = ↑j
+'Frankl.Rows.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Rows.half_allowance {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Rows r w)
+  (x : V) :
+  Frankl.Allowance (Frankl.traceRow r (Frankl.kept r x)) (Frankl.massAt r w x) fun i => Frankl.upperAt r w x i / 2
+'Frankl.Rows.half_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.arbitrary {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) {e : Frankl.Views r x → ℝ}
+  (h : Frankl.Allowance (Frankl.traceRow r (Frankl.kept r x)) (Frankl.massAt r w x) e) :
+  ∃ y ∈ Frankl.kept r x, Frankl.size w ≤ 2 * Frankl.freq r w y + ∑ i, e i
+'Frankl.Least.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.transfer {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) :
+  ∃ y ∈ Frankl.kept r x, 2 * Frankl.size w ≤ 4 * Frankl.freq r w y + Frankl.freq r w x
+'Frankl.Least.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.coatom {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (l : Frankl.Lowest r w x) : ∃ i, r i = Frankl.kept r x
+'Frankl.Least.coatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.least_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (l : Frankl.Lowest r w x) :
+  ∃ y ∈ Frankl.kept r x,
+    2 * Frankl.size w + Frankl.atRow r w (Frankl.ground r) ≤ 4 * Frankl.freq r w y + Frankl.freq r w x
+'Frankl.Least.least_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.two_fifths {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Least r w) :
+  ∃ y ∈ Frankl.ground r, 2 * Frankl.size w < 5 * Frankl.freq r w y
+'Frankl.Least.two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.CutCost.estimate {V Y : Type} [DecidableEq V] [Fintype Y] {s : Y → Finset V} {m e : Y → ℝ} {p : V → ℝ}
+  (a : Frankl.CutCost s m p e) (pos : ∀ (i : Y), 0 ≤ m i) (c : Frankl.Common s p) :
+  0 ≤ ∑ y ∈ Frankl.ground s, p y * Frankl.score s m y + ∑ i, e i * |Frankl.value s p i|
+'Frankl.CutCost.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Rows.cost_rule {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (h : Frankl.Rows r w) :
+  Frankl.CostRule r w
+'Frankl.Rows.cost_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.dense_iff : Frankl.Conjecture ↔ Frankl.DenseCase
+'Frankl.dense_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Obstacle.base :
+  Frankl.Obstacle.red.card = 2 ∧
+    Frankl.Obstacle.blue.card = 23 ∧
+      ∅ ∈ Frankl.Obstacle.red ∧
+        Finset.univ ∈ Frankl.Obstacle.blue ∧
+          (∀ A ∈ Frankl.Obstacle.blue, A ∉ Frankl.Obstacle.red) ∧
+            (∀ A ∈ Frankl.Obstacle.red, ∀ B ∈ Frankl.Obstacle.red, A ∪ B ∈ Frankl.Obstacle.red) ∧
+              (∀ A ∈ Frankl.Obstacle.red, ∀ B ∈ Frankl.Obstacle.blue, A ∪ B ∈ Frankl.Obstacle.blue) ∧
+                ∀ (y : Fin 6),
+                  ∑ s ∈ Frankl.Obstacle.red, Frankl.sign y s = 0 ∧ ∑ s ∈ Frankl.Obstacle.blue, Frankl.sign y s = -1 ∨
+                    ∑ s ∈ Frankl.Obstacle.red, Frankl.sign y s = -2 ∧ ∑ s ∈ Frankl.Obstacle.blue, Frankl.sign y s = 13
+'Frankl.Obstacle.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Obstacle.blue_closed (A : Finset (Fin 6)) :
+  A ∈ Frankl.Obstacle.blue → ∀ B ∈ Frankl.Obstacle.blue, A ∪ B ∈ Frankl.Obstacle.blue
+'Frankl.Obstacle.blue_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Obstacle.box_sum (G : Frankl.Obstacle.Part) (i : Fin 5) (y : Fin 6) :
+  ∑ S ∈ Frankl.Obstacle.box G, Frankl.sign (i, y) S = (∑ a ∈ G, Frankl.sign y a) * ↑(Finset.card G) ^ 4
+'Frankl.Obstacle.box_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Obstacle.counts :
+  Finset.card Frankl.Obstacle.P = 6436375 ∧ Finset.card Frankl.Obstacle.B = 33 ∧ Finset.card Frankl.Obstacle.T = 32
+'Frankl.Obstacle.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Obstacle.negative (y : Frankl.Obstacle.U) :
+  30 * Frankl.Obstacle.gap Frankl.Obstacle.P y + 3917774 * Frankl.Obstacle.gap Frankl.Obstacle.T y < 0 ∧
+    30 * Frankl.Obstacle.gap Frankl.Obstacle.P y + 3917774 * Frankl.Obstacle.gap Frankl.Obstacle.B y < 0
+'Frankl.Obstacle.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Obstacle.clash :
+  ¬Frankl.Obstacle.Shares Frankl.Obstacle.P Frankl.Obstacle.T ∧
+    ¬Frankl.Obstacle.Shares Frankl.Obstacle.P Frankl.Obstacle.B
+'Frankl.Obstacle.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Obstacle.deletion :
+  Frankl.Obstacle.Deletion Frankl.Obstacle.F Frankl.Obstacle.P Frankl.Obstacle.B Frankl.Obstacle.T
+'Frankl.Obstacle.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Obstacle.sizes : Finset.card Frankl.Obstacle.F = 6436407 ∧ (Frankl.hit Frankl.Obstacle.F none).card = 6436374
+'Frankl.Obstacle.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Obstacle.obstruction :
+  ∃ H proj avoid both,
+    Frankl.Obstacle.Deletion H proj avoid both ∧
+      Frankl.Abundant H ∧ ¬Frankl.Obstacle.Shares proj both ∧ ¬Frankl.Obstacle.Shares proj avoid
+'Frankl.Obstacle.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.row_count_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+  (b : Frankl.Least r w) :
+  ∃ y ∈ Frankl.ground r, (2 * ↑(Fintype.card X) + 1) * Frankl.size w ≤ 5 * ↑(Fintype.card X) * Frankl.freq r w y
+'Frankl.Least.row_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Rows.test_mass {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Rows r w)
+  (x : V) : Frankl.Mass (Frankl.lowerRow r x) (Frankl.testWeight r w x)
+'Frankl.Rows.test_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.lower_wins {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) :
+  ∃ y ∈ Frankl.kept r x, 0 ≤ Frankl.score (Frankl.lowerRow r x) (Frankl.testWeight r w x) y
+'Frankl.Least.lower_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Rows.price_ok {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Rows r w)
+  (x y : V) : Frankl.Allowance (Frankl.traceRow r (Frankl.kept r x)) (Frankl.massAt r w x) (Frankl.price r w x y)
+'Frankl.Rows.price_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.price_sum {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} (h : Frankl.Mass r w)
+  {y : V} (hy : y ∈ Frankl.kept r x) :
+  2 * ∑ i, Frankl.price r w x y i + Frankl.score (Frankl.lowerRow r x) (Frankl.testWeight r w x) y =
+    2 * Frankl.freq r w y - Frankl.size w + Frankl.freq r w x
+'Frankl.price_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.switch_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) :
+  ∃ y ∈ Frankl.kept r x,
+    ∃ z ∈ Frankl.kept r x, 3 * Frankl.size w ≤ Frankl.freq r w x + 2 * Frankl.freq r w y + 4 * Frankl.freq r w z
+'Frankl.Least.switch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.three_sevenths {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+  (b : Frankl.Least r w) : ∃ y ∈ Frankl.ground r, 3 * Frankl.size w ≤ 7 * Frankl.freq r w y
+'Frankl.Least.three_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Rows.share_ok {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Rows r w)
+  (x y : V) : Frankl.Allowance (Frankl.traceRow r (Frankl.kept r x)) (Frankl.massAt r w x) (Frankl.shared r w x y)
+'Frankl.Rows.share_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.gain {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) (hy : y ∈ Frankl.kept r x) :
+  ∃ z ∈ Frankl.kept r x,
+    3 * Frankl.size w + Frankl.savings r w x y + Frankl.score (Frankl.lowerRow r x) (Frankl.testWeight r w x) y ≤
+      Frankl.freq r w x + 2 * Frankl.freq r w y + 4 * Frankl.freq r w z
+'Frankl.Least.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.regular {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) : 7 * Frankl.freq r w x = 3 * Frankl.size w
+'Frankl.Boundary.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.fixed {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) :
+  Frankl.score (Frankl.lowerRow r x) (Frankl.testWeight r w x) y = 0 ∧ Frankl.savings r w x y = 0
+'Frankl.Boundary.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.no_double {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) : ¬∃ i, r i = (Frankl.kept r x).erase y
+'Frankl.Boundary.no_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.trigger {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) : ∃ z, Frankl.Triggers r x y z
+'Frankl.Boundary.trigger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.inside {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (a : X) (ha : 0 < w a) (xa : x ∈ r a) (ya : y ∈ r a) :
+  ∃ i, y ∈ r i ∧ x ∉ r i ∧ r i ⊆ r a
+'Frankl.Boundary.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.sparse {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) :
+  ∃ y, Frankl.ChoiceAt r w x y ∧ 7 * Frankl.joint r w x y ≤ Frankl.size w
+'Frankl.Boundary.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.direction {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) :
+  ∃ p,
+    Frankl.Common (Frankl.traceRow r (Frankl.kept r x)) p ∧
+      ∃ z ∈ Frankl.kept r x, 0 < p z ∧ Frankl.freq r w x ≤ 2 * Frankl.joint r w x z
+'Frankl.Least.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.payable {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (d : 7 * Frankl.joint r w x y ≤ Frankl.size w) :
+  ∃ i, y ∉ ↑↑i ∧ 0 < Frankl.upperAt r w x ↑i
+'Frankl.Boundary.payable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.positive_law {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y z : V}
+  {p : V → ℝ} (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y)
+  (c : Frankl.Common (Frankl.traceRow r (Frankl.kept r x)) p) (hz : z ∈ Frankl.kept r x) (d : 0 < p z)
+  {g : ↥(Frankl.traces r (Frankl.kept r x)) → ℝ} (m : Frankl.Mass (Frankl.traceRow r (Frankl.kept r x)) g)
+  (q :
+    ∀ (i : Frankl.Views r x),
+      Frankl.massAt r w x i - Frankl.price r w x y i ≤ g i ∧ g i ≤ Frankl.massAt r w x i + Frankl.price r w x y i) :
+  0 ≤ Frankl.score (Frankl.traceRow r (Frankl.kept r x)) g z
+'Frankl.Boundary.positive_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.missed {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y z : V} {p : V → ℝ}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (c : Frankl.Common (Frankl.traceRow r (Frankl.kept r x)) p)
+  (hz : z ∈ Frankl.kept r x) (d : 0 < p z) {i : Frankl.Views r x} (o : Frankl.Original r x i) (ny : y ∉ ↑i)
+  (u : 0 < Frankl.upperAt r w x i) : z ∉ ↑i
+'Frankl.Boundary.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.covers {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y z : V} {p : V → ℝ}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (d : 7 * Frankl.joint r w x y ≤ Frankl.size w)
+  (c : Frankl.Common (Frankl.traceRow r (Frankl.kept r x)) p) (hz : z ∈ Frankl.kept r x) (pos : 0 < p z) (j : X) :
+  z ∈ r j → x ∈ r j ∨ y ∈ r j
+'Frankl.Boundary.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.triple {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) :
+  ∃ y z,
+    Frankl.ChoiceAt r w x y ∧
+      7 * Frankl.joint r w x y ≤ Frankl.size w ∧ 3 * Frankl.size w ≤ 14 * Frankl.joint r w x z ∧ Frankl.Triggers r x y z
+'Frankl.Boundary.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.floor {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y z : V} {p : V → ℝ}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (c : Frankl.Common (Frankl.traceRow r (Frankl.kept r x)) p)
+  (hz : z ∈ Frankl.kept r x) (d : 0 < p z) {i : Frankl.Views r x} (nz : z ∉ ↑i) :
+  Frankl.upperAt r w x i + Frankl.price r w x y i ≤ Frankl.massAt r w x i
+'Frankl.Boundary.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.tied {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) {i : Frankl.Views r x} (o : Frankl.Original r x i)
+  (ny : y ∉ ↑i) (u : 0 < Frankl.upperAt r w x i) : Frankl.lowerAt r w x i = Frankl.upperAt r w x i
+'Frankl.Boundary.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.belongs {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y z : V} {p : V → ℝ}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (c : Frankl.Common (Frankl.traceRow r (Frankl.kept r x)) p)
+  (hz : z ∈ Frankl.kept r x) (d : 0 < p z) {i : Frankl.Views r x} (o : ¬Frankl.Original r x i) (yi : y ∈ ↑i)
+  (u : 0 < Frankl.upperAt r w x i) : z ∈ ↑i
+'Frankl.Boundary.belongs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.double {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y z : V} {p : V → ℝ}
+  (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (c : Frankl.Common (Frankl.traceRow r (Frankl.kept r x)) p)
+  (hz : z ∈ Frankl.kept r x) (d : 0 < p z) (ne : z ≠ y) : ∃ i, r i = (Frankl.kept r x).erase z
+'Frankl.Boundary.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.pattern {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) : Frankl.Pattern r w x
+'Frankl.Boundary.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.refined {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Least r w) :
+  Frankl.Refined r w
+'Frankl.Least.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.sevenths_iff : Frankl.Conjecture ↔ Frankl.SeventhsCase
+'Frankl.sevenths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.paired_sum {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  (h : Frankl.Mass r w) (hy : y ∈ Frankl.kept r x) :
+  2 * ∑ i, Frankl.pairedPrice r w x y i + Frankl.score (Frankl.lowerRow r x) (Frankl.pairedTest r w x) y +
+      Frankl.variation r w x =
+    2 * Frankl.freq r w y - Frankl.size w + Frankl.freq r w x
+'Frankl.paired_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.pair_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) :
+  ∃ y ∈ Frankl.kept r x,
+    ∃ z ∈ Frankl.kept r x,
+      3 * Frankl.size w + Frankl.variation r w x ≤ Frankl.freq r w x + 2 * Frankl.freq r w y + 4 * Frankl.freq r w z
+'Frankl.Least.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.variation_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {a : ℝ}
+  (b : Frankl.Least r w) (c : Frankl.Capped r w a) (hx : x ∈ Frankl.ground r) :
+  a - Frankl.freq r w x + Frankl.variation r w x ≤ 7 * a - 3 * Frankl.size w
+'Frankl.Least.variation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.step_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {a : ℝ}
+  (b : Frankl.Least r w) (c : Frankl.Capped r w a) {i j : X} (h : r j = insert x (r i)) :
+  w j - w i + (a - Frankl.freq r w x) ≤ 7 * a - 3 * Frankl.size w
+'Frankl.Least.step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.flat {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Boundary r w) :
+  Frankl.Flat r w
+'Frankl.Boundary.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.top_tie {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) :
+  Frankl.atRow r w (Frankl.kept r x) = Frankl.atRow r w (Frankl.ground r)
+'Frankl.Boundary.top_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.pad {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d : ℝ} (b : Frankl.Least r w)
+  (h : Frankl.Bottom r w d) : Frankl.Least (Frankl.padded r w) (Frankl.padMass r w d)
+'Frankl.Least.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.bottom_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d : ℝ}
+  (b : Frankl.Least r w) (h : Frankl.Bottom r w d) :
+  ∃ x ∈ Frankl.ground r, 3 * (Frankl.size w + d - Frankl.atRow r w ∅) ≤ 7 * Frankl.freq r w x
+'Frankl.Least.bottom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.empty_eq {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d : ℝ}
+  (b : Frankl.Boundary r w) (h : Frankl.Bottom r w d) : Frankl.atRow r w ∅ = d
+'Frankl.Boundary.empty_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.all_pos {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+  (b : Frankl.Boundary r w) (i : X) : 0 < w i
+'Frankl.Boundary.all_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.smaller_pad {V X Y : Type} [DecidableEq V] [Fintype X] [Fintype Y] {r : X → Finset V} {w : X → ℝ}
+  {s : Y → Finset V} {u : Y → ℝ} {d : ℝ} (b : Frankl.Least r w) (a : Frankl.Rows s u)
+  (small : (Frankl.ground s).card < (Frankl.ground r).card) (h : Frankl.Bottom s u d) :
+  ∃ y ∈ Frankl.ground s, d - Frankl.atRow s u ∅ ≤ Frankl.score s u y
+'Frankl.Least.smaller_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.avoid_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {a d : ℝ}
+  (b : Frankl.Least r w) (c : Frankl.Capped r w a) (hx : x ∈ Frankl.ground r)
+  (h : Frankl.Bottom (Frankl.lowerRow r x) (Frankl.pairedTest r w x) d) :
+  a - Frankl.freq r w x + Frankl.variation r w x + (d - Frankl.atRow r w ∅) ≤ 7 * a - 3 * Frankl.size w
+'Frankl.Least.avoid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.avoids {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) : Frankl.Avoids r w x
+'Frankl.Boundary.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Rows.two_laws {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {p q : V → ℝ}
+  (b : Frankl.Rows r w) (t : Frankl.Table (Frankl.traceRow r (Frankl.kept r x)))
+  (c : Frankl.Common (Frankl.traceRow r (Frankl.kept r x)) p) (l : Frankl.Common (Frankl.lowerRow r x) q) :
+  3 * Frankl.size w + Frankl.variation r w x ≤ Frankl.blendValue r x p q (Frankl.freq r w)
+'Frankl.Rows.two_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.laws {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} (b : Frankl.Least r w)
+  (hx : x ∈ Frankl.ground r) :
+  ∃ p q,
+    Frankl.Common (Frankl.traceRow r (Frankl.kept r x)) p ∧
+      Frankl.Common (Frankl.lowerRow r x) q ∧
+        ∀ (u : X → ℝ),
+          Frankl.Mass r u → 3 * Frankl.size u + Frankl.variation r u x ≤ Frankl.blendValue r x p q (Frankl.freq r u)
+'Frankl.Least.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.pinned {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) : ∃ p, Frankl.Pinned r x p
+'Frankl.Least.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Table.average {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} (b : Frankl.Table r)
+  (pin : ∀ x ∈ Frankl.ground r, ∃ p, Frankl.Anchored r x p) : ∃ p, Frankl.Everywhere r p
+'Frankl.Table.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.everywhere {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Least r w) :
+  ∃ p, Frankl.Everywhere r p
+'Frankl.Least.everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Common.anchor {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {p : V → ℝ}
+  (c : Frankl.Common r p) (hx : x ∈ Frankl.ground r) : ∃ q, Frankl.Anchored r x q
+'Frankl.Common.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Table.through_first {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} (t : Frankl.Table r)
+  (sm : Frankl.NoSmaller V (Frankl.ground r).card) : ∃ p, Frankl.Everywhere r p
+'Frankl.Table.through_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Table.descent {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} (t : Frankl.Table r)
+  (bad : ¬∃ p, Frankl.Everywhere r p) : ∃ m < (Frankl.ground r).card, Frankl.Defeat V m
+'Frankl.Table.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Table.count_entries {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} (t : Frankl.Table r)
+  (s : Finset X) (x : V) : Frankl.variation r (Frankl.mark s) x = Frankl.entries r s x
+'Frankl.Table.count_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Everywhere.upper {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {s : Finset X} {p : V → ℝ}
+  (a : Frankl.Everywhere r p) (t : Frankl.Table r) (h : Frankl.UpperRows r s) :
+  ↑(Frankl.ground r).card * (3 * ↑s.card) + ∑ x ∈ Frankl.ground r, Frankl.entries r s x ≤
+    7 * ↑(Frankl.ground r).card * Frankl.mean (Frankl.ground r) p (Frankl.countIn r s)
+'Frankl.Everywhere.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.by_layers {V X : Type} [Fintype X] {r : X → Finset V} (P : (X → ℝ) → Prop)
+  (base : ∀ (s : Finset X), Frankl.UpperRows r s → P (Frankl.mark s))
+  (add : ∀ (u v : X → ℝ) (d : ℝ), Frankl.Mass r u → Frankl.Mass r v → 0 ≤ d → P u → P v → P (Frankl.layer u v d))
+  (w : X → ℝ) (h : Frankl.Mass r w) : P w
+'Frankl.by_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Table.layer_variation {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {u v : X → ℝ} {d : ℝ}
+  (t : Frankl.Table r) (a : Frankl.Mass r u) (b : Frankl.Mass r v) (k : 0 ≤ d) (x : V) :
+  Frankl.variation r (Frankl.layer u v d) x = Frankl.variation r u x + d * Frankl.variation r v x
+'Frankl.Table.layer_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Table.everywhere_iff {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {p : V → ℝ}
+  (t : Frankl.Table r) :
+  Frankl.Everywhere r p ↔
+    Frankl.Law r p ∧ (∀ x ∈ Frankl.ground r, 1 ≤ 7 * ↑(Frankl.ground r).card * p x) ∧ Frankl.TestAll r p
+'Frankl.Table.everywhere_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Table.anchored_iff {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {p : V → ℝ} {x : V}
+  (t : Frankl.Table r) : Frankl.Anchored r x p ↔ Frankl.Law r p ∧ 1 ≤ 7 * p x ∧ Frankl.TestOne r x p
+'Frankl.Table.anchored_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Table.finite_descent {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} (t : Frankl.Table r)
+  (bad :
+    ∀ (p : V → ℝ),
+      Frankl.Law r p → (∀ x ∈ Frankl.ground r, 1 ≤ 7 * ↑(Frankl.ground r).card * p x) → ¬Frankl.TestAll r p) :
+  ∃ m < (Frankl.ground r).card, Frankl.Defeat V m
+'Frankl.Table.finite_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.all_unit {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {p : V → ℝ}
+  (b : Frankl.Boundary r w) (a : Frankl.Everywhere r p) :
+  7 * Frankl.mean (Frankl.ground r) p (Frankl.countIn r Finset.univ) = 3 * ↑Finset.univ.card
+'Frankl.Boundary.all_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.lower_side {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {p : V → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (a : Frankl.Anchored r x p) {s : Finset X} (h : Frankl.UpperRows r s) :
+  7 * Frankl.mean (Frankl.ground r) p (Frankl.countIn r (Finset.univ \ s)) + Frankl.entries r s x ≤
+    3 * ↑(Finset.univ \ s).card
+'Frankl.Boundary.lower_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.lower_total {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {p : V → ℝ}
+  (b : Frankl.Boundary r w) (a : Frankl.Everywhere r p) {s : Finset X} (h : Frankl.UpperRows r s) :
+  7 * ↑(Frankl.ground r).card * Frankl.mean (Frankl.ground r) p (Frankl.countIn r (Finset.univ \ s)) +
+      ∑ y ∈ Frankl.ground r, Frankl.entries r s y ≤
+    ↑(Frankl.ground r).card * (3 * ↑(Finset.univ \ s).card)
+'Frankl.Boundary.lower_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.screen_pad {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d : ℝ}
+  (b : Frankl.Least r w) (h : Frankl.Bottom r w d) : Frankl.Screened (Frankl.padded r w) (Frankl.padMass r w d)
+'Frankl.Least.screen_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.screened_iff : Frankl.Conjecture ↔ Frankl.ScreenedCase
+'Frankl.screened_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Table.adjoin {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} (t : Frankl.Table r)
+  (h : ∀ (i : X), ∃ j, r j = insert x (r i)) : Frankl.Common r (Frankl.atom x)
+'Frankl.Table.adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Eight.small :
+  (∀ A ∈ Frankl.Eight.F, ∀ B ∈ Frankl.Eight.F, A ∪ B ∈ Frankl.Eight.F) ∧
+    (∀ A ∈ Frankl.Eight.F, 2 ∈ A ∧ 2 ≤ A.card) ∧
+      (∀ A ∈ Frankl.Eight.F, 3 ∉ A → insert 0 A ∈ Frankl.Eight.F) ∧
+        (∀ A ∈ Frankl.Eight.F, insert 1 (A.erase 3) ∈ Finset.image (fun B => B.erase 3) Frankl.Eight.F) ∧
+          Finset.univ ∈ Frankl.Eight.F ∧
+            {0, 2, 4} ∈ Frankl.Eight.F ∧
+              Frankl.Eight.F.card = 8 ∧
+                {A ∈ Frankl.Eight.F | 3 ∈ A}.card = 6 ∧
+                  {A ∈ Frankl.Eight.F | 0 ∈ A}.card = 3 ∧ {A ∈ Frankl.Eight.F | 1 ∈ A}.card = 3
+'Frankl.Eight.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Eight.low : Frankl.Common (Frankl.lowerRow Frankl.Eight.rows 3) (Frankl.atom 0)
+'Frankl.Eight.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Eight.proj : Frankl.Common (Frankl.traceRow Frankl.Eight.rows (Frankl.kept Frankl.Eight.rows 3)) (Frankl.atom 1)
+'Frankl.Eight.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Eight.counts :
+  Frankl.size Frankl.Eight.one = 8 ∧
+    Frankl.freq Frankl.Eight.rows Frankl.Eight.one 3 = 6 ∧
+      Frankl.freq Frankl.Eight.rows Frankl.Eight.one 0 = 3 ∧ Frankl.freq Frankl.Eight.rows Frankl.Eight.one 1 = 3
+'Frankl.Eight.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Eight.limited (k a : ℝ)
+  (h :
+    k * Frankl.size Frankl.Eight.one ≤
+      Frankl.freq Frankl.Eight.rows Frankl.Eight.one 3 +
+          a *
+            Frankl.mean (Frankl.ground (Frankl.lowerRow Frankl.Eight.rows 3)) (Frankl.atom 0)
+              (Frankl.freq Frankl.Eight.rows Frankl.Eight.one) +
+        (2 * k - a) *
+          Frankl.mean (Frankl.kept Frankl.Eight.rows 3) (Frankl.atom 1)
+            (Frankl.freq Frankl.Eight.rows Frankl.Eight.one)) :
+  k ≤ 3
+'Frankl.Eight.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Eight.obstruction :
+  Frankl.Table Frankl.Eight.rows ∧
+    Frankl.Mass Frankl.Eight.rows Frankl.Eight.one ∧
+      Frankl.Common (Frankl.lowerRow Frankl.Eight.rows 3) (Frankl.atom 0) ∧
+        Frankl.Common (Frankl.traceRow Frankl.Eight.rows (Frankl.kept Frankl.Eight.rows 3)) (Frankl.atom 1) ∧
+          Frankl.freq Frankl.Eight.rows Frankl.Eight.one 2 = Frankl.size Frankl.Eight.one ∧
+            ∀ (k a : ℝ),
+              3 < k →
+                Frankl.freq Frankl.Eight.rows Frankl.Eight.one 3 +
+                      a *
+                        Frankl.mean (Frankl.ground (Frankl.lowerRow Frankl.Eight.rows 3)) (Frankl.atom 0)
+                          (Frankl.freq Frankl.Eight.rows Frankl.Eight.one) +
+                    (2 * k - a) *
+                      Frankl.mean (Frankl.kept Frankl.Eight.rows 3) (Frankl.atom 1)
+                        (Frankl.freq Frankl.Eight.rows Frankl.Eight.one) <
+                  k * Frankl.size Frankl.Eight.one
+'Frankl.Eight.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.closed (d n : ℕ) : Frankl.Closed (Frankl.Palette.F d n)
+'Frankl.Palette.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.p_count (d n : ℕ) : Finset.card (Frankl.Palette.P d n) + 1 = (2 ^ d + 1) ^ (n + 2) + (2 ^ d) ^ (n + 2)
+'Frankl.Palette.p_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.red_count {n : ℕ} (d : ℕ) (i : Frankl.Palette.Index n) :
+  Frankl.Palette.column (Frankl.Palette.F d n) (i, none) = (1 - 2 ^ d) * (2 ^ d + 1) ^ (n + 1) + (2 ^ d) ^ (n + 2)
+'Frankl.Palette.red_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.ordinary_count {d n : ℕ} (i : Frankl.Palette.Index n) (j : Fin d) :
+  Frankl.Palette.column (Frankl.Palette.F d n) (i, some j) = (2 ^ d + 1) ^ (n + 1) - 2
+'Frankl.Palette.ordinary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.gap_score (d n : ℕ) (y : Frankl.Palette.U d n) :
+  Frankl.Palette.gap d n y = Frankl.score (Frankl.Palette.rows (Frankl.Palette.F d n)) (fun x => 1) (some y)
+'Frankl.Palette.gap_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.no_fixed_share (t : ℝ) (a : 0 < t) (b : t ≤ 1) : ∃ d n, Frankl.Palette.Counter d n t
+'Frankl.Palette.no_fixed_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.equal_share : Frankl.Palette.Counter 2 3 (1 / 2)
+'Frankl.Palette.equal_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Joint.duality {W V X Y : Type} [DecidableEq V] [Fintype X] [Fintype Y] {r : X → Finset V} {s : Y → Finset V}
+  {C : W → Prop} {g h : W → V → ℝ} (l : Frankl.Table r) (o : Frankl.Table s)
+  (t : Frankl.ConeOfTests C fun w => Frankl.Joint.both (g w) (h w))
+  (zero : ∃ w, C w ∧ (∀ (i : V), g w i = 0) ∧ ∀ (j : V), h w j = 0) :
+  (Frankl.Joint.Fixed r s C g h ↔ Frankl.Joint.Adaptive r s C g h) ∧
+    (Frankl.Joint.Fixed r s C g h ↔ ¬Frankl.Joint.Certificate r s C g h)
+'Frankl.Joint.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Joint.possible_adaptive {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} (t : Frankl.Table r)
+  (l : Frankl.Table (Frankl.Joint.leftRows r x)) (o : Frankl.Table (Frankl.Joint.rightRows r x)) (k : ℝ) :
+  Frankl.Joint.Possible r x k ↔
+    ∀ (w : X → ℝ),
+      Frankl.Mass r w →
+        ∃ p q,
+          Frankl.Common (Frankl.Joint.leftRows r x) p ∧
+            Frankl.Common (Frankl.Joint.rightRows r x) q ∧ Frankl.Joint.Meets r x k p q w
+'Frankl.Joint.possible_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Joint.possible_dual {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} (t : Frankl.Table r)
+  (l : Frankl.Table (Frankl.Joint.leftRows r x)) (o : Frankl.Table (Frankl.Joint.rightRows r x)) (k : ℝ) :
+  ¬Frankl.Joint.Possible r x k ↔ ∃ w, Frankl.Mass r w ∧ Frankl.Joint.FailureTest r x k w
+'Frankl.Joint.possible_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Joint.FailureTest.projection {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {k : ℝ}
+  {w : X → ℝ} (f : Frankl.Joint.FailureTest r x k w) (m : Frankl.Rows r w) (hk : 3 < k) {p q : V → ℝ}
+  (l : Frankl.Table (Frankl.Joint.leftRows r x)) (o : Frankl.Table (Frankl.Joint.rightRows r x))
+  (a : Frankl.Common (Frankl.Joint.leftRows r x) p) (b : Frankl.Common (Frankl.Joint.rightRows r x) q) :
+  2 * Frankl.mean (Frankl.kept r x) q (Frankl.freq r w) < Frankl.size w
+'Frankl.Joint.FailureTest.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Joint.block_iff {V X Y : Type} [DecidableEq V] [Fintype X] [Fintype Y] {s : Y → Finset V} (r : X → Finset V)
+  (t : Frankl.Table s) : ¬Frankl.Joint.Transfer r s ↔ Frankl.Joint.Block r s
+'Frankl.Joint.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Joint.Block.uniform {V X Y : Type} [DecidableEq V] [Fintype X] [Fintype Y] {r : X → Finset V} {s : Y → Finset V}
+  (t : Frankl.Table s) (h : Frankl.Joint.Block r s) :
+  ∃ w,
+    Frankl.Mass r w ∧
+      ∃ ε,
+        0 < ε ∧
+          ∀ (p : V → ℝ), Frankl.Common s p → 2 * Frankl.mean (Frankl.ground s) p (Frankl.freq r w) + ε ≤ Frankl.size w
+'Frankl.Joint.Block.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Joint.Transfer.all {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {p : V → ℝ} {k : ℝ}
+  (a : Frankl.Table r) (o : Frankl.Table (Frankl.Joint.rightRows r x)) (l : Frankl.Common (Frankl.Joint.leftRows r x) p)
+  (t : Frankl.Joint.Transfer r (Frankl.Joint.rightRows r x)) (hk : 3 ≤ k) : Frankl.Joint.Possible r x k
+'Frankl.Joint.Transfer.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Joint.endpoint {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {p : V → ℝ}
+  (a : Frankl.Table r) (o : Frankl.Table (Frankl.Joint.rightRows r x))
+  (l : Frankl.Common (Frankl.Joint.leftRows r x) p) :
+  Frankl.Joint.Transfer r (Frankl.Joint.rightRows r x) ↔ ∀ (K : ℝ), ∃ k, K < k ∧ Frankl.Joint.Possible r x k
+'Frankl.Joint.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Joint.Possible.bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {w : X → ℝ} {k : ℝ}
+  (a : Frankl.Table r) (hx : x ∈ Frankl.ground r) (m : Frankl.Mass r w) (hk : 3 ≤ k) (g : Frankl.Joint.Possible r x k) :
+  ∃ y ∈ Frankl.ground r, k * Frankl.size w + Frankl.variation r w x ≤ (2 * k + 1) * Frankl.freq r w y
+'Frankl.Joint.Possible.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.three {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) : Frankl.Joint.Possible r x 3
+'Frankl.Least.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Least.four_or_tests {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+  (b : Frankl.Least r w) :
+  (∃ y ∈ Frankl.ground r, 4 * Frankl.size w ≤ 9 * Frankl.freq r w y) ∨
+    ∀ x ∈ Frankl.ground r, ∃ u, Frankl.Mass r u ∧ Frankl.Joint.FailureTest r x 4 u
+'Frankl.Least.four_or_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.threshold {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {k : ℝ}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) (hk : 3 ≤ k) : Frankl.Joint.Possible r x k ↔ k = 3
+'Frankl.Boundary.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.agree {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) {p p' q q' : V → ℝ}
+  (l : Frankl.Common (Frankl.Joint.leftRows r x) p) (l' : Frankl.Common (Frankl.Joint.leftRows r x) p')
+  (c : Frankl.Common (Frankl.Joint.rightRows r x) q) (c' : Frankl.Common (Frankl.Joint.rightRows r x) q') :
+  Frankl.mean (Frankl.ground (Frankl.Joint.leftRows r x)) p (Frankl.countIn r Finset.univ) =
+      Frankl.mean (Frankl.ground (Frankl.Joint.leftRows r x)) p' (Frankl.countIn r Finset.univ) ∧
+    Frankl.mean (Frankl.kept r x) q (Frankl.countIn r Finset.univ) =
+      Frankl.mean (Frankl.kept r x) q' (Frankl.countIn r Finset.univ)
+'Frankl.Boundary.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.count_cost {V X : Type} [DecidableEq V] [Fintype X] [DecidableEq X] {r : X → Finset V} {w : X → ℝ}
+  (m : Frankl.Mass r w) (y : V) (f : X → X) (h : ∀ (i : X), r i ⊆ r (f i)) :
+  ∑ j, Frankl.Palette.credit r y f j * w j ≤ Frankl.score r w y
+'Frankl.Palette.count_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.fill_bound {d n : ℕ} (b : Frankl.Palette.Node d n) :
+  (Frankl.Palette.requests (Frankl.Palette.rows (Frankl.Palette.P d n)) (Frankl.Palette.pt d n) Frankl.Palette.fill
+        b).card ≤
+    2 ^ d
+'Frankl.Palette.fill_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.rest_nonneg {d n : ℕ} (j : Fin d) (b : Frankl.Palette.Node d n) : 0 ≤ Frankl.Palette.rest j b
+'Frankl.Palette.rest_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.spare_credit {d : ℕ} (j : Fin d) (n : ℕ) (s : Finset (Fin d)) :
+  1 ≤ Frankl.Palette.rest j (Frankl.Palette.spare n s)
+'Frankl.Palette.spare_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.payout {d n : ℕ} {w : Frankl.Palette.Node d n → ℝ}
+  (m : Frankl.Mass (Frankl.Palette.rows (Frankl.Palette.P d n)) w) (j : Fin d) :
+  2 ^ d * w (Frankl.Palette.hub d n) ≤
+    Frankl.score (Frankl.Palette.rows (Frankl.Palette.P d n)) w (Frankl.Palette.pt d n) +
+      Frankl.Palette.factor d *
+        Frankl.score (Frankl.Palette.rows (Frankl.Palette.P d n)) w (Frankl.Palette.ordinary n j)
+'Frankl.Palette.payout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.score_lift {d n : ℕ} (w : Frankl.Palette.Target d n → ℝ) (y : Frankl.Palette.U d n) :
+  Frankl.score (Frankl.Palette.rows (Frankl.Palette.F d n)) w (some y) =
+    w (Frankl.Palette.base d n) * ↑(Frankl.sign y (Frankl.Palette.red d n)) +
+      Frankl.score (Frankl.Palette.rows (Frankl.Palette.P d n)) (w ∘ Frankl.Palette.lift) y
+'Frankl.Palette.score_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.gain {d n : ℕ} {w : Frankl.Palette.Target d n → ℝ}
+  (m : Frankl.Mass (Frankl.Palette.rows (Frankl.Palette.F d n)) w) (j : Fin d) :
+  2 * w (Frankl.Palette.base d n) ≤
+    Frankl.score (Frankl.Palette.rows (Frankl.Palette.F d n)) w (some (Frankl.Palette.pt d n)) +
+      Frankl.Palette.factor d *
+        Frankl.score (Frankl.Palette.rows (Frankl.Palette.F d n)) w (some (Frankl.Palette.ordinary n j))
+'Frankl.Palette.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.adaptive {d : ℕ} (j : Fin d) (n : ℕ) : Frankl.Palette.Works d n (1 / 2 ^ d)
+'Frankl.Palette.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.mixP_law {d : ℕ} (n : ℕ) (j : Fin d) {a y : ℝ} (ha : 0 ≤ a) (h : a ≤ 1)
+  (e : y = a + Frankl.Palette.factor d) (hy : 0 < y) :
+  Frankl.Common (Frankl.Palette.rows (Frankl.Palette.P d n)) (Frankl.Palette.mixP n j a y)
+'Frankl.Palette.mixP_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.below {d : ℕ} {t : ℝ} (j : Fin d) (n : ℕ) (ht : 0 ≤ t) (hd : t ≤ 1 / 2 ^ d) : Frankl.Palette.Works d n t
+'Frankl.Palette.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.above {d : ℕ} {t : ℝ} (hd : 0 < d) (ht : t ≤ 1) (h : 1 / 2 ^ d < t) :
+  ∃ N, ∀ n ≥ N, Frankl.Palette.Counter d n t
+'Frankl.Palette.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Palette.sharp {d : ℕ} {t : ℝ} (hd : 0 < d) (a : 0 ≤ t) (b : t ≤ 1) :
+  (∀ (n : ℕ), Frankl.Palette.Works d n t) ↔ t ≤ 1 / 2 ^ d
+'Frankl.Palette.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.heavy_mass {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Rows r w)
+  (x : V) : Frankl.Mass (Frankl.Twins.P r x) (Frankl.Twins.heavy r w x)
+'Frankl.Twins.heavy_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.split_score {V X : Type} [DecidableEq V] [Fintype X] {x y : V} (r : X → Finset V) (w : X → ℝ)
+  (hy : y ∈ Frankl.kept r x) :
+  Frankl.score r w y =
+    Frankl.score (Frankl.Twins.P r x) (Frankl.Twins.heavy r w x) y +
+      Frankl.score (Frankl.Twins.P r x) (Frankl.cheap r w x) y
+'Frankl.Twins.split_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.clipped {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x y : V} {g : Frankl.Views r x → ℝ}
+  {e : ℝ} (t : Frankl.Table r) (m : Frankl.Mass (Frankl.Twins.P r x) g) (he : 0 ≤ e) (hy : y ∈ Frankl.kept r x) :
+  Frankl.score r (Frankl.Twins.clip g e) y + Frankl.score (Frankl.Twins.P r x) (Frankl.Twins.tail g e) y =
+    Frankl.score (Frankl.Twins.P r x) g y + Frankl.score (Frankl.Twins.P r x) (Frankl.Twins.extra g e) y
+'Frankl.Twins.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.one_block {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {s : Frankl.Views r x}
+  (t : Frankl.Table r) (a : Frankl.Twins.One r x s) :
+  Frankl.Joint.Block r (Frankl.Twins.P r x) ↔ Frankl.Twins.Deficit (Frankl.Twins.P r x) s
+'Frankl.Twins.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.one_transfer {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {s : Frankl.Views r x}
+  (t : Frankl.Table r) (o : Frankl.Table (Frankl.Twins.P r x)) (a : Frankl.Twins.One r x s) :
+  Frankl.Joint.Transfer r (Frankl.Twins.P r x) ↔ ¬Frankl.Twins.Deficit (Frankl.Twins.P r x) s
+'Frankl.Twins.one_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.normalize {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {j : X} {q : V → ℝ}
+  (t : Frankl.Table r) (c : Frankl.Common r q) : Frankl.Twins.Deficit r j ↔ Frankl.Twins.UnitCost r j
+'Frankl.Twins.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.unpaid {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {q : V → ℝ}
+  (b : Frankl.Failure r w) (hx : x ∈ Frankl.ground r) (c : Frankl.Common (Frankl.Twins.P r x) q) :
+  Frankl.mean (Frankl.ground (Frankl.Twins.P r x)) q (Frankl.score (Frankl.Twins.P r x) (Frankl.cheap r w x)) < 0
+'Frankl.Twins.unpaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.two_light {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {q : V → ℝ}
+  {k : Frankl.Views r x} (b : Frankl.Rows r w) (f : Frankl.Twins.Full r x k) (c : Frankl.Common (Frankl.Twins.P r x) q)
+  (u :
+    Frankl.mean (Frankl.ground (Frankl.Twins.P r x)) q (Frankl.score (Frankl.Twins.P r x) (Frankl.cheap r w x)) < 0) :
+  ∃ i j, i ≠ j ∧ Frankl.Twins.Light r w x q i ∧ Frankl.Twins.Light r w x q j
+'Frankl.Twins.two_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.least_chain {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (l : Frankl.Lowest r w x) :
+  3 ≤ (Frankl.Twins.bothRows r x).card ∧
+    ∀ (q : V → ℝ),
+      Frankl.Common (Frankl.Twins.P r x) q →
+        ∃ i j k,
+          Frankl.Twins.Light r w x q i ∧
+            Frankl.Twins.Twin r x j ∧ Frankl.Twins.Full r x k ∧ ↑i ⊂ ↑j ∧ ↑j ⊂ ↑k ∧ 0 < Frankl.cheap r w x j
+'Frankl.Twins.least_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.cube {V X : Type} [DecidableEq V] {r : X → Finset V} (inj : Function.Injective r) (D : Finset V)
+  (s : Finset X) (k : ℕ) (h : s.card ≤ 2 ^ k) : Frankl.Cube.Fits s.card (Frankl.Cube.edges r s D) k
+'Frankl.Cube.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.paired_eq {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Rows r w)
+  (x : V) : Frankl.Cube.paired r w x = ∑ a ∈ Frankl.Cube.starts r Finset.univ x, w a
+'Frankl.Cube.paired_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.many_edges {V X : Type} [DecidableEq V] (r : X → Finset V) (s : Finset X) (d : ℕ) (D : Finset V) :
+  d * (s.card ^ d * Frankl.Cube.edges r s D) ≤
+    Frankl.Cube.edges (Frankl.Cube.cubeRow r s d) Finset.univ (Finset.univ ×ˢ D) * s.card
+'Frankl.Cube.many_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.rate {V X : Type} [DecidableEq V] {r : X → Finset V} {s : Finset X} {d k : ℕ} (inj : Function.Injective r)
+  (D : Finset V) (h : s.card ^ d ≤ 2 ^ k) : 2 * d * Frankl.Cube.edges r s D ≤ k * s.card
+'Frankl.Cube.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.weighted_rate {V X : Type} [DecidableEq V] {r : X → Finset V} {d k : ℕ} [Fintype X] {w : X → ℝ}
+  (b : Frankl.Failure r w) (h : Frankl.Cube.N r ^ d ≤ 2 ^ k) {u : X → ℝ} (m : Frankl.Mass r u) :
+  2 * ↑d * Frankl.Cube.total r u ≤ ↑k * Frankl.size u
+'Frankl.Cube.weighted_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.local_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {w : X → ℝ} {a : ℝ}
+  (b : Frankl.Least r w) (c : Frankl.Capped r w a) (hx : x ∈ Frankl.ground r) :
+  Frankl.size w - 2 * a + 2 * Frankl.Cube.rebate r w x ≤ Frankl.Cube.paired r w x
+'Frankl.Cube.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.saved {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Least r w) :
+  0 < Frankl.Cube.rebates r w
+'Frankl.Cube.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.rate_cost {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {a : ℝ} {d k : ℕ}
+  (b : Frankl.Least r w) (c : Frankl.Capped r w a) (h : Frankl.Cube.N r ^ d ≤ 2 ^ k) :
+  2 * ↑d * (↑(Frankl.ground r).card * (Frankl.size w - 2 * a) + 2 * Frankl.Cube.rebates r w) ≤ ↑k * Frankl.size w
+'Frankl.Cube.rate_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.strict_rate {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {a : ℝ} {d k : ℕ}
+  (b : Frankl.Least r w) (c : Frankl.Capped r w a) (dp : 0 < d) (h : Frankl.Cube.N r ^ d ≤ 2 ^ k) :
+  2 * ↑d * ↑(Frankl.ground r).card * (Frankl.size w - 2 * a) < ↑k * Frankl.size w
+'Frankl.Cube.strict_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.threshold {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d k : ℕ}
+  (b : Frankl.Least r w) (dp : 0 < d) (h : Frankl.Cube.N r ^ d ≤ 2 ^ k) :
+  ∃ y ∈ Frankl.ground r,
+    (2 * ↑d * ↑(Frankl.ground r).card - ↑k) * Frankl.size w < 4 * ↑d * ↑(Frankl.ground r).card * Frankl.freq r w y
+'Frankl.Cube.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.many_rows {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d : ℕ}
+  (b : Frankl.Least r w) (dp : 0 < d)
+  (c : ∀ y ∈ Frankl.ground r, 2 * ↑d * Frankl.freq r w y ≤ (↑d - 1) * Frankl.size w) :
+  4 ^ (Frankl.ground r).card < Frankl.Cube.N r ^ d
+'Frankl.Cube.many_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.sparse {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Least r w)
+  {m : ℕ} (h : Frankl.Cube.N r ^ (2 * m + 1) ≤ 4 ^ (Frankl.ground r).card) :
+  ∃ y ∈ Frankl.ground r, ↑m * Frankl.size w < (2 * ↑m + 1) * Frankl.freq r w y
+'Frankl.Cube.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.above_sevenths {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+  (b : Frankl.Least r w) (h : Frankl.Cube.N r ^ 7 ≤ 4 ^ (Frankl.ground r).card) :
+  ∃ y ∈ Frankl.ground r, 3 * Frankl.size w < 7 * Frankl.freq r w y
+'Frankl.Cube.above_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.above_ninths {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Least r w)
+  (h : Frankl.Cube.N r ^ 9 ≤ 4 ^ (Frankl.ground r).card) :
+  ∃ y ∈ Frankl.ground r, 4 * Frankl.size w < 9 * Frankl.freq r w y
+'Frankl.Cube.above_ninths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.inside_rate {V X : Type} [DecidableEq V] {r : X → Finset V} {s : Finset X} {w : X → ℝ} {d k : ℕ} [Fintype X]
+  (inj : Function.Injective r) (m : Frankl.Mass r w) (D : Finset V) (h : s.card ^ d ≤ 2 ^ k) :
+  2 * ↑d * Frankl.Cube.inside r w s D ≤ ↑k * ∑ i ∈ s, w i
+'Frankl.Cube.inside_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.classes_rate {V X Y : Type} [DecidableEq V] [DecidableEq Y] {r : X → Finset V} {s : Finset X} {D : Finset V}
+  {w : X → ℝ} {d k : ℕ} [Fintype X] (inj : Function.Injective r) (m : Frankl.Mass r w) {f : X → Y}
+  (a : Frankl.Cube.Stable r s D f) (h : ∀ u ∈ Finset.image f s, {i ∈ s | f i = u}.card ^ d ≤ 2 ^ k) :
+  2 * ↑d * Frankl.Cube.inside r w s D ≤ ↑k * ∑ i ∈ s, w i
+'Frankl.Cube.classes_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.interior_sum {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {w : X → ℝ}
+  (b : Frankl.Failure r w) (hx : x ∈ Frankl.ground r) :
+  Frankl.Cube.paired r w x = ∑ i ∈ Frankl.Cube.starts r (Frankl.Cube.middle r w) x, w i + Frankl.Cube.rebate r w x
+'Frankl.Cube.interior_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.middle_loss {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} (b : Frankl.Least r w) :
+  ∑ i ∈ Frankl.Cube.middle r w, w i < Frankl.size w
+'Frankl.Cube.middle_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.inside_need {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {a : ℝ}
+  (b : Frankl.Least r w) (c : Frankl.Capped r w a) {D : Finset V} (sub : D ⊆ Frankl.ground r) :
+  ↑D.card * (Frankl.size w - 2 * a) + ∑ x ∈ D, Frankl.Cube.rebate r w x ≤
+    Frankl.Cube.inside r w (Frankl.Cube.middle r w) D
+'Frankl.Cube.inside_need' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 934 theorem declarations including helpers in 97 modules.

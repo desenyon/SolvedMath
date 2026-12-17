@@ -1,0 +1,10 @@
+Independent moment, local expansion and joint score tests 6561
+All branches at order 8 {'anchored': 8548, 'neutrals': 3146, 'squares': 190, 'single bound': 145, 'four': 42} isomorphism classes 2
+Representative [[1, 7], [2, 7], [3, 7], [0, 5], [0, 1, 2], [0, 1, 4], [3, 4, 5], [6]] signed witness (-2, 0, -1, 0, -1, -2, -3, -3) image [1, 0, 2, 0, 2, 1, 0, 0]
+Representative [[1], [2, 6, 7], [3, 5], [0, 7], [0, 2], [0, 6], [3, 4], [4, 5]] signed witness (-1, -1, -1, -1, -1, -1, -1, 0) image [3, 0, 0, 3, 0, 0, 0, 1]
+Example passing four test 8 [[1, 6], [2, 6], [3, 6], [0, 5], [0, 1, 2], [0, 1, 4], [7], [3, 4, 5]] w [-2165, -302, -923, -716, -764, -1241, -2621, -2771] constant output 569
+Order 8 cores=58 extensions=110 paths and squares=62 four test=14 kernel=0 positive output=14
+Example passing four test 9 [[1, 7], [2, 7], [3, 7], [0, 6, 7], [0, 1, 2, 3], [0, 1, 2, 4], [0, 1, 5], [8], [4, 5, 6]] w [-3424, -5989, -5134, -5419, -2716, -10825, -1900, -13741, -16291] constant output 2825
+Order 9 cores=581 extensions=4912 paths and squares=1572 four test=72 kernel=0 positive output=72
+Example passing four test 10 [[1, 8], [2, 8], [3, 8], [0, 7, 8], [0, 1, 2, 3, 7], [0, 1, 2, 3, 4], [0, 1, 2, 5], [0, 1, 6], [9], [4, 5, 6, 7]] w [-28760, -40775, -36770, -38105, -2984, -20732, -81803, -8900, -103943, -119657] constant output 19515
+Order 10 cores=8548 extensions=232286 paths and squares=40322 four test=2402 kernel=0 positive output=2402

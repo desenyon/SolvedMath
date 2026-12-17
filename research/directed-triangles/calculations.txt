@@ -1,0 +1,6 @@
+All orientations through order five: [('dense', 26), ('minimal', 2), ('orientations', 59809), ('with smaller', 24)]
+Tests on either side of the indegree cutoff, orders 3d and 3d-1: 84
+Weighted triangle-free substitutions with groups of sizes 1 to 13: 20
+Triangle-free completions checked across the two fixed labelings: 447
+Distinct surviving labeled patterns: [('circulant', 1), ('irregular', 4), ('nested', 2)]
+Prime nonlocal patterns excluded by integer tests at orders: [7, 8, 9, 10]

@@ -1,0 +1,974 @@
+structure OAI.SeymourSecondNeighborhood.IsOriented.{u_1} {V : Type u_1} (r : V → V → Prop) : Prop
+number of parameters: 2
+fields:
+  OAI.SeymourSecondNeighborhood.IsOriented.loopless : ∀ (v : V), ¬r v v
+  OAI.SeymourSecondNeighborhood.IsOriented.asymmetric : ∀ {u v : V}, r u v → ¬r v u
+constructor:
+  OAI.SeymourSecondNeighborhood.IsOriented.mk.{u_1} {V : Type u_1} {r : V → V → Prop} (loopless : ∀ (v : V), ¬r v v)
+    (asymmetric : ∀ {u v : V}, r u v → ¬r v u) : OAI.SeymourSecondNeighborhood.IsOriented r
+def OAI.SeymourSecondNeighborhood.firstNeighbors.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → V → Finset V :=
+fun {V} [Fintype V] r v => Finset.filter (r v) Finset.univ
+def Triangle.HasTriangle.{u_1} : {V : Type u_1} → (V → V → Prop) → Prop :=
+fun {V} r => ∃ a b c, r a b ∧ r b c ∧ r c a
+def Triangle.incoming.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → V → Finset V :=
+fun {V} [Fintype V] r v => OAI.SeymourSecondNeighborhood.firstNeighbors (fun x y => r y x) v
+def Triangle.neutral.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → V → Finset V :=
+fun {V} [Fintype V] r v => {u | u ≠ v ∧ ¬r v u ∧ ¬r u v}
+def Triangle.entry.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → V → V → ℤ :=
+fun {V} [Fintype V] r v x => Triangle.mark r v x - Triangle.blank r v x
+structure Triangle.Balanced.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (T : Finset V) : Prop
+number of parameters: 4
+fields:
+  Triangle.Balanced.nonempty : T.Nonempty
+  Triangle.Balanced.equal : ∀ (w : V → ℤ), (∀ v ∈ T, 0 ≤ Triangle.score r v w) → ∀ v ∈ T, Triangle.score r v w = 0
+constructor:
+  Triangle.Balanced.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} (nonempty : T.Nonempty)
+    (equal : ∀ (w : V → ℤ), (∀ v ∈ T, 0 ≤ Triangle.score r v w) → ∀ v ∈ T, Triangle.score r v w = 0) :
+    Triangle.Balanced r T
+structure Triangle.Charges.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (S : Finset V) (q : V → ℤ) : Prop
+number of parameters: 5
+fields:
+  Triangle.Charges.balanced : Triangle.Balanced r S
+  Triangle.Charges.pos : ∀ u ∈ S, 0 < q u
+  Triangle.Charges.zero : ∀ (w : V → ℤ), ∑ u ∈ S, q u * Triangle.score r u w = 0
+constructor:
+  Triangle.Charges.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {S : Finset V} {q : V → ℤ}
+    (balanced : Triangle.Balanced r S) (pos : ∀ u ∈ S, 0 < q u)
+    (zero : ∀ (w : V → ℤ), ∑ u ∈ S, q u * Triangle.score r u w = 0) : Triangle.Charges r S q
+def Triangle.TriangleCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  OAI.SeymourSecondNeighborhood.IsOriented r →
+    (∀ (v : V), Fintype.card V ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) → Triangle.HasTriangle r
+def Triangle.Low.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → ℕ → Finset V :=
+fun {V} [Fintype V] r d => {v | (Triangle.incoming r v).card < d}
+def Triangle.margin.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → V → ℤ :=
+fun {V} [Fintype V] r v => ↑(OAI.SeymourSecondNeighborhood.firstNeighbors r v).card - ↑(Triangle.neutral r v).card
+def Triangle.Attains.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → (V → ℤ) → Prop :=
+fun {V} [Fintype V] r f =>
+  ∃ b H,
+    (∀ (v t : V), 0 < b v t → r v t) ∧
+      (∀ (v t : V), b v t ≤ H v t) ∧
+        (∀ (v u : V), r v u → ∀ (t : V), b u t ≤ H v t) ∧ ∀ (v : V), f v = 2 * ↑(∑ t, b v t) - ↑(∑ t, H v t)
+structure Triangle.Residual.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (T : Finset V) : Prop
+number of parameters: 4
+fields:
+  Triangle.Residual.nonempty : T.Nonempty
+  Triangle.Residual.equal : ∀ (f : V → ℤ), Triangle.Attains r f → (∀ v ∈ T, 0 ≤ f v) → ∀ v ∈ T, f v = 0
+constructor:
+  Triangle.Residual.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} (nonempty : T.Nonempty)
+    (equal : ∀ (f : V → ℤ), Triangle.Attains r f → (∀ v ∈ T, 0 ≤ f v) → ∀ v ∈ T, f v = 0) : Triangle.Residual r T
+def Triangle.HasShortcut.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → Prop :=
+fun {V} r S => ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, r a b ∧ r b c ∧ r a c
+def Triangle.critical.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → ℕ → Finset V :=
+fun {V} [Fintype V] r d =>
+  {u | (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card = d ∧ (Triangle.incoming r u).card + 1 = d}
+structure Triangle.TightCore.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (d : ℕ) (S : Finset V) (q : V → ℤ) :
+  Prop
+number of parameters: 6
+fields:
+  Triangle.TightCore.charges : Triangle.Charges r S q
+  Triangle.TightCore.cover : ∀ (v : V), ∃ u ∈ S, r u v
+  Triangle.TightCore.degrees : ∀ u ∈ S,
+      (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card = d ∧ (Triangle.incoming r u).card + 1 = d
+  Triangle.TightCore.triple : Triangle.HasShortcut r S
+constructor:
+  Triangle.TightCore.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {S : Finset V} {q : V → ℤ}
+    (charges : Triangle.Charges r S q) (cover : ∀ (v : V), ∃ u ∈ S, r u v)
+    (degrees :
+      ∀ u ∈ S, (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card = d ∧ (Triangle.incoming r u).card + 1 = d)
+    (triple : Triangle.HasShortcut r S) : Triangle.TightCore r d S q
+inductive Triangle.Remaining.{u_1} : {V : Type u_1} →
+  [Fintype V] → (V → V → Prop) → ℕ → [DecidableEq V] → Finset V → Prop
+number of parameters: 5
+constructors:
+Triangle.Remaining.start : ∀ {V : Type u_1} [inst : Fintype V] {r : V → V → Prop} {d : ℕ} [inst_1 : DecidableEq V],
+  Triangle.Remaining r d (Triangle.critical r d)
+Triangle.Remaining.remove : ∀ {V : Type u_1} [inst : Fintype V] {r : V → V → Prop} {d : ℕ} [inst_1 : DecidableEq V]
+  {U D : Finset V} {z : V},
+  Triangle.Remaining r d U →
+    D ⊆ U → (∀ v ∈ D, r v z) → (∀ v ∈ U, ∀ u ∈ D, r v u → v ∈ D) → Triangle.Remaining r d (U \ D)
+def Triangle.Squares.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → Prop :=
+fun {V} r T => ∀ x ∈ T, ∀ y ∈ T, r x y → ∃ u ∈ T, ∃ v ∈ T, r y u ∧ r u v ∧ r v x
+structure Triangle.Restrictions.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (U : Finset V) : Prop
+number of parameters: 4
+fields:
+  Triangle.Restrictions.size : 7 ≤ U.card
+  Triangle.Restrictions.triple : Triangle.HasShortcut r U
+  Triangle.Restrictions.cover : ∀ (v : V), ∃ u ∈ U, r u v
+  Triangle.Restrictions.core : ∃ T ⊆ U,
+      7 ≤ T.card ∧
+        Triangle.HasShortcut r T ∧ Triangle.Squares r T ∧ ∀ v ∈ T, ∀ z ∈ Triangle.neutral r v, ∃ u ∈ T, r v u ∧ r u z
+  Triangle.Restrictions.misses : ∀ (z e : V), ∃ v ∈ U, v ≠ e ∧ ¬r v z
+constructor:
+  Triangle.Restrictions.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {U : Finset V} (size : 7 ≤ U.card)
+    (triple : Triangle.HasShortcut r U) (cover : ∀ (v : V), ∃ u ∈ U, r u v)
+    (core :
+      ∃ T ⊆ U,
+        7 ≤ T.card ∧
+          Triangle.HasShortcut r T ∧ Triangle.Squares r T ∧ ∀ v ∈ T, ∀ z ∈ Triangle.neutral r v, ∃ u ∈ T, r v u ∧ r u z)
+    (misses : ∀ (z e : V), ∃ v ∈ U, v ≠ e ∧ ¬r v z) : Triangle.Restrictions r U
+OAI.SeymourSecondNeighborhood.exists_goodVertex.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] [Nonempty V]
+  (r : V → V → Prop) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) :
+  ∃ v, OAI.SeymourSecondNeighborhood.GoodVertex r v
+Triangle.projected.{u_1, u_2} {V : Type u_1} {r : V → V → Prop} {W : Type u_2} [Fintype W] [Nonempty W]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (p : W → V) (A B : V → Finset W)
+  (hp : ∀ (v : V), ∀ a ∈ A v, r v (p a)) (hs : ∀ (v : V), A v ⊆ B v) (hn : ∀ (v u : V), r v u → A u ⊆ B v) :
+  ∃ v, 2 * (A v).card ≤ (B v).card
+'Triangle.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.arc_bound.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (b H : V → V → ℕ) (hp : ∀ (v t : V), 0 < b v t → r v t)
+  (hs : ∀ (v t : V), b v t ≤ H v t) (hn : ∀ (v u : V), r v u → ∀ (t : V), b u t ≤ H v t) :
+  ∃ v, 2 * ∑ t, b v t ≤ ∑ t, H v t
+'Triangle.arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.ordinary.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (ht : ¬Triangle.HasTriangle r) (w : V → ℤ) (hw : ∀ (v : V), 0 ≤ w v) :
+  Triangle.Attains r fun v => Triangle.score r v w
+'Triangle.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.target.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (z : V) (b H : V → ℕ)
+  (hp : ∀ (v : V), 0 < b v → r v z) (hs : ∀ (v : V), b v ≤ H v) (hn : ∀ (v u : V), r v u → b u ≤ H v) :
+  Triangle.Attains r fun v => 2 * ↑(b v) - ↑(H v)
+'Triangle.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.common_pair.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {x y z : V}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hxy : r x y) (hxz : r x z) (hyz : r y z)
+  (hx : -1 ≤ Triangle.margin r x) (hy : -1 ≤ Triangle.margin r y)
+  (ho : ∀ (u : V), u ≠ x → u ≠ y → 0 ≤ Triangle.margin r u)
+  (hz : ∀ (u : V), u ≠ x → u ≠ y → Triangle.margin r u = 0 → r u z) : Triangle.HasTriangle r
+'Triangle.common_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.triangle_shared_pair.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {x y z : V} {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 2) (hxy : r x y) (hxz : r x z) (hyz : r y z)
+  (hl : ∀ (u : V), u ≠ x → u ≠ y → d ≤ (Triangle.incoming r u).card + 1)
+  (hz :
+    ∀ (u : V),
+      u ≠ x →
+        u ≠ y →
+          (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card = d → (Triangle.incoming r u).card + 1 = d → r u z) :
+  Triangle.HasTriangle r
+'Triangle.triangle_shared_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.residual.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) : ∃ T, Triangle.Residual r T
+'Triangle.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Residual.enters.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T D : Finset V} {z : V}
+  (h : Triangle.Residual r T) (hd : D.Nonempty) (hs : D ⊆ T) (hz : ∀ u ∈ D, r u z) : ∃ v ∈ T, v ∉ D ∧ ∃ u ∈ D, r v u
+'Triangle.Residual.enters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Residual.outside.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T D : Finset V} {z : V}
+  (h : Triangle.Residual r T) (hd : ∀ u ∈ D, r u z) (hp : ∀ v ∈ T, ∀ u ∈ D, r v u → v ∈ D) (u : V) : u ∈ T → u ∉ D
+'Triangle.Residual.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.NoShortcuts.path.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {u v w : V} {S : Finset V} {q : V → ℤ}
+  (h : Triangle.NoShortcuts r S q) (hu : u ∈ S) (hv : v ∈ S) (hw : w ∈ S) (he : r u v) (hf : r v w) (hle : q u ≤ q w) :
+  q u = q w ∧ ∀ a ∈ S, a ≠ u → a ≠ v → a ≠ w → (r a u ∨ r a v) ∧ ¬r u a ∧ ¬r v a
+'Triangle.NoShortcuts.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.NoShortcuts.cycle.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {S : Finset V} {q : V → ℤ}
+  (h : Triangle.NoShortcuts r S q) [DecidableEq V] : ∃ a b c e, Triangle.Cycle r a b c e ∧ S = {a, b, c, e}
+'Triangle.NoShortcuts.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.cycle_contradiction.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {S : Finset V} {q : V → ℤ} {d : ℕ}
+  {a b c e : V} [Nonempty V] [DecidableEq V] (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (ht : ¬Triangle.HasTriangle r) (hn : Fintype.card V = 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card) (hc : Triangle.Cycle r a b c e)
+  (hs : S = {a, b, c, e}) (hq : Triangle.Charges r S q) (hp : ∀ (x : V), ∃ v ∈ S, r v x)
+  (hrow : ∀ v ∈ S, Triangle.Row r d v) : False
+'Triangle.cycle_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.residual_core.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 1) :
+  Fintype.card V = 3 * d ∧
+    ∃ T, Triangle.Residual r T ∧ T ⊆ Triangle.critical r d ∧ ∃ S ⊆ T, ∃ q, Triangle.TightCore r d S q
+'Triangle.residual_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.six_of_shortcut.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {S : Finset V} {q : V → ℤ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (h : Triangle.Charges r S q)
+  (hc : ∀ (v : V), ∃ u ∈ S, r u v) (hs : Triangle.HasShortcut r S) : 6 ≤ S.card
+'Triangle.six_of_shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Residual.uncovered.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V}
+  (h : Triangle.Residual r T) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (z : V)
+  {u : V} (hu : u ∈ T) : ∃ v ∈ T, ¬r v z ∧ ¬r v u
+'Triangle.Residual.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Residual.two_misses.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V}
+  (h : Triangle.Residual r T) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (hsize : 1 < T.card) (z e : V) : ∃ v ∈ T, v ≠ e ∧ ¬r v z
+'Triangle.Residual.two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Remaining.retains.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {T U : Finset V} [DecidableEq V]
+  (rem : Triangle.Remaining r d U) (h : Triangle.Residual r T) (hs : T ⊆ Triangle.critical r d) : T ⊆ U
+'Triangle.Remaining.retains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Residual.reaches.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {a z : V}
+  (h : Triangle.Residual r T) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (hm : ∀ v ∈ T, Triangle.margin r v = 0) (ha : a ∈ T) (hz : z ∈ Triangle.neutral r a) : ∃ u ∈ T, r a u ∧ r u z
+'Triangle.Residual.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Residual.squares.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {T : Finset V}
+  (h : Triangle.Residual r T) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (hm : ∀ v ∈ T, Triangle.margin r v = 0) (hs : T ⊆ Triangle.critical r d) : Triangle.Squares r T
+'Triangle.Residual.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.seven_of_squares.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (sq : Triangle.Squares r T)
+  (tr : Triangle.HasShortcut r T) : 7 ≤ T.card
+'Triangle.seven_of_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.seven_remaining.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {U : Finset V} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 1) [DecidableEq V] (ht : ¬Triangle.HasTriangle r)
+  (rem : Triangle.Remaining r d U) : Fintype.card V = 3 * d ∧ Triangle.Restrictions r U
+'Triangle.seven_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.seven_critical.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 1) (ht : ¬Triangle.HasTriangle r) :
+  Fintype.card V = 3 * d ∧ Triangle.Restrictions r (Triangle.critical r d)
+'Triangle.seven_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.triangle_of_six_exceptions.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 1) (hl : (Triangle.Low r d).card ≤ 6) : Triangle.HasTriangle r
+'Triangle.triangle_of_six_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.triangle_of_no_shortcut.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 1) (hl : ¬Triangle.HasShortcut r (Triangle.critical r d)) :
+  Triangle.HasTriangle r
+'Triangle.triangle_of_no_shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Triangle.closedIn.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → V → Finset V :=
+fun {V} [Fintype V] r x => insert x (Triangle.incoming r x)
+structure Triangle.SquareCore.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (d : ℕ) (T : Finset V) : Prop
+number of parameters: 5
+fields:
+  Triangle.SquareCore.hr : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.SquareCore.ht : ¬Triangle.HasTriangle r
+  Triangle.SquareCore.size : Fintype.card V = 3 * d
+  Triangle.SquareCore.out : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card
+  Triangle.SquareCore.inc : ∀ (v : V), d ≤ (Triangle.incoming r v).card + 1
+  Triangle.SquareCore.rows : ∀ v ∈ T, Triangle.Row r d v
+  Triangle.SquareCore.sq : Triangle.Squares r T
+  Triangle.SquareCore.reach : ∀ v ∈ T, ∀ z ∈ Triangle.neutral r v, ∃ u ∈ T, r v u ∧ r u z
+  Triangle.SquareCore.balanced : Triangle.Balanced r T
+  Triangle.SquareCore.cover : ∀ (v : V), ∃ u ∈ T, r u v
+constructor:
+  Triangle.SquareCore.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {T : Finset V}
+    (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (size : Fintype.card V = 3 * d)
+    (out : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card)
+    (inc : ∀ (v : V), d ≤ (Triangle.incoming r v).card + 1) (rows : ∀ v ∈ T, Triangle.Row r d v)
+    (sq : Triangle.Squares r T) (reach : ∀ v ∈ T, ∀ z ∈ Triangle.neutral r v, ∃ u ∈ T, r v u ∧ r u z)
+    (balanced : Triangle.Balanced r T) (cover : ∀ (v : V), ∃ u ∈ T, r u v) : Triangle.SquareCore r d T
+def Triangle.Names.{u_1} : {V : Type u_1} → Finset V → V → V → V → V → V → V → V → Prop :=
+fun {V} T a b c d e f g => ∀ (v : V), v ∈ T ↔ v = a ∨ v = b ∨ v = c ∨ v = d ∨ v = e ∨ v = f ∨ v = g
+def Triangle.Patterns.{u_1} : {V : Type u_1} → (V → V → Prop) → V → V → V → V → V → V → V → Prop :=
+fun {V} r a _b c d e f g =>
+  r c g ∧
+    r g f ∧
+      (r c d ∧ r e g ∧ r f a ∧ r f d ∨
+        r c d ∧ r d g ∧ r e f ∧ r f a ∧ r g e ∨
+          r d c ∧ r e c ∧ r f a ∧ r f d ∧ r f e ∨
+            r e c ∧ r e f ∧ r f a ∧ r g d ∨
+              r a f ∧ r d c ∧ r f d ∧ r g e ∨ r a f ∧ r a g ∧ r c d ∧ r f d ∧ r g d ∨ r a g ∧ r c d ∧ r d g ∧ r f e)
+structure Triangle.Circulant.{u_1} {V : Type u_1} (r : V → V → Prop) (T : Finset V) (a b c d e f g : V) : Prop
+number of parameters: 10
+fields:
+  Triangle.Circulant.names : Triangle.Names T a b c d e f g
+  Triangle.Circulant.ab : r a b
+  Triangle.Circulant.ac : r a c
+  Triangle.Circulant.bc : r b c
+  Triangle.Circulant.bd : r b d
+  Triangle.Circulant.cd : r c d
+  Triangle.Circulant.ce : r c e
+  Triangle.Circulant.de : r d e
+  Triangle.Circulant.df : r d f
+  Triangle.Circulant.ef : r e f
+  Triangle.Circulant.eg : r e g
+  Triangle.Circulant.fg : r f g
+  Triangle.Circulant.fa : r f a
+  Triangle.Circulant.ga : r g a
+  Triangle.Circulant.gb : r g b
+constructor:
+  Triangle.Circulant.mk.{u_1} {V : Type u_1} {r : V → V → Prop} {T : Finset V} {a b c d e f g : V}
+    (names : Triangle.Names T a b c d e f g) (ab : r a b) (ac : r a c) (bc : r b c) (bd : r b d) (cd : r c d)
+    (ce : r c e) (de : r d e) (df : r d f) (ef : r e f) (eg : r e g) (fg : r f g) (fa : r f a) (ga : r g a)
+    (gb : r g b) : Triangle.Circulant r T a b c d e f g
+Triangle.common_closed.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {x y z : V}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r z).card) (hx : d ≤ (Triangle.incoming r x).card + 1)
+  (hy : d ≤ (Triangle.incoming r y).card + 1) (ex : r x z) (ey : r y z) :
+  ∃ w ∈ Triangle.closedIn r x, w ∈ Triangle.closedIn r y
+'Triangle.common_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.closed_only.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {x y : V}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hn : Fintype.card V ≤ 3 * d)
+  (hi : ∀ (v : V), d ≤ (Triangle.incoming r v).card + 1)
+  (hx : d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r x).card)
+  (hy : d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card) (hxy : r x y)
+  (hd : Disjoint (OAI.SeymourSecondNeighborhood.firstNeighbors r x) (OAI.SeymourSecondNeighborhood.firstNeighbors r y))
+  {p : V} (hp : p ∈ Triangle.closedIn r x) (hp' : p ∈ Triangle.closedIn r y) : p = x
+'Triangle.closed_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.no_chain.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {x y z : V}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card)
+  (hi : ∀ (v : V), d ≤ (Triangle.incoming r v).card + 1) (hxy : r x y) (hyz : r y z)
+  (hd : Disjoint (OAI.SeymourSecondNeighborhood.firstNeighbors r x) (OAI.SeymourSecondNeighborhood.firstNeighbors r y))
+  (hd' :
+    Disjoint (OAI.SeymourSecondNeighborhood.firstNeighbors r y) (OAI.SeymourSecondNeighborhood.firstNeighbors r z)) :
+  False
+'Triangle.no_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquareCore.sole.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {T : Finset V}
+  (h : Triangle.SquareCore r d T) {x y : V} (hx : x ∈ T) (hy : y ∈ T) (only : ∀ u ∈ T, r x u → u = y) :
+  Disjoint (OAI.SeymourSecondNeighborhood.firstNeighbors r x) (OAI.SeymourSecondNeighborhood.firstNeighbors r y)
+'Triangle.SquareCore.sole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquareCore.branch.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {T : Finset V}
+  (h : Triangle.SquareCore r d T) {x y z : V} (hx : x ∈ T) (hy : y ∈ T) (hz : z ∈ T) (e : r x y) (f : r y z)
+  (ox : ∀ u ∈ T, r x u → u = y) (oy : ∀ u ∈ T, r y u → u = z) : False
+'Triangle.SquareCore.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquareCore.patterns.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ}
+  {a b c d e f g : V} [DecidableEq V] (k : Triangle.SquareCore r n T) (hs : T = {a, b, c, d, e, f, g})
+  (na : a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ a ≠ e ∧ a ≠ f ∧ a ≠ g) (_nb : b ≠ c ∧ b ≠ d ∧ b ≠ e ∧ b ≠ f ∧ b ≠ g)
+  (nc : c ≠ d ∧ c ≠ e ∧ c ≠ f ∧ c ≠ g) (nd : d ≠ e ∧ d ≠ f ∧ d ≠ g) (ne : e ≠ f ∧ e ≠ g) (_nf : f ≠ g) (ab : r a b)
+  (ac : r a c) (bc : r b c) (bd : r b d) (de : r d e) (ea : r e a) (fb : r f b) (path : r c e ∧ r e f ∨ r c g ∧ r g f) :
+  Triangle.Patterns r a b c d e f g
+'Triangle.SquareCore.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquareCore.irregular.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ}
+  {a b c d e f g : V} (k : Triangle.SquareCore r n T) (l : Triangle.Names T a b c d e f g) (ab : r a b) (ac : r a c)
+  (bc : r b c) (bd : r b d) (cd : r c d) (cg : r c g) (de : r d e) (ea : r e a) (eg : r e g) (fa : r f a) (fb : r f b)
+  (fd : r f d) (gf : r g f) : False
+'Triangle.SquareCore.irregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquareCore.nested.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ}
+  {a b c d e f g : V} (k : Triangle.SquareCore r n T) (l : Triangle.Names T a b c d e f g) (_ab : r a b) (ac : r a c)
+  (bc : r b c) (_bd : r b d) (cg : r c g) (dc : r d c) (_de : r d e) (_ea : r e a) (ec : r e c) (_fa : r f a)
+  (_fb : r f b) (_fd : r f d) (fe : r f e) (gf : r g f) : False
+'Triangle.SquareCore.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.full_columns.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} (h : Triangle.Balanced r T) :
+  ∃ q, (∃ u ∈ T, 0 < q u) ∧ ∀ (x : V), ∑ u ∈ T, q u * Triangle.entry r u x = 0
+'Triangle.full_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Circulant.equal.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ} {a b c d e f g : V}
+  (w : Triangle.Circulant r T a b c d e f g) (k : Triangle.SquareCore r n T) (x : V) :
+  Triangle.entry r a x + Triangle.entry r b x + Triangle.entry r c x + Triangle.entry r d x + Triangle.entry r e x +
+        Triangle.entry r f x +
+      Triangle.entry r g x =
+    0
+'Triangle.Circulant.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Circulant.separated.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ}
+  {a b c d e f g : V} (w : Triangle.Circulant r T a b c d e f g) (k : Triangle.SquareCore r n T) (x : V) :
+  r a x → ¬r d x
+'Triangle.Circulant.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Circulant.interval.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ}
+  {a b c d e f g : V} (w : Triangle.Circulant r T a b c d e f g) (k : Triangle.SquareCore r n T) (x : V) :
+  ¬(r a x ∧ r b x ∧ r c x)
+'Triangle.Circulant.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Circulant.sum_bound.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ}
+  {a b c d e f g : V} (w : Triangle.Circulant r T a b c d e f g) (k : Triangle.SquareCore r n T) (x : V) :
+  Triangle.mark r a x + Triangle.mark r b x + Triangle.mark r c x + Triangle.mark r d x + Triangle.mark r e x +
+        Triangle.mark r f x +
+      Triangle.mark r g x ≤
+    2
+'Triangle.Circulant.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Circulant.impossible.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ}
+  {a b c d e f g : V} (w : Triangle.Circulant r T a b c d e f g) (k : Triangle.SquareCore r n T) : False
+'Triangle.Circulant.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquareCore.exclude.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ}
+  {a b c d e f g : V} (k : Triangle.SquareCore r n T) (l : Triangle.Names T a b c d e f g) (ab : r a b) (ac : r a c)
+  (bc : r b c) (bd : r b d) (de : r d e) (ea : r e a) (fb : r f b) (pat : Triangle.Patterns r a b c d e f g) : False
+'Triangle.SquareCore.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquareCore.eight.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {n : ℕ}
+  (k : Triangle.SquareCore r n T) (tr : Triangle.HasShortcut r T) : 8 ≤ T.card
+'Triangle.SquareCore.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.eight_remaining.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d : ℕ} {U : Finset V}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 1) [DecidableEq V] (ht : ¬Triangle.HasTriangle r)
+  (rem : Triangle.Remaining r d U) :
+  Fintype.card V = 3 * d ∧ 8 ≤ U.card ∧ ∃ T ⊆ U, 8 ≤ T.card ∧ Triangle.HasShortcut r T ∧ Triangle.SquareCore r d T
+'Triangle.eight_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.eight_critical.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 1) (ht : ¬Triangle.HasTriangle r) :
+  Fintype.card V = 3 * d ∧ 8 ≤ (Triangle.critical r d).card
+'Triangle.eight_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.triangle_of_seven_critical.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 1) (h : (Triangle.critical r d).card ≤ 7) : Triangle.HasTriangle r
+'Triangle.triangle_of_seven_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.triangle_of_seven_exceptions.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card)
+  (hi : ∀ (u : V), d ≤ (Triangle.incoming r u).card + 1) (h : (Triangle.Low r d).card ≤ 7) : Triangle.HasTriangle r
+'Triangle.triangle_of_seven_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Triangle.CompleteOn.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → Prop :=
+fun {V} r U => ∀ x ∈ U, ∀ y ∈ U, x ≠ y → r x y ∨ r y x
+structure Triangle.LocalTournament.{u_1} {V : Type u_1} (r : V → V → Prop) (T : Finset V) : Prop
+number of parameters: 3
+fields:
+  Triangle.LocalTournament.before : ∀ x ∈ T, Triangle.CompleteOn r (Triangle.leftRows r T x)
+  Triangle.LocalTournament.after : ∀ x ∈ T, Triangle.CompleteOn r (Triangle.rightRows r T x)
+constructor:
+  Triangle.LocalTournament.mk.{u_1} {V : Type u_1} {r : V → V → Prop} {T : Finset V}
+    (before : ∀ x ∈ T, Triangle.CompleteOn r (Triangle.leftRows r T x))
+    (after : ∀ x ∈ T, Triangle.CompleteOn r (Triangle.rightRows r T x)) : Triangle.LocalTournament r T
+def Triangle.First.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → V → Prop :=
+fun {V} r U x => x ∈ U ∧ ∀ y ∈ U, y ≠ x → r x y
+structure Triangle.SquarePaths.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (T : Finset V) : Prop
+number of parameters: 4
+fields:
+  Triangle.SquarePaths.hr : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.SquarePaths.ht : ¬Triangle.HasTriangle r
+  Triangle.SquarePaths.sq : Triangle.Squares r T
+  Triangle.SquarePaths.via : ∀ x ∈ T, ∀ y ∈ T, y ∈ Triangle.neutral r x → ∃ u ∈ T, r x u ∧ r u y
+constructor:
+  Triangle.SquarePaths.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V}
+    (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (sq : Triangle.Squares r T)
+    (via : ∀ x ∈ T, ∀ y ∈ T, y ∈ Triangle.neutral r x → ∃ u ∈ T, r x u ∧ r u y) : Triangle.SquarePaths r T
+def Triangle.EvenColumns.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → Finset V → (V → ℤ) → Prop :=
+fun {V} [Fintype V] r T q => ∀ z ∈ T, ∑ u ∈ Triangle.leftRows r T z, q u = ∑ u ∈ Triangle.absent r T z, q u
+structure Triangle.MinimalWalk.{u_1} {V : Type u_1} (r : V → V → Prop) (T S : Finset V) : Prop
+number of parameters: 4
+fields:
+  Triangle.MinimalWalk.subset : S ⊆ T
+  Triangle.MinimalWalk.ne : S.Nonempty
+  Triangle.MinimalWalk.follows : Triangle.Follows r T S
+  Triangle.MinimalWalk.least : ∀ U ⊆ S, U.Nonempty → Triangle.Follows r T U → S ⊆ U
+constructor:
+  Triangle.MinimalWalk.mk.{u_1} {V : Type u_1} {r : V → V → Prop} {T S : Finset V} (subset : S ⊆ T) (ne : S.Nonempty)
+    (follows : Triangle.Follows r T S) (least : ∀ U ⊆ S, U.Nonempty → Triangle.Follows r T U → S ⊆ U) :
+    Triangle.MinimalWalk r T S
+def Triangle.OutTournaments.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → Prop :=
+fun {V} r T => ∀ x ∈ T, Triangle.CompleteOn r (Triangle.rightRows r T x)
+structure Triangle.Wheel.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (T : Finset V) : Prop
+number of parameters: 4
+parents:
+  Triangle.Wheel.toSquarePaths : Triangle.SquarePaths r T
+  Triangle.Wheel.toLocalTournament : Triangle.LocalTournament r T
+fields:
+  Triangle.SquarePaths.hr : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.SquarePaths.ht : ¬Triangle.HasTriangle r
+  Triangle.SquarePaths.sq : Triangle.Squares r T
+  Triangle.SquarePaths.via : ∀ x ∈ T, ∀ y ∈ T, y ∈ Triangle.neutral r x → ∃ u ∈ T, r x u ∧ r u y
+  Triangle.LocalTournament.before : ∀ x ∈ T, Triangle.CompleteOn r (Triangle.leftRows r T x)
+  Triangle.LocalTournament.after : ∀ x ∈ T, Triangle.CompleteOn r (Triangle.rightRows r T x)
+  Triangle.Wheel.cover : ∀ x ∈ T, ∃ u ∈ T, r u x
+constructor:
+  Triangle.Wheel.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V}
+    (toSquarePaths : Triangle.SquarePaths r T) (toLocalTournament : Triangle.LocalTournament r T)
+    (cover : ∀ x ∈ T, ∃ u ∈ T, r u x) : Triangle.Wheel r T
+field notation resolution order:
+  Triangle.Wheel, Triangle.SquarePaths, Triangle.LocalTournament
+def Triangle.part.{u_1, u_2} : {V : Type u_1} → {W : Type u_2} → (V → W) → Finset V → W → Finset V :=
+fun {V} {W} g T i => {x ∈ T | g x = i}
+structure Triangle.ActiveCore.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (d : ℕ) (T : Finset V) : Prop
+number of parameters: 5
+fields:
+  Triangle.ActiveCore.hr : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.ActiveCore.ht : ¬Triangle.HasTriangle r
+  Triangle.ActiveCore.size : Fintype.card V ≤ 3 * d
+  Triangle.ActiveCore.out : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card
+  Triangle.ActiveCore.rows : ∀ v ∈ T, Triangle.Row r d v
+  Triangle.ActiveCore.sq : Triangle.Squares r T
+  Triangle.ActiveCore.reach : ∀ v ∈ T, ∀ z ∈ Triangle.neutral r v, ∃ u ∈ T, r v u ∧ r u z
+  Triangle.ActiveCore.balanced : Triangle.Balanced r T
+  Triangle.ActiveCore.cover : ∀ (v : V), ∃ u ∈ T, r u v
+  Triangle.ActiveCore.shared : ∀ x ∈ T,
+      ∀ y ∈ T, ∀ (z : V), r x z → r y z → ∃ w, Triangle.entry r x w = 0 ∧ Triangle.entry r y w = 0
+constructor:
+  Triangle.ActiveCore.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {T : Finset V}
+    (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (size : Fintype.card V ≤ 3 * d)
+    (out : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) (rows : ∀ v ∈ T, Triangle.Row r d v)
+    (sq : Triangle.Squares r T) (reach : ∀ v ∈ T, ∀ z ∈ Triangle.neutral r v, ∃ u ∈ T, r v u ∧ r u z)
+    (balanced : Triangle.Balanced r T) (cover : ∀ (v : V), ∃ u ∈ T, r u v)
+    (shared : ∀ x ∈ T, ∀ y ∈ T, ∀ (z : V), r x z → r y z → ∃ w, Triangle.entry r x w = 0 ∧ Triangle.entry r y w = 0) :
+    Triangle.ActiveCore r d T
+structure Triangle.Projection.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] (r : V → V → Prop) (d : ℕ)
+  (T : Finset V) (g : V → W) (s : W → W → Prop) (S : Finset W) : Prop
+number of parameters: 9
+fields:
+  Triangle.Projection.core : Triangle.ActiveCore r d T
+  Triangle.Projection.oriented : OAI.SeymourSecondNeighborhood.IsOriented s
+  Triangle.Projection.group : ∀ x ∈ T, g x ∈ S
+  Triangle.Projection.onto : ∀ i ∈ S, (Triangle.part g T i).Nonempty
+  Triangle.Projection.cross : ∀ x ∈ T, ∀ y ∈ T, g x ≠ g y → (r x y ↔ s (g x) (g y))
+constructor:
+  Triangle.Projection.mk.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] {r : V → V → Prop} {d : ℕ} {T : Finset V}
+    {g : V → W} {s : W → W → Prop} {S : Finset W} (core : Triangle.ActiveCore r d T)
+    (oriented : OAI.SeymourSecondNeighborhood.IsOriented s) (group : ∀ x ∈ T, g x ∈ S)
+    (onto : ∀ i ∈ S, (Triangle.part g T i).Nonempty) (cross : ∀ x ∈ T, ∀ y ∈ T, g x ≠ g y → (r x y ↔ s (g x) (g y))) :
+    Triangle.Projection r d T g s S
+structure Triangle.Bundle.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] (r : V → V → Prop) (d : ℕ)
+  (T : Finset V) (g : V → W) (s : W → W → Prop) (S : Finset W) : Prop
+number of parameters: 10
+parents:
+  Triangle.Bundle.toProjection : Triangle.Projection r d T g s S
+fields:
+  Triangle.Projection.core : Triangle.ActiveCore r d T
+  Triangle.Projection.oriented : OAI.SeymourSecondNeighborhood.IsOriented s
+  Triangle.Projection.group : ∀ x ∈ T, g x ∈ S
+  Triangle.Projection.onto : ∀ i ∈ S, (Triangle.part g T i).Nonempty
+  Triangle.Projection.cross : ∀ x ∈ T, ∀ y ∈ T, g x ≠ g y → (r x y ↔ s (g x) (g y))
+  Triangle.Bundle.wheel : Triangle.Wheel s S
+constructor:
+  Triangle.Bundle.mk.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop} {d : ℕ}
+    {T : Finset V} {g : V → W} {s : W → W → Prop} {S : Finset W} (toProjection : Triangle.Projection r d T g s S)
+    (wheel : Triangle.Wheel s S) : Triangle.Bundle r d T g s S
+field notation resolution order:
+  Triangle.Bundle, Triangle.Projection
+structure Triangle.Loads.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] (r : V → V → Prop) (d : ℕ)
+  (T : Finset V) (g : V → W) (s : W → W → Prop) (S : Finset W) (q : V → ℤ) (Q : ℤ) : Prop
+number of parameters: 12
+parents:
+  Triangle.Loads.toBundle : Triangle.Bundle r d T g s S
+fields:
+  Triangle.Projection.core : Triangle.ActiveCore r d T
+  Triangle.Projection.oriented : OAI.SeymourSecondNeighborhood.IsOriented s
+  Triangle.Projection.group : ∀ x ∈ T, g x ∈ S
+  Triangle.Projection.onto : ∀ i ∈ S, (Triangle.part g T i).Nonempty
+  Triangle.Projection.cross : ∀ x ∈ T, ∀ y ∈ T, g x ≠ g y → (r x y ↔ s (g x) (g y))
+  Triangle.Bundle.wheel : Triangle.Wheel s S
+  Triangle.Loads.charges : Triangle.Charges r T q
+  Triangle.Loads.volume : ∀ i ∈ S, ∑ x ∈ Triangle.part g T i, q x = Q
+  Triangle.Loads.positive : 0 < Q
+constructor:
+  Triangle.Loads.mk.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop} {d : ℕ}
+    {T : Finset V} {g : V → W} {s : W → W → Prop} {S : Finset W} {q : V → ℤ} {Q : ℤ}
+    (toBundle : Triangle.Bundle r d T g s S) (charges : Triangle.Charges r T q)
+    (volume : ∀ i ∈ S, ∑ x ∈ Triangle.part g T i, q x = Q) (positive : 0 < Q) : Triangle.Loads r d T g s S q Q
+field notation resolution order:
+  Triangle.Loads, Triangle.Bundle, Triangle.Projection
+structure Triangle.Slot.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] (r : V → V → Prop) (g : V → W)
+  (T : Finset V) (s : W → W → Prop) (S : Finset W) (q : V → ℤ) (Q : ℤ) (z : V) (t : W) : Prop
+number of parameters: 13
+fields:
+  Triangle.Slot.mem : t ∈ S
+  Triangle.Slot.head : ∃ a,
+      Triangle.First s (Triangle.leftRows s S t) a ∧ 0 < Triangle.amount q (Triangle.mark r) g T a z
+  Triangle.Slot.stop : ∀ i ∈ S, s t i → ¬0 < Triangle.amount q (Triangle.mark r) g T i z
+  Triangle.Slot.after : ∀ i ∈ Triangle.rightRows s S t, Triangle.amount q (Triangle.miss r) g T i z = Q
+  Triangle.Slot.far : ∀ i ∈ Triangle.absent s S t, Triangle.amount q (Triangle.miss r) g T i z = 0
+  Triangle.Slot.before : ∀ i ∈ Triangle.leftRows s S t, Triangle.amount q (Triangle.miss r) g T i z = 0
+constructor:
+  Triangle.Slot.mk.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop} {g : V → W}
+    {T : Finset V} {s : W → W → Prop} {S : Finset W} {q : V → ℤ} {Q : ℤ} {z : V} {t : W} (mem : t ∈ S)
+    (head : ∃ a, Triangle.First s (Triangle.leftRows s S t) a ∧ 0 < Triangle.amount q (Triangle.mark r) g T a z)
+    (stop : ∀ i ∈ S, s t i → ¬0 < Triangle.amount q (Triangle.mark r) g T i z)
+    (after : ∀ i ∈ Triangle.rightRows s S t, Triangle.amount q (Triangle.miss r) g T i z = Q)
+    (far : ∀ i ∈ Triangle.absent s S t, Triangle.amount q (Triangle.miss r) g T i z = 0)
+    (before : ∀ i ∈ Triangle.leftRows s S t, Triangle.amount q (Triangle.miss r) g T i z = 0) :
+    Triangle.Slot r g T s S q Q z t
+def Triangle.Dense.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → Prop :=
+fun {V} r X => ∀ x ∈ X, X.card ≤ 3 * (Triangle.rightRows r X x).card
+def Triangle.Smaller.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → Prop :=
+fun {V} [Fintype V] r => ∃ X, X.Nonempty ∧ X ≠ Finset.univ ∧ Triangle.Dense r X
+def Triangle.Homogeneous.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → Finset V → Prop :=
+fun {V} r S D => ∀ x ∈ D, ∀ y ∈ D, ∀ z ∈ S, z ∉ D → (r x z ↔ r y z) ∧ (r z x ↔ r z y)
+def Triangle.PrimeSet.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → Prop :=
+fun {V} r S => ∀ D ⊆ S, 2 ≤ D.card → Triangle.Homogeneous r S D → S ⊆ D
+structure Triangle.Collapse.{u_1} {V : Type u_1} (r : V → V → Prop) (T S : Finset V) (g : V → V) : Prop
+number of parameters: 5
+fields:
+  Triangle.Collapse.sub : S ⊆ T
+  Triangle.Collapse.group : ∀ x ∈ T, g x ∈ S
+  Triangle.Collapse.fixed : ∀ x ∈ S, g x = x
+  Triangle.Collapse.cross : ∀ x ∈ T, ∀ y ∈ T, g x ≠ g y → (r x y ↔ r (g x) (g y))
+constructor:
+  Triangle.Collapse.mk.{u_1} {V : Type u_1} {r : V → V → Prop} {T S : Finset V} {g : V → V} (sub : S ⊆ T)
+    (group : ∀ x ∈ T, g x ∈ S) (fixed : ∀ x ∈ S, g x = x)
+    (cross : ∀ x ∈ T, ∀ y ∈ T, g x ≠ g y → (r x y ↔ r (g x) (g y))) : Triangle.Collapse r T S g
+structure Triangle.Skeleton.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (S : Finset V) : Prop
+number of parameters: 4
+parents:
+  Triangle.Skeleton.toSquarePaths : Triangle.SquarePaths r S
+fields:
+  Triangle.SquarePaths.hr : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.SquarePaths.ht : ¬Triangle.HasTriangle r
+  Triangle.SquarePaths.sq : Triangle.Squares r S
+  Triangle.SquarePaths.via : ∀ x ∈ S, ∀ y ∈ S, y ∈ Triangle.neutral r x → ∃ u ∈ S, r x u ∧ r u y
+  Triangle.Skeleton.prime : Triangle.PrimeSet r S
+  Triangle.Skeleton.cover : ∀ x ∈ S, ∃ y ∈ S, r y x
+  Triangle.Skeleton.weights : ∃ q, (∀ x ∈ S, 0 < q x) ∧ ∀ x ∈ S, 0 ≤ ∑ u ∈ S, q u * Triangle.entry r u x
+  Triangle.Skeleton.out_fork : ¬Triangle.OutTournaments r S
+  Triangle.Skeleton.in_fork : ¬∀ x ∈ S, Triangle.CompleteOn r (Triangle.leftRows r S x)
+constructor:
+  Triangle.Skeleton.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {S : Finset V}
+    (toSquarePaths : Triangle.SquarePaths r S) (prime : Triangle.PrimeSet r S) (cover : ∀ x ∈ S, ∃ y ∈ S, r y x)
+    (weights : ∃ q, (∀ x ∈ S, 0 < q x) ∧ ∀ x ∈ S, 0 ≤ ∑ u ∈ S, q u * Triangle.entry r u x)
+    (out_fork : ¬Triangle.OutTournaments r S) (in_fork : ¬∀ x ∈ S, Triangle.CompleteOn r (Triangle.leftRows r S x)) :
+    Triangle.Skeleton r S
+field notation resolution order:
+  Triangle.Skeleton, Triangle.SquarePaths
+structure Triangle.Obstruction.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (d : ℕ) : Prop
+number of parameters: 4
+fields:
+  Triangle.Obstruction.oriented : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.Obstruction.free : ¬Triangle.HasTriangle r
+  Triangle.Obstruction.order : Fintype.card V ≤ 3 * d
+  Triangle.Obstruction.out : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card
+  Triangle.Obstruction.minimal : ¬Triangle.Smaller r
+constructor:
+  Triangle.Obstruction.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ}
+    (oriented : OAI.SeymourSecondNeighborhood.IsOriented r) (free : ¬Triangle.HasTriangle r)
+    (order : Fintype.card V ≤ 3 * d) (out : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card)
+    (minimal : ¬Triangle.Smaller r) : Triangle.Obstruction r d
+def Triangle.boundaryRows.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → ℕ → Finset V :=
+fun {V} [Fintype V] r d =>
+  {v |
+    (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card = d ∧
+      2 * d + (Triangle.incoming r v).card + 1 = Fintype.card V}
+structure Triangle.PrimePattern.{u_1} {V : Type u_1} [Fintype V] (r : V → V → Prop) (S : Finset V) : Prop
+number of parameters: 4
+fields:
+  Triangle.PrimePattern.size : 8 ≤ S.card
+  Triangle.PrimePattern.prime : Triangle.PrimeSet r S
+  Triangle.PrimePattern.shortcut : Triangle.HasShortcut r S
+  Triangle.PrimePattern.squares : Triangle.Squares r S
+  Triangle.PrimePattern.paths : ∀ x ∈ S, ∀ y ∈ S, y ∈ Triangle.neutral r x → ∃ u ∈ S, r x u ∧ r u y
+  Triangle.PrimePattern.cover : ∀ x ∈ S, ∃ y ∈ S, r y x
+  Triangle.PrimePattern.weights : ∃ q,
+      (∀ x ∈ S, 0 < q x) ∧ ∀ x ∈ S, ∑ u ∈ Triangle.absent r S x, q u ≤ ∑ u ∈ Triangle.leftRows r S x, q u
+  Triangle.PrimePattern.out_fork : ¬Triangle.OutTournaments r S
+  Triangle.PrimePattern.in_fork : ¬∀ x ∈ S, Triangle.CompleteOn r (Triangle.leftRows r S x)
+constructor:
+  Triangle.PrimePattern.mk.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {S : Finset V} (size : 8 ≤ S.card)
+    (prime : Triangle.PrimeSet r S) (shortcut : Triangle.HasShortcut r S) (squares : Triangle.Squares r S)
+    (paths : ∀ x ∈ S, ∀ y ∈ S, y ∈ Triangle.neutral r x → ∃ u ∈ S, r x u ∧ r u y) (cover : ∀ x ∈ S, ∃ y ∈ S, r y x)
+    (weights : ∃ q, (∀ x ∈ S, 0 < q x) ∧ ∀ x ∈ S, ∑ u ∈ Triangle.absent r S x, q u ≤ ∑ u ∈ Triangle.leftRows r S x, q u)
+    (out_fork : ¬Triangle.OutTournaments r S) (in_fork : ¬∀ x ∈ S, Triangle.CompleteOn r (Triangle.leftRows r S x)) :
+    Triangle.PrimePattern r S
+def Triangle.Alternatives.{u_1} : {V : Type u_1} → [Fintype V] → (V → V → Prop) → ℕ → Prop :=
+fun {V} [Fintype V] r d =>
+  (∃ x, 2 * d + (Triangle.incoming r x).card + 2 ≤ Fintype.card V) ∨
+    (∀ (x : V), Fintype.card V ≤ 2 * d + (Triangle.incoming r x).card + 1) ∧
+      ∃ S ⊆ Triangle.boundaryRows r d, Triangle.PrimePattern r S
+structure Triangle.Frontier {V : Type} [Fintype V] (r : V → V → Prop) (d : ℕ) : Prop
+number of parameters: 4
+fields:
+  Triangle.Frontier.oriented : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.Frontier.degree : 2 ≤ d
+  Triangle.Frontier.order : Fintype.card V ≤ 3 * d
+  Triangle.Frontier.close : 3 * d ≤ Fintype.card V + 1
+  Triangle.Frontier.regular : ∀ (v : V), (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card = d
+  Triangle.Frontier.minimal : ¬Triangle.Smaller r
+  Triangle.Frontier.connected : Triangle.Irreducible r
+  Triangle.Frontier.common : Fintype.card V < 3 * d → ∀ (x y : V), x ≠ y → ∃ u, r u x ∧ r u y
+  Triangle.Frontier.cases : Triangle.Alternatives r d
+constructor:
+  Triangle.Frontier.mk {V : Type} [Fintype V] {r : V → V → Prop} {d : ℕ}
+    (oriented : OAI.SeymourSecondNeighborhood.IsOriented r) (degree : 2 ≤ d) (order : Fintype.card V ≤ 3 * d)
+    (close : 3 * d ≤ Fintype.card V + 1)
+    (regular : ∀ (v : V), (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card = d) (minimal : ¬Triangle.Smaller r)
+    (connected : Triangle.Irreducible r) (common : Fintype.card V < 3 * d → ∀ (x y : V), x ≠ y → ∃ u, r u x ∧ r u y)
+    (cases : Triangle.Alternatives r d) : Triangle.Frontier r d
+def Triangle.FrontierCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop) (d : ℕ), Triangle.Frontier r d → Triangle.HasTriangle r
+Triangle.CompleteOn.source.{u_1} {V : Type u_1} {U : Finset V} {r : V → V → Prop} (h : Triangle.CompleteOn r U)
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hu : U.Nonempty) :
+  ∃ x, Triangle.First r U x
+'Triangle.CompleteOn.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.minimal_walk.{u_1} {V : Type u_1} {T U : Finset V} {r : V → V → Prop} (hs : U ⊆ T) (hu : U.Nonempty)
+  (hf : Triangle.Follows r T U) : ∃ S ⊆ U, Triangle.MinimalWalk r T S
+'Triangle.minimal_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.MinimalWalk.predecessor.{u_1} {V : Type u_1} {T S : Finset V} {r : V → V → Prop} [Fintype V]
+  (h : Triangle.MinimalWalk r T S) (k : Triangle.SquarePaths r T) (hlocal : Triangle.OutTournaments r T) {x t : V}
+  (hx : x ∈ S) (ht : t ∈ T) (e : r t x) : t ∈ S
+'Triangle.MinimalWalk.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquarePaths.no_trap.{u_1} {V : Type u_1} {T U : Finset V} {r : V → V → Prop} [Fintype V]
+  (k : Triangle.SquarePaths r T) (hlocal : Triangle.OutTournaments r T) {z : V} (hz : z ∈ T)
+  (hs : U ⊆ Triangle.leftRows r T z) (hu : U.Nonempty) (hf : Triangle.Follows r T U) : False
+'Triangle.SquarePaths.no_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquarePaths.no_sinkless.{u_1} {V : Type u_1} [Fintype V] {T U : Finset V} {r : V → V → Prop} {z : V}
+  (k : Triangle.SquarePaths r T) (h : Triangle.OutTournaments r T) (hz : z ∈ T) (hs : U ⊆ Triangle.leftRows r T z)
+  (hu : U.Nonempty) (hnext : ∀ v ∈ U, ∃ w ∈ U, r v w) : False
+'Triangle.SquarePaths.no_sinkless' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquarePaths.before.{u_1} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {z : V}
+  (k : Triangle.SquarePaths r T) (h : Triangle.OutTournaments r T) (hz : z ∈ T) :
+  Triangle.CompleteOn r (Triangle.leftRows r T z)
+'Triangle.SquarePaths.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.SquarePaths.after.{u_1} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {z : V}
+  (k : Triangle.SquarePaths r T) (h : ∀ v ∈ T, Triangle.CompleteOn r (Triangle.leftRows r T v)) (hz : z ∈ T) :
+  Triangle.CompleteOn r (Triangle.rightRows r T z)
+'Triangle.SquarePaths.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.advance.{u_1, u_2} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {x y : V}
+  (h : Triangle.Wheel r T) {A : Type u_2} [Preorder A] (f : V → A)
+  (step : ∀ x ∈ T, ∀ (y : V), Triangle.First r (Triangle.rightRows r T x) y → f x ≤ f y) (hx : x ∈ T) (hy : y ∈ T)
+  (e : r x y) : f x ≤ f y
+'Triangle.Wheel.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.constant.{u_1, u_2} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {x y : V}
+  (h : Triangle.Wheel r T) {A : Type u_2} [PartialOrder A] (f : V → A)
+  (step : ∀ x ∈ T, ∀ (y : V), Triangle.First r (Triangle.rightRows r T x) y → f x ≤ f y) (hx : x ∈ T) (hy : y ∈ T) :
+  f x = f y
+'Triangle.Wheel.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.out_eq.{u_1} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {x y : V}
+  (h : Triangle.Wheel r T) (hx : x ∈ T) (hy : y ∈ T) : (Triangle.rightRows r T x).card = (Triangle.rightRows r T y).card
+'Triangle.Wheel.out_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.count_arcs.{u_1} {V : Type u_1} (r : V → V → Prop) (T U : Finset V) :
+  ∑ v ∈ U, (Triangle.leftRows r T v).card = ∑ v ∈ T, (Triangle.rightRows r U v).card
+'Triangle.count_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.regular.{u_1} {V : Type u_1} {T : Finset V} {r : V → V → Prop} {x : V} [Fintype V]
+  (h : Triangle.Wheel r T) (hx : x ∈ T) : (Triangle.leftRows r T x).card = (Triangle.rightRows r T x).card
+'Triangle.Wheel.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.first_shift.{u_1} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {x p : V}
+  (h : Triangle.Wheel r T) (hx : x ∈ T) (hp : Triangle.First r (Triangle.leftRows r T x) p) :
+  Triangle.leftRows r T p = Triangle.absent r T x
+'Triangle.Wheel.first_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.second_shift.{u_1} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {x p : V}
+  (h : Triangle.Wheel r T) (hx : x ∈ T) (hp : Triangle.First r (Triangle.leftRows r T x) p) :
+  Triangle.absent r T p = Triangle.rightRows r T x
+'Triangle.Wheel.second_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.order.{u_1} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {x : V} (h : Triangle.Wheel r T)
+  (hx : x ∈ T) : T.card = 3 * (Triangle.rightRows r T x).card + 1
+'Triangle.Wheel.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.same_weight.{u_1} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {x p : V} {q : V → ℤ}
+  (h : Triangle.Wheel r T) (hq : Triangle.EvenColumns r T q) (hx : x ∈ T)
+  (hp : Triangle.First r (Triangle.leftRows r T x) p) : q p = q x
+'Triangle.Wheel.same_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.uniform.{u_1} {V : Type u_1} [Fintype V] {T : Finset V} {r : V → V → Prop} {x : V} {q : V → ℤ}
+  (h : Triangle.Wheel r T) (hq : Triangle.EvenColumns r T q) {u : V} (hx : x ∈ T) (hu : u ∈ T) : q x = q u
+'Triangle.Wheel.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.relative_dependence.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T Z : Finset V}
+  (h : Triangle.Balanced r T) (hn : ¬T ⊆ Z) :
+  ∃ S ⊆ T,
+    S.Nonempty ∧
+      Disjoint Z S ∧
+        ∃ q, (∀ x ∈ S, 0 < q x) ∧ ∀ (w : V → ℤ), Triangle.Vanishes r Z w → ∑ x ∈ S, q x * Triangle.score r x w = 0
+'Triangle.relative_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.lift_zero.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} (Z : Finset V) (F : (V → ℤ) → ℤ)
+  (lin : Triangle.Combines F) (zero : ∀ (w : V → ℤ), Triangle.Vanishes r Z w → F w = 0) :
+  ∃ n, 0 < n ∧ ∃ p, ∀ (w : V → ℤ), n * F w = ∑ u ∈ Z, p u * Triangle.score r u w
+'Triangle.lift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.PositiveSum.enlarge.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {Z S : Finset V} [DecidableEq V]
+  (h : Triangle.PositiveSum r Z) (hne : Z.Nonempty) (dis : Disjoint Z S) (q : V → ℤ) (hq : ∀ x ∈ S, 0 < q x)
+  (eq : ∀ (w : V → ℤ), Triangle.Vanishes r Z w → ∑ x ∈ S, q x * Triangle.score r x w = 0) :
+  Triangle.PositiveSum r (Z ∪ S)
+'Triangle.PositiveSum.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Balanced.positive.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V}
+  (h : Triangle.Balanced r T) : ∃ q, Triangle.Charges r T q
+'Triangle.Balanced.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Projection.internal_columns.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {i : W} (h : Triangle.Projection r d T g s S)
+  (q : V → ℤ) (eq : ∀ (v : V), ∑ u ∈ T, q u * Triangle.entry r u v = 0) (hi : i ∈ S) (x : V)
+  (hx : x ∈ Triangle.part g T i) :
+  ∑ u ∈ Triangle.part g T i, q u * Triangle.entry r u x =
+    -∑ j ∈ S, (∑ u ∈ Triangle.part g T j, q u) * Triangle.entry s j i
+'Triangle.Projection.internal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Projection.nonnegative.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {i : W} {q : V → ℤ}
+  (h : Triangle.Projection r d T g s S) (hc : Triangle.Charges r T q) (hi : i ∈ S) :
+  0 ≤ ∑ j ∈ S, (∑ x ∈ Triangle.part g T j, q x) * Triangle.entry s j i
+'Triangle.Projection.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Bundle.uniform.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {q : V → ℤ} (h : Triangle.Bundle r d T g s S)
+  (hc : Triangle.Charges r T q) : ∃ Q, Triangle.Loads r d T g s S q Q
+'Triangle.Bundle.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.balance.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (z : V) :
+  ∑ i ∈ S, Triangle.amount q (Triangle.mark r) g T i z = ∑ i ∈ S, Triangle.amount q (Triangle.blank r) g T i z
+'Triangle.Loads.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.row_total.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {i : W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (hi : i ∈ S) :
+  ∑ z, Triangle.amount q (Triangle.miss r) g T i z = Q * (↑d - Triangle.slack V d)
+'Triangle.Loads.row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.starts.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {z : V} {i : W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (hi : i ∈ S) (hz : 0 < Triangle.amount q (Triangle.miss r) g T i z) :
+  ∃ a ∈ S,
+    0 < Triangle.amount q (Triangle.mark r) g T a z ∧ ∀ u ∈ S, s u a → ¬0 < Triangle.amount q (Triangle.mark r) g T u z
+'Triangle.Loads.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.start_for.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {z : V} {i j : W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (hi : i ∈ S) (hj : j ∈ S) (hn : j ∈ Triangle.neutral s i)
+  (hx : 0 < Triangle.amount q (Triangle.miss r) g T i z) (hy : 0 < Triangle.amount q (Triangle.miss r) g T j z)
+  (hp : 0 < Triangle.amount q (Triangle.mark r) g T i z) :
+  ∃ a ∈ S,
+    0 < Triangle.amount q (Triangle.mark r) g T a z ∧
+      (a = i ∨ s a i) ∧ ∀ u ∈ S, s u a → ¬0 < Triangle.amount q (Triangle.mark r) g T u z
+'Triangle.Loads.start_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.unique_start.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {z : V} {i a : W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) {b : W} (ha : a ∈ S) (hb : b ∈ S)
+  (hx : 0 < Triangle.amount q (Triangle.miss r) g T i z) (hi : i ∈ S)
+  (hp : 0 < Triangle.amount q (Triangle.mark r) g T a z) (hq : 0 < Triangle.amount q (Triangle.mark r) g T b z)
+  (hs : ∀ u ∈ S, s u a → ¬0 < Triangle.amount q (Triangle.mark r) g T u z)
+  (ht : ∀ u ∈ S, s u b → ¬0 < Triangle.amount q (Triangle.mark r) g T u z) : a = b
+'Triangle.Loads.unique_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.silent.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {z : V} {i j : W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (hi : i ∈ S) (hj : j ∈ S) (hn : j ∈ Triangle.neutral s i)
+  (hx : 0 < Triangle.amount q (Triangle.miss r) g T i z) (hy : 0 < Triangle.amount q (Triangle.miss r) g T j z)
+  (off : ¬0 < Triangle.amount q (Triangle.mark r) g T i z) : False
+'Triangle.Loads.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.pair.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {z : V} {i j : W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (hi : i ∈ S) (hj : j ∈ S) (hne : i ≠ j)
+  (hx : 0 < Triangle.amount q (Triangle.miss r) g T i z) (hy : 0 < Triangle.amount q (Triangle.miss r) g T j z) :
+  s i j ∨ s j i
+'Triangle.Loads.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.clique.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {i j : W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (z : V) (hi : i ∈ S) (hj : j ∈ S)
+  (hx : 0 < Triangle.amount q (Triangle.mark r) g T i z) (hy : 0 < Triangle.amount q (Triangle.mark r) g T j z)
+  (hne : i ≠ j) : s i j ∨ s j i
+'Triangle.Loads.clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Wheel.back.{u_2} {W : Type u_2} [Fintype W] {s : W → W → Prop} {S : Finset W} {a : W} (k : Triangle.Wheel s S)
+  (ha : a ∈ S) : ∃ t ∈ S, Triangle.First s (Triangle.leftRows s S t) a
+'Triangle.Wheel.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.slot.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (z : V) : ∃ t, Triangle.Slot r g T s S q Q z t
+'Triangle.Loads.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.target.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {z w : V} {j t : W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (hz : Triangle.Slot r g T s S q Q z t)
+  (hm : Triangle.amount q (Triangle.miss r) g T t z < Q) (e : r z w) (hw : Triangle.Slot r g T s S q Q w j) :
+  s t j ∨ j = t ∧ Triangle.amount q (Triangle.miss r) g T t w < Q
+'Triangle.Loads.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.accounting.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {i : W} {f : V → W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (hf : ∀ (z : V), Triangle.Slot r g T s S q Q z (f z)) (hi : i ∈ S) :
+  Triangle.bill q r g T f i + Q * ↑(Triangle.pool f (Triangle.leftRows s S i)).card = Q * (↑d - Triangle.slack V d)
+'Triangle.Loads.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.three.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {j a t : W} {f : V → W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (hf : ∀ (z : V), Triangle.Slot r g T s S q Q z (f z)) (ht : t ∈ S)
+  (ha : Triangle.First s (Triangle.leftRows s S t) a) (hj : Triangle.First s (Triangle.leftRows s S a) j) :
+  ↑(Triangle.part f Finset.univ t).card =
+      Triangle.allowance s S f d t + Triangle.allowance s S f d a + Triangle.allowance s S f d j - Triangle.slack V d ∧
+    Triangle.allowance s S f d j + ↑(Triangle.pool f (Triangle.rightRows s S t)).card = ↑d
+'Triangle.Loads.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.peak.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {f : V → W} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) (hf : ∀ (z : V), Triangle.Slot r g T s S q Q z (f z)) :
+  ∃ t ∈ S,
+    ∃ B,
+      0 < B ∧
+        B + ↑(Triangle.pool f (Triangle.rightRows s S t)).card = ↑d ∧
+          ↑(Triangle.part f Finset.univ t).card ≤ 3 * B ∧
+            Triangle.allowance s S f d t - Triangle.slack V d < ↑(Triangle.part f Finset.univ t).card
+'Triangle.Loads.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Loads.smaller.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {q : V → ℤ} {Q : ℤ}
+  (h : Triangle.Loads r d T g s S q Q) : Triangle.Smaller r
+'Triangle.Loads.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Projection.paths.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} (m : Triangle.Projection r d T g s S)
+  (ht : ¬Triangle.HasTriangle s) : Triangle.SquarePaths s S
+'Triangle.Projection.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Projection.cover.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} {i : W} (m : Triangle.Projection r d T g s S)
+  (ht : ¬Triangle.HasTriangle s) (h2 : 2 ≤ S.card) (hi : i ∈ S) : ∃ j ∈ S, s j i
+'Triangle.Projection.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Projection.smaller.{u_1, u_2} {V : Type u_1} {W : Type u_2} [Fintype V] [Fintype W] {r : V → V → Prop}
+  {s : W → W → Prop} {T : Finset V} {S : Finset W} {g : V → W} {d : ℕ} (m : Triangle.Projection r d T g s S)
+  (ht : ¬Triangle.HasTriangle s) (h2 : 2 ≤ S.card)
+  (hc : Triangle.OutTournaments s S ∨ ∀ i ∈ S, Triangle.CompleteOn s (Triangle.leftRows s S i)) : Triangle.Smaller r
+'Triangle.Projection.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Collapse.compose.{u_1} {V : Type u_1} {r : V → V → Prop} {S T U : Finset V} {g f : V → V}
+  (h : Triangle.Collapse r T S g) (k : Triangle.Collapse r S U f) : Triangle.Collapse r T U (f ∘ g)
+'Triangle.Collapse.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.contract.{u_1} {V : Type u_1} {r : V → V → Prop} {S D : Finset V} (hs : D ⊆ S) (hd : 2 ≤ D.card)
+  (hm : Triangle.Homogeneous r S D) (hn : ¬S ⊆ D) : ∃ U, 2 ≤ U.card ∧ U.card < S.card ∧ ∃ f, Triangle.Collapse r S U f
+'Triangle.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.prime_collapse.{u_1} {V : Type u_1} {T : Finset V} (r : V → V → Prop) (ht : 2 ≤ T.card) :
+  ∃ S, 2 ≤ S.card ∧ Triangle.PrimeSet r S ∧ ∃ g, Triangle.Collapse r T S g
+'Triangle.prime_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.ActiveCore.skeleton.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {d : ℕ}
+  (k : Triangle.ActiveCore r d T) (h2 : 2 ≤ T.card) (h : ¬Triangle.Smaller r) :
+  ∃ S ⊆ T, Triangle.Skeleton r S ∧ ∃ g, Triangle.Collapse r T S g
+'Triangle.ActiveCore.skeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Skeleton.shortcut.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {S : Finset V}
+  (k : Triangle.Skeleton r S) : Triangle.HasShortcut r S
+'Triangle.Skeleton.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Skeleton.patterns.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {a b c d e f g : V}
+  [DecidableEq V] (k : Triangle.Skeleton r T) (hs : T = {a, b, c, d, e, f, g})
+  (na : a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ a ≠ e ∧ a ≠ f ∧ a ≠ g) (_nb : b ≠ c ∧ b ≠ d ∧ b ≠ e ∧ b ≠ f ∧ b ≠ g)
+  (nc : c ≠ d ∧ c ≠ e ∧ c ≠ f ∧ c ≠ g) (nd : d ≠ e ∧ d ≠ f ∧ d ≠ g) (ne : e ≠ f ∧ e ≠ g) (_nf : f ≠ g) (ab : r a b)
+  (ac : r a c) (bc : r b c) (bd : r b d) (de : r d e) (ea : r e a) (fb : r f b) (path : r c e ∧ r e f ∨ r c g ∧ r g f) :
+  Triangle.Patterns r a b c d e f g
+'Triangle.Skeleton.patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Skeleton.irregular.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {a b c d e f g : V}
+  (k : Triangle.Skeleton r T) (l : Triangle.Names T a b c d e f g) (ab : r a b) (ac : r a c) (bc : r b c) (bd : r b d)
+  (cd : r c d) (cg : r c g) (de : r d e) (ea : r e a) (eg : r e g) (fa : r f a) (fb : r f b) (fd : r f d) (gf : r g f) :
+  False
+'Triangle.Skeleton.irregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Skeleton.nested.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {a b c d e f g : V}
+  (k : Triangle.Skeleton r T) (l : Triangle.Names T a b c d e f g) (_ab : r a b) (ac : r a c) (bc : r b c) (_bd : r b d)
+  (cg : r c g) (dc : r d c) (_de : r d e) (_ea : r e a) (ec : r e c) (_fa : r f a) (_fb : r f b) (_fd : r f d)
+  (fe : r f e) (gf : r g f) : False
+'Triangle.Skeleton.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Skeleton.exclude.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {a b c d e f g : V}
+  (k : Triangle.Skeleton r T) (l : Triangle.Names T a b c d e f g) (ab : r a b) (ac : r a c) (bc : r b c) (bd : r b d)
+  (de : r d e) (ea : r e a) (fb : r f b) (pat : Triangle.Patterns r a b c d e f g) : False
+'Triangle.Skeleton.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Skeleton.eight.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} (k : Triangle.Skeleton r T) :
+  8 ≤ T.card
+'Triangle.Skeleton.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Obstruction.connected.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ}
+  (k : Triangle.Obstruction r d) : Triangle.Irreducible r
+'Triangle.Obstruction.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Obstruction.deletion.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {D : Finset V} {d : ℕ}
+  (k : Triangle.Obstruction r d) (hne : D.Nonempty) (hs : D.card < Fintype.card V)
+  (le : Fintype.card V + 3 ≤ 3 * d + D.card) : ∃ u ∉ D, 2 ≤ (Triangle.rightRows r D u).card
+'Triangle.Obstruction.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Obstruction.close.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} [Nonempty V]
+  (k : Triangle.Obstruction r d) : 3 * d ≤ Fintype.card V + 1
+'Triangle.Obstruction.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Obstruction.predecessor.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} {x y : V} [Nonempty V]
+  (k : Triangle.Obstruction r d) (hl : Fintype.card V < 3 * d) (hne : x ≠ y) : ∃ u, r u x ∧ r u y
+'Triangle.Obstruction.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Residual.boundary_squares.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {T : Finset V} {d : ℕ}
+  (h : Triangle.Residual r T) (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (hm : ∀ v ∈ T, Triangle.margin r v = 0) (hs : T ⊆ Triangle.boundaryRows r d) : Triangle.Squares r T
+'Triangle.Residual.boundary_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Obstruction.overlap.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} [Nonempty V]
+  (k : Triangle.Obstruction r d) (hi : ∀ (x : V), Fintype.card V ≤ 2 * d + (Triangle.incoming r x).card + 1) (x y z : V)
+  (e : r x z) (f : r y z) : ∃ w, Triangle.entry r x w = 0 ∧ Triangle.entry r y w = 0
+'Triangle.Obstruction.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Obstruction.active.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} [Nonempty V]
+  (k : Triangle.Obstruction r d) (hi : ∀ (v : V), Fintype.card V ≤ 2 * d + (Triangle.incoming r v).card + 1) :
+  ∃ T ⊆ Triangle.boundaryRows r d, 2 ≤ T.card ∧ Triangle.Residual r T ∧ Triangle.ActiveCore r d T
+'Triangle.Obstruction.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Obstruction.prime_rows.{u_1} {V : Type u_1} [Fintype V] {r : V → V → Prop} {d : ℕ} [Nonempty V]
+  (k : Triangle.Obstruction r d) (hi : ∀ (v : V), Fintype.card V ≤ 2 * d + (Triangle.incoming r v).card + 1) :
+  ∃ T ⊆ Triangle.boundaryRows r d,
+    Triangle.Residual r T ∧
+      Triangle.ActiveCore r d T ∧ ∃ S ⊆ T, 8 ≤ S.card ∧ Triangle.Skeleton r S ∧ ∃ g, Triangle.Collapse r T S g
+'Triangle.Obstruction.prime_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Obstruction.alternatives.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d : ℕ}
+  (k : Triangle.Obstruction r d) : Triangle.Alternatives r d
+'Triangle.Obstruction.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.triangle_or_smaller.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card)
+  (hi : ∀ (x : V), Fintype.card V ≤ 2 * d + (Triangle.incoming r x).card + 1)
+  (hp : ∀ S ⊆ Triangle.boundaryRows r d, ¬Triangle.PrimePattern r S) : Triangle.HasTriangle r ∨ Triangle.Smaller r
+'Triangle.triangle_or_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.triangle_or_smaller_of_seven.{u_1} {V : Type u_1} [Fintype V] [Nonempty V] {r : V → V → Prop} {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (hn : Fintype.card V ≤ 3 * d)
+  (ho : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card)
+  (hi : ∀ (x : V), Fintype.card V ≤ 2 * d + (Triangle.incoming r x).card + 1)
+  (hs : (Triangle.boundaryRows r d).card ≤ 7) : Triangle.HasTriangle r ∨ Triangle.Smaller r
+'Triangle.triangle_or_smaller_of_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.trim_for_frontier {V : Type} [Fintype V] {r : V → V → Prop} {d : ℕ}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r)
+  (ho : ∀ (u : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r u).card) :
+  ∃ s,
+    OAI.SeymourSecondNeighborhood.IsOriented s ∧
+      ¬Triangle.HasTriangle s ∧ ∀ (u : V), (OAI.SeymourSecondNeighborhood.firstNeighbors s u).card = d
+'Triangle.trim_for_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.smaller_bound {V : Type} [Fintype V] {r : V → V → Prop} (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (ht : ¬Triangle.HasTriangle r) (h : Triangle.Smaller r) :
+  ∃ W x,
+    ∃ (_ : Nonempty W),
+      ∃ s,
+        Fintype.card W < Fintype.card V ∧
+          OAI.SeymourSecondNeighborhood.IsOriented s ∧
+            ¬Triangle.HasTriangle s ∧
+              ∀ (w : W), Fintype.card W ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors s w).card
+'Triangle.smaller_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.frontier_suffices (h : Triangle.FrontierCase) (n : ℕ) (V : Type) [Fintype V] [Nonempty V] (r : V → V → Prop) :
+  Fintype.card V = n →
+    OAI.SeymourSecondNeighborhood.IsOriented r →
+      (∀ (v : V), Fintype.card V ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) → Triangle.HasTriangle r
+'Triangle.frontier_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.triangle_iff_frontier : Triangle.TriangleCase ↔ Triangle.FrontierCase
+'Triangle.triangle_iff_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI: passed 406 theorem declarations including helpers in 43 modules.
+Triangle: passed 140 theorem declarations including helpers in 8 modules.
+ExceptionCase: passed 93 theorem declarations including helpers in 9 modules.
+Independent: passed 82 theorem declarations including helpers in 5 modules.
+Adjacent: passed 52 theorem declarations including helpers in 3 modules.
+Tiers: passed 138 theorem declarations including helpers in 12 modules.
+Seven: passed 109 theorem declarations including helpers in 9 modules.
+Local: passed 29 theorem declarations including helpers in 3 modules.
+Descent: passed 294 theorem declarations including helpers in 32 modules.

@@ -1,0 +1,10 @@
+wide
+Signed witnesses checked 4
+Trace SHA-256 6a36c0c532f748767bee57e6e3c2ed53dcfa38849e869cd0a623d825d74d8b7f
+Atoms 8620 instantiated lemmas 7910 derived clauses 8877
+Applications 126618 reachable rows 16787 final clause empty
+thin
+Signed witnesses checked 80
+Trace SHA-256 be33674345d5972e3692675e36c9570dd9928be4a43c7e4a90b69fbee59812bc
+Atoms 8620 instantiated lemmas 3795 derived clauses 4363
+Applications 54484 reachable rows 8158 final clause empty

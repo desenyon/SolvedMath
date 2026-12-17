@@ -1,0 +1,50 @@
+Compiled Columns
+Compiled Chart
+Compiled Evaluation
+Compiled Constraints
+Compiled Branch
+Compiled Admissible
+Compiled Atlas
+Compiled LabelFive
+Compiled Group02
+Compiled Group01
+Compiled Group00
+Compiled Group05
+Compiled Group03
+Compiled Group04
+Compiled Group08
+Compiled Group06
+Compiled Group07
+Compiled Group10
+Compiled Group09
+Compiled Catalog
+Compiled SixSide
+Compiled Successors
+'Triangle.Strict.Five.covers09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Five.covers11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 448 theorem declarations including helpers in 22 modules.
+replaying Successors
+replaying SixSide
+replaying Catalog
+replaying Group10
+replaying Group09
+replaying Group08
+replaying Group07
+replaying Group06
+replaying Group05
+replaying Group04
+replaying Group03
+replaying Group02
+replaying Group01
+replaying Group00
+replaying LabelFive
+replaying Atlas
+replaying Admissible
+replaying Branch
+replaying Constraints
+replaying Evaluation
+replaying Chart
+replaying Columns
+replaying Successors with --fresh
+All kernel replays passed.

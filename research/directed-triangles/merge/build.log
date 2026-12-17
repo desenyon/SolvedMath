@@ -1,0 +1,34 @@
+Compiled TwoParts
+Compiled Reweight
+Compiled Retained
+Compiled Replacement
+Compiled OneVertex
+Compiled Compression
+Compiled ThresholdSum
+Compiled Heavy
+Compiled ProductBound
+Compiled Absorption
+Compiled PairMass
+Compiled PairScore
+Compiled MergeLimits
+Compiled Merged
+'Triangle.Strict.Packed.merge_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_merge : Triangle.TriangleCase ↔ Triangle.Strict.MergeCase
+'Triangle.Strict.triangle_iff_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 127 theorem declarations including helpers in 14 modules.
+replaying Merged
+replaying MergeLimits
+replaying PairScore
+replaying PairMass
+replaying Absorption
+replaying ProductBound
+replaying Heavy
+replaying ThresholdSum
+replaying Compression
+replaying OneVertex
+replaying Replacement
+replaying Retained
+replaying Reweight
+replaying TwoParts
+replaying Merged with --fresh
+All kernel replays passed.

@@ -1,0 +1,246 @@
+def Triangle.TriangleCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  OAI.SeymourSecondNeighborhood.IsOriented r →
+    (∀ (v : V), Fintype.card V ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) → Triangle.HasTriangle r
+structure Triangle.Strict.Tenth.Board : Type 1
+number of parameters: 0
+fields:
+  Triangle.Strict.Tenth.Board.V : Type
+  Triangle.Strict.Tenth.Board.fin : Fintype self.V
+  Triangle.Strict.Tenth.Board.r : self.V → self.V → Prop
+  Triangle.Strict.Tenth.Board.pack : Triangle.Strict.Packed self.r
+  Triangle.Strict.Tenth.Board.order : Fintype.card self.V = 10
+  Triangle.Strict.Tenth.Board.x : ℕ → self.V
+  Triangle.Strict.Tenth.Board.all : ∀ (v : self.V),
+      v = self.x 0 ∨
+        v = self.x 1 ∨
+          v = self.x 2 ∨
+            v = self.x 3 ∨ v = self.x 4 ∨ v = self.x 5 ∨ v = self.x 6 ∨ v = self.x 7 ∨ v = self.x 8 ∨ v = self.x 9
+constructor:
+  Triangle.Strict.Tenth.Board.mk (V : Type) (fin : Fintype V) (r : V → V → Prop) (pack : Triangle.Strict.Packed r)
+    (order : Fintype.card V = 10) (x : ℕ → V)
+    (all :
+      ∀ (v : V), v = x 0 ∨ v = x 1 ∨ v = x 2 ∨ v = x 3 ∨ v = x 4 ∨ v = x 5 ∨ v = x 6 ∨ v = x 7 ∨ v = x 8 ∨ v = x 9) :
+    Triangle.Strict.Tenth.Board
+structure Triangle.Strict.Tenth.Wide : Type 1
+number of parameters: 0
+parents:
+  Triangle.Strict.Tenth.Wide.toBoard : Triangle.Strict.Tenth.Board
+fields:
+  Triangle.Strict.Tenth.Board.V : Type
+  Triangle.Strict.Tenth.Board.fin : Fintype self.V
+  Triangle.Strict.Tenth.Board.r : self.V → self.V → Prop
+  Triangle.Strict.Tenth.Board.pack : Triangle.Strict.Packed self.r
+  Triangle.Strict.Tenth.Board.order : Fintype.card self.V = 10
+  Triangle.Strict.Tenth.Board.x : ℕ → self.V
+  Triangle.Strict.Tenth.Board.all : ∀ (v : self.V),
+      v = self.x 0 ∨
+        v = self.x 1 ∨
+          v = self.x 2 ∨
+            v = self.x 3 ∨ v = self.x 4 ∨ v = self.x 5 ∨ v = self.x 6 ∨ v = self.x 7 ∨ v = self.x 8 ∨ v = self.x 9
+  Triangle.Strict.Tenth.Wide.forward : Triangle.Strict.Branches self.r
+  Triangle.Strict.Tenth.Wide.backward : Triangle.Strict.Branches (Triangle.Strict.rev self.r)
+  Triangle.Strict.Tenth.Wide.out1 : self.r (self.x 0) (self.x 1)
+  Triangle.Strict.Tenth.Wide.out2 : self.r (self.x 0) (self.x 2)
+  Triangle.Strict.Tenth.Wide.out3 : self.r (self.x 0) (self.x 3)
+  Triangle.Strict.Tenth.Wide.out4 : self.r (self.x 0) (self.x 4)
+  Triangle.Strict.Tenth.Wide.in8 : self.r (self.x 8) (self.x 0)
+  Triangle.Strict.Tenth.Wide.in9 : self.r (self.x 9) (self.x 0)
+  Triangle.Strict.Tenth.Wide.n6 : self.x 6 ∈ Triangle.neutral self.r (self.x 0)
+  Triangle.Strict.Tenth.Wide.n7 : self.x 7 ∈ Triangle.neutral self.r (self.x 0)
+  Triangle.Strict.Tenth.Wide.s21 : ¬self.r (self.x 2) (self.x 1)
+  Triangle.Strict.Tenth.Wide.s31 : ¬self.r (self.x 3) (self.x 1)
+  Triangle.Strict.Tenth.Wide.s32 : ¬self.r (self.x 3) (self.x 2)
+  Triangle.Strict.Tenth.Wide.s42 : ¬self.r (self.x 4) (self.x 2)
+  Triangle.Strict.Tenth.Wide.s43 : ¬self.r (self.x 4) (self.x 3)
+  Triangle.Strict.Tenth.Wide.s76 : ¬self.r (self.x 7) (self.x 6)
+  Triangle.Strict.Tenth.Wide.s98 : ¬self.r (self.x 9) (self.x 8)
+  Triangle.Strict.Tenth.Wide.cycle : self.r (self.x 4) (self.x 1) →
+      self.r (self.x 1) (self.x 2) ∧ self.r (self.x 2) (self.x 3) ∧ self.r (self.x 3) (self.x 4)
+  Triangle.Strict.Tenth.Wide.lastIn : self.r (self.x 5) (self.x 0) →
+      ¬self.r (self.x 5) (self.x 8) ∧ ¬self.r (self.x 5) (self.x 9)
+  Triangle.Strict.Tenth.Wide.lastN : ¬self.r (self.x 0) (self.x 5) →
+      ¬self.r (self.x 5) (self.x 0) → ¬self.r (self.x 5) (self.x 6) ∧ ¬self.r (self.x 5) (self.x 7)
+constructor:
+  Triangle.Strict.Tenth.Wide.mk (toBoard : Triangle.Strict.Tenth.Board) (forward : Triangle.Strict.Branches toBoard.r)
+    (backward : Triangle.Strict.Branches (Triangle.Strict.rev toBoard.r)) (out1 : toBoard.r (toBoard.x 0) (toBoard.x 1))
+    (out2 : toBoard.r (toBoard.x 0) (toBoard.x 2)) (out3 : toBoard.r (toBoard.x 0) (toBoard.x 3))
+    (out4 : toBoard.r (toBoard.x 0) (toBoard.x 4)) (in8 : toBoard.r (toBoard.x 8) (toBoard.x 0))
+    (in9 : toBoard.r (toBoard.x 9) (toBoard.x 0)) (n6 : toBoard.x 6 ∈ Triangle.neutral toBoard.r (toBoard.x 0))
+    (n7 : toBoard.x 7 ∈ Triangle.neutral toBoard.r (toBoard.x 0)) (s21 : ¬toBoard.r (toBoard.x 2) (toBoard.x 1))
+    (s31 : ¬toBoard.r (toBoard.x 3) (toBoard.x 1)) (s32 : ¬toBoard.r (toBoard.x 3) (toBoard.x 2))
+    (s42 : ¬toBoard.r (toBoard.x 4) (toBoard.x 2)) (s43 : ¬toBoard.r (toBoard.x 4) (toBoard.x 3))
+    (s76 : ¬toBoard.r (toBoard.x 7) (toBoard.x 6)) (s98 : ¬toBoard.r (toBoard.x 9) (toBoard.x 8))
+    (cycle :
+      toBoard.r (toBoard.x 4) (toBoard.x 1) →
+        toBoard.r (toBoard.x 1) (toBoard.x 2) ∧
+          toBoard.r (toBoard.x 2) (toBoard.x 3) ∧ toBoard.r (toBoard.x 3) (toBoard.x 4))
+    (lastIn :
+      toBoard.r (toBoard.x 5) (toBoard.x 0) →
+        ¬toBoard.r (toBoard.x 5) (toBoard.x 8) ∧ ¬toBoard.r (toBoard.x 5) (toBoard.x 9))
+    (lastN :
+      ¬toBoard.r (toBoard.x 0) (toBoard.x 5) →
+        ¬toBoard.r (toBoard.x 5) (toBoard.x 0) →
+          ¬toBoard.r (toBoard.x 5) (toBoard.x 6) ∧ ¬toBoard.r (toBoard.x 5) (toBoard.x 7)) :
+    Triangle.Strict.Tenth.Wide
+field notation resolution order:
+  Triangle.Strict.Tenth.Wide, Triangle.Strict.Tenth.Board
+structure Triangle.Strict.Tenth.Thin : Type 1
+number of parameters: 0
+parents:
+  Triangle.Strict.Tenth.Thin.toBoard : Triangle.Strict.Tenth.Board
+fields:
+  Triangle.Strict.Tenth.Board.V : Type
+  Triangle.Strict.Tenth.Board.fin : Fintype self.V
+  Triangle.Strict.Tenth.Board.r : self.V → self.V → Prop
+  Triangle.Strict.Tenth.Board.pack : Triangle.Strict.Packed self.r
+  Triangle.Strict.Tenth.Board.order : Fintype.card self.V = 10
+  Triangle.Strict.Tenth.Board.x : ℕ → self.V
+  Triangle.Strict.Tenth.Board.all : ∀ (v : self.V),
+      v = self.x 0 ∨
+        v = self.x 1 ∨
+          v = self.x 2 ∨
+            v = self.x 3 ∨ v = self.x 4 ∨ v = self.x 5 ∨ v = self.x 6 ∨ v = self.x 7 ∨ v = self.x 8 ∨ v = self.x 9
+  Triangle.Strict.Tenth.Thin.single : Triangle.Strict.Single self.r (self.x 0) (self.x 1)
+  Triangle.Strict.Tenth.Thin.out2 : self.r (self.x 1) (self.x 2)
+  Triangle.Strict.Tenth.Thin.out3 : self.r (self.x 1) (self.x 3)
+  Triangle.Strict.Tenth.Thin.out4 : self.r (self.x 1) (self.x 4)
+  Triangle.Strict.Tenth.Thin.out5 : self.r (self.x 1) (self.x 5)
+  Triangle.Strict.Tenth.Thin.in6 : self.r (self.x 6) (self.x 0)
+  Triangle.Strict.Tenth.Thin.in7 : self.r (self.x 7) (self.x 0)
+  Triangle.Strict.Tenth.Thin.in8 : self.r (self.x 8) (self.x 0)
+  Triangle.Strict.Tenth.Thin.in9 : self.r (self.x 9) (self.x 0)
+  Triangle.Strict.Tenth.Thin.cross : self.r (self.x 6) (self.x 2)
+  Triangle.Strict.Tenth.Thin.step1 : self.r (self.x 2) (self.x 3)
+  Triangle.Strict.Tenth.Thin.step2 : self.r (self.x 3) (self.x 4)
+  Triangle.Strict.Tenth.Thin.s87 : ¬self.r (self.x 8) (self.x 7)
+  Triangle.Strict.Tenth.Thin.s97 : ¬self.r (self.x 9) (self.x 7)
+  Triangle.Strict.Tenth.Thin.s98 : ¬self.r (self.x 9) (self.x 8)
+constructor:
+  Triangle.Strict.Tenth.Thin.mk (toBoard : Triangle.Strict.Tenth.Board)
+    (single : Triangle.Strict.Single toBoard.r (toBoard.x 0) (toBoard.x 1))
+    (out2 : toBoard.r (toBoard.x 1) (toBoard.x 2)) (out3 : toBoard.r (toBoard.x 1) (toBoard.x 3))
+    (out4 : toBoard.r (toBoard.x 1) (toBoard.x 4)) (out5 : toBoard.r (toBoard.x 1) (toBoard.x 5))
+    (in6 : toBoard.r (toBoard.x 6) (toBoard.x 0)) (in7 : toBoard.r (toBoard.x 7) (toBoard.x 0))
+    (in8 : toBoard.r (toBoard.x 8) (toBoard.x 0)) (in9 : toBoard.r (toBoard.x 9) (toBoard.x 0))
+    (cross : toBoard.r (toBoard.x 6) (toBoard.x 2)) (step1 : toBoard.r (toBoard.x 2) (toBoard.x 3))
+    (step2 : toBoard.r (toBoard.x 3) (toBoard.x 4)) (s87 : ¬toBoard.r (toBoard.x 8) (toBoard.x 7))
+    (s97 : ¬toBoard.r (toBoard.x 9) (toBoard.x 7)) (s98 : ¬toBoard.r (toBoard.x 9) (toBoard.x 8)) :
+    Triangle.Strict.Tenth.Thin
+field notation resolution order:
+  Triangle.Strict.Tenth.Thin, Triangle.Strict.Tenth.Board
+def Triangle.Strict.Tenth.Board.arc : Triangle.Strict.Tenth.Board → ℕ → ℕ → Prop :=
+fun b i j => b.r (b.x i) (b.x j)
+def Triangle.Strict.Tenth.Board.heavy : Triangle.Strict.Tenth.Board → Bool → ℕ → List ℕ → ℕ → Prop :=
+fun b d k s i =>
+  k < {x ∈ OAI.SeymourSecondNeighborhood.firstNeighbors (b.way d) (b.x i) | x ∈ Finset.image b.x s.toFinset}.card
+def Triangle.Strict.Tenth.Board.via : Triangle.Strict.Tenth.Board → ℕ → ℕ → Prop :=
+fun b i j => ∃ v, b.r (b.x i) v ∧ b.r v (b.x j)
+def Triangle.Strict.Tenth.Board.term : Triangle.Strict.Tenth.Board → ℕ → ℕ → ℤ → ℤ :=
+fun b i j z => if b.arc i j then z else 0
+def Triangle.Strict.Tenth.Board.good : Triangle.Strict.Tenth.Board → (ℕ → ℤ) → ℕ → Prop :=
+fun b w i =>
+  (3 * Triangle.Strict.Tenth.Board.total fun j => b.term i j (w j)) + w i ≤ Triangle.Strict.Tenth.Board.total w
+def Triangle.Strict.Tenth.Board.total : (ℕ → ℤ) → ℤ :=
+fun w => w 0 + (w 1 + (w 2 + (w 3 + (w 4 + (w 5 + (w 6 + (w 7 + (w 8 + w 9))))))))
+theorem Triangle.Strict.Tenth.WideProof.empty : ∀ (b : Triangle.Strict.Tenth.Wide), False :=
+fun b =>
+  let h := Classical.byContradiction fun h => Triangle.Strict.Tenth.WideProof.c16784 b h;
+  let h_1 := fun h => Triangle.Strict.Tenth.WideProof.c16785 b h;
+  let h_2 := fun h => Triangle.Strict.Tenth.WideProof.c16759 b h;
+  let h_3 := fun h => Triangle.Strict.Tenth.WideProof.c16786 b h;
+  Triangle.Strict.Tenth.WideProof.c15697 b h h_3 h_2 h_1
+theorem Triangle.Strict.Tenth.ThinProof.empty : ∀ (b : Triangle.Strict.Tenth.Thin), False :=
+fun b =>
+  let h := fun h => Triangle.Strict.Tenth.ThinProof.c8156 b h;
+  let h_1 := fun h => Triangle.Strict.Tenth.ThinProof.c8155 b h;
+  let h_2 := fun h => Triangle.Strict.Tenth.ThinProof.c8121 b h;
+  let h_3 := fun h => Triangle.Strict.Tenth.ThinProof.c8131 b h;
+  let h_4 := fun h => Triangle.Strict.Tenth.ThinProof.c8120 b h;
+  let h_5 := Classical.byContradiction fun h => Triangle.Strict.Tenth.ThinProof.c8109 b h;
+  let h_6 := fun h => Triangle.Strict.Tenth.ThinProof.c8134 b h;
+  let h_7 := fun h => Triangle.Strict.Tenth.ThinProof.c8148 b h;
+  let h_8 := fun h => Triangle.Strict.Tenth.ThinProof.c8141 b h;
+  let h_9 := fun h => Triangle.Strict.Tenth.ThinProof.c8118 b h;
+  let h_10 := Classical.byContradiction fun h => Triangle.Strict.Tenth.ThinProof.c8117 b h;
+  let h_11 := fun h => Triangle.Strict.Tenth.ThinProof.c7979 b h;
+  let h_12 := fun h => Triangle.Strict.Tenth.ThinProof.c8138 b h;
+  let h_13 := fun h => Triangle.Strict.Tenth.ThinProof.c8144 b h;
+  let h_14 := fun h => Triangle.Strict.Tenth.ThinProof.c7864 b h;
+  let h_15 := Classical.byContradiction fun h => Triangle.Strict.Tenth.ThinProof.c8145 b h;
+  let h_16 := Classical.byContradiction fun h => Triangle.Strict.Tenth.ThinProof.c8129 b h;
+  let h_17 := fun h => Triangle.Strict.Tenth.ThinProof.c8132 b h;
+  let h_18 := fun h => Triangle.Strict.Tenth.ThinProof.c8149 b h;
+  let h_19 := fun h => Triangle.Strict.Tenth.ThinProof.c7865 b h;
+  let h_20 := fun h => Triangle.Strict.Tenth.ThinProof.c8154 b h;
+  let h_21 := fun h => Triangle.Strict.Tenth.ThinProof.c8157 b h;
+  let h_22 := fun h => Triangle.Strict.Tenth.ThinProof.c8089 b h;
+  Triangle.Strict.Tenth.ThinProof.c7747 b h_11 h_13 h_2 h h_4 h_5 h_6 h_7 h_8 h_9 h_10 h_1 h_12 h_18 h_14 h_20 h_3 h_17
+    h_19 h_16 h_21 h_22 h_15
+def Triangle.Strict.ElevenCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  11 ≤ Fintype.card V →
+    Triangle.Strict.FinalClass r →
+      Triangle.Strict.Limits r → Triangle.Strict.Limits (Triangle.Strict.rev r) → Triangle.HasTriangle r
+Triangle.Strict.Tenth.sort4 {V : Type} [Fintype V] {r : V → V → Prop} (k : Triangle.Strict.Packed r) (S : Finset V)
+  (n : S.card = 4) :
+  ∃ a b c d, S = {a, b, c, d} ∧ ¬r b a ∧ ¬r c a ∧ ¬r c b ∧ ¬r d b ∧ ¬r d c ∧ (r d a → r a b ∧ r b c ∧ r c d)
+'Triangle.Strict.Tenth.sort4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.wide {V : Type} [Fintype V] {r : V → V → Prop} (k : Triangle.Strict.Packed r)
+  (n : Fintype.card V = 10) (none : ∀ (x y : V), ¬Triangle.Strict.Single r x y) : Nonempty Triangle.Strict.Tenth.Wide
+'Triangle.Strict.Tenth.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.thin {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} (k : Triangle.Strict.Packed r)
+  (n : Fintype.card V = 10) (h : Triangle.Strict.Single r x y) : Nonempty Triangle.Strict.Tenth.Thin
+'Triangle.Strict.Tenth.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.Board.bij (b : Triangle.Strict.Tenth.Board) : Function.Bijective b.atFin
+'Triangle.Strict.Tenth.Board.bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.Board.hit (b : Triangle.Strict.Tenth.Board) (d : Bool) (k : ℕ) (s : List ℕ)
+  (size : s.toFinset.card = 3 * k + 1) (ok : (s.all fun i => decide (i < 10)) = true) :
+  Triangle.Strict.Tenth.Board.none10 (b.heavy d k s)
+'Triangle.Strict.Tenth.Board.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.Board.cost (b : Triangle.Strict.Tenth.Board) (d : Bool) (k : ℕ) (s : List ℕ) (i : ℕ)
+  (exc : List ℕ) (len : exc.length = k) (h : b.heavy d k s i) :
+  Triangle.Strict.Tenth.Board.zeros (fun j => b.way d (b.x i) (b.x j)) (List.filter (fun j => !exc.contains j) s)
+'Triangle.Strict.Tenth.Board.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.Board.signed (b : Triangle.Strict.Tenth.Board) (w : ℕ → ℤ) (hp : decide (0 < w 0) = true)
+  (a : b.good w 0) (c : b.good w 1) (d : b.good w 2) (e : b.good w 3) (f : b.good w 4) (g : b.good w 5) (h : b.good w 6)
+  (j : b.good w 7) (k : b.good w 8) (l : b.good w 9) : False
+'Triangle.Strict.Tenth.Board.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.Board.row (b : Triangle.Strict.Tenth.Board) (w : ℕ → ℤ) (i : ℕ) (a c d e f g h j k l : ℤ)
+  (calcOk :
+    decide (3 * (a + (c + (d + (e + (f + (g + (h + (j + (k + l))))))))) + w i ≤ Triangle.Strict.Tenth.Board.total w) =
+      true)
+  (ha : b.term i 0 (w 0) ≤ a) (hc : b.term i 1 (w 1) ≤ c) (hd : b.term i 2 (w 2) ≤ d) (he : b.term i 3 (w 3) ≤ e)
+  (hf : b.term i 4 (w 4) ≤ f) (hg : b.term i 5 (w 5) ≤ g) (hh : b.term i 6 (w 6) ≤ h) (hj : b.term i 7 (w 7) ≤ j)
+  (hk : b.term i 8 (w 8) ≤ k) (hl : b.term i 9 (w 9) ≤ l) : b.good w i
+'Triangle.Strict.Tenth.Board.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.Thin.up (b : Triangle.Strict.Tenth.Thin) (i j : ℕ) (ok : decide (i < 10 ∧ i ≠ 1) = true) :
+  Triangle.Strict.Tenth.Board.except j fun t => b.arc t i
+'Triangle.Strict.Tenth.Thin.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.Wide.dn (b : Triangle.Strict.Tenth.Wide) (i j : ℕ) :
+  Triangle.Strict.Tenth.Board.except j fun t => b.arc i t
+'Triangle.Strict.Tenth.Wide.dn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.WideProof.empty (b : Triangle.Strict.Tenth.Wide) : False
+'Triangle.Strict.Tenth.WideProof.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.ThinProof.empty (b : Triangle.Strict.Tenth.Thin) : False
+'Triangle.Strict.Tenth.ThinProof.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.wide_impossible (b : Triangle.Strict.Tenth.Wide) : False
+'Triangle.Strict.Tenth.wide_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Tenth.thin_impossible (b : Triangle.Strict.Tenth.Thin) : False
+'Triangle.Strict.Tenth.thin_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.eleven {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop} (k : Triangle.Strict.Packed r) :
+  11 ≤ Fintype.card V
+'Triangle.Strict.Packed.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.ten_infeasible {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hs : Fintype.card V ≤ 10) :
+  ¬Triangle.Strict.Feasible r
+'Triangle.Strict.ten_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.ten_bound {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hs : Fintype.card V ≤ 10)
+  (w : V → ℤ) (hw : ∀ (i : V), 0 < w i) :
+  ∃ v, 3 * ∑ u ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r v, w u + w v ≤ ∑ u, w u
+'Triangle.Strict.ten_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_eleven : Triangle.TriangleCase ↔ Triangle.Strict.ElevenCase
+'Triangle.Strict.triangle_iff_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 8881 wide and 4443 thin generated declarations.
+Passed 13500 theorem declarations including helpers in 14 modules.

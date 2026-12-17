@@ -1,0 +1,451 @@
+def Triangle.TriangleCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  OAI.SeymourSecondNeighborhood.IsOriented r →
+    (∀ (v : V), Fintype.card V ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) → Triangle.HasTriangle r
+def Triangle.Strict.Single : {V : Type} → (V → V → Prop) → V → V → Prop :=
+fun {V} r x y => ∀ (v : V), r x v ↔ v = y
+def Triangle.Strict.portion : {V : Type} → (V → V → Prop) → Finset V → V → Finset V :=
+fun {V} r S i => Finset.filter (r i) S
+def Triangle.Strict.permitted : {V : Type} → [Fintype V] → (V → V → Prop) → V → Finset V → V → Finset V :=
+fun {V} [Fintype V] r y B i => {j ∈ B | ∀ (u : V), r y u → r u i → ¬r j u}
+def Triangle.Strict.discard : {V : Type} → [Fintype V] → (V → V → Prop) → V → V → Finset V → Finset V :=
+fun {V} [Fintype V] r x y D => Triangle.Strict.crossInto r x (OAI.SeymourSecondNeighborhood.firstNeighbors r y \ D)
+def Triangle.Strict.kept : {V : Type} → [Fintype V] → (V → V → Prop) → V → V → Finset V → Finset V :=
+fun {V} [Fintype V] r x y D => Triangle.incoming r x \ Triangle.Strict.discard r x y D
+def Triangle.Strict.replaceAt : {V : Type} → (V → V → Prop) → V → Finset V → Finset V → V → V → Prop :=
+fun {V} r x A M i j => if i = x then j ∈ M else if j = x then i ∈ A else r i j
+def Triangle.Strict.commonReceivers : {V : Type} → [Fintype V] → (V → V → Prop) → Finset V → Finset V → Finset V :=
+fun {V} [Fintype V] r S D => {i ∈ S | ∀ u ∈ D, r u i}
+def Triangle.Strict.loadU : {V : Type} → [Fintype V] → (V → V → Prop) → (V → ℤ) → V → V → ℤ :=
+fun {V} [Fintype V] r p y i =>
+  Triangle.Strict.weight p (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i)
+def Triangle.Strict.allReceive : {V : Type} → [Fintype V] → (V → V → Prop) → V → V → Finset V :=
+fun {V} [Fintype V] r x y =>
+  Triangle.Strict.commonReceivers r (Triangle.incoming r x) (OAI.SeymourSecondNeighborhood.firstNeighbors r y)
+def Triangle.Strict.cappedSum : {V : Type} → [Fintype V] → (V → V → Prop) → (V → ℤ) → V → V → ℤ → ℤ → ℤ :=
+fun {V} [Fintype V] r p x y b d => ∑ i ∈ Triangle.incoming r x, p i * min b (d * Triangle.Strict.loadU r p y i)
+def Triangle.Strict.crossProduct : {V : Type} → [Fintype V] → (V → V → Prop) → (V → ℤ) → V → V → ℤ :=
+fun {V} [Fintype V] r p x y => ∑ i ∈ Triangle.incoming r x, p i * Triangle.Strict.loadU r p y i
+def Triangle.Strict.localUnion : {V : Type} → [Fintype V] → (V → V → Prop) → V → V → V → Finset V :=
+fun {V} [Fintype V] r x y z => Triangle.Strict.localOut r x y ∪ Triangle.Strict.localOut r x z
+structure Triangle.Strict.MergeLimits {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+parents:
+  Triangle.Strict.MergeLimits.toCrossLimits : Triangle.Strict.CrossLimits r
+fields:
+  Triangle.Strict.Restrictions.nonneighbors : ∀ (x : V), 2 ≤ (Triangle.neutral r x).card
+  Triangle.Strict.Restrictions.singles : ∀ {x y u v : V},
+      Triangle.Strict.Single r x y → Triangle.Strict.Single r u v → x = u
+  Triangle.Strict.Restrictions.paired : ∀ {x y : V},
+      Triangle.Strict.Single r x y → Triangle.Strict.Single (Triangle.Strict.rev r) y x ∧ Triangle.Strict.Residual r x y
+  Triangle.Strict.Restrictions.moment : ∀ (w : V → ℤ) (b : ℤ),
+      (∀ (i : V), 0 ≤ w i) →
+        (∀ (i : V), b ≤ Triangle.Strict.evalRow r w i) →
+          4 * ∑ v, w v ^ 2 + 5 * ∑ v, w v * Triangle.Strict.evalRow r w v + (3 * ∑ i, w i) * b ≤ (∑ v, w v) ^ 2
+  Triangle.Strict.Restrictions.localMass : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → ∀ (x : V), 2 * (∑ v, p v + a) + p x ≤ 9 * ∑ v ∈ Triangle.neutral r x, p v
+  Triangle.Strict.Restrictions.concentration : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → 4 * ∑ v, p v ^ 2 + 8 * a * ∑ i, p i ≤ (∑ v, p v) ^ 2
+  Triangle.Strict.Restrictions.gap : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → (↑(Fintype.card V) - 3) * a ≤ (↑(Fintype.card V) - 4) * Triangle.Strict.dist p q
+  Triangle.Strict.Restrictions.adaptive : ∀ (p q : V → ℤ) (a K : ℤ),
+      Triangle.Strict.Levels r p q a → Triangle.Strict.PriceCap r p q K → K * a ≤ (K - 1) * Triangle.Strict.dist p q
+  Triangle.Strict.Restrictions.joint : ∀ (p q b : V → ℤ) (a m : ℤ),
+      Triangle.Strict.Levels r p q a →
+        Triangle.Strict.Admissible r p q b m →
+          (∀ (i : V), Triangle.Strict.massOut r b i ≤ m * p i) → ∑ j, b j ≤ m * (Triangle.Strict.dist p q - a)
+  Triangle.Strict.Restrictions.pairGap : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a →
+        ∀ {x y : V},
+          Triangle.Strict.Single r x y →
+            9 * a ≤ 5 * (q x - p x) ∧ 9 * a ≤ 5 * (p y - q y) ∧ 9 * a ≤ 5 * Triangle.Strict.dist p q
+  Triangle.Strict.Limits.sharper : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → (↑(Fintype.card V) - 4) * a ≤ (↑(Fintype.card V) - 5) * Triangle.Strict.dist p q
+  Triangle.Strict.Limits.branch : Fintype.card V ≤ 9 → Triangle.Strict.Branches r
+  Triangle.Strict.Limits.sides : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        4 ≤ (Triangle.incoming r x).card ∧ 4 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card
+  Triangle.Strict.Limits.escape : ∀ {x y : V}, Triangle.Strict.Single r x y → Triangle.Strict.Escape r x y
+  Triangle.Strict.Limits.many : ∀ {x y u : V},
+      Triangle.Strict.Single r x y →
+        (Triangle.Strict.sinks r y).Nonempty →
+          Triangle.Strict.Outside r x y (Triangle.Strict.sinks r y) u →
+            ∃ w, Triangle.Strict.Outside r x y (Triangle.Strict.sinks r y) w ∧ w ≠ u
+  Triangle.Strict.Limits.cost : ∀ {x y : V} {S : Finset V},
+      Triangle.Strict.Single r x y →
+        S ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y →
+          Triangle.Strict.Guards r x y S →
+            ∀ (p q : V → ℤ) (a : ℤ),
+              Triangle.Strict.Levels r p q a →
+                Triangle.Strict.excessL r p a x + 8 * a +
+                    2 * Triangle.Strict.weight p (OAI.SeymourSecondNeighborhood.firstNeighbors r y) ≤
+                  2 * Triangle.Strict.weight p S +
+                    6 * ∑ v ∈ S, Triangle.Strict.weight p (Triangle.Strict.localOut r y v)
+  Triangle.Strict.CrossLimits.multi : Fintype.card V ≤ 11 → Triangle.Strict.Branches r
+  Triangle.Strict.CrossLimits.size : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        5 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card ∧ 5 ≤ (Triangle.incoming r x).card
+  Triangle.Strict.CrossLimits.fork : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        ∃ u ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r y, 2 ≤ (Triangle.Strict.withinIn r y u).card
+  Triangle.Strict.CrossLimits.noSplit : ∀ {x y t u v w z : V},
+      Triangle.Strict.Single r x y → ¬Triangle.Strict.SplitCycle r y t u v w z
+  Triangle.Strict.CrossLimits.growth : ∀ {p q : V → ℤ} {a : ℤ} {x y : V} {n : ℕ},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          Triangle.Strict.sourcesAt r x y (OAI.SeymourSecondNeighborhood.firstNeighbors r y) n ≠ Triangle.incoming r x →
+            (3 ^ n - 2 ^ n) * Triangle.Strict.excessL r p a x ≤
+              2 ^ n *
+                Triangle.Strict.weight p
+                  (Triangle.Strict.sourcesAt r x y (OAI.SeymourSecondNeighborhood.firstNeighbors r y) n)
+  Triangle.Strict.CrossLimits.costD : ∀ {p q : V → ℤ} {a : ℤ} {x y : V} {D : Finset V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          D ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y →
+            4 * Triangle.Strict.excessL r p a x + Triangle.Strict.lossU r p a x y ≤ Triangle.Strict.charge r p x y D
+  Triangle.Strict.CrossLimits.internal : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          Triangle.Strict.weight p (OAI.SeymourSecondNeighborhood.firstNeighbors r y) <
+            ∑ u ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r y, ↑(Triangle.Strict.withinIn r y u).card * p u
+  Triangle.Strict.MergeLimits.common : ∀ {p q : V → ℤ} {a : ℤ} {B M : Finset V},
+      Triangle.Strict.Levels r p q a →
+        2 ≤ B.card → (∀ i ∈ B, ∀ j ∈ M, r i j) → Triangle.Strict.weight p B + 3 * Triangle.Strict.weight p M ≤ ∑ i, p i
+  Triangle.Strict.MergeLimits.pairs : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Levels r p q a →
+        x ≠ y →
+          ∑ i, p i + 2 * a ≤
+            3 *
+              Triangle.Strict.weight p
+                (OAI.SeymourSecondNeighborhood.firstNeighbors r x ∪ OAI.SeymourSecondNeighborhood.firstNeighbors r y)
+  Triangle.Strict.MergeLimits.spread : ∀ {p q : V → ℤ} {a : ℤ} {x y z : V},
+      Triangle.Strict.Levels r p q a →
+        r x y →
+          r x z →
+            y ≠ z →
+              4 * a + max (p x) (q x) + |p x - q x| ≤
+                3 * Triangle.Strict.dist p q + 3 * Triangle.Strict.weight p (Triangle.Strict.localUnion r x y z)
+  Triangle.Strict.MergeLimits.sinkCount : ∀ {p q : V → ℤ} {a : ℤ},
+      Triangle.Strict.Levels r p q a →
+        2 * Triangle.Strict.dist p q < 3 * a → ∀ (x : V), (Triangle.Strict.sinks r x).card ≤ 1
+  Triangle.Strict.MergeLimits.merge : ∀ {p q : V → ℤ} {a c : ℤ} {x y : V} {S D : Finset V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          S ⊆ Triangle.incoming r x →
+            (∀ i ∈ S, Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i ⊆ D) →
+              (∀ i ∈ S,
+                  Triangle.Strict.weight p
+                      (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i) ≤
+                    c) →
+                Triangle.Strict.excessL r p a x ≤ c + 2 * Triangle.Strict.weight p (Triangle.incoming r x \ S) ∨
+                  3 * Triangle.Strict.weight p (Triangle.Strict.commonReceivers r S D) ≤ Triangle.Strict.weight p S
+  Triangle.Strict.MergeLimits.cap : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          let b := Triangle.Strict.excessL r p a x;
+          b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 3
+  Triangle.Strict.MergeLimits.strongCap : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          Triangle.Strict.weight p (Triangle.incoming r x) <
+              3 * Triangle.Strict.weight p (Triangle.Strict.allReceive r x y) →
+            let b := Triangle.Strict.excessL r p a x;
+            b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 1
+constructor:
+  Triangle.Strict.MergeLimits.mk {V : Type} [Fintype V] {r : V → V → Prop}
+    (toCrossLimits : Triangle.Strict.CrossLimits r)
+    (common :
+      ∀ {p q : V → ℤ} {a : ℤ} {B M : Finset V},
+        Triangle.Strict.Levels r p q a →
+          2 ≤ B.card →
+            (∀ i ∈ B, ∀ j ∈ M, r i j) → Triangle.Strict.weight p B + 3 * Triangle.Strict.weight p M ≤ ∑ i, p i)
+    (pairs :
+      ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+        Triangle.Strict.Levels r p q a →
+          x ≠ y →
+            ∑ i, p i + 2 * a ≤
+              3 *
+                Triangle.Strict.weight p
+                  (OAI.SeymourSecondNeighborhood.firstNeighbors r x ∪ OAI.SeymourSecondNeighborhood.firstNeighbors r y))
+    (spread :
+      ∀ {p q : V → ℤ} {a : ℤ} {x y z : V},
+        Triangle.Strict.Levels r p q a →
+          r x y →
+            r x z →
+              y ≠ z →
+                4 * a + max (p x) (q x) + |p x - q x| ≤
+                  3 * Triangle.Strict.dist p q + 3 * Triangle.Strict.weight p (Triangle.Strict.localUnion r x y z))
+    (sinkCount :
+      ∀ {p q : V → ℤ} {a : ℤ},
+        Triangle.Strict.Levels r p q a →
+          2 * Triangle.Strict.dist p q < 3 * a → ∀ (x : V), (Triangle.Strict.sinks r x).card ≤ 1)
+    (merge :
+      ∀ {p q : V → ℤ} {a c : ℤ} {x y : V} {S D : Finset V},
+        Triangle.Strict.Single r x y →
+          Triangle.Strict.Levels r p q a →
+            S ⊆ Triangle.incoming r x →
+              (∀ i ∈ S, Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i ⊆ D) →
+                (∀ i ∈ S,
+                    Triangle.Strict.weight p
+                        (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i) ≤
+                      c) →
+                  Triangle.Strict.excessL r p a x ≤ c + 2 * Triangle.Strict.weight p (Triangle.incoming r x \ S) ∨
+                    3 * Triangle.Strict.weight p (Triangle.Strict.commonReceivers r S D) ≤ Triangle.Strict.weight p S)
+    (cap :
+      ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+        Triangle.Strict.Single r x y →
+          Triangle.Strict.Levels r p q a →
+            let b := Triangle.Strict.excessL r p a x;
+            b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 3)
+    (strongCap :
+      ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+        Triangle.Strict.Single r x y →
+          Triangle.Strict.Levels r p q a →
+            Triangle.Strict.weight p (Triangle.incoming r x) <
+                3 * Triangle.Strict.weight p (Triangle.Strict.allReceive r x y) →
+              let b := Triangle.Strict.excessL r p a x;
+              b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 1) :
+    Triangle.Strict.MergeLimits r
+field notation resolution order:
+  Triangle.Strict.MergeLimits, Triangle.Strict.CrossLimits, Triangle.Strict.Limits, Triangle.Strict.Restrictions
+def Triangle.Strict.MergeCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  11 ≤ Fintype.card V →
+    Triangle.Strict.FinalClass r →
+      Triangle.Strict.MergeLimits r → Triangle.Strict.MergeLimits (Triangle.Strict.rev r) → Triangle.HasTriangle r
+Triangle.Strict.Least.two_parts {V : Type} [Fintype V] {r : V → V → Prop} {p w : V → ℤ} {S D : Finset V}
+  (k : Triangle.Strict.Least r) (hp : ∀ (i : V), 0 ≤ p i) (hw : ∀ (i : V), 0 ≤ w i) (dis : Disjoint S D)
+  (ne : (S ∪ D).Nonempty) (proper : S ∪ D ≠ Finset.univ) :
+  (∃ i ∈ S,
+      3 *
+            (Triangle.Strict.weight p (Triangle.Strict.portion r S i) +
+              Triangle.Strict.weight w (Triangle.Strict.portion r D i)) +
+          p i ≤
+        Triangle.Strict.weight p S + Triangle.Strict.weight w D) ∨
+    ∃ i ∈ D,
+      3 *
+            (Triangle.Strict.weight p (Triangle.Strict.portion r S i) +
+              Triangle.Strict.weight w (Triangle.Strict.portion r D i)) +
+          w i ≤
+        Triangle.Strict.weight p S + Triangle.Strict.weight w D
+'Triangle.Strict.Least.two_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.account {V : Type} [Fintype V] {r : V → V → Prop} {x y i : V} {p q : V → ℤ} {a : ℤ}
+  {S : Finset V} (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a)
+  (s : S ⊆ Triangle.incoming r x) (hi : i ∈ S) :
+  Triangle.Strict.weight p (Triangle.incoming r x) + Triangle.Strict.excessL r p a x ≤
+    3 *
+        (Triangle.Strict.weight p (Triangle.Strict.portion r S i) +
+            Triangle.Strict.weight p (Triangle.Strict.permitted r y (Triangle.incoming r x \ S) i) +
+          Triangle.Strict.weight p (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i)) +
+      p i
+'Triangle.Strict.Single.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.reweight {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q w : V → ℤ} {a : ℤ}
+  {S D : Finset V} (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r)
+  (l : Triangle.Strict.Levels r p q a) (s : S ⊆ Triangle.incoming r x)
+  (d : D ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y) (ne : (S ∪ D).Nonempty) (hw : ∀ (i : V), 0 ≤ w i) :
+  (∃ i ∈ S,
+      Triangle.Strict.excessL r p a x + Triangle.Strict.weight p (Triangle.incoming r x \ S) +
+          3 * Triangle.Strict.weight w (Triangle.Strict.portion r D i) ≤
+        3 * Triangle.Strict.weight p (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i) +
+            3 * Triangle.Strict.weight p (Triangle.Strict.permitted r y (Triangle.incoming r x \ S) i) +
+          Triangle.Strict.weight w D) ∨
+    ∃ u ∈ D,
+      3 *
+            (Triangle.Strict.weight p (Triangle.Strict.portion r S u) +
+              Triangle.Strict.weight w (Triangle.Strict.portion r D u)) +
+          w u ≤
+        Triangle.Strict.weight p S + Triangle.Strict.weight w D
+'Triangle.Strict.Single.reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.selection {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {S : Finset V} (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a)
+  (s : S ⊆ Triangle.incoming r x) (ne : S.Nonempty) :
+  ∃ i ∈ S,
+    Triangle.Strict.excessL r p a x + Triangle.Strict.weight p (Triangle.incoming r x \ S) ≤
+      3 * Triangle.Strict.weight p (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i) +
+        3 * Triangle.Strict.weight p (Triangle.Strict.permitted r y (Triangle.incoming r x \ S) i)
+'Triangle.Strict.Single.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.loose_selection {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {S : Finset V} (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a)
+  (s : S ⊆ Triangle.incoming r x) (ne : S.Nonempty) :
+  ∃ i ∈ S,
+    Triangle.Strict.excessL r p a x ≤
+      3 * Triangle.Strict.weight p (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i) +
+        2 * Triangle.Strict.weight p (Triangle.incoming r x \ S)
+'Triangle.Strict.Single.loose_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.bypass_set {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {D : Finset V} (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a)
+  (d : D ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y) :
+  Triangle.Strict.excessL r p a x ≤
+    3 * Triangle.Strict.weight p D + 2 * Triangle.Strict.weight p (Triangle.Strict.discard r x y D)
+'Triangle.Strict.Single.bypass_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.retain {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ} {D : Finset V}
+  (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a)
+  (d : D ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y) (ne : D.Nonempty) :
+  Triangle.Strict.excessL r p a x ≤
+      Triangle.Strict.weight p D + 2 * Triangle.Strict.weight p (Triangle.Strict.discard r x y D) ∨
+    ∃ u ∈ D,
+      3 *
+            (Triangle.Strict.weight p (Triangle.Strict.portion r (Triangle.Strict.kept r x y D) u) +
+              Triangle.Strict.weight p (Triangle.Strict.portion r D u)) +
+          p u ≤
+        Triangle.Strict.weight p (Triangle.incoming r x) - Triangle.Strict.weight p (Triangle.Strict.discard r x y D) +
+          Triangle.Strict.weight p D
+'Triangle.Strict.Single.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.modified {V : Type} [Fintype V] {r s : V → V → Prop} {p : V → ℤ} {S : Finset V}
+  (k : Triangle.Strict.Least r) (hr : OAI.SeymourSecondNeighborhood.IsOriented s) (nf : ¬Triangle.HasTriangle s)
+  (ne : S.Nonempty) (proper : S ≠ Finset.univ) (hp : ∀ i ∈ S, 0 < p i) :
+  ∃ i ∈ S, 3 * Triangle.Strict.weight p (Triangle.Strict.portion s S i) + p i ≤ Triangle.Strict.weight p S
+'Triangle.Strict.Least.modified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.replacement_free {V : Type} {r : V → V → Prop} {A M : Finset V} {x : V} (nf : ¬Triangle.HasTriangle r)
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented (Triangle.Strict.replaceAt r x A M)) (cut : ∀ i ∈ M, ∀ j ∈ A, ¬r i j) :
+  ¬Triangle.HasTriangle (Triangle.Strict.replaceAt r x A M)
+'Triangle.Strict.replacement_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.one_vertex {V : Type} [Fintype V] {r : V → V → Prop} {p : V → ℤ} {S A M : Finset V} {x : V}
+  {c : ℤ} (k : Triangle.Strict.Least r) (hp : ∀ (i : V), 0 < p i) (hc : 0 < c) (nx : x ∉ S)
+  (proper : insert x S ≠ Finset.univ) (m : M ⊆ S) (dis : Disjoint A M) (cut : ∀ i ∈ M, ∀ j ∈ A, ¬r i j) :
+  3 * Triangle.Strict.weight p M ≤ Triangle.Strict.weight p S ∨
+    ∃ i ∈ S,
+      3 * (Triangle.Strict.weight p (Triangle.Strict.portion r S i) + if i ∈ A then c else 0) + p i ≤
+        Triangle.Strict.weight p S + c
+'Triangle.Strict.Least.one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.compress {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a c : ℤ}
+  {S D : Finset V} (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r)
+  (l : Triangle.Strict.Levels r p q a) (sub : S ⊆ Triangle.incoming r x)
+  (cover : ∀ i ∈ S, Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i ⊆ D)
+  (cap :
+    ∀ i ∈ S,
+      Triangle.Strict.weight p (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i) ≤ c) :
+  Triangle.Strict.excessL r p a x ≤ c + 2 * Triangle.Strict.weight p (Triangle.incoming r x \ S) ∨
+    3 * Triangle.Strict.weight p (Triangle.Strict.commonReceivers r S D) ≤ Triangle.Strict.weight p S
+'Triangle.Strict.Single.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.compress_set {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  {D : Finset V} (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a)
+  (d : D ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y) :
+  Triangle.Strict.excessL r p a x ≤
+      Triangle.Strict.weight p D + 2 * Triangle.Strict.weight p (Triangle.Strict.discard r x y D) ∨
+    3 * Triangle.Strict.weight p (Triangle.Strict.commonReceivers r (Triangle.Strict.kept r x y D) D) ≤
+      Triangle.Strict.weight p (Triangle.incoming r x) - Triangle.Strict.weight p (Triangle.Strict.discard r x y D)
+'Triangle.Strict.Single.compress_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.count_above {V : Type} (S : Finset V) (p f : V → ℤ) (n : ℕ) (hf : ∀ i ∈ S, 0 ≤ f i) :
+  ∑ k ∈ Finset.range n, Triangle.Strict.weight p (Triangle.Strict.above S f ↑k) = ∑ i ∈ S, p i * min (↑n) (f i)
+'Triangle.Strict.count_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.threshold_sum {V : Type} (S : Finset V) (p f : V → ℤ) {b : ℤ} (hb : 0 ≤ b) (hf : ∀ i ∈ S, 0 ≤ f i)
+  (bound : ∀ (k : ℤ), 0 ≤ k → k < b → b ≤ k + 2 * Triangle.Strict.weight p (Triangle.Strict.above S f k)) :
+  b * (b + 1) ≤ 4 * ∑ i ∈ S, p i * min b (f i)
+'Triangle.Strict.threshold_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.tail_three {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a b : ℤ}
+  (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a) (hb : 0 ≤ b) :
+  Triangle.Strict.excessL r p a x ≤
+    b +
+      2 *
+        Triangle.Strict.weight p
+          (Triangle.Strict.above (Triangle.incoming r x) (fun i => 3 * Triangle.Strict.loadU r p y i) b)
+'Triangle.Strict.Single.tail_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.tail_one {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a b : ℤ}
+  (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a) (hb : 0 ≤ b) :
+  Triangle.Strict.excessL r p a x ≤
+      b + 2 * Triangle.Strict.weight p (Triangle.Strict.above (Triangle.incoming r x) (Triangle.Strict.loadU r p y) b) ∨
+    3 * Triangle.Strict.weight p (Triangle.Strict.allReceive r x y) +
+        Triangle.Strict.weight p (Triangle.Strict.above (Triangle.incoming r x) (Triangle.Strict.loadU r p y) b) ≤
+      Triangle.Strict.weight p (Triangle.incoming r x)
+'Triangle.Strict.Single.tail_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.capped {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a) :
+  have b := Triangle.Strict.excessL r p a x;
+  b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 3
+'Triangle.Strict.Single.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.capped_strong {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a)
+  (heavy :
+    Triangle.Strict.weight p (Triangle.incoming r x) <
+      3 * Triangle.Strict.weight p (Triangle.Strict.allReceive r x y)) :
+  have b := Triangle.Strict.excessL r p a x;
+  b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 1
+'Triangle.Strict.Single.capped_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.product_lower {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a) :
+  Triangle.Strict.excessL r p a x * (Triangle.Strict.excessL r p a x + 1) ≤ 12 * Triangle.Strict.crossProduct r p x y
+'Triangle.Strict.Single.product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Single.product_strong {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  (h : Triangle.Strict.Single r x y) (k : Triangle.Strict.Packed r) (l : Triangle.Strict.Levels r p q a)
+  (heavy :
+    Triangle.Strict.weight p (Triangle.incoming r x) <
+      3 * Triangle.Strict.weight p (Triangle.Strict.allReceive r x y)) :
+  Triangle.Strict.excessL r p a x * (Triangle.Strict.excessL r p a x + 1) ≤ 4 * Triangle.Strict.crossProduct r p x y
+'Triangle.Strict.Single.product_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Levels.deletion_row {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ}
+  (l : Triangle.Strict.Levels r p q a) (i : V) (B : Finset V) :
+  3 * Triangle.Strict.weight p (Triangle.Strict.portion r (Finset.univ \ B) i) +
+        3 * Triangle.Strict.weight p (Triangle.Strict.portion r B i) +
+      p i =
+    Triangle.Strict.weight p (Finset.univ \ B) + Triangle.Strict.weight p B + a
+'Triangle.Strict.Levels.deletion_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.absorb {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a c : ℤ} {B A M : Finset V}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (many : 2 ≤ B.card) (hc : 0 < c)
+  (m : M ⊆ Finset.univ \ B) (dis : Disjoint A M) (cut : ∀ i ∈ M, ∀ j ∈ A, ¬r i j)
+  (pay :
+    ∀ i ∈ Finset.univ \ B,
+      3 * Triangle.Strict.weight p (Triangle.Strict.portion r B i) + c <
+        Triangle.Strict.weight p B + a + 3 * if i ∈ A then c else 0) :
+  3 * Triangle.Strict.weight p M ≤ Triangle.Strict.weight p (Finset.univ \ B)
+'Triangle.Strict.Least.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.biclique {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ} {B M : Finset V}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (many : 2 ≤ B.card)
+  (edges : ∀ i ∈ B, ∀ j ∈ M, r i j) : Triangle.Strict.weight p B + 3 * Triangle.Strict.weight p M ≤ ∑ i, p i
+'Triangle.Strict.Least.biclique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.pair_union {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (ne : x ≠ y) :
+  ∑ i, p i + 2 * a ≤
+    3 *
+      Triangle.Strict.weight p
+        (OAI.SeymourSecondNeighborhood.firstNeighbors r x ∪ OAI.SeymourSecondNeighborhood.firstNeighbors r y)
+'Triangle.Strict.Least.pair_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.pair_private {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (ne : x ≠ y) :
+  p y + a ≤
+    3 *
+      Triangle.Strict.weight p
+        (OAI.SeymourSecondNeighborhood.firstNeighbors r x \ OAI.SeymourSecondNeighborhood.firstNeighbors r y)
+'Triangle.Strict.Least.pair_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.pair_predecessors {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (ne : x ≠ y) :
+  q y + a ≤ 3 * Triangle.Strict.weight q (Triangle.incoming r x \ Triangle.incoming r y)
+'Triangle.Strict.Least.pair_predecessors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.arc_private {V : Type} [Fintype V] {r : V → V → Prop} {x y : V} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (xy : r x y) :
+  p x + a ≤ 3 * Triangle.Strict.weight p (OAI.SeymourSecondNeighborhood.firstNeighbors r y ∩ Triangle.neutral r x)
+'Triangle.Strict.Least.arc_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.head_cap {V : Type} [Fintype V] {r : V → V → Prop} {x : V} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (n : 2 ≤ (Triangle.incoming r x).card) :
+  Triangle.Strict.weight p (Triangle.incoming r x) + 3 * p x ≤ ∑ i, p i
+'Triangle.Strict.Least.head_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.pair_neutral {V : Type} [Fintype V] {r : V → V → Prop} {x y z : V} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (xy : r x y) (xz : r x z) (ne : y ≠ z) :
+  ∑ i, p i + 2 * a ≤
+    3 *
+      (Triangle.Strict.weight p (Triangle.neutral r x) + Triangle.Strict.weight p (Triangle.Strict.localUnion r x y z))
+'Triangle.Strict.Least.pair_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.pair_score {V : Type} [Fintype V] {r : V → V → Prop} {x y z : V} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (xy : r x y) (xz : r x z) (ne : y ≠ z) :
+  3 * Triangle.score r x p + a + p x ≤ 3 * Triangle.Strict.weight p (Triangle.Strict.localUnion r x y z)
+'Triangle.Strict.Least.pair_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.pair_spread {V : Type} [Fintype V] {r : V → V → Prop} {x y z : V} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (xy : r x y) (xz : r x z) (ne : y ≠ z) :
+  4 * a + max (p x) (q x) + |p x - q x| ≤
+    3 * Triangle.Strict.dist p q + 3 * Triangle.Strict.weight p (Triangle.Strict.localUnion r x y z)
+'Triangle.Strict.Least.pair_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.two_sinks {V : Type} [Fintype V] {r : V → V → Prop} {x y z : V} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (ys : y ∈ Triangle.Strict.sinks r x)
+  (zs : z ∈ Triangle.Strict.sinks r x) (ne : y ≠ z) :
+  4 * a + max (p x) (q x) + |p x - q x| ≤ 3 * Triangle.Strict.dist p q ∧ 3 * a ≤ 2 * Triangle.Strict.dist p q
+'Triangle.Strict.Least.two_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.few_sinks {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (low : 2 * Triangle.Strict.dist p q < 3 * a)
+  (x : V) : (Triangle.Strict.sinks r x).card ≤ 1 ∧ (Triangle.Strict.sinks (Triangle.Strict.rev r) x).card ≤ 1
+'Triangle.Strict.Least.few_sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.merge_limits {V : Type} [Fintype V] {r : V → V → Prop} [Nonempty V]
+  (k : Triangle.Strict.Packed r) : Triangle.Strict.MergeLimits r
+'Triangle.Strict.Packed.merge_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_merge : Triangle.TriangleCase ↔ Triangle.Strict.MergeCase
+'Triangle.Strict.triangle_iff_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 127 theorem declarations including helpers in 14 modules.

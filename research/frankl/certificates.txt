@@ -1,0 +1,10 @@
+families 4640
+direct half law 776
+upper subfamilies 115262
+pivot inequalities 460325
+crossings in pivot tests 449741
+tight nonempty pivot tests 3931
+nonuniform weight tests 9280
+strict padding gains 9280
+two smaller laws 17678
+Eight-row obstruction, total and counts 8 6 3 3 8

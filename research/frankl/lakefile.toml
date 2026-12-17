@@ -1,0 +1,13 @@
+name = "frankl"
+version = "0.1.0"
+defaultTargets = ["Frankl"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Frankl"
+leanOptions = {autoImplicit = false}
+roots = ["Frankl.Base", "Kit", "Dyadic", "Round", "Tensor", "Variance", "Bound", "Monotone", "Mass", "Separate", "Mix", "Universal", "Minimum", "Crossing", "Projection", "Delete", "Restriction", "Repair", "Charges", "Accounting", "Crown", "TwoFifths", "LocalCost", "Density", "Blocks", "Boxes", "Clash", "DeletionTest", "AllRows", "Lower", "Switch", "Saving", "Equality", "Triggers", "Overlap", "Direction", "Saturation", "Triple", "Extremes", "Sevenths", "PairGap", "Flat", "Pad", "Bottom", "Avoid", "TwoLaws", "Blend", "Everywhere", "Descent", "Crossings", "Layers", "Linear", "FiniteTests", "Balance", "Normalized", "Deterministic", "EightRows", "Palette", "ProductRows", "TwoBoxes", "Attach", "Columns", "Scale", "SmallLaws", "FixedShare", "Matrix", "Dual", "Targets", "Optimize", "Transfer", "Frontier", "LimitCases", "Payments", "Fill", "Surplus", "Payout", "Relabel", "Adapt", "RangeLaw", "Sharp", "Remainder", "Truncation", "OneTrace", "UnitCost", "Unpaid", "SupportLoss", "ThreeTwins", "CubeSplit", "CubeCount", "EdgeMass", "PowerRows", "CubeRate", "LocalEdges", "Sparse", "Subcube", "EdgeClasses", "Interior"]

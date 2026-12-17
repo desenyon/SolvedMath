@@ -1,0 +1,26 @@
+d k rows red ordinary red+(s-1)*ordinary
+1 2 13 1 1 2
+1 3 35 -1 7 6
+1 4 97 -11 25 14
+1 5 275 -49 79 30
+2 2 41 1 3 10
+2 3 189 -11 23 58
+2 4 881 -119 123 250
+2 5 4149 -851 623 1018
+3 2 145 1 7 50
+3 3 1241 -55 79 498
+3 4 10657 -1007 727 4082
+3 5 91817 -13159 6559 32754
+4 2 545 1 15 226
+4 3 9009 -239 287 4066
+4 4 149057 -8159 4911 65506
+15 families, 268151 rows, 90 weighted tests
+Formula checks at and above the threshold
+d 1 share 101/200 fails at k 13
+d 2 share 101/400 fails at k 22
+d 3 share 101/800 fails at k 41
+d 4 share 101/1600 fails at k 78
+d 5 share 101/3200 fails at k 151
+d 6 share 101/6400 fails at k 299
+d 7 share 101/12800 fails at k 595
+d 8 share 101/25600 fails at k 1185

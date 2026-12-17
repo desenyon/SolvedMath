@@ -1,0 +1,17 @@
+Order 8 extra graphs 549 counts {'incidences': 6926, 'completions': 83, 'squares': 3}
+Order 9 extra graphs 30535 counts {'incidences': 238821, 'completions': 2614, 'squares': 1182, 'four': 546, 'seven': 60}
+Order 9 four-set survivors 546 classes 12
+Also passing independent triples 430 classes 9
+Arcs [[1, 8], [2, 8], [3, 8], [0, 7, 8], [0, 1, 2, 3], [0, 1, 2, 4], [4, 5], [5, 6], [6, 7]] triple True seven-set test ('forward', (1, 3, 4, 5, 6, 7, 8), [1, 3, 1, 0, 0, 0, 0, 0, 0])
+Arcs [[1, 8], [2, 8], [3, 7, 8], [0, 7, 8], [0, 1, 2, 3], [0, 1, 4], [4, 5], [5, 6], [6, 7]] triple True seven-set test ('forward', (1, 2, 4, 5, 6, 7, 8), [1, 0, 0, 1, 0, 0, 0, 0, 0])
+Arcs [[1, 8], [2, 7, 8], [3, 8], [0, 7, 8], [0, 1, 2, 3], [0, 2, 4], [4, 5], [5, 6], [6, 7]] triple True seven-set test ('forward', (1, 3, 4, 5, 6, 7, 8), [1, 0, 1, 0, 0, 3, 0, 0, 0])
+Arcs [[1, 8], [2, 7, 8], [3, 7, 8], [0, 7, 8], [0, 1, 2, 3], [0, 4], [4, 5], [5, 6], [6, 7]] triple True seven-set test ('reverse', (0, 1, 4, 5, 6, 7, 8), [0, 0, 1, 4, 0, 0, 0, 0, 0])
+Arcs [[1, 8], [2, 8], [3, 7], [0, 5], [0, 1, 2], [0, 1, 4], [3, 4, 5], [3, 5, 6], [2, 6, 7]] triple True seven-set test ('reverse', (0, 1, 2, 3, 5, 6, 8), [0, 0, 0, 0, 1, 0, 3, 1, 0])
+Arcs [[1, 8], [2, 8], [3, 7, 8], [0, 5], [0, 1, 2], [0, 1, 4], [3, 4, 5], [3, 5, 6], [6, 7]] triple True seven-set test ('forward', (0, 2, 4, 5, 6, 7, 8), [3, 1, 0, 1, 0, 0, 0, 0, 0])
+Arcs [[1, 8], [2, 7, 8], [3, 7], [0, 5], [0, 1, 2], [0, 1, 4], [3, 4, 5], [3, 6], [2, 6, 7]] triple True seven-set test ('forward', (0, 1, 3, 5, 6, 7, 8), [0, 0, 1, 0, 1, 0, 0, 0, 0])
+Arcs [[1, 8], [2, 8], [3, 7], [0, 5, 6], [0, 1, 2], [0, 1, 4], [4, 5], [3, 5, 6], [2, 6, 7]] triple False seven-set test ('forward', (0, 2, 3, 4, 5, 7, 8), [3, 1, 0, 0, 0, 0, 1, 0, 0])
+Arcs [[1, 8], [2, 8], [3, 5], [0, 7], [0, 1, 2], [0, 6], [3, 4], [4, 5], [2, 6, 7]] triple True seven-set test ('forward', (0, 1, 3, 4, 5, 6, 7), [3, 6, 1, 0, 0, 0, 0, 0, 1])
+Arcs [[1, 8], [2, 8], [3, 5, 8], [0, 7], [0, 1, 2], [0, 6], [3, 4], [4, 5], [6, 7]] triple True seven-set test ('forward', (0, 1, 3, 4, 5, 6, 7), [3, 6, 1, 0, 0, 0, 0, 0, 1])
+Arcs [[1, 8], [2, 7], [3, 7], [0, 6, 8], [0, 1, 2], [1, 2, 4], [4, 5], [3, 6, 8], [5, 6]] triple False seven-set test ('forward', (0, 1, 3, 4, 5, 6, 7), [3, 3, 1, 0, 0, 0, 0, 0, 1])
+Arcs [[1, 8], [2, 8], [3, 8], [0, 7], [0, 1, 2], [3, 4], [4, 5], [4, 6], [5, 6, 7]] triple False seven-set test ('forward', (0, 1, 3, 4, 5, 6, 8), [0, 3, 1, 3, 0, 0, 0, 1, 0])
+Order 11 with steps 1,2,4 passes both subset tests. M on the constant -1 is +1.

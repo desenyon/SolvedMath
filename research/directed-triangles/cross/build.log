@@ -1,0 +1,42 @@
+Compiled Backward
+Compiled Targets
+Compiled Depth
+Compiled TwoSteps
+Compiled Missed
+Compiled Footprint
+Compiled Internal
+Compiled JointSets
+Compiled FourTip
+Compiled TipBudget
+Compiled Incidence
+Compiled ExcludeTip
+Compiled Pruning
+Compiled SplitCycle
+Compiled SplitCost
+Compiled ExcludeSplit
+Compiled CrossLimits
+Compiled Combined
+'Triangle.Strict.Packed.cross_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_cross : Triangle.TriangleCase ↔ Triangle.Strict.CrossCase
+'Triangle.Strict.triangle_iff_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 177 theorem declarations including helpers in 18 modules.
+replaying Combined
+replaying CrossLimits
+replaying ExcludeSplit
+replaying SplitCost
+replaying SplitCycle
+replaying Pruning
+replaying ExcludeTip
+replaying Incidence
+replaying TipBudget
+replaying FourTip
+replaying JointSets
+replaying Internal
+replaying Footprint
+replaying Missed
+replaying TwoSteps
+replaying Depth
+replaying Targets
+replaying Backward
+replaying Combined with --fresh
+All kernel replays passed.

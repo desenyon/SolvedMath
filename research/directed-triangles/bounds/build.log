@@ -1,0 +1,94 @@
+Compiled Slope
+Compiled Eliminate
+Compiled FiniteDual
+Compiled Expansion
+Compiled Interior
+Compiled Third
+Compiled Spread
+Compiled Shortfall
+Compiled Decrease
+Compiled Minimum
+Compiled Improved
+Compiled Threshold
+Compiled Circle
+Compiled Realize
+Compiled Least
+Compiled Response
+Compiled Levels
+Compiled Paths
+Compiled Contrast
+Compiled Discount
+Compiled Separation
+Compiled Indivisible
+Compiled Forks
+Compiled Reduction
+Compiled Density
+Compiled Shortcut
+Compiled Three
+Compiled Classify
+Compiled Small
+Compiled Size
+Compiled FinalForm
+Compiled Boundary
+Compiled Concentration
+Compiled Joint
+Compiled Budget
+Compiled Neutrals
+Compiled Gap
+Compiled Single
+Compiled FourSet
+Compiled Residual
+Compiled PairWeights
+Compiled Narrow
+  9 * a ≤ 5 * (q x - p x) ∧ 9 * a ≤ 5 * (p y - q y) ∧ 9 * a ≤ 5 * Triangle.Strict.dist p q
+'Triangle.Strict.Single.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.restrictions {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (k : Triangle.Strict.Packed r) : Triangle.Strict.Restrictions r
+'Triangle.Strict.Packed.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_narrow : Triangle.TriangleCase ↔ Triangle.Strict.NarrowCase
+'Triangle.Strict.triangle_iff_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 94 theorem declarations including helpers in 11 modules.
+replaying Narrow
+replaying PairWeights
+replaying Residual
+replaying FourSet
+replaying Single
+replaying Gap
+replaying Neutrals
+replaying Budget
+replaying Joint
+replaying Concentration
+replaying Boundary
+replaying FinalForm
+replaying Size
+replaying Small
+replaying Classify
+replaying Three
+replaying Shortcut
+replaying Density
+replaying Reduction
+replaying Forks
+replaying Indivisible
+replaying Separation
+replaying Discount
+replaying Contrast
+replaying Paths
+replaying Levels
+replaying Response
+replaying Least
+replaying Realize
+replaying Circle
+replaying Threshold
+replaying Improved
+replaying Minimum
+replaying Decrease
+replaying Shortfall
+replaying Spread
+replaying Third
+replaying Interior
+replaying Expansion
+replaying FiniteDual
+replaying Eliminate
+replaying Slope
+replaying Narrow with --fresh
+All kernel replays passed.

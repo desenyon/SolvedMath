@@ -1,0 +1,6 @@
+Four-label counts {'oriented': 549, 'escape': 66, 'fork': 36, 'extra': 24, 'plain': 12}
+Extra edge False legal patterns in the eight-bit test 57
+Positive remainder coefficients [104, 1, 0, 0, 0, 0]
+Extra edge True legal patterns in the eight-bit test 52
+Positive remainder coefficients [124, 0, 15, 0, 0, 3]
+Unsaturated integer recurrence checks 3298

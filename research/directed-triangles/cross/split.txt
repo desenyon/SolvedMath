@@ -1,0 +1,3 @@
+Retained L rows have surplus at least 68a/5.
+Target 1 has surplus at least (126a+7p0+p1+4p2+19p3)/5.
+Both pointwise inequalities verified for 107 assignments.
