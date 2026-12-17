@@ -1,5 +1,5 @@
 import Frontiers.GraphEnergy
-/-! Theorem 1 of paper 12, with an absolute numerical constant. -/
+/-! Pauling’s estimate for Eulerian orientations, with an absolute numerical constant. -/
 noncomputable section
 namespace Ice
 open Stars Real MeasureTheory Finset Torus Filter Topology
@@ -60,7 +60,7 @@ theorem integral_binary (G : Host V E) (hd : ∀ i, 0 < degree G i) :
   exact (orientation_quadratic G).trans (f.le.trans b)
 
 variable [DecidableEq E]
-/-- The two finite bounds of Theorem 1. The constant is deliberately coarse. -/
+/-- The two finite entropy bounds. The constant is deliberately coarse. -/
 theorem pauling [Nonempty V] (G : Host V E) (he : evenDegrees G) (hd : ∀ i, 0 < degree G i) :
     0 ≤ rho G - estimate G ∧
     rho G - estimate G ≤ (∑ v, loss (D G v) (binaryConstant+1/2)) / Fintype.card V ∧

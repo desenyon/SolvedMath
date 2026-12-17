@@ -1,5 +1,5 @@
 import Frontiers.Near
-/-! Paper 14, Theorem 1, upper bound. The constant in the relative
+/-! Fixed-palette asymptotics, upper bound. The constant in the relative
 error is independent of k. -/
 noncomputable section
 namespace Palette

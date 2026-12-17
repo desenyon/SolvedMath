@@ -14,7 +14,7 @@ When two copies disagree on an edge, switching them at one end changes the signs
 
 ## Formal verification
 
-**Theorem 1 is proved in full in Lean 4.19.0.** The [entry point](../../verified/Frontiers/Star.lean) is `Four.main`. Its only mathematical input is a finite simple graph. The [audit](../../verified/frontiers-audit.txt) prints the underlying definitions and the theorem with all its hypotheses. The decimal in the text is an approximation to the exact algebraic constant.
+**Theorem 1 is proved in full in Lean 4.19.0.** The [entry point](../../verified/Frontiers/Star.lean) is `Four.main`. Its only mathematical input is a finite simple graph. The [audit](../../verified/frontiers-audit.txt) prints the underlying definitions and the theorem with all its hypotheses. The same entry point proves the decimal enclosure $3.61778013 < 384080^{1/10} < 3.61778014$ as `Four.decimal`.
 
 | Part of the proof | Lean implementation |
 | --- | --- |

@@ -1,6 +1,6 @@
 import Frontiers.Distinct
 import Mathlib.Data.Nat.Sqrt
-/-! Lower half of Theorem 2. The loss is logarithmic in the palette
+/-! A lower bound for growing palettes. The loss is logarithmic in the palette
 size and independent of the cap. -/
 noncomputable section
 namespace Cube

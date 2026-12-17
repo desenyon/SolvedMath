@@ -15,34 +15,22 @@ Each row links to the hypotheses, theorem names and limits of one Lean file. The
 | [08 · Stanley’s coefficient problem](papers/08-coefficients/#formal-verification) | [Finite coefficient counts, local error and overlap inequalities](SolvedMath/Coefficients.lean) | [Output](papers/08-coefficients/verification.txt) |
 | [09 · Order and the Randić index](papers/09-radius/#formal-verification) | [The explicit tree’s radius and eigenvector, plus arithmetic inequalities](SolvedMath/Radius.lean) | [Output](papers/09-radius/verification.txt) |
 
-## Graph drafts 10 and 11
+## Graph manuscripts 10, 11 and 13
 
-Use the [separate Lean and Mathlib build](verified/). The original root Makefile covers papers 00–09.
+Use the [separate Lean and Mathlib build](verified/). The root Makefile covers papers 00–09.
 
 - [10](papers/10-stars/) proves the sharp bound, both directions of equality, the growth constant, quantitative stability and the recurrence for every n ≥ 494. The [31 axiom checks](verified/audit.txt) include the equivalence with the forbidden star and the characterization of all large maximizers. The separate graph enumeration is a cross-check.
 - [11](papers/11-double-stars/) proves the limit, linear gap, infinite families and spanning criterion. [Twenty axiom checks](verified/ramsey-audit.txt) audit the Lean development. The exact first failure also uses a cited case and [41 externally checked refutations](papers/11-double-stars/verification.txt). The paper gives the Boolean reduction and symmetry argument.
+- [13](papers/13-four-star/) has a [Lean proof](verified/Frontiers/Star.lean) of all four assertions in Theorem 1 and the decimal enclosure of the growth constant. This includes equality precisely for disjoint unions of copies of $K_{5,5}$. The [finite checks](papers/13-four-star/verification.txt) reproduce the truth tables, rational moments and block count.
 
-## Graph drafts 12–14
+## Standalone graph results
 
-Lean proves both main theorems of paper 12, Theorem 1 of paper 13 and Theorem 1 of paper 14. The growing-color upper bound in paper 14 and the external tournament estimate in paper 12 remain outside the complete proofs. The [audit](verified/frontiers-audit.txt) reports statements and axiom dependencies. Each directory lists the steps proved only on paper and the role of the finite checks.
-
-| Paper | Lean coverage | Independent computations |
+| Result | Lean statements | Independent checks |
 | --- | --- | --- |
-| [12 · Pauling’s estimate](papers/12-pauling/) | [Finite entropy bounds and convergence](verified/Frontiers/Pauling.lean) and [signed integral](verified/Frontiers/Gauge.lean) for every permitted graph. Only the [tournament comparison](verified/Frontiers/Tournament.lean) uses a separate estimate. | [Signed matrices, prefixes, exact orientation counts](papers/12-pauling/verification.txt) |
-| [13 · Four-edge stars](papers/13-four-star/) | [Theorem 1](verified/Frontiers/Star.lean) from the graph definitions, including the K₅,₅ equality characterization, exact maxima at orders 10n and the growth constant. | [Truth tables, rational moments and direct block count](papers/13-four-star/verification.txt) |
-| [14 · Asymptotics for stars](papers/14-star-asymptotics/) | [Two-sided relative error for fixed colors](verified/Frontiers/FixedPalette.lean), [finite cube construction](verified/Frontiers/Hypercube.lean) and [growing-color lower estimate](verified/Frontiers/ManyLower.lean). The upper estimate for growing palettes remains partial. | [Permutation, penalty, incidence and hypercube checks](papers/14-star-asymptotics/verification.txt) |
+| Eulerian orientations | [Finite bounds and convergence](verified/Frontiers/Pauling.lean) and [signed integral](verified/Frontiers/Gauge.lean) | [Signed matrices, prefixes and exact counts](verified/checks/orientations.txt) |
+| Star colorings | [Two-sided relative error for fixed palettes](verified/Frontiers/FixedPalette.lean), [cube construction](verified/Frontiers/Hypercube.lean) and [lower bound for growing palettes](verified/Frontiers/ManyLower.lean) | [Rank, penalty, incidence and hypercube checks](verified/checks/palettes.txt) |
 
-Run with Python 3 and NumPy from the repository root, with Lean 4.19.0 available via elan.
-
-```sh
-set -e
-for d in papers/12-pauling papers/13-four-star papers/14-star-asymptotics; do
-  python3 "$d/check.py" | diff -u "$d/verification.txt" -
-done
-cd verified
-lake exe cache get
-bash check-frontiers.sh
-```
+The [Frontiers audit](verified/frontiers-audit.txt) covers these results and paper 13. Follow the [graph verification guide](verified/) for the Lean builds and independent checks. The growing-palette result is one-sided.
 
 ## Project Diderot
 

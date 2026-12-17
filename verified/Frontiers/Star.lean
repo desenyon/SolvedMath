@@ -75,4 +75,21 @@ theorem main {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E
     Tendsto (fun n : ℕ => (Palette.M Bool 3 n : ℝ)^(1/(n:ℝ))) atTop
       (𝓝 ((384080:ℝ)^(1/10:ℝ))) :=
   ⟨sharp_upper G, equality G, exact_multiple, growth⟩
+
+/-- Strict bounds for the printed growth constant. -/
+theorem decimal :
+    (361778013 : ℝ) / 100000000 < (384080:ℝ)^(1/10:ℝ) ∧
+    (384080:ℝ)^(1/10:ℝ) < (361778014 : ℝ) / 100000000 := by
+  have e : ((384080:ℝ)^(1/10:ℝ))^10 = 384080 := by
+    rw [← Real.rpow_mul_natCast (by norm_num)]
+    norm_num
+  constructor
+  · by_contra! h
+    have u := pow_le_pow_left₀ (by positivity) h 10
+    rw [e] at u
+    norm_num at u
+  · by_contra! h
+    have u := pow_le_pow_left₀ (by positivity) h 10
+    rw [e] at u
+    norm_num at u
 end Four

@@ -47,7 +47,7 @@ lemma gauge_integral (σ : E → ℝ) :
   exact prod_congr rfl fun _ _ => edge_shift _ _ _ _ _
 
 variable [DecidableEq V]
-/-- Theorem 2, with a free choice of the coordinate to set to zero. -/
+/-- A signed integral formula with a free choice of the coordinate to set to zero. -/
 theorem theorem_two (hq : 2 ≤ Fintype.card C) (hd : ∀ i, 0 < degree G i)
     (σ : E → ℝ) (hs : ∀ e, |σ e| = 1) :
     let q : ℝ := Fintype.card C

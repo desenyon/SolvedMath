@@ -201,9 +201,6 @@ import Lean
 #print Ice.cq
 #print Ice.siteLog
 #print Ice.complete
-#print Ice.RT
-#print Ice.baseline
-#print Ice.TournamentInput
 #print Palette.localBound
 #print Palette.trim
 #print Palette.baseLog
@@ -288,8 +285,10 @@ import Lean
 #print axioms Ice.leading
 #check Ice.complete_degree
 #print axioms Ice.complete_degree
-#check Ice.comparison
-#print axioms Ice.comparison
+#check Ice.eo_pos
+#print axioms Ice.eo_pos
+#check Four.decimal
+#print axioms Four.decimal
 #check Palette.flatten
 #print axioms Palette.flatten
 #check Palette.color_bound

@@ -440,12 +440,6 @@ def Ice.siteLog : ℝ → ℝ → ℝ :=
 fun q d => Ice.multiL q - (q - 1) / 2 * Real.log d + ((q - 1) * Real.log d + Ice.cq q) / d
 def Ice.complete : (n : ℕ) → Stars.Host (Fin n) (Ice.Pairs n) :=
 fun n => { a := fun e => (↑e).1, b := fun e => (↑e).2, loopless := ⋯, simple := ⋯ }
-def Ice.RT : ℕ → ℕ :=
-fun n => Ice.EO (Ice.complete n)
-def Ice.baseline : ℕ → ℝ :=
-fun d => Real.log (↑(d.choose (d / 2)) / 2 ^ (d / 2))
-def Ice.TournamentInput : ℝ → Prop :=
-fun A => ∀ (d : ℕ), 0 < d → d % 2 = 0 → Ice.baseline d + (Real.log ↑d - A) / ↑d ≤ Real.log ↑(Ice.RT (d + 1)) / (↑d + 1)
 def Palette.localBound : ℕ → ℕ → ℕ → ℝ :=
 fun q Q d => √↑q ^ Q * Palette.term q (Q - d) * Real.exp (Ice.siteLog ↑q ↑d)
 def Palette.trim : {V E : Type} →
@@ -641,12 +635,11 @@ Ice.leading (q d : ℝ) (hq : 2 ≤ q) (hd : 0 < d) :
 'Ice.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
 Ice.complete_degree (d : ℕ) (i : Fin (d + 1)) : Ice.degree (Ice.complete (d + 1)) i = d
 'Ice.complete_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ice.comparison {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E) [Nonempty V]
-  (he : Ice.evenDegrees G) (hd : ∀ (v : V), 0 < Ice.degree G v) {A : ℝ} (input : Ice.TournamentInput A) :
-  ↑(Ice.EO G) ≤
-    Real.exp ((Ice.binaryConstant + 1 / 2 + A) * ∑ v, 1 / Ice.D G v) *
-      ∏ v, ↑(Ice.RT (Ice.degree G v + 1)) ^ (1 / (Ice.D G v + 1))
-'Ice.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ice.eo_pos {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (G : Stars.Host V E)
+  (he : Ice.evenDegrees G) : 0 < ↑(Ice.EO G)
+'Ice.eo_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.decimal : 361778013 / 100000000 < 384080 ^ (1 / 10) ∧ 384080 ^ (1 / 10) < 361778014 / 100000000
+'Four.decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 Palette.flatten {V E : Type} [Fintype V] [Fintype E] (C : Type) [Fintype C] (G : Stars.Host V E) :
   Torus.colorIntegral G C = Ice.signedIntegral G C fun x => -1
 'Palette.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -777,4 +770,4 @@ Cube.many_lower (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] {k : ℕ} (h
   let q := Fintype.card C;
   Real.log (Cube.center q k) + √↑q - Cube.logLoss q ≤ Real.log (Palette.B C k)
 'Cube.many_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-All 843 theorem declarations in 75 Frontiers modules passed, including generated helpers.
+All 840 theorem declarations in 75 Frontiers modules passed, including generated helpers.

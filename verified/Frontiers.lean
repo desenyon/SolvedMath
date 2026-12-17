@@ -12,6 +12,6 @@ import Frontiers.Kernel
 import Frontiers.Pauling
 import Frontiers.Positive
 import Frontiers.PinnedSite
-import Frontiers.Tournament
+import Frontiers.CompleteGraph
 import Frontiers.FixedPalette
 import Frontiers.ManyLower

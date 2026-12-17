@@ -1,4 +1,4 @@
-"""Stress tests for the signed matrices in Lemma 4 and the orientation count.
+"""Stress tests for the signed matrices and the orientation count.
 Python 3.10+ and NumPy. Floating-point tests here are diagnostics only."""
 from itertools import combinations, product
 from math import comb, prod

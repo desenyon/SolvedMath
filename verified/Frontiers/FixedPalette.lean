@@ -1,5 +1,5 @@
 import Frontiers.FixedLower
-/-! Paper 14, Theorem 1, with a two-sided relative error bound. -/
+/-! Fixed-palette asymptotics, with a two-sided relative error bound. -/
 noncomputable section
 namespace Palette
 open Real Filter Topology
