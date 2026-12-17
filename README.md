@@ -1,6 +1,6 @@
 # SolvedMath
 
-[Verification guide](VERIFICATION.md) · [Graph proofs](verified/) · [References](references.bib)
+[Creation order](PAPERS.md#creation-order) · [Significance ranking](PAPERS.md#ranked-by-mathematical-significance) · [Verification guide](VERIFICATION.md) · [Graph proofs](verified/) · [References](references.bib)
 
 ## Papers
 

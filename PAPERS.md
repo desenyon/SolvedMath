@@ -1,0 +1,45 @@
+# Paper index
+
+[Creation order](#creation-order) · [Ranked by mathematical significance](#ranked-by-mathematical-significance) · [Publication records](README.md#papers) · [Verification guide](VERIFICATION.md)
+
+## Creation order
+
+The earliest available record is the commit that first added each manuscript. The dates use the author's Git time zone. Papers added together share a date and commit, with ties ordered by paper number. The original drafting order within a batch is unknown. Later revisions keep their original place.
+
+| First recorded | Paper | Lean coverage |
+| --- | --- | --- |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **00** [Gap Frequencies in a Complementary Sequence of Kimberling and Moses](papers/00-gaps/main.pdf) | [Main theorem](papers/00-gaps/) |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **01** [The First Parity Imbalance in Words Avoiding a Single Pattern](papers/01-parity/main.pdf) | [Binary criterion and sharpness](papers/01-parity/) |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **02** [The 2-adic Valuation of Kurkov's Diagonal](papers/02-valuation/main.pdf) | [Conditional on coefficient identities](papers/02-valuation/) |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **03** [A Quantitative Gap Between Second Adjacency and Laplacian Eigenvalues](papers/03-eigenvalues/main.pdf) | [Partial, with a calculus supplement](papers/03-eigenvalues/) |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **04** [Coincidences Between Consecutive Shifts of a Complementary Equation](papers/04-coincidences/main.pdf) | [Partial](papers/04-coincidences/) |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **05** [Logarithmic Fluctuations in Weighted Complementary Sequences](papers/05-weighted/main.pdf) | [Partial, with finite checks](papers/05-weighted/) |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **06** [A Golden-Ratio Bound for a Shifted Complementary Equation](papers/06-golden/main.pdf) | [Partial, with finite checks](papers/06-golden/) |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **07** [Dilation Errors in Complementary Sequences](papers/07-dilation/main.pdf) | [Conditional on block laws](papers/07-dilation/) |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **08** [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf) | [Partial](papers/08-coefficients/) |
+| [2026-12-13](https://github.com/desenyon/SolvedMath/commit/b49ac39ef225c342636c6d9eae7c53858f57812b) | **09** [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf) | [Partial](papers/09-radius/) |
+| [2026-12-14](https://github.com/desenyon/SolvedMath/commit/7aeea58e6cbf529719d933010f7c82b950511aa0) | **10** [Counting Two-Edge-Colorings Without a Monochromatic Three-Edge Star](papers/10-stars/main.pdf) | [Sharp bound, equality, stability and recurrence](papers/10-stars/) |
+| [2026-12-14](https://github.com/desenyon/SolvedMath/commit/7aeea58e6cbf529719d933010f7c82b950511aa0) | **11** [Color-Avoiding Ramsey Numbers of Double Stars](papers/11-double-stars/main.pdf) | [Limit and families. Threshold also uses SAT and a citation](papers/11-double-stars/) |
+| [2026-12-14](https://github.com/desenyon/SolvedMath/commit/808e3c45595fb6cb260c77a9c5908bc7d1bba8ef) | **13** [The Exact Growth Constant for Two-Colorings Without Monochromatic Four-Edge Stars](papers/13-four-star/main.pdf) | [All of Theorem 1 and the decimal bound](papers/13-four-star/) |
+
+## Ranked by mathematical significance
+
+This subjective ranking gives most weight to the scope of the result, the sharpness of its conclusions, and whether its methods look useful in other problems. Strength of verification breaks close ties. The order may change with new evidence. It does not measure citations, peer review, or historical priority.
+
+| Rank | Paper | Reason for placement |
+| ---: | --- | --- |
+| 1 | **10** [Three-edge stars](papers/10-stars/main.pdf) | The sharp bound comes with an equality classification, a stability estimate, and an exact recurrence for all sufficiently large orders. |
+| 2 | **13** [Four-edge stars](papers/13-four-star/main.pdf) | A correction to the double-cover argument gives the exact growth constant and identifies every equality case. Exact maxima at other orders remain open. |
+| 3 | **11** [Double-star Ramsey numbers](papers/11-double-stars/main.pdf) | A construction that replaces vertices by clusters yields a limiting ratio and a linear gap. The first failure is determined using a cited case and SAT proofs. |
+| 4 | **01** [Parity of pattern avoidance](papers/01-parity/main.pdf) | A criterion covers every forbidden binary word. It also gives the first length of failure and a sharp bound on how late failure can occur. |
+| 5 | **03** [Second graph eigenvalues](papers/03-eigenvalues/main.pdf) | The quantitative gap has the right asymptotic order and implies the proposed exponential bound for connected graphs. |
+| 6 | **05** [Weighted complementary sequences](papers/05-weighted/main.pdf) | One finite graph method gives both logarithmic extremes for a family of shifts and weights. Positivity for longer shifts remains open. |
+| 7 | **07** [Dilation errors](papers/07-dilation/main.pdf) | The interval classification treats all dilation factors and gives positive frequencies for every value attained. |
+| 8 | **08** [Stanley’s coefficient problem](papers/08-coefficients/main.pdf) | A counterexample rules out a proposed repair even with a unique simple dominant root. Singh had already refuted the original conjecture. |
+| 9 | **00** [Gap frequencies](papers/00-gaps/main.pdf) | The result settles two conjectures and determines the entire limiting distribution of the five gaps. |
+| 10 | **09** [Fixed graph radius](papers/09-radius/main.pdf) | Sharp asymptotic growth at fixed radius extends the analysis beyond the earlier trureturing counterexamples. |
+| 11 | **06** [Golden-ratio bounds](papers/06-golden/main.pdf) | Exact extrema hold for every positive shift, including a single exceptional minimum. The proof uses finite checks for part of the range. |
+| 12 | **02** [Kurkov’s diagonal](papers/02-valuation/main.pdf) | An exact valuation formula covers every index of a particular sequence, including the even-index residue classes. |
+| 13 | **04** [Coincidences between shifts](papers/04-coincidences/main.pdf) | The first departure from constancy is explicit, with an additional sparsity result for a special pair of shifts. |
+
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11 and 13 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
