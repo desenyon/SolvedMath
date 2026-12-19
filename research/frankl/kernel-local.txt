@@ -1,3 +1,15 @@
+replaying TopPairs
+replaying CoveringCheck
+replaying ProfileMatching
+replaying SliceMatching
+replaying TightSlice
+replaying JointFace
+replaying Simultaneous
+replaying Blocked
+replaying Partners
+replaying Components
+replaying Faces
+replaying LocalRate
 replaying Interior
 replaying EdgeClasses
 replaying Subcube

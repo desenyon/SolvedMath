@@ -691,6 +691,55 @@ def Frankl.Cube.Stable : {V X Y : Type} → [DecidableEq V] → (X → Finset V)
 fun {V X Y} [DecidableEq V] r s D f => ∀ x ∈ D, ∀ i ∈ s, ∀ j ∈ s, r j = insert x (r i) → f i = f j
 def Frankl.Cube.middle : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → Finset X :=
 fun {V X} [DecidableEq V] [Fintype X] r w => {i | 0 < w i ∧ r i ≠ ∅ ∧ r i ≠ Frankl.ground r}
+def Frankl.Cube.Small : {X Y : Type} → [DecidableEq Y] → Finset X → (X → Y) → ℕ → ℕ → Prop :=
+fun {X Y} [DecidableEq Y] s f d k => ∀ u ∈ Finset.image f s, {i ∈ s | f i = u}.card ^ d ≤ 2 ^ k
+def Frankl.Cube.Ceiling : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → ℕ → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r w d =>
+  ∀ y ∈ Frankl.ground r, 2 * ↑d * Frankl.freq r w y ≤ (↑d - 1) * Frankl.size w
+def Frankl.Cube.free : {V X : Type} → [DecidableEq V] → (X → Finset V) → Finset X → Finset V → X → Finset V :=
+fun {V X} [DecidableEq V] r s D i => {y ∈ D | i ∈ Frankl.Cube.starts r s y}
+def Frankl.Cube.Face : {V X : Type} → [DecidableEq V] → (X → Finset V) → X → Finset V → Prop :=
+fun {V X} [DecidableEq V] r i T => Disjoint T (r i) ∧ ∀ A ⊆ T, ∃ j, r j = r i ∪ A
+def Frankl.Cube.Step : {V X : Type} → [DecidableEq V] → (X → Finset V) → Finset X → Finset V → X → X → Prop :=
+fun {V X} [DecidableEq V] r s D i j => i ∈ s ∧ j ∈ s ∧ ∃ x ∈ D, r j = insert x (r i)
+def Frankl.Cube.component : {V X : Type} → [DecidableEq V] → (X → Finset V) → Finset X → Finset V → X → Finset X :=
+fun {V X} [DecidableEq V] r s D i => {j ∈ s | Relation.EqvGen (Frankl.Cube.Step r s D) i j}
+def Frankl.Cube.hits : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → V → V → Finset X :=
+fun {V X} [DecidableEq V] [Fintype X] r x z => {i ∈ Frankl.Cube.starts r Finset.univ x | z ∈ r i}
+def Frankl.Cube.blocked : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → V → V → Finset X :=
+fun {V X} [DecidableEq V] [Fintype X] r x z =>
+  {i ∈ Frankl.Cube.starts r Finset.univ x | z ∉ r i ∧ i ∉ Frankl.Cube.starts r Finset.univ z}
+def Frankl.Cube.Partners : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → (V → V) → Prop :=
+fun {V X} [DecidableEq V] [Fintype X] r w g =>
+  ∀ x ∈ Frankl.ground r,
+    g x ∈ Frankl.kept r x ∧
+      Frankl.size w - 2 * Frankl.freq r w (g x) ≤ ∑ i ∈ Frankl.Cube.middle r w ∩ Frankl.Cube.blocked r x (g x), w i
+def Frankl.Cube.available : {V X : Type} →
+  [DecidableEq V] → [Fintype X] → (X → Finset V) → (V → V) → Finset V → X → Finset V :=
+fun {V X} [DecidableEq V] [Fintype X] r g D i => {x ∈ D | i ∈ Frankl.Cube.blocked r x (g x)}
+def Frankl.upperSlice : {V X : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype X] → (r : X → Finset V) → (X → ℝ) → (x : V) → V → Frankl.Views r x → ℝ :=
+fun {V X} [DecidableEq V] [Fintype X] r w x y i => if y ∈ ↑i then Frankl.upperAt r w x i else 0
+def Frankl.sliceSources : {V X : Type} →
+  [inst : DecidableEq V] →
+    [inst_1 : Fintype X] → (r : X → Finset V) → (X → ℝ) → (x : V) → V → Finset (Frankl.Views r x) :=
+fun {V X} [DecidableEq V] [Fintype X] r w x y =>
+  {i | 0 < Frankl.upperSlice r w x y i ∧ (¬Frankl.Original r x i ∨ ↑i = Frankl.kept r x)}
+def Frankl.choices : {V X : Type} → [DecidableEq V] → [Fintype X] → (X → Finset V) → (X → ℝ) → V → Finset V :=
+fun {V X} [DecidableEq V] [Fintype X] r w x => Finset.filter (Frankl.ChoiceAt r w x) (Frankl.kept r x)
+def Frankl.profileSources : {V X : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype X] → (r : X → Finset V) → (X → ℝ) → (x : V) → Finset (Frankl.Views r x) :=
+fun {V X} [DecidableEq V] [Fintype X] r w x => (Frankl.choices r w x).biUnion (Frankl.sliceSources r w x)
+def Frankl.profileCell : {V X : Type} →
+  [inst : DecidableEq V] →
+    [inst_1 : Fintype X] → (r : X → Finset V) → (X → ℝ) → (x : V) → Finset V → ℝ → Finset (Frankl.Views r x) :=
+fun {V X} [DecidableEq V] [Fintype X] r w x A d =>
+  {i | ∀ (y : V), Frankl.ChoiceAt r w x y → Frankl.upperSlice r w x y i = if y ∈ A then d else 0}
+def Frankl.highPairs : {V X : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype X] → (r : X → Finset V) → (X → ℝ) → (x : V) → Finset (Frankl.Lower r x) :=
+fun {V X} [DecidableEq V] [Fintype X] r w x => {i | Frankl.upperAt r w x ↑i = Frankl.atRow r w (Frankl.ground r)}
+def Frankl.CoveringCheck.eight : Finset (Finset (Fin 4)) :=
+{{0, 1}, {0, 2}, {0, 3}, {0, 1, 2}, {0, 1, 3}, {0, 2, 3}, {1, 2, 3}, {0, 1, 2, 3}}
 Frankl.dyadic {X V : Type} [DecidableEq V] {r : X → Finset V} {k : X → ℕ} [Fintype X] (hf : Frankl.Conjecture)
   (t : Frankl.Table r) (m : Frankl.Rising r k) (z : ∃ a, k a = 0) : ∃ y, 0 ≤ ∑ a, 2 ^ k a * Frankl.sign y (r a)
 'Frankl.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1404,4 +1453,182 @@ Frankl.Cube.inside_need {V X : Type} [DecidableEq V] [Fintype X] {r : X → Fins
   ↑D.card * (Frankl.size w - 2 * a) + ∑ x ∈ D, Frankl.Cube.rebate r w x ≤
     Frankl.Cube.inside r w (Frankl.Cube.middle r w) D
 'Frankl.Cube.inside_need' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 934 theorem declarations including helpers in 97 modules.
+Frankl.Cube.local_rate {V X Y : Type} [DecidableEq V] [Fintype X] [DecidableEq Y] {r : X → Finset V} {w : X → ℝ} {a : ℝ}
+  {D : Finset V} {d k : ℕ} {f : X → Y} (b : Frankl.Least r w) (c : Frankl.Capped r w a) (sub : D ⊆ Frankl.ground r)
+  (st : Frankl.Cube.Stable r (Frankl.Cube.middle r w) D f) (kp : 0 < k)
+  (h : Frankl.Cube.Small (Frankl.Cube.middle r w) f d k) :
+  2 * ↑d * (↑D.card * (Frankl.size w - 2 * a) + ∑ x ∈ D, Frankl.Cube.rebate r w x) < ↑k * Frankl.size w
+'Frankl.Cube.local_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.local_threshold {V X Y : Type} [DecidableEq V] [Fintype X] [DecidableEq Y] {r : X → Finset V} {w : X → ℝ}
+  {D : Finset V} {d k : ℕ} {f : X → Y} (b : Frankl.Least r w) (sub : D ⊆ Frankl.ground r)
+  (st : Frankl.Cube.Stable r (Frankl.Cube.middle r w) D f) (kp : 0 < k)
+  (h : Frankl.Cube.Small (Frankl.Cube.middle r w) f d k) :
+  ∃ y ∈ Frankl.ground r,
+    (2 * ↑d * ↑D.card - ↑k) * Frankl.size w + 2 * ↑d * ∑ x ∈ D, Frankl.Cube.rebate r w x <
+      4 * ↑d * ↑D.card * Frankl.freq r w y
+'Frankl.Cube.local_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.large_class {V X Y : Type} [DecidableEq V] [Fintype X] [DecidableEq Y] {r : X → Finset V} {w : X → ℝ}
+  {D : Finset V} {d : ℕ} {f : X → Y} (b : Frankl.Least r w) (c : Frankl.Cube.Ceiling r w d) (sub : D ⊆ Frankl.ground r)
+  (ne : D.Nonempty) (st : Frankl.Cube.Stable r (Frankl.Cube.middle r w) D f) :
+  ∃ u ∈ Finset.image f (Frankl.Cube.middle r w), 4 ^ D.card < {i ∈ Frankl.Cube.middle r w | f i = u}.card ^ d
+'Frankl.Cube.large_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.outside_class {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {D : Finset V} {d : ℕ}
+  (b : Frankl.Least r w) (c : Frankl.Cube.Ceiling r w d) (sub : D ⊆ Frankl.ground r) (ne : D.Nonempty) :
+  ∃ u ∈ Finset.image (fun i => r i \ D) (Frankl.Cube.middle r w),
+    4 ^ D.card < {i ∈ Frankl.Cube.middle r w | r i \ D = u}.card ^ d
+'Frankl.Cube.outside_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.face {V X : Type} [DecidableEq V] {r : X → Finset V} (t : Frankl.Table r) (s : Finset X) (D : Finset V)
+  (i : X) : Frankl.Cube.Face r i (Frankl.Cube.free r s D i)
+'Frankl.Cube.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.Face.strengthen {V X : Type} [DecidableEq V] {r : X → Finset V} {i : X} {T : Finset V}
+  (h : Frankl.Cube.Face r i T) (t : Frankl.Table r) {j : X} (e : r i ⊆ r j) (A : Finset V) (a : A ⊆ T) :
+  ∃ k, r k = r j ∪ A
+'Frankl.Cube.Face.strengthen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.wide {V X : Type} [DecidableEq V] {r : X → Finset V} {w : X → ℝ} {D : Finset V} [Fintype X] {d : ℕ}
+  (b : Frankl.Least r w) (c : Frankl.Cube.Ceiling r w d) (sub : D ⊆ Frankl.ground r) (ne : D.Nonempty) :
+  ∃ i ∈ Frankl.Cube.middle r w, D.card < d * (Frankl.Cube.free r (Frankl.Cube.middle r w) D i).card
+'Frankl.Cube.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.component_stable {V X : Type} [DecidableEq V] (r : X → Finset V) (s : Finset X) (D : Finset V) :
+  Frankl.Cube.Stable r s D (Frankl.Cube.component r s D)
+'Frankl.Cube.component_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.constant_on_component {V X Y : Type} [DecidableEq V] {r : X → Finset V} {s : Finset X} {D : Finset V}
+  {i j : X} {f : X → Y} (h : Frankl.Cube.Stable r s D f) (p : Relation.EqvGen (Frankl.Cube.Step r s D) i j) : f i = f j
+'Frankl.Cube.constant_on_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.large_component {V X : Type} [DecidableEq V] {r : X → Finset V} {D : Finset V} {w : X → ℝ} {d : ℕ}
+  [Fintype X] (b : Frankl.Least r w) (c : Frankl.Cube.Ceiling r w d) (sub : D ⊆ Frankl.ground r) (ne : D.Nonempty) :
+  ∃ i ∈ Frankl.Cube.middle r w, 4 ^ D.card < (Frankl.Cube.component r (Frankl.Cube.middle r w) D i).card ^ d
+'Frankl.Cube.large_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.partner {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) :
+  ∃ z ∈ Frankl.kept r x,
+    Frankl.size w - 2 * Frankl.freq r w z + 2 * ∑ i ∈ Frankl.Cube.hits r x z, w i ≤ Frankl.Cube.paired r w x
+'Frankl.Cube.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.doubles {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x z : V}
+  (b : Frankl.Rows r w) (ne : z ≠ x) :
+  ∑ i ∈ Frankl.Cube.starts r Finset.univ x ∩ Frankl.Cube.starts r Finset.univ z, w i ≤ ∑ i ∈ Frankl.Cube.hits r x z, w i
+'Frankl.Cube.doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.blocked_bound {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Least r w) (hx : x ∈ Frankl.ground r) :
+  ∃ z ∈ Frankl.kept r x, Frankl.size w - 2 * Frankl.freq r w z ≤ ∑ i ∈ Frankl.Cube.blocked r x z, w i
+'Frankl.Cube.blocked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.choose_partners {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ}
+  (b : Frankl.Least r w) : ∃ g, Frankl.Cube.Partners r w g
+'Frankl.Cube.choose_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.available_face {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} (t : Frankl.Table r) (g : V → V)
+  (D : Finset V) (i : X) :
+  Frankl.Cube.Face r i (Frankl.Cube.available r g D i) ∧
+    Disjoint (Finset.image g (Frankl.Cube.available r g D i)) (r i ∪ Frankl.Cube.free r Finset.univ D i)
+'Frankl.Cube.available_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.total_available {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d : ℕ} {g : V → V}
+  {D : Finset V} (b : Frankl.Least r w) (h : Frankl.Cube.Partners r w g) (c : Frankl.Cube.Ceiling r w d)
+  (sub : D ⊆ Frankl.ground r) (u : V → ℝ) (pos : ∀ x ∈ D, 0 ≤ u x) (ne : 0 < ∑ x ∈ D, u x) :
+  (∑ x ∈ D, u x) * ∑ i ∈ Frankl.Cube.middle r w, w i <
+    ↑d * ∑ i ∈ Frankl.Cube.middle r w, (∑ x ∈ Frankl.Cube.available r g D i, u x) * w i
+'Frankl.Cube.total_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.simultaneous {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d : ℕ} {g : V → V}
+  {D : Finset V} (b : Frankl.Least r w) (h : Frankl.Cube.Partners r w g) (c : Frankl.Cube.Ceiling r w d)
+  (sub : D ⊆ Frankl.ground r) (u : V → ℝ) (pos : ∀ x ∈ D, 0 ≤ u x) (ne : 0 < ∑ x ∈ D, u x) :
+  ∃ i ∈ Frankl.Cube.middle r w, ∑ x ∈ D, u x < ↑d * ∑ x ∈ Frankl.Cube.available r g D i, u x
+'Frankl.Cube.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.winning {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d : ℕ} {g : V → V}
+  {D : Finset V} (b : Frankl.Least r w) (h : Frankl.Cube.Partners r w g) (c : Frankl.Cube.Ceiling r w d)
+  (sub : D ⊆ Frankl.ground r) (ne : D.Nonempty) :
+  ∃ i ∈ Frankl.Cube.middle r w,
+    ↑D.card * ∑ j ∈ Frankl.Cube.component r (Frankl.Cube.middle r w) D i, w j <
+      ↑d * ∑ j ∈ Frankl.Cube.component r (Frankl.Cube.middle r w) D i, Frankl.Cube.cost r w g D j
+'Frankl.Cube.winning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Cube.joint_face {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {d : ℕ} {g : V → V}
+  {D : Finset V} (b : Frankl.Least r w) (h : Frankl.Cube.Partners r w g) (c : Frankl.Cube.Ceiling r w d)
+  (sub : D ⊆ Frankl.ground r) (ne : D.Nonempty) :
+  ∃ j ∈ Frankl.Cube.middle r w,
+    4 ^ D.card < (Frankl.Cube.component r (Frankl.Cube.middle r w) D j).card ^ d ∧
+      D.card < d * (Frankl.Cube.available r g D j).card ∧
+        Frankl.Cube.Face r j (Frankl.Cube.available r g D j) ∧
+          Disjoint (Finset.image g (Frankl.Cube.available r g D j)) (r j ∪ Frankl.Cube.free r Finset.univ D j)
+'Frankl.Cube.joint_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.tight_slice {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  {q : V → ℝ} (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (c : Frankl.Common (Frankl.Twins.P r x) q) :
+  Frankl.mean (Frankl.ground (Frankl.Twins.P r x)) q (Frankl.score (Frankl.Twins.P r x) (Frankl.Twins.heavy r w x)) =
+      0 ∧
+    Frankl.mean (Frankl.ground (Frankl.Twins.P r x)) q (Frankl.score (Frankl.Twins.P r x) (Frankl.upperSlice r w x y)) =
+      0
+'Frankl.Boundary.tight_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Common.level_lower {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {q : V → ℝ}
+  (c : Frankl.Common r q) (m : Frankl.Mass r w) (e : Frankl.mean (Frankl.ground r) q (Frankl.score r w) = 0) {d : ℝ}
+  (p : 0 < d) (s : Finset X) (l : ∀ (i j : X), r i ⊆ r j → j ∈ s → i ∈ s) : ∑ i ∈ s with w i = d, Frankl.value r q i ≤ 0
+'Frankl.Common.level_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.slice_descent {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  {q : V → ℝ} (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (c : Frankl.Common (Frankl.Twins.P r x) q)
+  {i : Frankl.Views r x} (yi : y ∈ ↑i) (p : 0 < Frankl.upperAt r w x i) (a : 1 < 2 * Frankl.Twins.load q i) :
+  ∃ j, ↑j ⊂ ↑i ∧ y ∈ ↑j ∧ Frankl.upperAt r w x j = Frankl.upperAt r w x i ∧ Frankl.Twins.Light r w x q j
+'Frankl.Boundary.slice_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Twins.match_load {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {x : V} {q : V → ℝ}
+  (c : Frankl.Common (Frankl.Twins.P r x) q) {u : Frankl.Views r x → ℝ} (m : Frankl.Mass (Frankl.Twins.P r x) u)
+  (e : Frankl.mean (Frankl.ground (Frankl.Twins.P r x)) q (Frankl.score (Frankl.Twins.P r x) u) = 0)
+  (s : Finset (Frankl.Views r x)) (p : ∀ i ∈ s, 0 < u i) (a : ∀ i ∈ s, Frankl.Twins.load q i = 1) :
+  ∃ f, Function.Injective f ∧ ∀ (i : ↥s), ↑(f i) ⊂ ↑↑i ∧ u (f i) = u ↑i ∧ 2 * Frankl.Twins.load q (f i) < 1
+'Frankl.Twins.match_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.match_sources {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x y : V}
+  {q : V → ℝ} (b : Frankl.Boundary r w) (h : Frankl.ChoiceAt r w x y) (c : Frankl.Common (Frankl.Twins.P r x) q) :
+  ∃ f,
+    Function.Injective f ∧
+      ∀ (i : ↥(Frankl.sliceSources r w x y)),
+        ↑(f i) ⊂ ↑↑i ∧
+          y ∈ ↑(f i) ∧ Frankl.upperAt r w x (f i) = Frankl.upperAt r w x ↑i ∧ Frankl.Twins.Light r w x q (f i)
+'Frankl.Boundary.match_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.profile_tight {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  {q : V → ℝ} (b : Frankl.Boundary r w) (c : Frankl.Common (Frankl.Twins.P r x) q) :
+  Frankl.mean (Frankl.ground (Frankl.Twins.P r x)) q (Frankl.score (Frankl.Twins.P r x) (Frankl.profileMass r w x)) = 0
+'Frankl.Boundary.profile_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.profile_matching {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  {q : V → ℝ} (b : Frankl.Boundary r w) (c : Frankl.Common (Frankl.Twins.P r x) q) :
+  ∃ f,
+    Function.Injective f ∧
+      ∀ (i : ↥(Frankl.profileSources r w x)),
+        ↑(f i) ⊂ ↑↑i ∧
+          Frankl.upperAt r w x (f i) = Frankl.upperAt r w x ↑i ∧
+            Frankl.Twins.Light r w x q (f i) ∧ ∀ (z : V), Frankl.ChoiceAt r w x z → (z ∈ ↑(f i) ↔ z ∈ ↑↑i)
+'Frankl.Boundary.profile_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.positive_choices {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  {q : V → ℝ} (b : Frankl.Boundary r w) (c : Frankl.Common (Frankl.Twins.P r x) q) {i : Frankl.Views r x}
+  (t : Frankl.Twins.Twin r x i) (p : 0 < Frankl.Twins.load q i) : Frankl.choices r w x ⊆ ↑i
+'Frankl.Boundary.positive_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Common.closed_exact {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {q : V → ℝ}
+  (c : Frankl.Common r q) (m : Frankl.Mass r w) (e : Frankl.mean (Frankl.ground r) q (Frankl.score r w) = 0)
+  (s : Finset X) (p : ∀ i ∈ s, 0 < w i) (l : ∀ (i j : X), r i ⊆ r j → w i = w j → (i ∈ s ↔ j ∈ s)) :
+  ∑ i ∈ s, Frankl.value r q i = 0
+'Frankl.Common.closed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.mem_profileCell {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {A : Finset V}
+  {d : ℝ} {i : Frankl.Views r x} (p : 0 < d) (a : A.Nonempty) (s : A ⊆ Frankl.choices r w x) :
+  i ∈ Frankl.profileCell r w x A d ↔ Frankl.upperAt r w x i = d ∧ Frankl.choices r w x ∩ ↑i = A
+'Frankl.mem_profileCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.profile_count {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) {A : Finset V} {d : ℝ} (p : 0 < d) (a : A.Nonempty) (s : A ⊂ Frankl.choices r w x) :
+  (Finset.filter (Frankl.Original r x) (Frankl.profileCell r w x A d)).card =
+    {i ∈ Frankl.profileCell r w x A d | ¬Frankl.Original r x i}.card
+'Frankl.Boundary.profile_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Common.full_count {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {p : V → ℝ} (c : Frankl.Common r p)
+  {s t : Finset X} (a : s ⊆ t) (h : ∀ i ∈ s, Frankl.value r p i = 1) (e : ∑ i ∈ t, Frankl.value r p i ≤ 0) :
+  2 * s.card ≤ t.card
+'Frankl.Common.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.pair_tight {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V} {p : V → ℝ}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) (c : Frankl.Common (Frankl.lowerRow r x) p) :
+  Frankl.mean (Frankl.ground (Frankl.lowerRow r x)) p
+      (Frankl.score (Frankl.lowerRow r x) fun i => Frankl.upperAt r w x ↑i) =
+    0
+'Frankl.Boundary.pair_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.high_count {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) {s : Finset (Frankl.Lower r x)} (a : s ⊆ Frankl.highPairs r w x)
+  (h : ∀ i ∈ s, ∀ (y : V), Frankl.ChoiceAt r w x y → y ∈ ↑↑i) : 2 * s.card ≤ (Frankl.highPairs r w x).card
+'Frankl.Boundary.high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.Boundary.four_high {V X : Type} [DecidableEq V] [Fintype X] {r : X → Finset V} {w : X → ℝ} {x : V}
+  (b : Frankl.Boundary r w) (hx : x ∈ Frankl.ground r) : 4 ≤ (Frankl.highPairs r w x).card
+'Frankl.Boundary.four_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frankl.CoveringCheck.check :
+  Frankl.Closed Frankl.CoveringCheck.eight ∧
+    Frankl.Active Frankl.CoveringCheck.eight ∧
+      Frankl.Abundant Frankl.CoveringCheck.eight ∧
+        ¬∃ x l,
+            Frankl.CoveringCheck.eight.card ≤ 2 ^ l - 1 ∧ 2 ^ (l - 1) ≤ (Frankl.hit Frankl.CoveringCheck.eight x).card
+'Frankl.CoveringCheck.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 1017 theorem declarations including helpers in 109 modules.

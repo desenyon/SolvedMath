@@ -95,7 +95,31 @@ Compiled Sparse
 Compiled Subcube
 Compiled EdgeClasses
 Compiled Interior
-Passed 934 theorem declarations including helpers in 97 modules.
+Compiled LocalRate
+Compiled Faces
+Compiled Components
+Compiled Partners
+Compiled Blocked
+Compiled Simultaneous
+Compiled JointFace
+Compiled TightSlice
+Compiled SliceMatching
+Compiled ProfileMatching
+Compiled CoveringCheck
+Compiled TopPairs
+Passed 1017 theorem declarations including helpers in 109 modules.
+replaying TopPairs
+replaying CoveringCheck
+replaying ProfileMatching
+replaying SliceMatching
+replaying TightSlice
+replaying JointFace
+replaying Simultaneous
+replaying Blocked
+replaying Partners
+replaying Components
+replaying Faces
+replaying LocalRate
 replaying Interior
 replaying EdgeClasses
 replaying Subcube
@@ -193,5 +217,5 @@ replaying Round
 replaying Dyadic
 replaying Kit
 replaying Frankl.Base
-replaying Interior with --fresh
+replaying TopPairs with --fresh
 Both kernel replays passed.

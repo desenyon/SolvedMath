@@ -1,32 +1,54 @@
-# Repeated traces and internal edges
+# Local constraints on union-closed families
 
-Research checkpoint, 17 December 2026. Frankl’s union-closed sets conjecture remains open here. This directory holds Lean proofs of reductions and conditional bounds. It contains no paper or claim of priority.
+Research checkpoint, 19 December 2026. **Frankl’s conjecture remains open here.** The results below concern a hypothetical least weighted failure. The separate [eight-set example](CoveringCheck.lean) tests an auxiliary claim in the literature.
 
-## Scope
+## Problem and hypotheses
 
-[Frankl.Conjecture](Frankl/Base.lean) asks whether every finite union-closed family containing a nonempty set has an element in at least half its members. Compare the [Costa–Sadhu abstract](https://arxiv.org/pdf/2610.02295#page=1) and [Tian on the empty-set convention](https://arxiv.org/pdf/2608.25147#page=1). The empty set is allowed. Each distinct set is a row. The active elements form their union.
+[Frankl.Conjecture](Frankl/Base.lean) asks whether a finite union-closed family containing at least one nonempty set must have some element in at least half its sets. The empty set is allowed. Each distinct set is one row. The union of the rows is the ground set.
 
-A weight w is nonnegative and weakly increasing with inclusion. W is its total and f(y) its total on rows containing y. The score of y is 2 f(y) − W. A common law is a probability distribution on active elements whose mean score is nonnegative for every such w. A least weighted failure has strictly negative scores on all active elements and the minimum possible number of active elements among weighted failures in the ambient type. [Earlier equivalences](weighted.md) explain why an unrestricted counterexample would imply one of these failures. See also [the preceding checkpoint](joint.md).
+Give row $A$ a nonnegative real weight $w(A)$ that is weakly increasing under inclusion. Let $W$ be the total weight and $f(x)$ the weight of rows containing $x$. A failure has $2 f(x)<W$ for each ground element. A **least weighted failure** minimizes the number of ground elements among these failures in the same ambient type. The [weighted reduction](weighted.md) explains how a failure of the original conjecture would give one. See [the earlier edge estimates](edges.md) for the global size tests and definitions.
 
-## When one trace is repeated
+Write $M$ for the positive-weight rows excluding the empty set and the whole ground set. Fix a positive integer $d$ and assume the frequency cap
+$$
+2d f(x) \le (d-1)W \qquad \text{for all }x.
+$$
+The cases $d=7$ and $d=9$ give caps of $3W/7$ and $4W/9$. The results use this additional hypothesis.
 
-Delete x and keep the distinct traces P. A trace is repeated if it has preimages both with and without x. The two copy weights, counting a missing copy as zero, split into their maximum and minimum. The [maximum](Remainder.lean) is increasing on P. Only repeated traces can have positive minimum weight.
+## A connected component with many simultaneous additions
 
-Suppose S is the only repeated trace, and P has an active element. The [transfer](OneTrace.lean) of a common law on P to the original table fails precisely when there is an increasing weight g on P and a number 0 ≤ e ≤ g(S) such that every retained score is negative after adding a copy of S of weight e. These inequalities concern *all* retained elements. For the reverse implication [Truncation](Truncation.lean) uses min(g,e) lifted to each original row and max(g−e,0) on P. When P itself has a common law, [UnitCost](UnitCost.lean) proves that e can be normalized to one. In this normalization g(S) ≥ 1, scores inside S must be below −1 and scores outside S below 1.
+[Cube.choose_partners](Simultaneous.lean) chooses one partner $g(x)\ne x$ for every ground element. Fix any nonempty subset $D$ of the ground set. Connect two rows of $M$ if one is obtained from the other by adding a single element of $D$. For a row $A$, let $T$ be the set of all $x\in D$ for which
 
-## Least weighted failures
+* $x$ and $g(x)$ are absent from $A$,
+* $A\cup\{x\}$ is a row, and
+* $A\cup\{g(x)\}$ is absent from the family.
 
-For a least-frequent pivot in a least weighted failure, [ThreeTwins](ThreeTwins.lean) forces a strict inclusion chain of three repeated traces ending at the full retained ground set. [SupportLoss](SupportLoss.lean) proves that for each projected common law at least two different repeated traces with positive minimum weight each have probability below 1/2.
+[Cube.joint_face](JointFace.lean) proves that some $A\in M$ has both
+$$
+|C(A)|^d>4^{|D|} \qquad\text{and}\qquad d|T|>|D|,
+$$
+where $C(A)$ is its connected component. Moreover $A\cup B$ is a row for every $B\subseteq T$. The same partners work for **every** choice of $D$. They need not be distinct from each other. The obstruction to adding a partner is asserted only at the base row $A$.
 
-Let n count the active elements, N the nonempty rows, and a the largest weighted frequency. For any positive integer d and nonnegative integer k with N^d ≤ 2^k, [Cube.strict_rate](Sparse.lean) proves
+Here is the proof in three steps.
 
-    2 d n (W − 2a) < k W.
+1. On deleting $x$, take the heavier weight on each resulting trace. A common law on the smaller family supplies a partner $z$ with nonnegative score for those weights. [Partners](Partners.lean) shows that the total weight at the starts of $x$-edges is at least $W-2f(z)$ plus twice the part at starts containing $z$.
+2. When both $x$ and $z$ can be added separately, union closure lets us add both. Adding $z$ sends such starts injectively into starts containing $z$ without reducing weight. [Blocked](Blocked.lean) cancels these terms. The remaining starts where $z$ is absent and cannot be added have weight at least $W-2f(z)$. Their positive-weight edges lie entirely in $M$. Since $M$ has weight strictly below $W$, the mean number of qualifying additions in $D$ exceeds $|D|/d$. [Simultaneous](Simultaneous.lean) also allows arbitrary nonnegative costs on $D$ of positive total.
+3. Some component beats the same mean. The [internal edge bound](Subcube.lean) then forces its size, and some row in that component beats the mean threshold. [Faces](Faces.lean) uses union closure to realize all combinations of the additions. [LocalRate](LocalRate.lean) also gives an inequality for any labeling constant along the selected edges, with an explicit term for rows missing exactly one element.
 
-In particular, N^7 ≤ 4^n forces some frequency strictly above 3W/7. The condition N^9 ≤ 4^n forces one strictly above 4W/9. The hypotheses include minimum active ground size among weighted failures. These results give no unconditional four-ninths bound for arbitrary families.
+The argument has no upper bound excluding components of this size. It gives no unconditional frequency bound of $4/9$.
 
-Each repeated trace corresponds to an edge of the Boolean cube. Its contribution is its lower endpoint’s weight. [LocalEdges](LocalEdges.lean) bounds that weight sum from below in each direction using the projected common law. The row missing only a least-frequent element gives strict slack. [CubeCount](CubeCount.lean) proves a dyadic internal-edge estimate by splitting the family in one direction. For the classical edge-isoperimetric context see [Ellis, Keller and Lifshitz](https://arxiv.org/pdf/1702.01675#page=1). [PowerRows](PowerRows.lean) uses products to handle rational rates, and [CubeRate](CubeRate.lean) sums over the layers of a weight. All arithmetic in this comparison uses integer powers. No external isoperimetric theorem is assumed.
+## Equality at three sevenths
 
-[Subcube](Subcube.lean), [EdgeClasses](EdgeClasses.lean) and [Interior](Interior.lean) supply the pieces for finer estimates within groups of rows. They include a bound for classes constant along selected edges, a sum identity after removing the top, bottom and zero-weight rows, and a lower bound within the remaining rows. The proposed next application is described separately in the handoff.
+Now take $d=7$. Earlier results force equality in every frequency. Deleting $x$ leaves a trace $S$. Its upper copy is $S\cup\{x\}$ and its lower copy is $S$. A trace having both copies is called paired. The [choices](ProfileMatching.lean) for $x$ are the elements with nonnegative score on the family avoiding $x$ under the [test weight](Lower.lean) given by the lower weight plus twice the upper weight, with zero for any missing upper copy.
+
+* [TightSlice](TightSlice.lean) shows that two increasing tests on the projected family have zero mean score separately under any common law. One takes the heavier copy and the other counts upper copies containing a given choice.
+* [SliceMatching](SliceMatching.lean) uses Hall’s theorem. [ProfileMatching](ProfileMatching.lean) matches the full trace and every upper-only trace containing some choice to distinct, strictly smaller paired traces. Each match preserves the upper weight and membership of **every** choice. For each positive upper weight and each nonempty proper subset of the choices, the number of paired traces having exactly that subset equals the number of upper-only traces having it.
+* [Boundary.four_high](TopPairs.lean) forces at least **four** paired traces of top weight for every $x$. The full trace and its match both contain every choice. On the rows avoiding $x$, a common law is supported on choices and the upper weight has zero mean score. On its top level the two traces each contribute one, while each other trace contributes at least minus one. Two more traces are necessary. Equality of upper and lower weights on pairs follows from [Boundary.flat](Flat.lean).
+
+These restrictions leave the equality case unresolved.
+
+## Check of a proposed covering lemma
+
+[Lemma 4.1 of arXiv:1711.02665v6](https://arxiv.org/pdf/1711.02665v6#page=5) asks for an integer $l$ such that the family has at most $2^l-1$ members and one element occurs in at least $2^{l-1}$ of them. On four elements take all triples, the full set, and all pairs containing one fixed element. There are eight sets with frequencies 7, 5, 5, 5. The first inequality forces $l\ge4$, making the second impossible. [CoveringCheck](CoveringCheck.lean) verifies the failure of the lemma and verifies that this family satisfies Frankl’s conclusion.
 
 ## Reproduction
 
@@ -38,4 +60,4 @@ lake exe cache get $(grep -h '^import Mathlib' *.lean Frankl/*.lean | cut -d' ' 
 bash replay.sh
 ```
 
-[Audit](Audit.lean) checks 934 theorem declarations, including helpers, in 97 proof modules. The only permitted background axioms are propext, Classical.choice and Quot.sound. The [build](build.sh) rejects warnings, runs both kernel replays and records [the audit](audit.txt). The five Python checks retained from prior cycles are diagnostics. No Lean theorem relies on their outputs.
+[Audit](Audit.lean) checks 1,017 theorem declarations, including helpers, in 109 proof modules. The only permitted background axioms are propext, Classical.choice and Quot.sound. The [build](build.sh) rejects warnings, runs both kernel replays and records [the audit](audit.txt). The five Python checks retained from prior cycles are diagnostics. No Lean theorem relies on their outputs.

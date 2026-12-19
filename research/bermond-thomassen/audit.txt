@@ -1,0 +1,22 @@
+def Packing.Free.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → Prop :=
+fun {V} r s => ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, r a b → r b c → ¬r c a
+def Packing.IsTriangle.{u_1} : {V : Type u_1} → [DecidableEq V] → (V → V → Prop) → Finset V → Prop :=
+fun {V} [DecidableEq V] r T => ∃ a b c, T = {a, b, c} ∧ r a b ∧ r b c ∧ r c a
+def Packing.IsPacking.{u_1} : {V : Type u_1} → [DecidableEq V] → (V → V → Prop) → Finset (Finset V) → Prop :=
+fun {V} [DecidableEq V] r P => (∀ T ∈ P, Packing.IsTriangle r T) ∧ (↑P).PairwiseDisjoint id
+@[reducible] def Packing.IsMaximalPacking.{u_1} : {V : Type u_1} →
+  [DecidableEq V] → (V → V → Prop) → Finset (Finset V) → Prop :=
+fun {V} [DecidableEq V] r P => Maximal (Packing.IsPacking r) P
+Packing.removal.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {r : V → V → Prop} {d : ℕ} [Nonempty V]
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (deg : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) (H : Finset V)
+  (h : Packing.Free r (Finset.univ \ H)) :
+  (d - H.card) * (d - H.card + 1) + 2 * Fintype.card V * d + Fintype.card V ≤ Fintype.card V * Fintype.card V
+Packing.exists_maximal_packing.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] (r : V → V → Prop) :
+  ∃ P, Packing.IsMaximalPacking r P
+Packing.maximal_packing_bound.{u_1} {V : Type u_1} [DecidableEq V] {r : V → V → Prop} {P : Finset (Finset V)} {d : ℕ}
+  [Fintype V] [Nonempty V] (hr : OAI.SeymourSecondNeighborhood.IsOriented r)
+  (deg : ∀ (v : V), d ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) (p : Packing.IsMaximalPacking r P) :
+  (d - 3 * P.card) * (d - 3 * P.card + 1) + 2 * Fintype.card V * d + Fintype.card V ≤ Fintype.card V * Fintype.card V
+'Packing.maximal_packing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 28 theorem declarations including helpers in 2 modules.

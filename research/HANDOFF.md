@@ -1,35 +1,33 @@
-# Research handoff · 17 December 2026
+# Research handoff · 19 December 2026
 
-The work is paused. Both original conjectures remain unresolved here. No new paper has been added.
+**Active research.** The full statements of Frankl, the directed triangle case of Caccetta–Häggkvist, and Bermond–Thomassen remain unresolved in this repository. The [source check](sources/NOTES.md) records the candidates and the limits of the search.
 
 ## Frankl’s union-closed sets conjecture
 
-The [original statement](frankl/Frankl/Base.lean) allows the empty set and requires a nonempty member. Each distinct set is one row. The weight of a row is a nonnegative real that increases weakly under inclusion. A weighted failure has every active element in rows of strictly less than half the total weight. A **least weighted failure** has the fewest active elements among weighted failures in the same ambient type. See [the equivalence with the original problem](frankl/weighted.md).
+The [original statement](frankl/Frankl/Base.lean) allows the empty set and requires a nonempty member. A [least weighted failure](frankl/weighted.md) has the fewest active elements among weighted failures in the same ambient type. Its row weights are nonnegative and weakly increasing under inclusion. All frequencies are below half the total weight $W$.
 
-Deleting an element may cause two rows to coincide. [OneTrace](frankl/OneTrace.lean) characterizes when one distribution can work on both the projected and original tables if only one projected row occurs twice. [ThreeTwins](frankl/ThreeTwins.lean) shows that deleting a least-frequent element in a least weighted failure must produce a strict inclusion chain of three repeated rows. The one-row argument cannot by itself eliminate such a failure.
+[Cube.joint_face](frankl/JointFace.lean) completes and strengthens the previous local argument. Under a cap of $(d-1)W/(2d)$ on every frequency, each nonempty coordinate set $D$ has a connected component of size $L$ satisfying $L^d>4^{|D|}$ in the positive-weight rows excluding the two extreme rows. Edges change one coordinate of $D$. In that component there is a row to which more than $|D|/d$ elements of $D$ can be added in any combination. Each such element has a designated partner that is missing and cannot be added individually at the base row. [The partners](frankl/Simultaneous.lean) are chosen before $D$.
 
-Let n be the number of active elements and N the number of nonempty rows. For a least weighted failure, [Sparse](frankl/Sparse.lean) proves that N⁷ ≤ 4ⁿ forces some element to carry strictly more than 3/7 of the weight. The stronger size restriction N⁹ ≤ 4ⁿ forces a frequency strictly above 4/9. These implications depend on both minimality and size. The half-frequency conclusion remains open.
+At $d=7$ the previous bound forces every frequency to equal $3W/7$. For any deleted coordinate $x$, the [profile matching](frankl/ProfileMatching.lean) preserves all choices simultaneously. [Boundary.four_high](frankl/TopPairs.lean) forces at least four repeated traces of maximum upper weight. Neither condition rules out equality.
 
-### Next argument to check
+**Next steps.** For a projected common law, every paired trace of positive load contains every choice. Study the full choice profile at a fixed upper weight. A full-load source there needs a distinct lighter-load paired trace with the same profile and weight. The common law on rows avoiding $x$ charges both of these traces at full load. Use [Boundary.high_count](frankl/TopPairs.lean) to compare their number with the remaining paired traces. For a nonempty proper profile [Boundary.profile_count](frankl/ProfileMatching.lean) already gives exact equality between paired and upper-only counts. Separately, try to bound the component size or the number of simultaneous additions when $D$ is closed under the partner map. No such upper bound is assumed.
 
-Take a nonempty set D of coordinate directions. Let M consist of the positive-weight rows other than the empty and full rows. Label each row by the coordinates outside D. The endpoints of every edge in directions D have the same label.
-
-1. [Cube.inside_need](frankl/Interior.lean) bounds the total lower-endpoint weight of these internal edges from below by |D|(W − 2a) plus the total weight of the rows missing just one element of D. Here W is total weight and a is a cap on all element frequencies. The missing-one rows are the full ground set with one element of D removed.
-2. [Cube.classes_rate](frankl/EdgeClasses.lean) bounds 2d times that edge weight from above by k times the weight of M if every label class of size L satisfies Lᵈ ≤ 2ᵏ.
-3. [Cube.middle_loss](frankl/Interior.lean) proves that M has strictly smaller weight than W.
-
-The proposed next step is to combine these inequalities for k = 2|D| and d = 7 or 9. This combination has not been formalized. Large label classes remain an obstacle. A further possibility is to split the classes into connected components using edges only in D.
-
-The latest [audit](frankl/audit.txt) covers 934 theorem declarations including helpers across 97 proof modules. Two builds gave identical audits. Both kernel replays passed. See the [reproduction instructions](frankl/README.md#reproduction).
+[Guide and reproduction](frankl/README.md) · [audit of 1,017 theorem declarations in 109 modules](frankl/audit.txt) · [counterexample to a covering lemma](frankl/CoveringCheck.lean)
 
 ## Directed triangles
 
-The [target](directed-triangles/Triangle.lean) asks for a directed triangle in every nonempty finite oriented graph with minimum outdegree at least one third of its order. The reduction selects a triangle-free weighted obstruction of minimum order and then maximizes the number of arcs.
+The [target](directed-triangles/Triangle.lean) asks for a directed triangle in every nonempty finite oriented graph with minimum outdegree at least one third of its order. The reduction selects a triangle-free weighted obstruction of minimum order and then maximizes the number of arcs. The order of this weighted obstruction can differ from the order of the original graph.
 
-[SixSide](directed-triangles/side/SixSide.lean) shows that a unique successor in this extremal setting forces at least fourteen vertices. The general weighted result through order ten and the precise remaining case are in the [proof guide](directed-triangles/README.md). Resume with both minimum degrees at least two, beginning at order eleven. After restoring the archive, see research-loop/twentieth/next.md and research-loop/nineteenth/next.md for the outstanding inequalities and the limits of the searches.
+The [earlier Lean project](directed-triangles/README.md) covers all weighted cases through order ten. A unique successor forces at least fourteen vertices by [SixSide](directed-triangles/side/SixSide.lean). At any order, [Low](order-eleven/Low.lean) proves that indegree two forces the level weight $p_x$ to be at least the common gain $a$. Reversal gives $q_x\ge a$ for outdegree two. When $p_x<a$ there is at most one vertex $y$ distinct from $x$ that neither sends to $x$ nor has a common predecessor with $x$. Such a vertex is a successor with strictly smaller $p$-weight. [Touch](order-eleven/Touch.lean) rules out a proposed saving when replacing vertices with a common predecessor.
 
-## Sources and publication status
+The [order-eleven check](order-eleven/README.md) uses 327 signed inequalities and a propositional proof. The arithmetic and 686,977 deductions were replayed outside Lean. A [backward pass](order-eleven/trim.py) gives a separately checked trace of 173,120 deductions with the same initial clause numbering. **Next steps.** Use the earlier [order-ten construction](directed-triangles/ten.md) as a reference. Prove the relabeling and symmetry constraints in Lean, transfer the graph hypotheses to the remaining clauses and replay a checked trace there. The computational exclusion cannot yet raise the formal bound.
 
-The last checked [OpenAI math revision](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676) includes [family 173](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/173.md) and [family 175](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/175.md). They motivated comparisons on minimal obstructions and weighted covering arguments. Recheck current literature and the original formulations before resuming. The historical notes include experimental ideas and reported claims that have not been independently verified.
+## Bermond–Thomassen
 
-Keep an unrestricted solution separate from the conditional results above. Before drafting a paper, compare the full theorem with its source, review the proof independently and complete the Lean proof without holes, added axioms or unchecked computation. Update both paper indexes only after the paper and its sources have been verified. The existing 13 papers retain their published coverage notes.
+The [exact conjecture](bermond-thomassen/README.md) concerns $k$ vertex-disjoint directed cycles in a loopless digraph with minimum outdegree at least $2k-1$. Opposite arcs are allowed. The [formal bound](bermond-thomassen/Packing.lean) applies to oriented graphs. If an inclusion-maximal packing has $j$ triangles and the minimum outdegree is at least $d$, then $r=\max(0,d-3j)$ satisfies $r(r+1)\le n(n-1-2d)$. [Missing](bermond-thomassen/Missing.lean) applies the second-neighborhood result to induced subgraphs after successive deletions.
+
+**Next steps.** At $d=2k-1$ the estimate stops giving information once $3j\ge d$. Work on a packing of $k-1$ cycles of minimum total length. The complement in a counterexample would be acyclic. The sink exchange in the [research note](bermond-thomassen/README.md) is informal. Check the reduction to oriented graphs and the exchange for arbitrary cycle lengths before using them.
+
+## Publication standard
+
+The 13 published papers retain their existing coverage notes. Before drafting a new paper, compare its unrestricted theorem with the original source, review the proof independently and complete the Lean verification without holes, added axioms or unchecked computations. Update both [paper lists](../PAPERS.md) after checking the paper and its sources. The [historical archive](archive/) ends at cycle 26. This handoff and the live source directories supersede its pause notice.

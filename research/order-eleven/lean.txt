@@ -1,0 +1,8 @@
+'Triangle.Strict.Least.absorb_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Least.unshared_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Least.unshared_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Least.unshared_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Least.indegree_two_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.Strict.Least.outdegree_two_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Low
+replaying Touch

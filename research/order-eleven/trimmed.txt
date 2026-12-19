@@ -1,0 +1,4 @@
+18645 variables, 222509 clauses, 327 signed witnesses
+s UNSATISFIABLE
+57775 initial clauses cited, including 318 signed witnesses
+RUP checked 173120 derived clauses through the empty clause

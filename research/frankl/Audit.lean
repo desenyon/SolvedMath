@@ -1,4 +1,4 @@
-import Interior
+import TopPairs
 import Lean
 
 #print Frankl.Conjecture
@@ -69,6 +69,23 @@ import Lean
 #print Frankl.Cube.rebate
 #print Frankl.Cube.Stable
 #print Frankl.Cube.middle
+#print Frankl.Cube.Small
+#print Frankl.Cube.Ceiling
+#print Frankl.Cube.free
+#print Frankl.Cube.Face
+#print Frankl.Cube.Step
+#print Frankl.Cube.component
+#print Frankl.Cube.hits
+#print Frankl.Cube.blocked
+#print Frankl.Cube.Partners
+#print Frankl.Cube.available
+#print Frankl.upperSlice
+#print Frankl.sliceSources
+#print Frankl.choices
+#print Frankl.profileSources
+#print Frankl.profileCell
+#print Frankl.highPairs
+#print Frankl.CoveringCheck.eight
 #check Frankl.dyadic
 #print axioms Frankl.dyadic
 #check Frankl.rounded
@@ -405,11 +422,81 @@ import Lean
 #print axioms Frankl.Cube.middle_loss
 #check Frankl.Cube.inside_need
 #print axioms Frankl.Cube.inside_need
+#check Frankl.Cube.local_rate
+#print axioms Frankl.Cube.local_rate
+#check Frankl.Cube.local_threshold
+#print axioms Frankl.Cube.local_threshold
+#check Frankl.Cube.large_class
+#print axioms Frankl.Cube.large_class
+#check Frankl.Cube.outside_class
+#print axioms Frankl.Cube.outside_class
+#check Frankl.Cube.face
+#print axioms Frankl.Cube.face
+#check Frankl.Cube.Face.strengthen
+#print axioms Frankl.Cube.Face.strengthen
+#check Frankl.Cube.wide
+#print axioms Frankl.Cube.wide
+#check Frankl.Cube.component_stable
+#print axioms Frankl.Cube.component_stable
+#check Frankl.Cube.constant_on_component
+#print axioms Frankl.Cube.constant_on_component
+#check Frankl.Cube.large_component
+#print axioms Frankl.Cube.large_component
+#check Frankl.Cube.partner
+#print axioms Frankl.Cube.partner
+#check Frankl.Cube.doubles
+#print axioms Frankl.Cube.doubles
+#check Frankl.Cube.blocked_bound
+#print axioms Frankl.Cube.blocked_bound
+#check Frankl.Cube.choose_partners
+#print axioms Frankl.Cube.choose_partners
+#check Frankl.Cube.available_face
+#print axioms Frankl.Cube.available_face
+#check Frankl.Cube.total_available
+#print axioms Frankl.Cube.total_available
+#check Frankl.Cube.simultaneous
+#print axioms Frankl.Cube.simultaneous
+#check Frankl.Cube.winning
+#print axioms Frankl.Cube.winning
+#check Frankl.Cube.joint_face
+#print axioms Frankl.Cube.joint_face
+#check Frankl.Boundary.tight_slice
+#print axioms Frankl.Boundary.tight_slice
+#check Frankl.Common.level_lower
+#print axioms Frankl.Common.level_lower
+#check Frankl.Boundary.slice_descent
+#print axioms Frankl.Boundary.slice_descent
+#check Frankl.Twins.match_load
+#print axioms Frankl.Twins.match_load
+#check Frankl.Boundary.match_sources
+#print axioms Frankl.Boundary.match_sources
+#check Frankl.Boundary.profile_tight
+#print axioms Frankl.Boundary.profile_tight
+#check Frankl.Boundary.profile_matching
+#print axioms Frankl.Boundary.profile_matching
+#check Frankl.Boundary.positive_choices
+#print axioms Frankl.Boundary.positive_choices
+#check Frankl.Common.closed_exact
+#print axioms Frankl.Common.closed_exact
+#check Frankl.mem_profileCell
+#print axioms Frankl.mem_profileCell
+#check Frankl.Boundary.profile_count
+#print axioms Frankl.Boundary.profile_count
+#check Frankl.Common.full_count
+#print axioms Frankl.Common.full_count
+#check Frankl.Boundary.pair_tight
+#print axioms Frankl.Boundary.pair_tight
+#check Frankl.Boundary.high_count
+#print axioms Frankl.Boundary.high_count
+#check Frankl.Boundary.four_high
+#print axioms Frankl.Boundary.four_high
+#check Frankl.CoveringCheck.check
+#print axioms Frankl.CoveringCheck.check
 
 open Lean in
 run_cmd do
   let env ← getEnv
-  let mods : List Name := [`Frankl.Base, `Kit, `Dyadic, `Round, `Tensor, `Variance, `Bound, `Monotone, `Mass, `Separate, `Mix, `Universal, `Minimum, `Crossing, `Projection, `Delete, `Restriction, `Repair, `Charges, `Accounting, `Crown, `TwoFifths, `LocalCost, `Density, `Blocks, `Boxes, `Clash, `DeletionTest, `AllRows, `Lower, `Switch, `Saving, `Equality, `Triggers, `Overlap, `Direction, `Saturation, `Triple, `Extremes, `Sevenths, `PairGap, `Flat, `Pad, `Bottom, `Avoid, `TwoLaws, `Blend, `Everywhere, `Descent, `Crossings, `Layers, `Linear, `FiniteTests, `Balance, `Normalized, `Deterministic, `EightRows, `Palette, `ProductRows, `TwoBoxes, `Attach, `Columns, `Scale, `SmallLaws, `FixedShare, `Matrix, `Dual, `Targets, `Optimize, `Transfer, `Frontier, `LimitCases, `Payments, `Fill, `Surplus, `Payout, `Relabel, `Adapt, `RangeLaw, `Sharp, `Remainder, `Truncation, `OneTrace, `UnitCost, `Unpaid, `SupportLoss, `ThreeTwins, `CubeSplit, `CubeCount, `EdgeMass, `PowerRows, `CubeRate, `LocalEdges, `Sparse, `Subcube, `EdgeClasses, `Interior]
+  let mods : List Name := [`Frankl.Base, `Kit, `Dyadic, `Round, `Tensor, `Variance, `Bound, `Monotone, `Mass, `Separate, `Mix, `Universal, `Minimum, `Crossing, `Projection, `Delete, `Restriction, `Repair, `Charges, `Accounting, `Crown, `TwoFifths, `LocalCost, `Density, `Blocks, `Boxes, `Clash, `DeletionTest, `AllRows, `Lower, `Switch, `Saving, `Equality, `Triggers, `Overlap, `Direction, `Saturation, `Triple, `Extremes, `Sevenths, `PairGap, `Flat, `Pad, `Bottom, `Avoid, `TwoLaws, `Blend, `Everywhere, `Descent, `Crossings, `Layers, `Linear, `FiniteTests, `Balance, `Normalized, `Deterministic, `EightRows, `Palette, `ProductRows, `TwoBoxes, `Attach, `Columns, `Scale, `SmallLaws, `FixedShare, `Matrix, `Dual, `Targets, `Optimize, `Transfer, `Frontier, `LimitCases, `Payments, `Fill, `Surplus, `Payout, `Relabel, `Adapt, `RangeLaw, `Sharp, `Remainder, `Truncation, `OneTrace, `UnitCost, `Unpaid, `SupportLoss, `ThreeTwins, `CubeSplit, `CubeCount, `EdgeMass, `PowerRows, `CubeRate, `LocalEdges, `Sparse, `Subcube, `EdgeClasses, `Interior, `LocalRate, `Faces, `Components, `Partners, `Blocked, `Simultaneous, `JointFace, `TightSlice, `SliceMatching, `ProfileMatching, `CoveringCheck, `TopPairs]
   let mut names : Std.HashSet Name := {}
   let mut count := 0
   for (decl, ci) in env.constants.toList do
