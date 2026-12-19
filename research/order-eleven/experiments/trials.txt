@@ -1,0 +1,12 @@
+08:24:13 plain --plain
+08:24:56 reverse --reverse
+08:25:21 stable --stabilizeonly
+08:25:40 fast --no-stabilize
+08:26:14 phase --no-phase
+08:26:42 staRev --stabilizeonly --reverse
+08:27:01 staScore --stabilizeonly --scorefactor=980
+08:27:22 staShort --stabilizeonly --scorefactor=900
+08:27:44 staWhy --stabilizeonly --no-bumpreason
+08:28:11 staPre --stabilizeonly -P1
+08:28:37 staS --stabilizeonly --shrink=0
+08:29:00 staNoRestart --stabilizeonly --reluctant=0

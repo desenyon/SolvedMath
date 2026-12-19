@@ -1,0 +1,2 @@
+plain 127
+staNoRestart 143

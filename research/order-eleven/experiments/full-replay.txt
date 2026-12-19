@@ -1,0 +1,2 @@
+18645 variables, 222509 clauses, 327 signed witnesses
+RUP checked 675792 derived clauses through the empty clause

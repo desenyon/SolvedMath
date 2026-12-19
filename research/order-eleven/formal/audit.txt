@@ -1,0 +1,266 @@
+def Triangle.TriangleCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  OAI.SeymourSecondNeighborhood.IsOriented r →
+    (∀ (v : V), Fintype.card V ≤ 3 * (OAI.SeymourSecondNeighborhood.firstNeighbors r v).card) → Triangle.HasTriangle r
+structure Triangle.Strict.Packed {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+parents:
+  Triangle.Strict.Packed.toLeast : Triangle.Strict.Least r
+fields:
+  Triangle.Strict.Example.oriented : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.Strict.Example.free : ¬Triangle.HasTriangle r
+  Triangle.Strict.Example.good : Triangle.Strict.Feasible r
+  Triangle.Strict.Least.small : ∀ (W : Type) [inst : Fintype W] [Nonempty W] (s : W → W → Prop),
+      Triangle.Strict.Example s → Fintype.card V ≤ Fintype.card W
+  Triangle.Strict.Packed.full : ∀ (s : V → V → Prop),
+      Triangle.Strict.Example s → (∀ (x y : V), r x y → s x y) → ∀ (x y : V), s x y → r x y
+constructor:
+  Triangle.Strict.Packed.mk {V : Type} [Fintype V] {r : V → V → Prop} (toLeast : Triangle.Strict.Least r)
+    (full :
+      ∀ (s : V → V → Prop), Triangle.Strict.Example s → (∀ (x y : V), r x y → s x y) → ∀ (x y : V), s x y → r x y) :
+    Triangle.Strict.Packed r
+field notation resolution order:
+  Triangle.Strict.Packed, Triangle.Strict.Least, Triangle.Strict.Example
+structure Triangle.Strict.FinalClass {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+parents:
+  Triangle.Strict.FinalClass.toCandidate : Triangle.Strict.Candidate r
+fields:
+  Triangle.Strict.Candidate.oriented : OAI.SeymourSecondNeighborhood.IsOriented r
+  Triangle.Strict.Candidate.connected : Triangle.Irreducible r
+  Triangle.Strict.Candidate.prime : Triangle.PrimeSet r Finset.univ
+  Triangle.Strict.Candidate.four : Triangle.Squares r Finset.univ
+  Triangle.Strict.Candidate.paths : ∀ (x y : V), y ∈ Triangle.neutral r x → ∃ v, r x v ∧ r v y
+  Triangle.Strict.Candidate.outFork : ¬Triangle.OutTournaments r Finset.univ
+  Triangle.Strict.Candidate.inFork : ¬∀ x ∈ Finset.univ, Triangle.CompleteOn r (Triangle.leftRows r Finset.univ x)
+  Triangle.Strict.Candidate.orderTest : Triangle.Strict.Reflects r
+  Triangle.Strict.Candidate.reverseTest : Triangle.Strict.Reflects (Triangle.Strict.rev r)
+  Triangle.Strict.Candidate.responses : ∀ (i : V), ∃ w, Triangle.Strict.Response r i w
+  Triangle.Strict.Candidate.reverseResponses : ∀ (i : V), ∃ w, Triangle.Strict.Response (Triangle.Strict.rev r) i w
+  Triangle.Strict.Candidate.systems : ∃ p q a, Triangle.Strict.Separated r p q a
+  Triangle.Strict.FinalClass.triple : Triangle.HasShortcut r Finset.univ
+  Triangle.Strict.FinalClass.size : 8 ≤ Fintype.card V
+constructor:
+  Triangle.Strict.FinalClass.mk {V : Type} [Fintype V] {r : V → V → Prop} (toCandidate : Triangle.Strict.Candidate r)
+    (triple : Triangle.HasShortcut r Finset.univ) (size : 8 ≤ Fintype.card V) : Triangle.Strict.FinalClass r
+field notation resolution order:
+  Triangle.Strict.FinalClass, Triangle.Strict.Candidate
+structure Triangle.Strict.SideLimits {V : Type} [Fintype V] (r : V → V → Prop) : Prop
+number of parameters: 3
+parents:
+  Triangle.Strict.SideLimits.toMergeLimits : Triangle.Strict.MergeLimits r
+fields:
+  Triangle.Strict.Restrictions.nonneighbors : ∀ (x : V), 2 ≤ (Triangle.neutral r x).card
+  Triangle.Strict.Restrictions.singles : ∀ {x y u v : V},
+      Triangle.Strict.Single r x y → Triangle.Strict.Single r u v → x = u
+  Triangle.Strict.Restrictions.paired : ∀ {x y : V},
+      Triangle.Strict.Single r x y → Triangle.Strict.Single (Triangle.Strict.rev r) y x ∧ Triangle.Strict.Residual r x y
+  Triangle.Strict.Restrictions.moment : ∀ (w : V → ℤ) (b : ℤ),
+      (∀ (i : V), 0 ≤ w i) →
+        (∀ (i : V), b ≤ Triangle.Strict.evalRow r w i) →
+          4 * ∑ v, w v ^ 2 + 5 * ∑ v, w v * Triangle.Strict.evalRow r w v + (3 * ∑ i, w i) * b ≤ (∑ v, w v) ^ 2
+  Triangle.Strict.Restrictions.localMass : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → ∀ (x : V), 2 * (∑ v, p v + a) + p x ≤ 9 * ∑ v ∈ Triangle.neutral r x, p v
+  Triangle.Strict.Restrictions.concentration : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → 4 * ∑ v, p v ^ 2 + 8 * a * ∑ i, p i ≤ (∑ v, p v) ^ 2
+  Triangle.Strict.Restrictions.gap : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → (↑(Fintype.card V) - 3) * a ≤ (↑(Fintype.card V) - 4) * Triangle.Strict.dist p q
+  Triangle.Strict.Restrictions.adaptive : ∀ (p q : V → ℤ) (a K : ℤ),
+      Triangle.Strict.Levels r p q a → Triangle.Strict.PriceCap r p q K → K * a ≤ (K - 1) * Triangle.Strict.dist p q
+  Triangle.Strict.Restrictions.joint : ∀ (p q b : V → ℤ) (a m : ℤ),
+      Triangle.Strict.Levels r p q a →
+        Triangle.Strict.Admissible r p q b m →
+          (∀ (i : V), Triangle.Strict.massOut r b i ≤ m * p i) → ∑ j, b j ≤ m * (Triangle.Strict.dist p q - a)
+  Triangle.Strict.Restrictions.pairGap : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a →
+        ∀ {x y : V},
+          Triangle.Strict.Single r x y →
+            9 * a ≤ 5 * (q x - p x) ∧ 9 * a ≤ 5 * (p y - q y) ∧ 9 * a ≤ 5 * Triangle.Strict.dist p q
+  Triangle.Strict.Limits.sharper : ∀ (p q : V → ℤ) (a : ℤ),
+      Triangle.Strict.Levels r p q a → (↑(Fintype.card V) - 4) * a ≤ (↑(Fintype.card V) - 5) * Triangle.Strict.dist p q
+  Triangle.Strict.Limits.branch : Fintype.card V ≤ 9 → Triangle.Strict.Branches r
+  Triangle.Strict.Limits.sides : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        4 ≤ (Triangle.incoming r x).card ∧ 4 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card
+  Triangle.Strict.Limits.escape : ∀ {x y : V}, Triangle.Strict.Single r x y → Triangle.Strict.Escape r x y
+  Triangle.Strict.Limits.many : ∀ {x y u : V},
+      Triangle.Strict.Single r x y →
+        (Triangle.Strict.sinks r y).Nonempty →
+          Triangle.Strict.Outside r x y (Triangle.Strict.sinks r y) u →
+            ∃ w, Triangle.Strict.Outside r x y (Triangle.Strict.sinks r y) w ∧ w ≠ u
+  Triangle.Strict.Limits.cost : ∀ {x y : V} {S : Finset V},
+      Triangle.Strict.Single r x y →
+        S ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y →
+          Triangle.Strict.Guards r x y S →
+            ∀ (p q : V → ℤ) (a : ℤ),
+              Triangle.Strict.Levels r p q a →
+                Triangle.Strict.excessL r p a x + 8 * a +
+                    2 * Triangle.Strict.weight p (OAI.SeymourSecondNeighborhood.firstNeighbors r y) ≤
+                  2 * Triangle.Strict.weight p S +
+                    6 * ∑ v ∈ S, Triangle.Strict.weight p (Triangle.Strict.localOut r y v)
+  Triangle.Strict.CrossLimits.multi : Fintype.card V ≤ 11 → Triangle.Strict.Branches r
+  Triangle.Strict.CrossLimits.size : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        5 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card ∧ 5 ≤ (Triangle.incoming r x).card
+  Triangle.Strict.CrossLimits.fork : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        ∃ u ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r y, 2 ≤ (Triangle.Strict.withinIn r y u).card
+  Triangle.Strict.CrossLimits.noSplit : ∀ {x y t u v w z : V},
+      Triangle.Strict.Single r x y → ¬Triangle.Strict.SplitCycle r y t u v w z
+  Triangle.Strict.CrossLimits.growth : ∀ {p q : V → ℤ} {a : ℤ} {x y : V} {n : ℕ},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          Triangle.Strict.sourcesAt r x y (OAI.SeymourSecondNeighborhood.firstNeighbors r y) n ≠ Triangle.incoming r x →
+            (3 ^ n - 2 ^ n) * Triangle.Strict.excessL r p a x ≤
+              2 ^ n *
+                Triangle.Strict.weight p
+                  (Triangle.Strict.sourcesAt r x y (OAI.SeymourSecondNeighborhood.firstNeighbors r y) n)
+  Triangle.Strict.CrossLimits.costD : ∀ {p q : V → ℤ} {a : ℤ} {x y : V} {D : Finset V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          D ⊆ OAI.SeymourSecondNeighborhood.firstNeighbors r y →
+            4 * Triangle.Strict.excessL r p a x + Triangle.Strict.lossU r p a x y ≤ Triangle.Strict.charge r p x y D
+  Triangle.Strict.CrossLimits.internal : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          Triangle.Strict.weight p (OAI.SeymourSecondNeighborhood.firstNeighbors r y) <
+            ∑ u ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r y, ↑(Triangle.Strict.withinIn r y u).card * p u
+  Triangle.Strict.MergeLimits.common : ∀ {p q : V → ℤ} {a : ℤ} {B M : Finset V},
+      Triangle.Strict.Levels r p q a →
+        2 ≤ B.card → (∀ i ∈ B, ∀ j ∈ M, r i j) → Triangle.Strict.weight p B + 3 * Triangle.Strict.weight p M ≤ ∑ i, p i
+  Triangle.Strict.MergeLimits.pairs : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Levels r p q a →
+        x ≠ y →
+          ∑ i, p i + 2 * a ≤
+            3 *
+              Triangle.Strict.weight p
+                (OAI.SeymourSecondNeighborhood.firstNeighbors r x ∪ OAI.SeymourSecondNeighborhood.firstNeighbors r y)
+  Triangle.Strict.MergeLimits.spread : ∀ {p q : V → ℤ} {a : ℤ} {x y z : V},
+      Triangle.Strict.Levels r p q a →
+        r x y →
+          r x z →
+            y ≠ z →
+              4 * a + max (p x) (q x) + |p x - q x| ≤
+                3 * Triangle.Strict.dist p q + 3 * Triangle.Strict.weight p (Triangle.Strict.localUnion r x y z)
+  Triangle.Strict.MergeLimits.sinkCount : ∀ {p q : V → ℤ} {a : ℤ},
+      Triangle.Strict.Levels r p q a →
+        2 * Triangle.Strict.dist p q < 3 * a → ∀ (x : V), (Triangle.Strict.sinks r x).card ≤ 1
+  Triangle.Strict.MergeLimits.merge : ∀ {p q : V → ℤ} {a c : ℤ} {x y : V} {S D : Finset V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          S ⊆ Triangle.incoming r x →
+            (∀ i ∈ S, Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i ⊆ D) →
+              (∀ i ∈ S,
+                  Triangle.Strict.weight p
+                      (Triangle.Strict.portion r (OAI.SeymourSecondNeighborhood.firstNeighbors r y) i) ≤
+                    c) →
+                Triangle.Strict.excessL r p a x ≤ c + 2 * Triangle.Strict.weight p (Triangle.incoming r x \ S) ∨
+                  3 * Triangle.Strict.weight p (Triangle.Strict.commonReceivers r S D) ≤ Triangle.Strict.weight p S
+  Triangle.Strict.MergeLimits.cap : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          let b := Triangle.Strict.excessL r p a x;
+          b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 3
+  Triangle.Strict.MergeLimits.strongCap : ∀ {p q : V → ℤ} {a : ℤ} {x y : V},
+      Triangle.Strict.Single r x y →
+        Triangle.Strict.Levels r p q a →
+          Triangle.Strict.weight p (Triangle.incoming r x) <
+              3 * Triangle.Strict.weight p (Triangle.Strict.allReceive r x y) →
+            let b := Triangle.Strict.excessL r p a x;
+            b * (b + 1) ≤ 4 * Triangle.Strict.cappedSum r p x y b 1
+  Triangle.Strict.SideLimits.both : Fintype.card V ≤ 13 → Triangle.Strict.Branches r
+  Triangle.Strict.SideLimits.six : ∀ {x y : V},
+      Triangle.Strict.Single r x y →
+        6 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card ∧ 6 ≤ (Triangle.incoming r x).card
+  Triangle.Strict.SideLimits.order : ∀ {x y : V}, Triangle.Strict.Single r x y → 14 ≤ Fintype.card V
+constructor:
+  Triangle.Strict.SideLimits.mk {V : Type} [Fintype V] {r : V → V → Prop}
+    (toMergeLimits : Triangle.Strict.MergeLimits r) (both : Fintype.card V ≤ 13 → Triangle.Strict.Branches r)
+    (six :
+      ∀ {x y : V},
+        Triangle.Strict.Single r x y →
+          6 ≤ (OAI.SeymourSecondNeighborhood.firstNeighbors r y).card ∧ 6 ≤ (Triangle.incoming r x).card)
+    (order : ∀ {x y : V}, Triangle.Strict.Single r x y → 14 ≤ Fintype.card V) : Triangle.Strict.SideLimits r
+field notation resolution order:
+  Triangle.Strict.SideLimits, Triangle.Strict.MergeLimits, Triangle.Strict.CrossLimits, Triangle.Strict.Limits, Triangle.Strict.Restrictions
+def Triangle.Strict.TwelveCase : Prop :=
+∀ (V : Type) [inst : Fintype V] [Nonempty V] (r : V → V → Prop),
+  12 ≤ Fintype.card V →
+    Triangle.Strict.FinalClass r →
+      Triangle.Strict.SideLimits r → Triangle.Strict.SideLimits (Triangle.Strict.rev r) → Triangle.HasTriangle r
+structure Triangle.Strict.Order11.Board : Type 1
+number of parameters: 0
+fields:
+  Triangle.Strict.Order11.Board.V : Type
+  Triangle.Strict.Order11.Board.fin : Fintype self.V
+  Triangle.Strict.Order11.Board.r : self.V → self.V → Prop
+  Triangle.Strict.Order11.Board.pack : Triangle.Strict.Packed self.r
+  Triangle.Strict.Order11.Board.order : Fintype.card self.V = 11
+  Triangle.Strict.Order11.Board.x : ℕ → self.V
+  Triangle.Strict.Order11.Board.all : ∀ (v : self.V),
+      v = self.x 0 ∨
+        v = self.x 1 ∨
+          v = self.x 2 ∨
+            v = self.x 3 ∨
+              v = self.x 4 ∨ v = self.x 5 ∨ v = self.x 6 ∨ v = self.x 7 ∨ v = self.x 8 ∨ v = self.x 9 ∨ v = self.x 10
+constructor:
+  Triangle.Strict.Order11.Board.mk (V : Type) (fin : Fintype V) (r : V → V → Prop) (pack : Triangle.Strict.Packed r)
+    (order : Fintype.card V = 11) (x : ℕ → V)
+    (all :
+      ∀ (v : V),
+        v = x 0 ∨ v = x 1 ∨ v = x 2 ∨ v = x 3 ∨ v = x 4 ∨ v = x 5 ∨ v = x 6 ∨ v = x 7 ∨ v = x 8 ∨ v = x 9 ∨ v = x 10) :
+    Triangle.Strict.Order11.Board
+structure Triangle.Strict.Order11.Opt : Type 1
+number of parameters: 0
+parents:
+  Triangle.Strict.Order11.Opt.toBoard : Triangle.Strict.Order11.Board
+fields:
+  Triangle.Strict.Order11.Board.V : Type
+  Triangle.Strict.Order11.Board.fin : Fintype self.V
+  Triangle.Strict.Order11.Board.r : self.V → self.V → Prop
+  Triangle.Strict.Order11.Board.pack : Triangle.Strict.Packed self.r
+  Triangle.Strict.Order11.Board.order : Fintype.card self.V = 11
+  Triangle.Strict.Order11.Board.x : ℕ → self.V
+  Triangle.Strict.Order11.Board.all : ∀ (v : self.V),
+      v = self.x 0 ∨
+        v = self.x 1 ∨
+          v = self.x 2 ∨
+            v = self.x 3 ∨
+              v = self.x 4 ∨ v = self.x 5 ∨ v = self.x 6 ∨ v = self.x 7 ∨ v = self.x 8 ∨ v = self.x 9 ∨ v = self.x 10
+  Triangle.Strict.Order11.Opt.out : ∀ (j : ℕ), 0 < j → j ≤ 4 → self.r (self.x 0) (self.x j)
+  Triangle.Strict.Order11.Opt.lex : ∀ (i j : ℕ),
+      i < 11 →
+        j < 11 → Triangle.Strict.Order11.Wins (fun a b => self.r (self.x a) (self.x b)) i j Triangle.Strict.Order11.word
+constructor:
+  Triangle.Strict.Order11.Opt.mk (toBoard : Triangle.Strict.Order11.Board)
+    (out : ∀ (j : ℕ), 0 < j → j ≤ 4 → toBoard.r (toBoard.x 0) (toBoard.x j))
+    (lex :
+      ∀ (i j : ℕ),
+        i < 11 →
+          j < 11 →
+            Triangle.Strict.Order11.Wins (fun a b => toBoard.r (toBoard.x a) (toBoard.x b)) i j
+              Triangle.Strict.Order11.word) :
+    Triangle.Strict.Order11.Opt
+field notation resolution order:
+  Triangle.Strict.Order11.Opt, Triangle.Strict.Order11.Board
+Triangle.Strict.Order11.labelMax {V : Type} [Fintype V] {r : V → V → Prop} (k : Triangle.Strict.Packed r)
+  (n : Fintype.card V = 11) : Nonempty Triangle.Strict.Order11.Opt
+'Triangle.Strict.Order11.labelMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Order11.impossible (b : Triangle.Strict.Order11.Opt) : False
+'Triangle.Strict.Order11.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Packed.twelve {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop} (k : Triangle.Strict.Packed r) :
+  12 ≤ Fintype.card V
+'Triangle.Strict.Packed.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.eleven_infeasible {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hs : Fintype.card V ≤ 11) :
+  ¬Triangle.Strict.Feasible r
+'Triangle.Strict.eleven_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.eleven_bound {V : Type} [Fintype V] [Nonempty V] {r : V → V → Prop}
+  (hr : OAI.SeymourSecondNeighborhood.IsOriented r) (ht : ¬Triangle.HasTriangle r) (hs : Fintype.card V ≤ 11)
+  (w : V → ℤ) (hw : ∀ (i : V), 0 < w i) :
+  ∃ v, 3 * ∑ u ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r v, w u + w v ≤ ∑ u, w u
+'Triangle.Strict.eleven_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.triangle_iff_twelve : Triangle.TriangleCase ↔ Triangle.Strict.TwelveCase
+'Triangle.Strict.triangle_iff_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 207295 theorem declarations including helpers in 41 modules.
+Checked 206879 clauses and 319 signed witnesses.

@@ -1,0 +1,9 @@
+18645 variables, 222509 clauses, 327 signed witnesses
+Verified SHA-256 b619a501135ac9ae3cb3658ef8d2865594053551ff7d99f6bc001828b06ac85d
+RUP checked 151823 derived clauses through the empty clause
+206879 clauses 151823 derived 4395720 applications 353 maximum applications per step
+Verified SHA-256 f7923d09761e18ec183bcdb9d91e4614efb9ce0a600d341d4f03e18e9887b695
+s UNSATISFIABLE
+55056 initial clauses cited, including 319 signed witnesses
+RUP checked 151823 derived clauses through the empty clause
+Regenerated the reduced trace byte for byte.

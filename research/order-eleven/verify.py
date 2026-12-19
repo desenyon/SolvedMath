@@ -1,6 +1,6 @@
 """Check the 11-vertex diagnostic with Python 3 and CaDiCaL 2.1.2.
 The solver supplies a list of candidate derivations. This script checks
-them by reverse unit propagation. There is no Lean proof of this step.
+them by reverse unit propagation. The formal directory uses a separately generated proof trace.
 """
 import ast
 from itertools import combinations as C, permutations as P
