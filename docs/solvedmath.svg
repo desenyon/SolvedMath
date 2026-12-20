@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
+  <title id="title">SolvedMath</title>
+  <desc id="desc">Papers, proofs and open problems. A two-coloring of the complete bipartite graph K3,3 with both colors at each vertex, as studied in paper 10.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".2">
+      <stop stop-color="#101931"/>
+      <stop offset="1" stop-color="#122f42"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#9fd8e6" opacity=".24"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop offset=".4" stop-color="white" stop-opacity="0"/>
+      <stop offset=".8" stop-color="white"/>
+    </linearGradient>
+    <mask id="right"><rect width="1200" height="240" fill="url(#fade)"/></mask>
+    <g id="vertex">
+      <circle r="13" fill="#10283b"/>
+      <circle r="8" fill="#f7f4e9"/>
+    </g>
+  </defs>
+  <rect width="1200" height="240" fill="url(#paper)" rx="16"/>
+  <rect width="1200" height="240" fill="url(#dots)" mask="url(#right)" rx="16"/>
+  <text x="58" y="129" fill="#fcf8ef" font-family="Georgia, 'Liberation Serif', serif" font-size="100" letter-spacing="-3">Solved<tspan fill="#81ead5" font-style="italic">Math</tspan></text>
+  <text x="64" y="182" fill="#c5d5e7" font-family="Arial, 'Liberation Sans', sans-serif" font-size="26" letter-spacing=".6">Papers, proofs and open problems</text>
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#aacddb" stroke-width="1" opacity=".27">
+      <path d="M780 0V240 M1080 0V240 M700 40H1160 M700 120H1160 M700 200H1160"/>
+      <circle cx="930" cy="120" r="170"/>
+    </g>
+    <g stroke="#54dacf" stroke-width="4">
+      <path d="M780 40L1080 120 M780 120L1080 40 M780 120L1080 200 M780 200L1080 120"/>
+      <path d="M780 40L1080 200"/>
+      <path d="M780 200L1080 40" stroke="#122a3e" stroke-width="10"/>
+      <path d="M780 200L1080 40"/>
+    </g>
+    <path d="M780 40H1080 M780 120H1080 M780 200H1080" stroke="#122a3e" stroke-width="11"/>
+    <path d="M780 40H1080 M780 120H1080 M780 200H1080" stroke="#ffb579" stroke-width="4"/>
+  </g>
+  <use href="#vertex" x="780" y="40"/><use href="#vertex" x="1080" y="40"/>
+  <use href="#vertex" x="780" y="120"/><use href="#vertex" x="1080" y="120"/>
+  <use href="#vertex" x="780" y="200"/><use href="#vertex" x="1080" y="200"/>
+</svg>

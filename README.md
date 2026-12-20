@@ -1,55 +1,97 @@
-# SolvedMath
+# ![SolvedMath — Papers, proofs and open problems](docs/solvedmath.svg)
 
-[Creation order](PAPERS.md#creation-order) · [Significance ranking](PAPERS.md#ranked-by-mathematical-significance) · [Verification guide](VERIFICATION.md) · [Graph proofs](verified/) · [References](references.bib)
+<p align="center">
+  <a href="#papers"><strong>Papers</strong></a> &nbsp; · &nbsp;
+  <a href="PAPERS.md#creation-order">Creation order</a> &nbsp; · &nbsp;
+  <a href="PAPERS.md#ranked-by-mathematical-significance">Significance ranking</a> &nbsp; · &nbsp;
+  <a href="VERIFICATION.md">Verification guide</a> &nbsp; · &nbsp;
+  <a href="#open-problems">Open problems</a>
+</p>
+
+**SolvedMath** collects 13 manuscripts in combinatorics, number theory and spectral graph theory. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
+
+> **From the cover** · How many ways can you color the nine edges of $K_{3,3}$ with two colors so that every vertex sees both colors? The diagram shows one of 102. [Paper 10](papers/10-stars/) proves why disjoint copies of this graph attain the sharp bound.
 
 ## Papers
 
-The ten public preprints were reviewed by Naitik Gupta. The three unposted manuscripts are unsigned and AI-generated. Their written arguments and historical priority await independent review. The [verification guide](VERIFICATION.md) distinguishes Lean proofs, external calculations and arguments supplied in the text.
+Titles open the PDFs. **Notes** links to the proof guide and **Source** downloads the manuscript files. Paper IDs stay fixed across revisions.
 
-Each title opens the PDF. Publication links reflect the records checked on December 14, 2026. Original numbers are stable, so the list has gaps.
+### Public preprints · 00–09
 
-| Published on Zenodo or Project Diderot | Unposted manuscripts |
-| --- | --- |
-| **00** [Gap Frequencies in a Complementary Sequence of Kimberling and Moses](papers/00-gaps/main.pdf)<br>[Zenodo](https://zenodo.org/records/25172515) · [Notes](papers/00-gaps/) · [Source](papers/00-gaps/source.zip) · [Gaps](SolvedMath/Gaps.lean) | **10** [Counting Two-Edge-Colorings Without a Monochromatic Three-Edge Star](papers/10-stars/main.pdf)<br>[Notes](papers/10-stars/) · [Source](papers/10-stars/source.zip) · [Sharp bound, equality, stability, growth and recurrence in Lean](verified/Stars/) |
-| **01** [The First Parity Imbalance in Words Avoiding a Single Pattern](papers/01-parity/main.pdf)<br>[Zenodo](https://zenodo.org/records/25174936) · [Notes](papers/01-parity/) · [Source](papers/01-parity/source.zip) · [Parity](SolvedMath/Parity.lean) | **11** [Color-Avoiding Ramsey Numbers of Double Stars](papers/11-double-stars/main.pdf)<br>[Notes](papers/11-double-stars/) · [Source](papers/11-double-stars/source.zip) · [Limit and infinite families in Lean](verified/Ramsey/) · [Finite SAT checks](papers/11-double-stars/checks/) |
-| **02** [The 2-adic Valuation of Kurkov's Diagonal](papers/02-valuation/main.pdf)<br>[Diderot](https://projectdiderot.com/papers/ac9fd16e-807b-494e-9249-fa3bb4082444) · [Notes](papers/02-valuation/) · [Source](papers/02-valuation/source.zip) · [Valuation](SolvedMath/Valuation.lean) | **13** [The Exact Growth Constant for Two-Colorings Without Monochromatic Four-Edge Stars](papers/13-four-star/main.pdf)<br>[Notes](papers/13-four-star/) · [Source](papers/13-four-star/source.zip) · [Full Theorem 1 in Lean, including equality and growth](papers/13-four-star/#formal-verification) |
-| **03** [A Quantitative Gap Between Second Adjacency and Laplacian Eigenvalues](papers/03-eigenvalues/main.pdf)<br>[Diderot](https://projectdiderot.com/papers/8491b3e5-906f-43fe-b777-b4a0576776eb) · [Notes](papers/03-eigenvalues/) · [Source](papers/03-eigenvalues/source.zip) · [Eigenvalues](SolvedMath/Eigenvalues.lean) |  |
-| **04** [Coincidences Between Consecutive Shifts of a Complementary Equation](papers/04-coincidences/main.pdf)<br>[Diderot](https://projectdiderot.com/papers/262b3f5a-0ca4-48b5-8ca7-a7fe1b67031e) · [Notes](papers/04-coincidences/) · [Source](papers/04-coincidences/source.zip) · [Coincidences](SolvedMath/Coincidences.lean) |  |
-| **05** [Logarithmic Fluctuations in Weighted Complementary Sequences](papers/05-weighted/main.pdf)<br>[Diderot](https://projectdiderot.com/papers/16403007-3886-4c19-96ab-499491e4a5e0) · [Notes](papers/05-weighted/) · [Source](papers/05-weighted/source.zip) · [Weighted](SolvedMath/Weighted.lean) |  |
-| **06** [A Golden-Ratio Bound for a Shifted Complementary Equation](papers/06-golden/main.pdf)<br>[Diderot](https://projectdiderot.com/papers/c64c136a-0af9-44a8-989c-bb7a35efa8b1) · [Notes](papers/06-golden/) · [Source](papers/06-golden/source.zip) · [Golden](SolvedMath/Golden.lean) |  |
-| **07** [Dilation Errors in Complementary Sequences](papers/07-dilation/main.pdf)<br>[Diderot](https://projectdiderot.com/papers/9c4fa2e4-67bc-41e9-b6f1-4bbbf4d7ba6b) · [Notes](papers/07-dilation/) · [Source](papers/07-dilation/source.zip) · [Dilation](SolvedMath/Dilation.lean) |  |
-| **08** [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) · [Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Coefficients](SolvedMath/Coefficients.lean) |  |
-| **09** [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) · [Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Radius](SolvedMath/Radius.lean) |  |
+Naitik Gupta reviewed the original proofs and calculations in these ten preprints. The publication links were checked on December 14, 2026. The Lean proofs for 02–09 cover selected parts of the written arguments.
 
-## Standalone graph results
+| ID | Paper · PDF and files | Lean coverage |
+| :-- | :--- | :--- |
+| **00** | [Gap Frequencies in a Complementary Sequence of Kimberling and Moses](papers/00-gaps/main.pdf)<br>[Notes](papers/00-gaps/) · [Source](papers/00-gaps/source.zip) · [Zenodo](https://zenodo.org/records/25172515) | [Theorem 1](SolvedMath/Gaps.lean) |
+| **01** | [The First Parity Imbalance in Words Avoiding a Single Pattern](papers/01-parity/main.pdf)<br>[Notes](papers/01-parity/) · [Source](papers/01-parity/source.zip) · [Zenodo](https://zenodo.org/records/25174936) | [Binary criterion and sharpness](SolvedMath/Parity.lean) |
+| **02** | [The 2-adic Valuation of Kurkov's Diagonal](papers/02-valuation/main.pdf)<br>[Notes](papers/02-valuation/) · [Source](papers/02-valuation/source.zip) · [Diderot](https://projectdiderot.com/papers/ac9fd16e-807b-494e-9249-fa3bb4082444) | [Valuations given coefficient identities](SolvedMath/Valuation.lean) |
+| **03** | [A Quantitative Gap Between Second Adjacency and Laplacian Eigenvalues](papers/03-eigenvalues/main.pdf)<br>[Notes](papers/03-eigenvalues/) · [Source](papers/03-eigenvalues/source.zip) · [Diderot](https://projectdiderot.com/papers/8491b3e5-906f-43fe-b777-b4a0576776eb) | [Integer inequalities](SolvedMath/Eigenvalues.lean) · [Calculus supplement](calculus/) |
+| **04** | [Coincidences Between Consecutive Shifts of a Complementary Equation](papers/04-coincidences/main.pdf)<br>[Notes](papers/04-coincidences/) · [Source](papers/04-coincidences/source.zip) · [Diderot](https://projectdiderot.com/papers/262b3f5a-0ca4-48b5-8ca7-a7fe1b67031e) | [Offsets 6 and 7](SolvedMath/Coincidences.lean) |
+| **05** | [Logarithmic Fluctuations in Weighted Complementary Sequences](papers/05-weighted/main.pdf)<br>[Notes](papers/05-weighted/) · [Source](papers/05-weighted/source.zip) · [Diderot](https://projectdiderot.com/papers/16403007-3886-4c19-96ab-499491e4a5e0) | [Graph certificate and cycle bounds](SolvedMath/Weighted.lean) |
+| **06** | [A Golden-Ratio Bound for a Shifted Complementary Equation](papers/06-golden/main.pdf)<br>[Notes](papers/06-golden/) · [Source](papers/06-golden/source.zip) · [Diderot](https://projectdiderot.com/papers/c64c136a-0af9-44a8-989c-bb7a35efa8b1) | [Comparison and oscillation bounds](SolvedMath/Golden.lean) |
+| **07** | [Dilation Errors in Complementary Sequences](papers/07-dilation/main.pdf)<br>[Notes](papers/07-dilation/) · [Source](papers/07-dilation/source.zip) · [Diderot](https://projectdiderot.com/papers/9c4fa2e4-67bc-41e9-b6f1-4bbbf4d7ba6b) | [Criterion given the block laws](SolvedMath/Dilation.lean) |
+| **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
+| **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
 
-The [Lean library](verified/#frontiers) also proves bounds and convergence for Eulerian orientations, a signed integral formula, fixed-palette asymptotics and a lower bound for growing palettes. The [audit transcript](verified/frontiers-audit.txt) gives the statements and their dependencies.
+### Unsigned research drafts · 10, 11 and 13
 
-## Scope and prior work
+These AI-generated manuscripts await independent human review of the arguments and their historical priority. Paper 11 also uses a cited case and 41 externally checked refutations for its finite threshold.
 
-The collection includes proposed solutions, refinements and counterexamples. These are preprints. The literature searches cannot rule out earlier work. No journal peer review is claimed.
+| ID | Paper · PDF and files | Lean coverage |
+| :-- | :--- | :--- |
+| **10** | [Counting Two-Edge-Colorings Without a Monochromatic Three-Edge Star](papers/10-stars/main.pdf)<br>[Notes](papers/10-stars/) · [Source](papers/10-stars/source.zip) | [Sharp bound, equality, stability and recurrence](verified/Stars/) |
+| **11** | [Color-Avoiding Ramsey Numbers of Double Stars](papers/11-double-stars/main.pdf)<br>[Notes](papers/11-double-stars/) · [Source](papers/11-double-stars/source.zip) | [Limit and infinite families](verified/Ramsey/)<br>[Separate SAT checks](papers/11-double-stars/checks/) |
+| **13** | [The Exact Growth Constant for Two-Colorings Without Monochromatic Four-Edge Stars](papers/13-four-star/main.pdf)<br>[Notes](papers/13-four-star/) · [Source](papers/13-four-star/source.zip) | [All of Theorem 1 and the decimal bound](verified/Frontiers/Star.lean) |
 
-- Theorem 1 in [00](papers/00-gaps/) and the binary criterion in [01](papers/01-parity/) have Lean proofs starting from their definitions. For papers 02–09 the formalizations cover parts of the argument. Some results require hypotheses established in the text.
-- [03](calculus/) proves the exponential bound over the reals assuming the paper’s two spectral estimates. The supplementary Lean proof follows the integral and derivative argument in Section 4.
-- [05](papers/05-weighted/) covers the weighted rows in the two source tables. Positivity for arbitrary longer shifts remains open. [06](papers/06-golden/) treats unit weights for every positive shift.
-- [08](papers/08-coefficients/) builds on Singh’s counterexample to Stanley’s original conjecture. [09](papers/09-radius/) credits the earlier trureturing counterexamples and studies a smaller tree and asymptotic bounds.
+<details>
+<summary><strong>Scope, assumptions and prior work</strong></summary>
 
-## Reproduce the results
+- **00 and 01** start from the sequence and word definitions. The Lean proof for 01 covers the binary case.
+- **03** proves the real exponential bound in a [separate project](calculus/) assuming two spectral estimates from the paper.
+- **05 and 06** treat different weights. Paper 05 covers the weighted rows in the two source tables. Positivity for arbitrary longer shifts remains open. Paper 06 treats unit weights for every positive shift.
+- **08** builds on Singh’s counterexample to Stanley’s original conjecture. **09** credits the earlier trureturing counterexamples and studies a smaller tree and asymptotic bounds.
 
-Use Python 3.12 with NumPy, pdfLaTeX and Lean 4.19.0. The file `lean-toolchain` pins the Lean version. These root checks use Lean’s standard library. The [Section 4 supplement for paper 03](calculus/) has its own project with Lean and Mathlib 4.35.0. With these prerequisites installed, run the following commands from the root.
+The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
+
+</details>
+
+## Open problems
+
+Each project records partial results and a remaining gap. All three conjectures remain open here.
+
+| Problem | Progress | Proofs and notes |
+| :--- | :--- | :--- |
+| Frankl’s union-closed sets conjecture | A Boolean cube in a connected component of a least weighted failure under a frequency cap | [Project](research/frankl/) · [Lean audit](research/frankl/audit.txt) |
+| Caccetta–Häggkvist for directed triangles | Weighted bound through 11 vertices and a fractional covering inequality at arbitrary orders | [Finite bound](research/order-eleven/formal/Twelve.lean) · [Covering proof](research/order-eleven/structural/Fractional.lean) |
+| Bermond–Thomassen for disjoint directed cycles | A bound on maximal packings of directed triangles in oriented graphs | [Project](research/bermond-thomassen/) · [Lean proof](research/bermond-thomassen/Packing.lean) |
+
+[Research overview](research/) · [Handoff and remaining gaps](research/HANDOFF.md) · [Literature notes](research/sources/NOTES.md)
+
+## Verify the results
+
+| Project | Pinned Lean | Where to start |
+| :--- | :--- | :--- |
+| Papers 00–09 | 4.19.0 | [Root library](SolvedMath/) · [Axiom audit](scripts/Audit.lean) |
+| Papers 10, 11 and 13 | 4.19.0 | [Graph library and build instructions](verified/) |
+| Paper 03, Section 4 | 4.35.0 | [Calculus proof and comparison](calculus/) |
+| Open problems | 4.34.1 | [Project-specific replay instructions](research/#reproduction) |
+
+For **00–09**, run the following from the repository root. The calculation checks use Python 3.12 and NumPy. Rebuilding the PDFs requires pdfLaTeX. The Lean build uses the standard library.
 
 ```sh
-make check
-make pdf
-make lean
+make lean    # Build and audit the Lean proofs
+make check   # Reproduce the calculations
+make pdf     # Rebuild the manuscripts
 ```
 
-`make all` runs all three steps. To work on one paper, for example the parity paper, use `python3 scripts/reproduce.py all --only 1` and `lake build SolvedMath.Parity`. The [verification guide](VERIFICATION.md) describes the checks and the assumptions that remain.
+Use `make all` for all three steps. To check one paper, for example paper 01, run `lake build SolvedMath.Parity` and `python3 scripts/reproduce.py all --only 1`.
 
-For graph results, follow the [separate build instructions](verified/). Paper 11 also has [SAT certificates and replay instructions](papers/11-double-stars/).
+### Standalone graph results
 
-## Authorship and methodology for papers 00–09
+The [graph library](verified/#frontiers) also proves bounds and convergence for Eulerian orientations, a signed integral formula, fixed-palette asymptotics and a lower bound for growing palettes. The [audit transcript](verified/frontiers-audit.txt) lists the statements and their dependencies.
 
-OpenAI’s ChatGPT identified the questions, searched the literature and developed the original proofs, manuscript drafts and verification programs. Naitik Gupta independently reviewed the proofs and calculations in those drafts. OpenAI Codex assisted with revision, additional checks and Lean formalization. Six AI reviewers checked the nine follow-up papers separately from the author’s review. Each paper directory describes what has been formalized.
+## Authorship and citation
 
-For citations, use the relevant paper title, author and year from [references.bib](references.bib). A link to a specific Git commit identifies the exact version used.
+For papers **00–09**, OpenAI’s ChatGPT identified the questions, searched the literature and developed the original proofs, drafts and verification programs. Naitik Gupta independently reviewed the proofs and calculations. OpenAI Codex assisted with revision, further checks and Lean formalization. Six AI reviewers checked the nine follow-up papers separately from the author’s review.
+
+The collection makes no claim of journal peer review. Literature searches cannot rule out earlier work. Cite the individual preprints using [BibTeX](references.bib) and link to a specific commit for the exact version. See [CITATION.cff](CITATION.cff) for the collection.
