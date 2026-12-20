@@ -4,6 +4,7 @@ import StrictPrice
 import ResponseCover
 import WalkTest
 import DeleteWalk
+import Fractional
 import Lean
 
 #print Triangle.Strict.Response
@@ -58,11 +59,20 @@ import Lean
 #check Triangle.Strict.Least.deleted_strict
 #print axioms Triangle.Strict.Least.deleted_strict
 
+#check Triangle.Strict.Least.predecessor_packing
+#print axioms Triangle.Strict.Least.predecessor_packing
+#check Triangle.Strict.Least.light_predecessor
+#print axioms Triangle.Strict.Least.light_predecessor
+#check Triangle.Strict.Least.fractional_cover
+#print axioms Triangle.Strict.Least.fractional_cover
+#check Triangle.Strict.Least.fractional_cover_price
+#print axioms Triangle.Strict.Least.fractional_cover_price
+
 open Lean in
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
-  let scope := #[`Positive, `DiscountTest, `StrictPrice, `ResponseCover, `WalkTest, `DeleteWalk]
+  let scope := #[`Positive, `DiscountTest, `StrictPrice, `ResponseCover, `WalkTest, `DeleteWalk, `Fractional]
   let mut names : Std.HashSet Name := {}
   let mut count := 0
   for (decl, ci) in env.constants.toList do

@@ -14,7 +14,7 @@ export LEAN_PATH="$stage:$(lake env printenv LEAN_PATH)"
 export PATH="$(lake env printenv PATH)"
 cp {weight,strict,bounds,sides,nine,ten,reach,cross,merge,side}/*.lean nine/*.trace ten/*.trace "$stage/"
 cd "$stage"
-general=(Positive DiscountTest StrictPrice ResponseCover WalkTest DeleteWalk)
+general=(Positive DiscountTest StrictPrice ResponseCover WalkTest DeleteWalk Fractional)
 cp "$src"/structural/*.lean .
 targets=("${general[@]}")
 case "${1:-}" in
@@ -53,7 +53,8 @@ compile() {
     done
 }
 compile "${general[@]}"
-leanchecker -v "${general[@]}"
+leanchecker -v "${general[@]}" > structural-local.txt 2>&1
+diff -u "$src/structural/kernel-local.txt" structural-local.txt
 lean -DwarningAsError=true GeneralAudit.lean > general-audit.txt
 diff -u "$src/structural/audit.txt" general-audit.txt
 if [[ "${1:-}" == --structural ]]; then exit 0; fi
@@ -75,6 +76,6 @@ diff -u "$formal/kernel-local.txt" local.txt
 lean -DwarningAsError=true OrderAudit.lean > audit.txt
 diff -u "$formal/audit.txt" audit.txt
 leanchecker -v --fresh Twelve > fresh.txt 2>&1
-echo "Fresh kernel replay passed."
+diff -u "$formal/kernel-fresh.txt" fresh.txt
 tail -2 audit.txt
 cat fresh.txt

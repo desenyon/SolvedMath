@@ -1,6 +1,6 @@
 # Weight bounds at arbitrary orders for the directed triangle problem
 
-These are necessary conditions on a hypothetical minimum weighted obstruction. They leave the unrestricted Caccetta–Häggkvist triangle conjecture open. All six modules discussed here are independent of the order-eleven computation.
+These are necessary conditions on a hypothetical minimum weighted obstruction. They leave the unrestricted Caccetta–Häggkvist triangle conjecture open. All seven modules discussed here are independent of the order-eleven computation.
 
 ## Setting
 
@@ -87,6 +87,29 @@ $$
 $$
 Pairing $Mp=a\mathbf1$ with $w$ gives $as=p_x b$, so $p_x>a$.
 
+## Fractional covers and a simultaneous bound
+
+[Fractional.lean](Fractional.lean) generalizes the two-target argument. Fix $x$ and nonnegative integer costs $c$ with $c_x=0$. Let $C=c(V)$. If every $i\in I_x$ satisfies $c(O_i)\ge B$ for some positive integer $B$, then `Least.fractional_cover` gives
+$$
+Ba < (C-B)p_x .
+$$
+Consequently $C\le 2B$ forces $p_x>a$ by `Least.fractional_cover_price`. This includes rational fractional covers by clearing denominators. The hypotheses are minimality and the level equations. Neither a bound on the order nor maximality in arcs is needed.
+
+To see the extra scope in the covering condition, consider six rows on four targets, with the six distinct two-element subsets as their supports. Any two targets miss the complementary row. Unit costs cover every row twice at total cost four. This example illustrates the set system only. It gives no example of a minimum obstruction.
+
+Here is the stronger estimate behind the proof. Fix a transpose response $M^Tw=b e_x$, with $s=w(V)$. For every $y\ne x$ put $T_y=I_x\cap I_y$. By the preceding intersection estimate,
+$$
+3(a+p_x)w(T_y)<(a+p_x)(s-w_x)
+=3p_x w(I_x)-a w_x\le 3p_x w(I_x).
+$$
+The equality uses $as=p_x b$ and $b=3w(I_x)+w_x-s$. The same response works for all targets. In particular, if $p_x\le a$, each target other than $x$ receives edges from strictly less than half of the predecessor mass. This is `Least.predecessor_packing`.
+
+Now take any $C>0$ with $c_x=0$. Multiply the strict inequalities by $c_y$ and add. At least one coefficient is positive. Interchanging the sums yields
+$$
+(a+p_x)\sum_{i\in I_x} w_i c(O_i)<p_x C w(I_x).
+$$
+Thus some $i\in I_x$ has $(a+p_x)c(O_i)<p_x C$ by `Least.light_predecessor`. The cover bound follows since every row costs at least $B$, and $I_x$ is nonempty by reverse feasibility. A remaining issue is to construct a sufficiently cheap cover from the graph hypotheses at a vertex with $p_x\le a$.
+
 ## Congruences after a deletion
 
 Suppose $r$ is a minimum weighted obstruction. Give $x$ weight zero and every other vertex positive integer weight. If every surviving row has $(Mw)_i\ge0$, deletion rigidity makes all these rows zero. The exceptional row is strictly positive by reflection applied to $-w$. Thus $w$ is a response at $x$.
@@ -99,4 +122,4 @@ The row equalities give $sf_t(i)\equiv w_i\pmod{3^t}$ by induction for this norm
 
 [DeleteWalk](DeleteWalk.lean) takes the first two depths. If $n$ is the original order and $e$ counts arcs after deletion, then $n\equiv2\pmod3$ and $9\mid n-2-3e$. In particular at orders twelve and thirteen, every such weighting has a surviving vertex with $3w(O_i)+w_i<w(V)$. This rules out the hypothesized deletion weights only. It does not exclude a minimum obstruction at either order.
 
-The [audit](audit.txt) records all 87 theorem declarations including helpers in these six modules. Use `bash replay-proof.sh --structural` from the parent directory.
+The [audit](audit.txt) records all 98 theorem declarations including helpers in these seven modules. Use `bash replay-proof.sh --structural` from the parent directory.

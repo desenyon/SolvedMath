@@ -1,6 +1,6 @@
 # Directed triangles through order eleven
 
-**Research checkpoint, 19 December 2026.** The unrestricted Caccetta–Häggkvist triangle conjecture remains open here. [Twelve.lean](formal/Twelve.lean) gives the following finite result, called `Triangle.Strict.eleven_bound`. In every nonempty triangle-free orientation on at most eleven vertices, for every choice of strictly positive integer vertex weights, some vertex $x$ satisfies
+**Research checkpoint, 20 December 2026.** The unrestricted Caccetta–Häggkvist triangle conjecture remains open here. [Twelve.lean](formal/Twelve.lean) gives the following finite result, called `Triangle.Strict.eleven_bound`. In every nonempty triangle-free orientation on at most eleven vertices, for every choice of strictly positive integer vertex weights, some vertex $x$ satisfies
 $$
 3w(O_x)+w_x\le w(V).
 $$
@@ -60,7 +60,7 @@ From this directory use Bash, Python 3.11 or later with assertions enabled, GNU 
 bash replay-proof.sh
 ```
 
-The script stages the earlier extensions, checks the six structural modules and reconstructs 30 Lean modules from [the compressed trace](formal/reduced.lrat.xz). It builds the order-eleven proof and compares the [local replay](formal/kernel-local.txt) and axiom audit against this checkpoint. It then requests a fresh kernel replay. **The fresh replay was interrupted at the pause request.** Compilation, the local kernel replay and the axiom audit passed. A fresh replay result has yet to be recorded. To run just the six structural modules use `bash replay-proof.sh --structural`. For the independent Python replay or to generate the reduced trace again, respectively, use
+The script stages the earlier extensions, checks the seven structural modules and reconstructs 30 Lean modules from [the compressed trace](formal/reduced.lrat.xz). It builds the order-eleven proof and compares the [local replay](formal/kernel-local.txt) and axiom audit against this checkpoint. The [fresh kernel replay](formal/kernel-fresh.txt) of `Twelve` and its dependencies also passed. To run just the seven structural modules use `bash replay-proof.sh --structural`. For the independent Python replay or to generate the reduced trace again, respectively, use
 
 ```sh
 python3 -B -S formal/certificate.py

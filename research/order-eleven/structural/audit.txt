@@ -135,4 +135,30 @@ Triangle.Strict.Least.deleted_strict {V : Type} [Fintype V] {r : V → V → Pro
   (k : Triangle.Strict.Least r) (wx : w x = 0) (wp : ∀ (i : V), i ≠ x → 0 < w i) (n : Fintype.card V % 3 ≠ 2) :
   ∃ i, i ≠ x ∧ 3 * ∑ j ∈ OAI.SeymourSecondNeighborhood.firstNeighbors r i, w j + w i < ∑ j, w j
 'Triangle.Strict.Least.deleted_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed 87 theorem declarations including helpers in 6 modules.
+Triangle.Strict.Least.predecessor_packing {V : Type} [Fintype V] {r : V → V → Prop} {p q : V → ℤ} {a : ℤ} {x : V}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) {w : V → ℤ}
+  (h : Triangle.Strict.Response (Triangle.Strict.rev r) x w) {y : V} (ne : x ≠ y) :
+  (a + p x) *
+      Triangle.Strict.weight w
+        (OAI.SeymourSecondNeighborhood.firstNeighbors (Triangle.Strict.rev r) x ∩
+          OAI.SeymourSecondNeighborhood.firstNeighbors (Triangle.Strict.rev r) y) <
+    p x * Triangle.Strict.weight w (OAI.SeymourSecondNeighborhood.firstNeighbors (Triangle.Strict.rev r) x)
+'Triangle.Strict.Least.predecessor_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.light_predecessor {V : Type} [Fintype V] {r : V → V → Prop} {p q c : V → ℤ} {a : ℤ} {x : V}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (nc : ∀ (j : V), 0 ≤ c j) (cx : c x = 0)
+  (pos : 0 < ∑ j, c j) :
+  ∃ i, r i x ∧ (a + p x) * Triangle.Strict.weight c (OAI.SeymourSecondNeighborhood.firstNeighbors r i) < p x * ∑ j, c j
+'Triangle.Strict.Least.light_predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.fractional_cover {V : Type} [Fintype V] {r : V → V → Prop} {p q c : V → ℤ} {a B : ℤ} {x : V}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (nc : ∀ (j : V), 0 ≤ c j) (cx : c x = 0)
+  (hb : 0 < B)
+  (cover : ∀ (i : V), r i x → B ≤ Triangle.Strict.weight c (OAI.SeymourSecondNeighborhood.firstNeighbors r i)) :
+  B * a < (∑ j, c j - B) * p x
+'Triangle.Strict.Least.fractional_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Triangle.Strict.Least.fractional_cover_price {V : Type} [Fintype V] {r : V → V → Prop} {p q c : V → ℤ} {a B : ℤ} {x : V}
+  (k : Triangle.Strict.Least r) (l : Triangle.Strict.Levels r p q a) (nc : ∀ (j : V), 0 ≤ c j) (cx : c x = 0)
+  (hb : 0 < B)
+  (cover : ∀ (i : V), r i x → B ≤ Triangle.Strict.weight c (OAI.SeymourSecondNeighborhood.firstNeighbors r i))
+  (budget : ∑ j, c j ≤ 2 * B) : a < p x
+'Triangle.Strict.Least.fractional_cover_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 98 theorem declarations including helpers in 7 modules.
