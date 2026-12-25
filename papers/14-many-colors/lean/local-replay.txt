@@ -1,0 +1,18 @@
+replaying Many.Colors
+replaying Many.Cost
+replaying Many.Cube
+replaying Many.Factor
+replaying Many.Growth
+replaying Many.Host
+replaying Many.Interaction
+replaying Many.Lower
+replaying Many.Main
+replaying Many.Network
+replaying Many.Partition
+replaying Many.Profile
+replaying Many.Scalar
+replaying Many.Schedule
+replaying Many.Star
+replaying Many.Step
+replaying Many.Stirling
+all modules passed

@@ -1,0 +1,90 @@
+structure Stars.Host (V E : Type) : Type
+number of parameters: 2
+fields:
+  Stars.Host.a : E → V
+  Stars.Host.b : E → V
+  Stars.Host.loopless : ∀ (e : E), self.a e ≠ self.b e
+  Stars.Host.simple : ∀ (e f : E), {self.a e, self.b e} = {self.a f, self.b f} → e = f
+constructor:
+  Stars.Host.mk {V E : Type} (a b : E → V) (loopless : ∀ (e : E), a e ≠ b e)
+    (simple : ∀ (e f : E), {a e, b e} = {a f, b f} → e = f) : Stars.Host V E
+def Palette.monochromatic : {V E C : Type} → Stars.Host V E → ℕ → (E → C) → Prop :=
+fun {V E C} G k x => ∃ i c L, L.card = k + 1 ∧ i ∉ L ∧ ∀ j ∈ L, ∃ e, G.links e i j ∧ x e = c
+def Palette.valid : {V E : Type} →
+  [Fintype V] →
+    [Fintype E] → [DecidableEq V] → (C : Type) → [Fintype C] → [DecidableEq C] → ℕ → Stars.Host V E → (E → C) → Prop :=
+fun {V E} [Fintype V] [Fintype E] [DecidableEq V] C [Fintype C] [DecidableEq C] k G x =>
+  ∀ i ∈ Finset.univ, ∀ c ∈ Finset.univ, {e ∈ G.inc Finset.univ i | x e = c}.card ≤ k
+def Palette.count : {V E : Type} →
+  [Fintype V] →
+    [Fintype E] →
+      [DecidableEq V] → [DecidableEq E] → (C : Type) → [Fintype C] → [DecidableEq C] → ℕ → Stars.Host V E → ℕ :=
+fun {V E} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] C [Fintype C] [DecidableEq C] k G =>
+  (Finset.filter (Palette.valid C k G) Finset.univ).card
+def Palette.attainable : (C : Type) → [Fintype C] → [DecidableEq C] → ℕ → ℕ → Set ℕ :=
+fun C [Fintype C] [DecidableEq C] k n => {z | ∃ W T x x_1 x_2 x_3 A, Fintype.card W = n ∧ Palette.count C k A = z}
+def Palette.M : (C : Type) → [Fintype C] → [DecidableEq C] → ℕ → ℕ → ℕ :=
+fun C [Fintype C] [DecidableEq C] k n => sSup (Palette.attainable C k n)
+def Palette.rate : (C : Type) → [Fintype C] → [DecidableEq C] → ℕ → ℕ → ℝ :=
+fun C [Fintype C] [DecidableEq C] k n => ↑(Palette.M C k n) ^ (1 / ↑n)
+def Palette.B : (C : Type) → [Fintype C] → [DecidableEq C] → ℕ → ℝ :=
+fun C [Fintype C] [DecidableEq C] k => sSup (Palette.rate C k '' Set.Ici 1)
+def Many.rate : ℕ → ℕ → ℝ :=
+fun k q => Palette.B (Fin q) k
+def Many.leading : ℕ → ℕ → ℝ :=
+fun k q => ↑k * ↑q / 2 * Real.log ↑q + ↑q * (↑k * Real.log ↑k - ↑k - Real.log ↑k.factorial)
+def Many.allowance : ℕ → ℝ :=
+fun k => Many.constant k + 6 + |Real.log √Real.pi| + Real.log ↑k
+def Cube.center : ℕ → ℕ → ℝ :=
+fun q k => ↑(k * q).factorial / (↑k.factorial ^ q * √↑q ^ (k * q))
+Palette.forbidden_iff {V E C : Type} [Fintype V] [DecidableEq V] [Fintype E] [Fintype C] [DecidableEq C]
+  (G : Stars.Host V E) (k : ℕ) (x : E → C) : Palette.valid C k G x ↔ ¬Palette.monochromatic G k x
+Palette.maximum (C : Type) [Fintype C] [DecidableEq C] (k : ℕ) [Nonempty C] (n : ℕ) :
+  Palette.M C k n ∈ Palette.attainable C k n
+Palette.limit (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] (k : ℕ) :
+  Filter.Tendsto (Palette.rate C k) Filter.atTop (nhds (Palette.B C k))
+Cube.many_lower (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] {k : ℕ} (hq : 4 ≤ Fintype.card C) (hk : 0 < k) :
+  have q := Fintype.card C;
+  Real.log (Cube.center q k) + √↑q - Cube.logLoss q ≤ Real.log (Palette.B C k)
+Many.factors {V E : Type} [Fintype V] [DecidableEq V] [DecidableEq E] (G : Stars.Host V E) (S : Finset E) (b : V → ℕ)
+  (F : Finset (Finset E)) (inside : ∀ t ∈ F, t ⊆ S) (deg : ∀ t ∈ F, ∀ (i : V), (G.inc t i).card = b i) :
+  ↑F.card ≤ Real.exp (Many.cost (G.nb S) b)
+Many.profile {V E : Type} [Fintype V] [DecidableEq V] {k : ℕ} (G : Stars.Host V E) (S : Finset E) (x : Many.Config V k)
+  {r : ℝ} (hk : 0 < k) (hr : 0 < r) (cap : ∀ (i : V), ↑(G.inc S i).card ≤ ↑k * r) :
+  Many.cost (G.nb S) (Many.need x) ≤
+    ↑(Fintype.card V) * Many.base k r - (∑ i, Many.slack G S k r i) / (2 * r) +
+      Many.energy G (Many.scale k r) (-Real.log r / 2) (Many.field G S k r) S x
+Many.partition {V E : Type} [Fintype V] [DecidableEq V] [DecidableEq E] {k : ℕ} (G : Stars.Host V E) (K l : ℝ)
+  (u : V → ℝ) (S : Finset E) (hK : 1 ≤ K) (hl : l ≤ 0) (hu : ∀ (i : V), u i ≤ 1) (hp : ∀ (i : V), 0 ≤ u i)
+  (small : (Many.R k * Real.exp l) ^ 2 ≤ 1 / 2) (cap : ∀ (i : V), ↑(G.inc S i).card * ↑k ≤ K)
+  (size : 2 * ↑S.card ≤ ↑(Fintype.card V) * K) :
+  Many.Z G K l u k S ≤ Real.exp (↑(Fintype.card V) * Many.err k (Real.exp l) + Real.exp 1 * Real.exp l * ∑ i, u i)
+Many.expose {V E C : Type} [Fintype V] [DecidableEq V] [DecidableEq E] [DecidableEq C] (G : Stars.Host V E) {k : ℕ}
+  (hk : 0 < k) {q : ℕ} {w : ℝ} {a : ℕ → ℝ} (A : Many.Schedule k q w a) (P : Finset C) (S : Finset E)
+  (F : Finset (E → C)) (pq : P.card ≤ q) (used : ∀ x ∈ F, ∀ e ∈ S, x e ∈ P)
+  (few : ∀ x ∈ F, ∀ c ∈ P, ∀ (i : V), {e ∈ G.inc S i | x e = c}.card ≤ k)
+  (agree : ∀ x ∈ F, ∀ y ∈ F, ∀ e ∉ S, x e = y e) :
+  ↑F.card ≤ Real.exp (↑(Fintype.card V) * Many.priceSum k w P.card + -a P.card * Many.total G S k ↑P.card)
+Many.allGraphs {V E C : Type} [Fintype V] [DecidableEq V] [DecidableEq E] [DecidableEq C] (G : Stars.Host V E) {k : ℕ}
+  [Fintype C] [Fintype E] (hk : 0 < k) {w : ℝ} {a : ℕ → ℝ} (A : Many.Schedule k (Fintype.card C) w a) :
+  ↑(Palette.count C k G) ≤ Real.exp (↑(Fintype.card V) * Many.priceSum k w (Fintype.card C))
+Many.upper (C : Type) [Fintype C] [DecidableEq C] [Nonempty C] {k : ℕ} (hk : 1 ≤ k)
+  (h : Many.tilt (Fintype.card C) * Many.L (Fintype.card C) ≤ 1)
+  (s : Many.Schedule k (Fintype.card C) (Many.w (Fintype.card C)) (Many.bias (Fintype.card C))) :
+  have q := Fintype.card C;
+  Real.log (Palette.B C k) ≤ Real.log (Cube.center q k) + √↑q + Many.constant k * Many.L q ^ 2
+Many.sandwich {k : ℕ} (hk : 1 ≤ k) :
+  ∀ᶠ (q : ℕ) in Filter.atTop,
+    Real.log (Cube.center q k) + √↑q - Cube.logLoss q ≤ Real.log (Many.rate k q) ∧
+      Real.log (Many.rate k q) ≤ Real.log (Cube.center q k) + √↑q + Many.constant k * Many.L q ^ 2
+Many.asymptotic {k : ℕ} (hk : 1 ≤ k) :
+  ∀ᶠ (q : ℕ) in Filter.atTop, |Real.log (Many.rate k q) - Many.leading k q - √↑q| ≤ Many.allowance k * Many.L q ^ 2
+Many.limit {k : ℕ} (hk : 1 ≤ k) :
+  Filter.Tendsto (fun q => (Real.log (Many.rate k q) - Many.leading k q) / √↑q) Filter.atTop (nhds 1)
+'Palette.forbidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Many.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transitive closure contains 42640 declarations.
+Passed all 384 local declarations, including 292 theorem declarations in 17 modules.

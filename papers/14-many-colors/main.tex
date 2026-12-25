@@ -1,0 +1,431 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\delta}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\F}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Lean}[1]{\texttt{#1}}
+\date{25 December 2026. Research draft.}
+\title[Star avoidance with many colors]{Counting edge colorings without a monochromatic star as the number of colors grows}
+\hypersetup{pdftitle={Counting edge colorings without a monochromatic star as the number of colors grows},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Fix $k\ge1$. Among all simple graphs on $n$ vertices, let $M_{q,k}(n)$
+be the largest number of edge colorings with $q$ labeled colors in which
+no color occurs more than $k$ times at a vertex. Write $B_{q,k}$ for
+the limit of $M_{q,k}(n)^{1/n}$ as $n$ tends to infinity. We prove
+\[
+ \log B_{q,k}=\frac{kq}{2}\log q
+ +q\bigl(k\log k-k-\log(k!)\bigr)+\sqrt q+O_k((\log q)^2).
+\]
+The upper bound tracks the unused capacity at both ends of each edge
+as the colors are exposed. Two adjacent vertices can both fall short
+in the same color. We bound the contribution of these coincidences
+by introducing the edges one at a time. A hypercube construction gives
+the matching square-root term.
+\end{abstract}
+\maketitle
+
+\section{The growth constant}
+Let $G$ be a finite simple graph. An edge coloring $E(G)\to[q]$ avoids
+a monochromatic $K_{1,k+1}$ precisely when each color has degree at
+most $k$ at every vertex. Copies of the star need not be induced.
+Write $N_{q,k}(G)$ for the number of such colorings. Colors may go
+unused. We take natural logarithms throughout.
+
+For $q,k\ge1$ define
+\[
+ M_{q,k}(n)=\max_{|V(G)|=n}N_{q,k}(G),\qquad
+ B_{q,k}=\lim_{n\to\infty} M_{q,k}(n)^{1/n}.
+\]
+The empty edge set gives at least one coloring. Every graph admitting a
+coloring has maximum degree at most $kq$, whence $M_{q,k}(n)\le q^{nkq/2}$.
+Disjoint union makes $M_{q,k}$ supermultiplicative. Thus the limit
+exists and equals the supremum over positive $n$.
+
+\begin{theorem}\label{th:main}
+For every fixed integer $k\ge1$, put
+\[
+ P_{q,k}=\frac{kq}{2}\log q+q\bigl(k\log k-k-\log(k!)\bigr).
+\]
+As $q\to\infty$ through the positive integers,
+\begin{equation}\label{eq:main}
+ \log B_{q,k}=P_{q,k}+\sqrt q+O_k((1+\log q)^2).
+\end{equation}
+In particular, $(\log B_{q,k}-P_{q,k})/\sqrt q\to1$.
+\end{theorem}
+
+The case $k=1$ counts proper edge colorings. For $k=2$ the forbidden
+graph is the three-edge star. Hoppen, Kohayakawa and Lefmann~\cite{HKL}
+studied the growth constant for stars in the Erd\H{o}s--Rothschild
+problem. Colucci, Gy\H{o}ri and Methuku~\cite[Theorems 9--10]{CGM}
+give the earlier estimates for the three-edge star and improve the
+upper bound by a constant factor. Their upper bound is on the scale
+of $\sqrt{(2q)!/2^q}$. Theorem~\ref{th:main} determines the logarithm
+through the term of order $\sqrt q$. The order of the limits matters.
+We first allow arbitrary host orders at each fixed palette size.
+
+A useful reference value is
+\[
+ H_{q,k}=\frac{(kq)!}{(k!)^q q^{kq/2}}.
+\]
+Its numerator divided by $(k!)^q$ counts the words in which each
+color occurs exactly $k$ times. The lower bound in the SolvedMath
+graph library~\cite{cube} gains a factor of roughly $\exp(\sqrt q)$
+by allowing a single omission in each of about $\sqrt q$ colors.
+The question is whether a host with unequal degrees or coordinated
+omissions can increase the coefficient of $\sqrt q$. Our contribution
+is the upper bound, uniform over the host graph.
+
+For $L_q=1+\log q$ we will prove that, for all sufficiently large $q$
+depending on $k$,
+\begin{equation}\label{eq:sand}
+ -4-\log\sqrt\pi-\tfrac12\log(2q)
+ \ \le\ \log B_{q,k}-\log H_{q,k}-\sqrt q
+ \ \le\ C_k L_q^2 .
+\end{equation}
+The proof gives an explicit $C_k$. We do not optimize it.
+
+\section{A single color with prescribed degrees}
+Write $j\sim i$ for adjacency. For nonnegative integers $b_i$ let
+$\F(b)$ be the family of edge subsets with degree $b_i$ at every
+vertex $i$. Set
+\[
+ D_i=\sum_{j\sim i} b_j,\qquad
+ g(d)=d+3+3\log(d+1),\qquad f(d)=\log g(d)-1.
+\]
+The dependence on the degrees of the neighbors will be important.
+The degree-sequence bound for perfect matchings of Alon and
+Friedland~\cite{AF} gives a useful comparison. One can think of
+$b_i$ as the number of copies of $i$ to be matched. We prove the
+smooth estimate we need directly, without counting matchings that
+use an original edge more than once.
+
+\begin{lemma}\label{lem:factor}
+For every finite simple graph and every $b$,
+\[
+ |\F(b)|\le \exp F(b),\qquad
+ F(b)=\sum_i\left(\frac{b_i}2f(D_i)-\log(b_i!)\right).
+\]
+\end{lemma}
+\begin{proof}
+For $d\ge0$, the inequality $\log(1+x)\ge x/(1+x)$ for $x\ge0$
+gives $g(d+1)-g(d)\ge1+1/(d+2)\ge 1+1/(g(d)-1)$.
+Consequently
+\[
+ f(d+1)-f(d)\ge1-\frac{g(d)}{g(d+1)}\ge\frac1{g(d)}.
+\]
+Write $p_i=1/g(\max\{D_i-1,0\})$ and $T_i=\sum_{j\sim i}b_jp_j$.
+For $0\le d'\le D_i$ we have $f(D_i)-f(d')\ge (D_i-d')p_i$.
+
+Induct on $\sum_i b_i$. The zero vector gives the empty edge set.
+For an edge $ij$ with both demands positive let $b'$ decrease $b_i$
+and $b_j$ by one. Removing $ij$ injects the members of $\F(b)$
+containing $ij$ into $\F(b')$. Write $D'_v=\sum_{u\sim v}b'_u$.
+The identity
+\[
+ b_v f(D_v)-b'_v f(D'_v)
+ = b_v(f(D_v)-f(D'_v))+(b_v-b'_v) f(D'_v)
+\]
+separates the losses. Summing the first term over $v$ gives at least
+$T_i+T_j$, including both contributions at common neighbors. The
+second term contributes $f(D_i-1)+f(D_j-1)$ because the graph is
+simple. Including the factorials, we obtain
+\[
+ \exp(F(b')-F(b))\le b_i b_j A_iA_j,\qquad
+ A_i=\sqrt{p_i\exp(1-T_i)} .
+\]
+Count each chosen edge from both ends. By induction,
+\[
+ |\F(b)|\sum_i b_i
+ \le \exp F(b)\sum_i\sum_{j\sim i} b_i b_j A_iA_j .
+\]
+Terms with zero demand vanish. Pair the two directions using
+$2A_iA_j\le p_j\exp(1-T_i)+p_i\exp(1-T_j)$. The double sum is at
+most $\sum_i b_i T_i\exp(1-T_i)\le\sum_i b_i$. Division completes
+the induction.
+\end{proof}
+
+\section{The loss at the two ends of an edge}
+Suppose $r$ colors remain, and let $G$ now denote the graph of the
+uncolored edges. Write $n=|V(G)|$, $d_i=\deg_G(i)$ and
+\[
+ s_i=kr-d_i,\qquad S=\sum_i s_i,\qquad u_i=\frac{s_i}{kr},
+ \qquad K=k^2 r .
+\]
+Only $d_i\le kr$ needs consideration. If the next color has degree
+$b_i=k-\dd_i$, then $0\le\dd_i\le k$. The unused capacity for the
+remaining $r-1$ colors is $s_i-\dd_i$. Put
+\[
+ B_r^*=\frac k2\left(\log K-1+
+          \frac{3+3\log(K+1)}K\right)-\log(k!).
+\]
+
+\begin{lemma}\label{lem:profile}
+The exponent in Lemma~\ref{lem:factor} satisfies
+\begin{equation}\label{eq:profile}
+ F(b)\le n B_r^*-\frac{S}{2r}
+   +\sum_i\dd_i\left(-\tfrac12\log r+u_i\right)
+   +\frac1K\sum_{ij\in E(G)}\dd_i\dd_j .
+\end{equation}
+Each edge in the last sum occurs once.
+\end{lemma}
+\begin{proof}
+Set $t_i=\sum_{j\sim i}\dd_j$. Then $D_i=K-ks_i-t_i$. The tangent
+bound for the logarithm gives
+\[
+ f(D_i)\le\log K-1+\frac{3+3\log(K+1)}K-\frac{ks_i+t_i}{K}.
+\]
+Use $k!/b_i!\le k^{\dd_i}$. Expanding $b_i=k-\dd_i$ and discarding
+the nonpositive contribution of $-\dd_i(3+3\log(K+1))/(2K)$
+gives
+\[
+ F(b)\le nB_r^*+\tfrac12(1-\log r)\sum_i\dd_i
+           -\frac1{2K}\sum_i(k-\dd_i)(ks_i+t_i).
+\]
+Here $\sum_i t_i=\sum_i(kr-s_i)\dd_i$ and
+$\sum_i\dd_i t_i=2\sum_{ij\in E(G)}\dd_i\dd_j$. The first identity
+cancels the extra $\frac12\sum_i\dd_i$ and supplies half of the term
+$\sum_i u_i\dd_i$. This gives~\eqref{eq:profile}.
+\end{proof}
+
+\section{Coincident omissions}
+For $0<z\le1$ and $J\subseteq E(G)$ define
+\[
+ W_J(\dd)=z^{\sum_i\dd_i}
+  \exp\left(\sum_i u_i\dd_i+\frac1K\sum_{ij\in J}\dd_i\dd_j\right),
+ \qquad Z_J=\sum_{\dd\in\{0,\ldots,k\}^{V(G)}} W_J(\dd).
+\]
+Keep $u_i$ fixed as $J$ varies. Define
+\[
+ R=k(k+1)\e^{2k},\qquad T=(k+1)\e^k,\qquad E_k(z)=z+(T+R^2)z^2.
+\]
+\begin{lemma}\label{lem:interaction}
+If $(Rz)^2\le1/2$, then
+\[
+ Z_{E(G)}\le\exp\left(nE_k(z)+\e z\sum_i u_i\right).
+\]
+\end{lemma}
+\begin{proof}
+With no edges in $J$, the sum is a product. At vertex $i$ the term
+with $\dd_i=1$ is at most $z(1+\e u_i)$ since $0\le u_i\le1$.
+Terms with $\dd_i\ge2$ sum to at most $Tz^2$. Hence
+\[
+ Z_{\varnothing}\le \exp\left(n(z+Tz^2)+\e z\sum_i u_i\right).
+\]
+We show that adding one edge multiplies the sum by at most
+$\exp(2(Rz)^2/K)$.
+
+Fix the values off $i$. Replacing a positive $\dd_i$ by zero removes
+at most $k$ from the vertex part of the exponent and at most
+$k\cdot kr\cdot k/K=k$ from the edge part. The original weight is
+therefore at most $z\e^{2k}$ times the weight after replacement.
+For any nonnegative function $v$ independent of $\dd_i$ this gives
+\[
+ \sum_\dd \dd_i v(\dd)W_J(\dd)\le Rz\sum_\dd v(\dd)W_J(\dd).
+\]
+Indeed, the replacement has at most $k+1$ preimages and $\dd_i\le k$.
+Applying this first at $i$ with $v=\dd_j$ and then at $j$ with $v=1$
+bounds $\sum_\dd\dd_i\dd_j W_J(\dd)$ by $(Rz)^2 Z_J$ for $i\ne j$.
+
+Now let $ij\in J$. Since $1-\exp(-x)\le x$ for $x\ge0$,
+\[
+ Z_J-Z_{J\setminus\{ij\}}\le \frac{(Rz)^2}{K} Z_J.
+\]
+Put $h=(Rz)^2/K\le1/2$. The inequality $(1-h)^{-1}\le1+2h\le\e^{2h}$
+gives the claimed multiplier. Finally $2|E(G)|\le nkr\le nK$.
+Multiplying over the edges costs at most $\exp(n(Rz)^2)$.
+\end{proof}
+
+\section{Exposing all the colors}
+The term $-S/(2r)$ in~\eqref{eq:profile} is small at a single
+exposure. Its accumulated effect changes the weight of one omission
+from $1/\sqrt r$ to nearly $1/\sqrt q$. To keep track of it, let
+\[
+ \tau=\frac{\e^2}{\sqrt q},\qquad
+ w=\frac{\exp(\tau L_q)}{\sqrt q},\qquad
+ a_r=(\tfrac12-\tau)\log\frac{r+1}{q+1}
+ \quad(0\le r\le q).
+\]
+Take $q$ sufficiently large that $\tau\le1/2$, $\tau L_q\le1$ and
+$(Rw)^2\le1/2$. These conditions eventually hold for each fixed $k$.
+For $1\le r\le q$ set $z_r=\exp(a_{r-1})/\sqrt r$. We have
+\begin{equation}\label{eq:bias}
+ 0<z_r\le\min\{1,w\},\qquad
+ a_r-a_{r-1}\le\frac{1/2-\e w}{r}.
+\end{equation}
+Indeed $a_{r-1}\le0$ and
+$\log z_r=-\tfrac12\log(q+1)+\tau\log((q+1)/r)
+\le-\tfrac12\log q+\tau L_q$.
+For the second inequality use $\log(1+1/r)\le1/r$ and $\e w\le\tau$.
+
+\begin{lemma}\label{lem:expose}
+For $0\le r\le q$, with $S=\sum_i(kr-d_i)$ on the current graph,
+\begin{equation}\label{eq:induct}
+ N_{r,k}(G)\le
+ \exp\left(n\sum_{t=1}^r(B_t^*+E_k(w))-a_r S\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+An edgeless graph admits one coloring with zero colors. If the graph
+has an edge it admits none. These facts give the base case. In the
+induction step discard graphs with some $d_i>kr$, for which the
+left side is zero.
+
+Choose the first color and group its possible edge sets by their
+degree vectors $b$. For each fixed edge set the induction hypothesis
+uses the new total $S-\sum_i\dd_i$. Its exponent contains
+$-a_{r-1}S+a_{r-1}\sum_i\dd_i$. The number of choices for the edge
+set is at most $\exp F(b)$. By~\eqref{eq:profile}, summing over all
+vectors, including infeasible ones in the upper bound, gives
+\[
+ N_{r,k}(G)\le
+ \exp\left(n\sum_{t<r,\ t\ge1}(B_t^*+E_k(w))
+       + nB_r^*-\frac{S}{2r}-a_{r-1}S\right)Z_{E(G)}
+\]
+with $z=z_r$. Lemma~\ref{lem:interaction} contributes at most
+$nE_k(w)+\e w S/(kr)$ to the logarithm. Since $S\ge0$,
+\[
+ -\frac{S}{2r}-a_{r-1}S+\frac{\e w S}{kr}
+   \le -a_r S
+\]
+by~\eqref{eq:bias}. This completes the induction.
+\end{proof}
+
+\subsection*{Summing the bound}
+At $r=q$ the boundary term vanishes because $a_q=0$. Thus
+\begin{equation}\label{eq:sum}
+ \log B_{q,k}\le \sum_{r=1}^q B_r^*+q E_k(w).
+\end{equation}
+For clarity we give the constants. Put $C_0(k)=3+3\log(k^2+1)$.
+The elementary estimates
+\[
+ \sum_{j=1}^m\frac1j\le L_m,\qquad
+ m\log m-m\le\log(m!)\le m\log m-m+L_m
+\]
+follow by summing $1/(j+1)\le\log(j+1)-\log j\le1/j$.
+Since $k^2r+1\le(k^2+1)q$, the error in $B_r^*$ beyond
+$\frac k2(2\log k+\log r-1)-\log(k!)$ is at most $C_0(k)L_q/r$.
+It follows that
+\begin{align*}
+ \sum_{r=1}^q B_r^*
+ &\le \frac{kq}{2}(2\log k-1)-q\log(k!)
+              +\frac k2\log(q!)+ C_0(k)L_q^2\\
+ &\le \log H_{q,k}+(C_0(k)+k/2)L_q^2.
+\end{align*}
+For the second line, use the upper factorial estimate at $q$ and the
+lower estimate at $kq$. The inequalities $\e^x\le1+\e x$ for
+$0\le x\le1$ and $\tau L_q\le1$ give
+\[
+ qw\le\sqrt q+\e^3 L_q,\qquad qw^2\le\e^2 .
+\]
+Consequently~\eqref{eq:sum} proves the upper half of~\eqref{eq:sand}
+with
+\[
+ C_k=C_0(k)+k/2+\e^3+(T+R^2)\e^2.
+\]
+
+\section{The lower bound and the limit}
+We include the hypercube argument from~\cite{cube} to make the
+comparison with the upper bound explicit. Let $W_d$ count length-$d$
+words on $[q]$ with each letter occurring at most $k$ times. Let
+$\Q_d$ be the $d$-dimensional cube, obtained from a single vertex by
+repeatedly joining two copies along corresponding vertices by a
+matching. We claim
+\begin{equation}\label{eq:cube}
+ B_{q,k}\ge W_d/q^{d/2}.
+\end{equation}
+
+To prove this, let $h$ assign a nonnegative weight to each vector
+of color counts. Write $Z_d(h)$ for the sum over edge colorings of
+$\Q_d$ of the product of the vertex weights, and $U_d(h)$ for the
+sum of the weights of the count vectors of all length-$d$ words,
+with multiplicities. With $\mathbf e_c$ the unit vector in color $c$,
+put $h'(b)=\sum_c h(b+\mathbf e_c)$. Then
+$U_{d+1}(h)=U_d(h')$. For a fixed coloring $y$ of the joining
+matching, let $A(y)$ be the sum for one layer, including the matching
+color in each vertex's count. The two layers have the same sum.
+Consequently
+\[
+ Z_{d+1}(h)=\sum_y A(y)^2,\qquad
+ \sum_y A(y)=Z_d(h'),\qquad
+ Z_d(h')^2\le q^{2^d} Z_{d+1}(h).
+\]
+The last inequality is Cauchy--Schwarz. Induction from $d=0$ gives
+$U_d(h)^{2^d}\le q^{|E(\Q_d)|} Z_d(h)$.
+Take $h$ to be the indicator that all counts are at most $k$.
+Since $2|E(\Q_d)|=d2^d$, taking $2^d$-th roots gives~\eqref{eq:cube}.
+
+For $q\ge4$ take $s=\lfloor\sqrt q\rfloor$ and $d=kq-s$.
+Choose $s$ colors to occur $k-1$ times and the others to occur $k$
+times. Counting the resulting words gives
+\[
+ W_d\ge\binom qs\frac{d!\,k^s}{(k!)^q}.
+\]
+Using $(kq)!/d!\le(kq)^s$ in~\eqref{eq:cube} yields
+\[
+ \frac{B_{q,k}}{H_{q,k}}\ge \binom qs q^{-s/2}
+ \ge \frac{(\sqrt q)^s}{s!}(1-s/q)^s .
+\]
+Here $s\log(1-s/q)\ge-2s^2/q\ge-2$. The Stirling estimate
+$\log(s!)\le s\log s-s+\frac12\log(2\pi s)+1/s$
+follows by summing the successive differences in the logarithmic
+Stirling remainder, bounded by $1/(12j(j+1))$ for $j\ge1$,
+and using its limit zero. Thus
+\[
+ \log(B_{q,k}/H_{q,k})
+ \ge s-\tfrac12\log(2\pi s)-1/s-2
+ \ge\sqrt q-4-\log\sqrt\pi-\tfrac12\log(2q).
+\]
+This proves~\eqref{eq:sand}. Finally
+$0\le\log H_{q,k}-P_{q,k}\le L_q+\log k$ by the factorial estimates
+at $kq$. Equation~\eqref{eq:main} follows, and $L_q^2/\sqrt q\to0$
+gives the limit.\hfill$\square$
+
+\subsection*{Formal verification}
+The accompanying Lean 4.35.0 project starts from the edge sets of
+finite simple graphs. The equivalence with forbidden stars is
+\Lean{Palette.forbidden\_iff}. The limit in the order of the host
+is \Lean{Palette.limit}. The two sides of~\eqref{eq:sand} are proved
+together in \Lean{Many.sandwich}. The statements \Lean{Many.asymptotic}
+and \Lean{Many.limit} give Theorem~\ref{th:main}.
+
+\begin{thebibliography}{9}
+\bibitem{AF} N. Alon and S. Friedland,
+The maximum number of perfect matchings in graphs with a given degree
+sequence, \emph{Electron. J. Combin.} \textbf{15} (2008), N13.
+\href{https://doi.org/10.37236/888}{doi:10.37236/888}.
+\bibitem{CGM} L. Colucci, E. Gy\H{o}ri and A. Methuku,
+Edge colorings of graphs without monochromatic stars,
+\emph{Discrete Math.} \textbf{343} (2020), 112140.
+\href{https://arxiv.org/abs/1903.04541v6}{arXiv:1903.04541v6}.
+\bibitem{HKL} C. Hoppen, Y. Kohayakawa and H. Lefmann,
+Edge-colorings of graphs avoiding fixed monochromatic subgraphs with
+linear Tur\'an number, \emph{European J. Combin.} \textbf{35} (2014), 354--373.
+\href{https://doi.org/10.1016/j.ejc.2013.06.027}{doi:10.1016/j.ejc.2013.06.027}.
+\bibitem{cube} SolvedMath, \emph{Graph theory in Lean},
+\href{https://github.com/desenyon/SolvedMath/tree/f21b989ad325fc8604176e182d0d28fb68b9b8c8/verified/Frontiers}{revision \texttt{f21b989}},
+\Lean{Hypercube.lean}, \Lean{Distinct.lean} and \Lean{ManyLower.lean}.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
