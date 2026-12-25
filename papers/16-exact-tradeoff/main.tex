@@ -1,0 +1,269 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\dd}{\delta}
+\newcommand{\blank}{\star}
+\newcommand{\LL}{\mathcal A}
+\date{25 December 2026. Research draft.}
+\title[Weights for higher-degree exact representations]{Large integer weights for higher-degree exact representations}
+\hypersetup{pdftitle={Large integer weights for higher-degree exact representations},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+We construct a linear equation on the Boolean cube whose zero set
+forces a large linear coefficient in every integer polynomial defining
+that set, even when the degree can grow as the square root of the
+number of variables. More generally, for $1\le d\le D$ and
+$n\ge36dD^2$, a degree-$d$ equation can force a specified coefficient
+in every degree-at-most-$D$ representation to be a nonzero multiple
+of $2^{\lfloor n/(12dD)\rfloor^d}$. This answers a question of Babai,
+Hansen, Podolskii and Sun. The proof encodes successive powers of $-2$.
+Permuting blocks of variables turns the vanishing conditions on
+zero-sum triples into polynomial identities in their multiplicities.
+Extrapolating these identities gives the divisibility.
+\end{abstract}
+\maketitle
+
+\section{The representation problem}
+
+For $S\subseteq[n]$ put $x_S=\prod_{i\in S}x_i$, including
+$x_\varnothing=1$. We work on $\{0,1\}^n$ in this multilinear basis.
+An exact threshold function accepts precisely the inputs on which a
+given polynomial vanishes. An integer representation is a polynomial
+$Q=\sum_S c_S x_S$, with $c_S\in\ZZ$, that vanishes on precisely the
+same inputs. Its weight is $\max_S |c_S|$.
+
+A low-degree equation may have large coefficients. Could the same set
+of Boolean solutions be defined with small coefficients by allowing
+more monomials? For sign tests, Beigel \cite{B} showed that even a
+linear threshold function can require exponential weights at higher
+degree. Podolskii \cite{P} treated higher source degrees. Babai,
+Hansen, Podolskii and Sun \cite[\S4]{BHPS} asked for analogues for
+exact tests. The difficulty with transferring sign arguments is that
+on a rejected input either sign is allowed. We use only the zeros and
+one nonzero evaluation.
+
+\begin{theorem}\label{main}
+Let $1\le d\le D$ and $36dD^2\le n$. There is an integer polynomial
+$P$ of degree at most $d$ on $n$ variables and a set $S$ of size $d$
+such that in every integer representation $Q$ of its zero set of
+degree at most $D$,
+\[
+ c_S\ne0,\qquad 2^{k^d}\mid c_S,
+ \qquad k=\left\lfloor\frac{n}{12dD}\right\rfloor .
+\]
+In particular $|c_S|\ge 2^{k^d}$. When $36D^3\le n$ the conclusion
+holds for all $1\le d\le D$ with $k=\lfloor n/(12D^2)\rfloor$.
+\end{theorem}
+
+\begin{corollary}\label{linear}
+For every $n\ge36$ put $D_n=\lfloor\sqrt n/6\rfloor$. There is a
+linear equation with a specified variable whose coefficient in every
+integer representation of degree at most $D_n$ has magnitude at least
+$2^{3D_n}$. The same equations work for degree at most
+$n^{1/2-\epsilon}$ for all sufficiently large $n$ for each
+$0<\epsilon<1/2$.
+\end{corollary}
+
+The specified variable or set is chosen before $Q$. No invariance of
+$Q$ is assumed. The equation in Theorem~\ref{main} may depend on $D$.
+Corollary~\ref{linear} uses just one equation for each $n$.
+
+\section{Permuting slots}
+
+Let $y=(y_1,\ldots,y_m)$ be a word over a finite alphabet $\LL$.
+Write $z_a$ for the multiplicity of $a$ in $y$. For an integer-valued
+function $f$ on $\LL$ the sum $z(f)=\sum_j f(y_j)$ is an integral
+linear form in $z$. The vector $e_a$ denotes a single copy of $a$.
+
+\begin{lemma}\label{perm}
+Suppose each input bit of an integer polynomial $Q$ of degree at most
+$D$ is a Boolean function of one slot of $y$, with constant bits
+allowed. Write $F(y)$ for the resulting value. There is a polynomial
+$R$ in the multiplicities, of degree at most $D$ with integer
+coefficients, such that
+\[
+ R(z)=\sum_{\pi\in\mathfrak S_m} F(y_{\pi(1)},\ldots,y_{\pi(m)}).
+\]
+\end{lemma}
+\begin{proof}
+For a monomial, group its factors by slot. This gives
+$\prod_{j\in J}f_j(y_j)$ for some set $J$ of $r\le D$ slots. Write
+$U_J$ for the sum of this product over all permutations. We prove
+that $U_J=(m-r)!R_J(z)$ with $R_J$ integral of degree at most $r$.
+For $J=\varnothing$ take $R_J=1$.
+
+To insert a slot $i\notin J$, multiply $U_J$ by $z(f_i)$.
+For each permutation the new factor can come from a slot $j\in J$
+or from one outside $J$. In the former case let $U_{J,j}$ be the
+permutation sum with $f_j$ replaced by $f_i f_j$. Each outside slot
+gives $U_{J\cup\{i\}}$ by exchanging that slot with $i$. Thus
+\[
+ (m-r)U_{J\cup\{i\}}=z(f_i)U_J-\sum_{j\in J}U_{J,j}.
+\]
+Every term on the right carries the factor $(m-r)!$ by induction.
+Cancelling $m-r$ leaves the required factorial and increases the degree
+bound by one. Summing over the monomials with their integer
+coefficients proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{extend}
+Let $R$ be a polynomial of degree at most $D$ with integer coefficients.
+Suppose $R$ vanishes at $b$ and at $b+v_1+\cdots+v_j$ whenever
+$1\le j\le D$ and the $v_i$ belong to a set $V$ of integer vectors,
+with repetitions allowed. Then $R$ vanishes on $b+H$, where $H$ is
+the additive subgroup generated by $V$.
+\end{lemma}
+\begin{proof}
+Induct on $D$, the constant case being immediate. For each $v\in V$,
+the difference $R(x+v)-R(x)$ has degree at most $D-1$ and satisfies
+the hypotheses with $D-1$ in place of $D$. It therefore vanishes on
+$b+H$. On this set the value of $R$ is unchanged by adding or
+subtracting any generator. Its value at $b$ is zero.
+\end{proof}
+
+\section{From triples to a power of two}
+
+Use $m=3D$ slots and the alphabet $\LL=\{\blank,0,1,\ldots,L\}$.
+Give $\blank$ score zero and letter $i$ score $(-2)^i$. The score of
+a word is the sum of its letter scores.
+
+\begin{lemma}\label{forced}
+Suppose $F$ is as in Lemma~\ref{perm}, $D\ge1$, and $F$ vanishes
+exactly on words of score zero. Then $A=F(L,\ldots,L)$ is nonzero
+and divisible by $2^{\max(0,L-m)}$.
+\end{lemma}
+\begin{proof}
+Start with $b=m e_\blank$ and put $\dd_i=e_i-e_\blank$. Replacing
+three blanks by $i,i,i+1$ adds
+\[
+ v_i=2\dd_i+\dd_{i+1}\qquad(0\le i<L)
+\]
+to the multiplicity vector and leaves the score zero. Any list of at
+most $D$ such replacements is possible. Every permutation of the
+resulting word has score zero, so the polynomial $R$ of
+Lemma~\ref{perm} vanishes at these vectors. By Lemma~\ref{extend} it
+vanishes on $b+H$ for $H$ generated by the $v_i$.
+
+In the quotient by $H$, $\dd_{i+1}=-2\dd_i$. Consequently
+\[
+ b+m(\dd_L-(-2)^L\dd_0)\in b+H.
+\]
+This vector is congruent coordinatewise to $m e_L$ modulo $2^L$.
+Since $R$ has integer coefficients,
+\[
+ 0\equiv R(m e_L)=m! A\pmod {2^L}.
+\]
+The all-$L$ word has score $m(-2)^L\ne0$, so $A\ne0$. The exponent
+of two in $m!$ is at most $m$, giving the claim.
+\end{proof}
+
+\section{An equation on the Boolean cube}
+
+Fix $b\ge 1$ and $1\le d\le D$. Suppose $m(b+1)+d\le n$ and
+put $L=\binom bd$. Enumerate the $d$-subsets of $[b]$ as
+$T_0,\ldots,T_{L-1}$. Each slot uses $b$ data bits $x$ and one
+marker bit $u$. Its polynomial is
+\[
+ B(u,x)=(-2)^L(1-u)+\sum_{i=0}^{L-1}(-2)^i x_{T_i}.
+\]
+Encode a blank by setting $u=1$ with no data bits set. For $i<L$ set
+$u=1$ and turn on exactly $T_i$. Only the monomial indexed by $T_i$
+then contributes to the sum, since all the sets have size $d$.
+Encode $L$ by the all-zero slot. In each case $B$ equals the letter
+score.
+
+Write $G$ for the sum of the $m$ slot polynomials. Use $d$ additional
+bits on a set $S$ disjoint from the slots and define
+\[
+ P=G-G(0)+G(0)x_S .
+\]
+Any remaining bits are unused. This is an integer polynomial of
+degree at most $d$. On setting the bits of $S$ to one and encoding a
+word in the slots, with unused bits zero, $P$ gives the word score.
+
+Let $Q$ be any competing polynomial as in Theorem~\ref{main}. Its
+values on these encodings satisfy Lemma~\ref{forced}. The all-$L$
+encoding is the indicator vector $\mathbf 1_S$. For every proper
+subset $T$ of $S$, $P(\mathbf 1_T)=0$, so
+\[
+ 0=Q(\mathbf 1_T)=\sum_{U\subseteq T} c_U.
+\]
+Induction on $|T|$ gives $c_T=0$ for every such $T$. Hence
+$Q(\mathbf 1_S)=c_S$. We have proved
+\begin{equation}\label{raw}
+ c_S\ne0,\qquad 2^{\max(0,\binom bd-3D)}\mid c_S .
+\end{equation}
+The extra $d$ bits ensure the lower bound applies to a nonconstant
+coefficient even when the threshold itself is free.
+
+\section{Choice of parameters}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+More generally let $k$ be a positive integer with $12dDk\le n$ and
+$3D\le k^d$. Set $b=2kd$. The number of bits required is
+$6dDk+3D+d\le12dDk$. For integers $q\ge1$ we have
+$\binom{qd}d\ge q^d$. Indeed for $d\ge1$,
+\[
+ \binom{qd}d=q\binom{qd-1}{d-1}
+ \ge q\binom{q(d-1)}{d-1},
+\]
+so induction applies starting with $d=0$. Thus
+$\binom bd\ge (2k)^d\ge 2k^d$, and \eqref{raw} proves the result
+with exponent $k^d$. Under the stated size hypothesis,
+$k=\lfloor n/(12dD)\rfloor\ge 3D$, as required.
+For $n\ge36D^3$ use $d\le D$ in both the hypothesis and the denominator.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{linear}]
+We have $D_n\ge1$ and $36D_n^2\le n$. Take $d=1$ and $D=D_n$
+in Theorem~\ref{main}. Then $\lfloor n/(12D_n)\rfloor\ge3D_n$.
+For fixed $\epsilon>0$, eventually $n^\epsilon\ge6$, so
+$\lfloor n^{1/2-\epsilon}\rfloor\le D_n$.
+\end{proof}
+
+\newpage
+\subsection*{Formal verification}
+The Lean development proves \eqref{raw} in
+\texttt{Higher.construction}. The statements \texttt{Higher.tradeoff}
+and \texttt{Higher.uniform} give Theorem~\ref{main}.
+The statements \texttt{Higher.root}, \texttt{Higher.range\_le}
+and \texttt{Higher.beigel} cover Corollary~\ref{linear}.
+The accompanying guide gives the definitions and replay instructions.
+
+\begin{thebibliography}{9}
+\bibitem{BHPS}
+L. Babai, K. A. Hansen, V. V. Podolskii and X. Sun,
+\href{https://doi.org/10.1070/IM9113}{Weights of exact threshold functions},
+\emph{Izv. Math.} \textbf{85} (2021), 1039--1059.
+
+\bibitem{B}
+R. Beigel,
+\href{https://doi.org/10.1007/BF01263422}{Perceptrons, PP, and the polynomial hierarchy},
+\emph{Comput. Complexity} \textbf{4} (1994), 339--349.
+
+\bibitem{P}
+V. V. Podolskii,
+\href{https://doi.org/10.1134/S0081543811060149}{Degree-uniform lower bound on the weights of polynomials with given sign function},
+\emph{Proc. Steklov Inst. Math.} \textbf{274} (2011), 231--246.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

@@ -1,0 +1,11 @@
+replaying Higher
+replaying Higher.Construction
+replaying Higher.Word
+replaying Higher.Symmetry
+replaying Higher.Degree
+replaying Higher.Bounds
+replaying Higher.Represent
+replaying Higher.Pins
+replaying Higher.Code
+replaying Higher.Triples
+replaying Higher.Obstruction

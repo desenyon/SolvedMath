@@ -1,0 +1,168 @@
+Work	Year	Title	DOI
+https://openalex.org/W7226000906	2026	The Ultimate Karp-Lipton Collapse	https://doi.org/10.48550/arxiv.2611.16096
+https://openalex.org/W7235068969	2026	What Can Postselection on Halting Decide?	https://doi.org/10.48550/arxiv.2611.20517
+https://openalex.org/W7160319554	2026	The Banach-Butterfly Invariant: Influence-Adaptive Walsh Geometry for Ternary Polynomial Threshold Functions	https://doi.org/10.48550/arxiv.2605.01637
+https://openalex.org/W7248879066	2026	Causal distance: comparing randomized computations that must be matched in time	https://doi.org/10.48550/arxiv.2612.12703
+https://openalex.org/W7250439118	2026	A weight–window tradeoff for max-pooling readouts: deciding whether the largest degree is odd needs and attains weight $2^{\Theta(n/c)}$ with windows of at most $c$ vertices, $41\sqrt n\le c\le n/2$	https://doi.org/10.5281/zenodo.25283314
+https://openalex.org/W7225381159	2026	On the Hardness of Compressing Weights	https://doi.org/10.1145/3859478
+https://openalex.org/W7164039064	2026	Superquadratic Lower Bounds for Depth-2 Linear Threshold Circuits	https://doi.org/10.1145/3798129.3800802
+https://openalex.org/W7242030290	2026	Lower bounds for inner product and Kronecker powers: composite moduli, threshold gates, and linear circuits of every depth	https://doi.org/10.48550/arxiv.2612.00720
+https://openalex.org/W7242635207	2026	New Perspectives on Depth-2 Linear Circuits	https://doi.org/10.48550/arxiv.2612.05835
+https://openalex.org/W7203638584	2026	Almost-Everywhere Near-Cubic Wire Lower Bounds for SYM ◦THR and THR ◦THR	https://doi.org/10.5281/zenodo.21984711
+https://openalex.org/W7166830388	2026	Spiky Rank and Its Applications to Rigidity and Circuits	https://doi.org/10.4230/lipics.icalp.2026.106
+https://openalex.org/W7213278694	2026	Wire–Correlation Tradeoffs at Exponent 7/2 for Depth-Two Threshold Circuits	https://doi.org/10.5281/zenodo.22774130
+https://openalex.org/W7220933185	2026	Almost-Everywhere Near-Cubic Gate Lower Bounds for SYM ◦THR Circuits	https://doi.org/10.5281/zenodo.23224159
+https://openalex.org/W7151267402	2026	No Constant-Cost Protocol for Point--Line Incidence	https://doi.org/10.48550/arxiv.2604.03805
+https://openalex.org/W7166847523	2026	Alternation Depth of Threshold Decision Lists	https://doi.org/10.4230/lipics.icalp.2026.148
+https://openalex.org/W7225017740	2026	Near-Cubic Gate and Near-Quartic Wire Lower Bounds for SYM ◦THR Circuits	https://doi.org/10.5281/zenodo.23847026
+https://openalex.org/W7235843570	2026	New Gate, Weight and Wire Complexity Bounds for Sigmoid Neural Networks	https://doi.org/10.48550/arxiv.2611.21910
+https://openalex.org/W7236371552	2026	Inner product mod 2 as the sign of Fib(n + 2) exact threshold gates	https://doi.org/10.5281/zenodo.24354392
+https://openalex.org/W7252746649	2026	Exact threshold decision lists computing inner product need cubic size	https://doi.org/10.5281/zenodo.25296015
+https://openalex.org/W7250083468	2026	Strict Supermultiplicativity And Uniform Exponential Amplification Of Integer Threshold Weights	https://doi.org/10.5281/zenodo.24992538
+https://openalex.org/W7254289847	2026	Prescribing the shortest trade in a simple game	https://doi.org/10.48550/arxiv.2612.39748
+https://openalex.org/W7131426172	2025	Upper and Lower Bounds for the Linear Ordering Principle	https://doi.org/10.4230/lipics.stacs.2026.52
+https://openalex.org/W4415163047	2025	Modifications of Quantum Computation and Adaptive Queries to PP	https://doi.org/10.48550/arxiv.2507.03692
+https://openalex.org/W4415154859	2025	The Orthogonal Vectors Conjecture and Nonuniform Circuit Lower Bounds	https://doi.org/10.1137/24m1718299
+https://openalex.org/W7128612618	2025	Sign-Rank of k-Hamming Distance is Constant	https://doi.org/10.1109/focs63196.2025.00123
+https://openalex.org/W2574342001	2025	A Satisfiability Algorithm for Depth Two Circuits with a Sub-Quadratic Number of Symmetric and Threshold Gates	https://doi.org/10.1007/978-981-96-0668-9_20
+https://openalex.org/W4408235157	2025	Algorithmic Foundations for Social Advancement: Recent Progress on Theory and Practice	https://doi.org/10.1007/978-981-96-0668-9
+https://openalex.org/W7125523519	2025	The complexity of explicit construction problems	https://doi.org/10.5287/ora-eonz7e2qn
+https://openalex.org/W4396827389	2024	AN EXACT FORM OF SIGNUM FUNCTION	https://doi.org/10.17654/0974165824022
+https://openalex.org/W4412215445	2024	Approximate Degree Composition for Recursive Functions	https://doi.org/10.4230/lipics.approx/random.2024.71
+https://openalex.org/W4401692210	2024	Nearest Neighbor Representations of Neural Circuits	https://doi.org/10.1109/isit57864.2024.10619486
+https://openalex.org/W4404848990	2024	The Orthogonal Vectors Conjecture and Non-Uniform Circuit Lower Bounds	https://doi.org/10.1109/focs61266.2024.00088
+https://openalex.org/W4391835394	2024	Nearest Neighbor Representations of Neurons	https://doi.org/10.48550/arxiv.2402.08748
+https://openalex.org/W4399522858	2024	Local Correction of Linear Functions over the Boolean Cube	https://doi.org/10.1145/3618260.3649746
+https://openalex.org/W4377246670	2023	Linear threshold functions in decision lists, decision trees, and depth-2 circuits	https://doi.org/10.1016/j.ipl.2023.106418
+https://openalex.org/W4313319348	2022	Approximate Degree in Classical and Quantum Computing	https://doi.org/10.1561/0400000107
+https://openalex.org/W4282834582	2022	A Short List of Equalities Induces Large Sign-Rank	https://doi.org/10.1137/19m1271348
+https://openalex.org/W4312105430	2022	Polynomial Threshold Functions for Decision Lists	https://doi.org/10.4230/lipics.isaac.2022.52
+https://openalex.org/W4312433103	2022	Lower Bounds on the PTF Weight of ODD-MAXBIT Function	https://doi.org/10.1587/transfun.2022dml0003
+https://openalex.org/W4289655351	2022	On Algebraic Constructions of Neural Networks with Small Weights	https://doi.org/10.1109/isit50566.2022.9834401
+https://openalex.org/W3001571187	2022	Lower Bounds Against Sparse Symmetric Functions of ACC Circuits: Expanding the Reach of #SAT Algorithms	https://doi.org/10.1007/s00224-022-10106-8
+https://openalex.org/W3013398713	2022	Strong Average-Case Circuit Lower Bounds from Nontrivial Derandomization	https://doi.org/10.1137/20m1364886
+https://openalex.org/W2912115172	2022	A #SAT Algorithm for Small Constant-Depth Circuits with PTF gates	https://doi.org/10.1007/s00453-021-00915-7
+https://openalex.org/W2913304003	2021	The hardest halfspace	https://doi.org/10.1007/s00037-021-00211-4
+https://openalex.org/W3178609429	2021	Weights of exact threshold functions	https://doi.org/10.4213/im9113
+https://openalex.org/W3036270002	2021	Hardness of efficiently generating ground states in postselected quantum computation	https://doi.org/10.1103/physrevresearch.3.013213
+https://openalex.org/W3125368317	2021	On Separation Between the Degree of a Boolean Function and the Block Sensitivity	https://doi.org/10.1007/978-3-030-79416-3_25
+https://openalex.org/W3197797236	2021	Neural Network Computations with DOMINATION Functions	https://doi.org/10.1109/isit45174.2021.9517872
+https://openalex.org/W3193618752	2021	On the Hardness of Compressing Weights	https://doi.org/10.4230/lipics.mfcs.2021.64
+https://openalex.org/W3127719294	2020	The Polynomial Method Strikes Back: Tight Quantum Query Bounds via Dual Polynomials [publisher title]	https://doi.org/10.4086/toc.2020.v016a010
+https://openalex.org/W3082374323	2020	Corruption and Audit in Strategic Argumentation	https://doi.org/10.48550/arxiv.2008.13115
+https://openalex.org/W3007102582	2020	On the Size of Depth-Two Threshold Circuits for the Inner Product Mod 2 Function	https://doi.org/10.1007/978-3-030-40608-0_16
+https://openalex.org/W3105655467	2020	Lower Bounds in Computational Complexity from Information Theory, Algebra and Combinatorics	NA
+https://openalex.org/W2952360260	2019	A Nearly Optimal Lower Bound on the Approximate Degree of AC$^0$	https://doi.org/10.1137/17m1161737
+https://openalex.org/W2965628617	2019	Stronger Connections Between Circuit Analysis and Circuit Lower Bounds, via PCPs of Proximity	https://doi.org/10.4230/lipics.ccc.2019.19
+https://openalex.org/W2947443956	2019	Parity Helps to Compute Majority	https://doi.org/10.4230/lipics.ccc.2019.23
+https://openalex.org/W2928023715	2019	Lower Bounds on Balancing Sets and Depth-2 Threshold Circuits	https://doi.org/10.4230/lipics.icalp.2019.72
+https://openalex.org/W2963719089	2019	Lower Bounds for Linear Decision Lists	https://doi.org/10.48550/arxiv.1901.05911
+https://openalex.org/W2765127426	2018	The polynomial method strikes back: tight quantum query bounds via dual polynomials	https://doi.org/10.1145/3188745.3188784
+https://openalex.org/W2604847700	2018	Query-to-Communication Lifting for PNP	https://doi.org/10.1007/s00037-018-0175-5
+https://openalex.org/W2397530327	2018	Breaking the Minsky--Papert Barrier for Constant-Depth Circuits	https://doi.org/10.1137/15m1015704
+https://openalex.org/W2888350691	2018	A Short List of Equalities Induces Large Sign Rank	https://doi.org/10.1109/focs.2018.00014
+https://openalex.org/W7223741697	2018	Approximate Degree and the Complexity of Depth Three Circuits	https://doi.org/10.4230/lipics.approx-random.2018.35
+https://openalex.org/W2908369137	2018	Separation of Unbounded-Error Models in Multi-Party Communication Complexity [publisher title]	https://doi.org/10.4086/toc.2018.v014a021
+https://openalex.org/W2908449032	2018	On Multiparty Communication with Large versus Unbounded Error [publisher title]	https://doi.org/10.4086/toc.2018.v014a022
+https://openalex.org/W2789121304	2018	Limits on Representing Boolean Functions by Linear Combinations of Simple Functions: Thresholds, ReLUs, and Low-Degree Polynomials	https://doi.org/10.4230/lipics.ccc.2018.6
+https://openalex.org/W2803418427	2018	Toward Super-Polynomial Size Lower Bounds for Depth-Two Threshold Circuits	https://doi.org/10.48550/arxiv.1805.10698
+https://openalex.org/W2807720393	2018	Binary Solutions to Some Systems of Linear Equations	https://doi.org/10.1007/978-3-319-93800-4_15
+https://openalex.org/W2783485039	2018	Self-Predicting Boolean Functions	https://doi.org/10.1137/18m1207119
+https://openalex.org/W2885531927	2018	Bounds for the Diameter of the Weight Polytope	https://doi.org/10.2139/ssrn.3228524
+https://openalex.org/W2905428333	2018	New Algorithms and Lower Bounds for Circuits With Linear Threshold Gates [publisher title]	https://doi.org/10.4086/toc.2018.v014a017
+https://openalex.org/W2604511150	2017	A Nearly Optimal Lower Bound on the Approximate Degree of AC^0	https://doi.org/10.1109/focs.2017.10
+https://openalex.org/W2740574634	2017	Approximate Bounded Indistinguishability	https://doi.org/10.4230/lipics.icalp.2017.53
+https://openalex.org/W3197629853	2017	Query-to-Communication Lifting for P^NP	https://doi.org/10.4230/lipics.ccc.2017.12
+https://openalex.org/W2612676793	2017	Weights at the Bottom Matter When the Top is Heavy	https://doi.org/10.48550/arxiv.1705.02397
+https://openalex.org/W2766602260	2017	Lower bounds on the classical simulation of quantum circuits for quantum supremacy	NA
+https://openalex.org/W2728626493	2017	Nomura Parameters for S-Threshold Functions	https://doi.org/10.1109/ismvl.2017.53
+https://openalex.org/W2596287274	2017	Selected challenges in computational lower bounds	https://doi.org/10.1145/3061640.3061648
+https://openalex.org/W2977350080	2017	String Matching: Communication, Circuits, and Learning	https://doi.org/10.4230/lipics.approx-random.2019.56
+https://openalex.org/W2405936819	2016	Lower Bounds for the Approximate Degree of Block-Composed Functions	https://doi.org/10.4230/lipics.icalp.2016.17
+https://openalex.org/W2963443482	2016	Dual Polynomials for Collision and Element Distinctness [publisher title]	https://doi.org/10.4086/toc.2016.v012a016
+https://openalex.org/W2575902789	2016	Adaptivity vs Postselection	https://doi.org/10.4230/lipics.isaac.2016.26
+https://openalex.org/W2519836351	2016	On SZK and PP	NA
+https://openalex.org/W2175125908	2016	Super-linear gate and super-quadratic wire lower bounds for depth-two and depth-three threshold circuits	https://doi.org/10.1145/2897518.2897636
+https://openalex.org/W1776408431	2015	Hardness Amplification and the Approximate Degree of Constant-Depth Circuits	https://doi.org/10.1007/978-3-662-47672-7_22
+https://openalex.org/W1717774357	2015	Dual Polynomials for Collision and Element Distinctness	https://doi.org/10.48550/arxiv.1503.07261
+https://openalex.org/W2416931891	2015	Super-Linear Gate and Super-Quadratic Wire Lower Bounds for Depth-Two and Depth-Three Threshold Circuits	https://doi.org/10.48550/arxiv.1511.07860
+https://openalex.org/W2138096767	2014	Dual lower bounds for approximate degree and Markov–Bernstein inequalities	https://doi.org/10.1016/j.ic.2014.12.003
+https://openalex.org/W2084194126	2014	Polynomial threshold functions and Boolean threshold circuits	https://doi.org/10.1016/j.ic.2014.09.008
+https://openalex.org/W1759914669	2014	Weighted Polynomial Approximations: Limits for Learning and Pseudorandomness	https://doi.org/10.4230/lipics.approx-random.2015.625
+https://openalex.org/W2026339776	2014	New algorithms and lower bounds for circuits with linear threshold gates	https://doi.org/10.1145/2591796.2591858
+https://openalex.org/W2949604493	2014	New algorithms and lower bounds for circuits with linear threshold gates	https://doi.org/10.48550/arxiv.1401.2444
+https://openalex.org/W1974805473	2013	Lower Bound on Weights of Large Degree Threshold Functions	https://doi.org/10.2168/lmcs-9(2:13)2013
+https://openalex.org/W1981115804	2013	The Intersection of Two Halfspaces Has High Threshold Degree	https://doi.org/10.1137/100785260
+https://openalex.org/W2104038652	2013	Dual Lower Bounds for Approximate Degree and Markov-Bernstein Inequalities	https://doi.org/10.1007/978-3-642-39206-1_26
+https://openalex.org/W2187292610	2013	Approximating the AND-OR Tree [publisher title]	https://doi.org/10.4086/toc.2013.v009a020
+https://openalex.org/W69786881	2013	Polynomial Threshold Functions and Boolean Threshold Circuits	https://doi.org/10.1007/978-3-642-40313-2_46
+https://openalex.org/W2399787599	2013	Polynomial threshold functions and Boolean threshold circuits.	NA
+https://openalex.org/W2952455254	2013	Representing Boolean Functions Using Polynomials: More Can Offer Less	https://doi.org/10.48550/arxiv.1307.1157
+https://openalex.org/W1991504333	2013	Patience of matrix games	https://doi.org/10.1016/j.dam.2013.05.008
+https://openalex.org/W2398806927	2013	Challenges in computational lower bounds	https://doi.org/10.48550/arxiv.1311.5467
+https://openalex.org/W2395966971	2012	Attribute-Efficient Learning and Weight-Degree Tradeoffs for Polynomial Threshold Functions	NA
+https://openalex.org/W2172810949	2012	Improved Approximation of Linear Threshold Functions	https://doi.org/10.1007/s00037-012-0045-5
+https://openalex.org/W1485905488	2012	Lower Bound on Weights of Large Degree Threshold Functions	https://doi.org/10.1007/978-3-642-30870-3_60
+https://openalex.org/W2077740213	2011	The Pattern Matrix Method	https://doi.org/10.1137/080733644
+https://openalex.org/W2095739278	2011	Quantum Proofs for Classical Theorems	https://doi.org/10.4086/toc.gs.2011.002
+https://openalex.org/W2160461541	2011	Complexity classes of equivalence problems revisited	https://doi.org/10.1016/j.ic.2011.01.006
+https://openalex.org/W2964304770	2011	Unbounded-error quantum query complexity	https://doi.org/10.1016/j.tcs.2011.04.043
+https://openalex.org/W2168241470	2011	Representing Boolean Functions Using Polynomials: More Can Offer Less	https://doi.org/10.1007/978-3-642-21111-9_32
+https://openalex.org/W2010761108	2011	Degree-uniform lower bound on the weights of polynomials with given sign function	https://doi.org/10.1134/s0081543811060149
+https://openalex.org/W1523834128	2011	A Better Upper Bound on Weights of Exact Threshold Functions	https://doi.org/10.1007/978-3-642-20877-5_13
+https://openalex.org/W131785927	2011	Lower Bounds for Linear Decision Trees via an Energy Complexity Argument	https://doi.org/10.1007/978-3-642-22993-0_51
+https://openalex.org/W2148858749	2010	Bounded Independence Fools Halfspaces	https://doi.org/10.1137/100783030
+https://openalex.org/W2610386774	2010	New degree bounds for polynomial threshold functions	https://doi.org/10.1007/s00493-010-2173-3
+https://openalex.org/W1549526540	2010	Optimal bounds for sign-representing the intersection of two halfspaces by polynomials	https://doi.org/10.1007/s00493-013-2759-7
+https://openalex.org/W2102956735	2010	Weights of Exact Threshold Functions	https://doi.org/10.1007/978-3-642-15155-2_8
+https://openalex.org/W2023578168	2010	A small decrease in the degree of a polynomial with a given sign function can exponentially increase its weight and length	https://doi.org/10.1134/s0001434610050263
+https://openalex.org/W2320797225	2010	Небольшое уменьшение степени многочлена с заданной знаковой функцией может экспоненциально увеличить его вес и длину	https://doi.org/10.4213/mzm8734
+https://openalex.org/W2128524323	2010	Exact Threshold Circuits	https://doi.org/10.1109/ccc.2010.33
+https://openalex.org/W2251283720	2009	Bounded Independence Fools Halfspaces	https://doi.org/10.1109/focs.2009.68
+https://openalex.org/W1988425761	2009	Perceptrons of large weight	https://doi.org/10.1134/s0032946009010062
+https://openalex.org/W2952038943	2009	Bounded Independence Fools Degree-2 Threshold Functions	https://doi.org/10.48550/arxiv.0911.3389
+https://openalex.org/W1924308130	2009	Lower bounds in communication complexity and learning theory via analytic methods	NA
+https://openalex.org/W2324202658	2009	Уменьшение на единицу степени многочлена с заданной знаковой функцией может экспоненциально увеличить его вес и длину	https://doi.org/10.4213/rm9303
+https://openalex.org/W2327578457	2009	Reducing by 1 the degree of a polynomial with fixed sign function can increase exponentially its weight and length	https://doi.org/10.1070/rm2009v064n05abeh004646
+https://openalex.org/W2107923128	2008	A note on quantum algorithms and the minimal degree of epsilon-error polynomials for symmetric functions	https://doi.org/10.26421/qic8.10-4
+https://openalex.org/W1569748117	2008	A Uniform Lower Bound on Weights of Perceptrons	https://doi.org/10.1007/978-3-540-79709-8_27
+https://openalex.org/W2145490171	2008	Polynomials that Sign Represent Parity and Descartes’ Rule of Signs	https://doi.org/10.1007/s00037-008-0244-2
+https://openalex.org/W1564470849	2008	Unbounded-Error Quantum Query Complexity	https://doi.org/10.1007/978-3-540-92182-0_80
+https://openalex.org/W2114522915	2007	On Computation and Communication with Small Bias	https://doi.org/10.1109/ccc.2007.18
+https://openalex.org/W2097287345	2007	Extremal properties of polynomial threshold functions	https://doi.org/10.1016/j.jcss.2007.06.021
+https://openalex.org/W1502463120	2007	Perceptrons of Large Weight	https://doi.org/10.1007/978-3-540-74510-5_33
+https://openalex.org/W2050981589	2006	Error-bounded probabilistic computations between MA and AM	https://doi.org/10.1016/j.jcss.2006.05.001
+https://openalex.org/W2130515620	2006	Oracles Are Subtle But Not Malicious	https://doi.org/10.1109/ccc.2006.32
+https://openalex.org/W2070053951	2006	On the computational power of Boolean decision lists	https://doi.org/10.1007/s00037-005-0203-0
+https://openalex.org/W1983658653	2006	On computing the smallest four-coloring of planar graphs and non-self-reducible sets in P	https://doi.org/10.1016/j.ipl.2006.04.007
+https://openalex.org/W1526913675	2006	Degree Bounds on Polynomials and Relativization Theory	https://doi.org/10.1007/1-4020-8141-3_10
+https://openalex.org/W1999368294	2006	LWPP and WPP are not uniformly gap-definable	https://doi.org/10.1016/j.jcss.2006.01.002
+https://openalex.org/W2158764863	2005	Quantum computing, postselection, and probabilistic polynomial-time	https://doi.org/10.1098/rspa.2005.1546
+https://openalex.org/W188525652	2005	A note on the circuit complexity of PP	https://doi.org/10.1016/j.tcs.2005.07.032
+https://openalex.org/W2122223249	2004	Limits on Efficient Computation in the Physical World	https://doi.org/10.48550/arxiv.quant-ph/0412143
+https://openalex.org/W4235849973	2004	Extremal properties of polynomial threshold functions	https://doi.org/10.1109/ccc.2003.1214406
+https://openalex.org/W1601354242	2004	Complexity of the Exact Domatic Number Problem and of the Exact Conveyor Flow Shop Problem	https://doi.org/10.1007/s00224-004-1209-8
+https://openalex.org/W2950689442	2004	Polynomials that sign represent parity and descartes rule of signs	https://doi.org/10.1109/ccc.2004.1313846
+https://openalex.org/W1598991350	2004	Learning DNFs and Circuits Using Teaching Assistants	https://doi.org/10.1007/978-3-540-27798-9_22
+https://openalex.org/W2149895928	2004	Polynomials that sign represent parity and Descartes rule of signs	https://doi.org/10.1109/ccc.2004.25
+https://openalex.org/W2038111284	2003	New degree bounds for polynomial threshold functions	https://doi.org/10.1145/780542.780592
+https://openalex.org/W2103517359	2002	Much ado about functions	https://doi.org/10.1109/ccc.1996.507682
+https://openalex.org/W2161456175	2002	Closure properties of GapP and #P	https://doi.org/10.1109/istcs.1997.595166
+https://openalex.org/W2147154704	2002	The polynomial method in circuit complexity	https://doi.org/10.1109/sct.1993.336538
+https://openalex.org/W2114305058	2002	Lower bounds for perceptrons solving some separation problems and oracle separation of AM from PP	https://doi.org/10.1109/istcs.1995.377047
+https://openalex.org/W1498101850	1999	Complexity Limitations on Quantum Computation	https://doi.org/10.1109/ccc.1998.694606
+https://openalex.org/W1621430938	1999	Immunity and Simplicity for Exact Counting and Other Counting Classes	https://doi.org/10.1051/ita:1999100
+https://openalex.org/W2410312262	1999	Complexity of certificates, heuristics, and counting types , with applications to cryptography and circuit theory	NA
+https://openalex.org/W1607525876	1999	On lower bounds for circuits and selection	NA
+https://openalex.org/W1987889357	1998	The PL Hierarchy Collapses	https://doi.org/10.1137/s0097539795295924
+https://openalex.org/W2060490057	1998	Relating polynomial time to constant depth	https://doi.org/10.1016/s0304-3975(98)00061-9
+https://openalex.org/W2175992284	1998	A Lower Bound for Perceptrons and an Oracle Separation of the PPPHHierarchy	https://doi.org/10.1006/jcss.1997.1552
+https://openalex.org/W112583769	1997	Polynomials and Combinatorial Definitions of Languages	https://doi.org/10.1007/978-1-4612-1872-2_11
+https://openalex.org/W2072015126	1996	UP and the low and high hierarchies: A relativized separation	https://doi.org/10.1007/bf01184809
+https://openalex.org/W2157273288	1995	On some promise classes in structural complexity theory	NA
+https://openalex.org/W2097957732	1994	On the computational power of depth 2 circuits with threshold and modulo gates	https://doi.org/10.1145/195058.195103
+https://openalex.org/W1571190738	1994	On different reducibility notions for function classes	https://doi.org/10.1007/3-540-57785-8_162
+https://openalex.org/W2075406496	1994	Complexity-Restricted Advice Functions	https://doi.org/10.1137/s0097539791200351
+https://openalex.org/W1541549046	1994	My favorite ten complexity theorems of the past decade	https://doi.org/10.1007/3-540-58715-2_130
+https://openalex.org/W1642094981	1993	Threshold computation and cryptographic security	https://doi.org/10.1007/3-540-57568-5_253
+https://openalex.org/W2807812162	1993	The low and high hierarchies : refinement, extension, and structure	NA

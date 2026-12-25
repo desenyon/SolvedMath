@@ -1,0 +1,105 @@
+def Higher.bit : Bool → ℤ :=
+fun a => if a = true then 1 else 0
+@[reducible] def Higher.Coeff : Type → Type :=
+fun V => Finset V → ℤ
+def Higher.mon : {V : Type} → Finset V → (V → Bool) → ℤ :=
+fun {V} s x => ∏ i ∈ s, Higher.bit (x i)
+def Higher.val : {V : Type} → [Fintype V] → [DecidableEq V] → Higher.Coeff V → (V → Bool) → ℤ :=
+fun {V} [Fintype V] [DecidableEq V] c x => ∑ s, c s * Higher.mon s x
+def Higher.Bounded : {V : Type} → ℕ → Higher.Coeff V → Prop :=
+fun {V} d c => ∀ (s : Finset V), d < s.card → c s = 0
+def Higher.Realized : {V : Type} → [Fintype V] → [DecidableEq V] → ℕ → ((V → Bool) → ℤ) → Prop :=
+fun {V} [Fintype V] [DecidableEq V] d p => ∃ c, Higher.Bounded d c ∧ ∀ (x : V → Bool), Higher.val c x = p x
+def Higher.Hard : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun n d D r =>
+  ∃ p s,
+    s.card = d ∧
+      Higher.Realized d p ∧
+        ∀ (c : Higher.Coeff (Fin n)),
+          Higher.Bounded D c →
+            (∀ (x : Fin n → Bool), p x = 0 ↔ Higher.val c x = 0) → c s ≠ 0 ∧ 2 ^ r ∣ (c s).natAbs ∧ 2 ^ r ≤ (c s).natAbs
+def Higher.Book.read : {b d L : ℕ} → Higher.Book b d L → (Option (Fin b) → Bool) → ℤ :=
+fun {b d L} B x => (-2) ^ L * (1 - Higher.bit (x none)) + ∑ i, (-2) ^ ↑i * ∏ j ∈ B.support i, Higher.bit (x (some j))
+def Higher.Book.code : {b d L : ℕ} → Higher.Book b d L → Higher.Letter → Option (Fin b) → Bool :=
+fun {b d L} B a x =>
+  match x with
+  | none =>
+    match a with
+    | none => true
+    | some i => decide (i < L)
+  | some j => decide (j ∈ B.data a)
+def Higher.Book.source : {n d D b L : ℕ} →
+  Higher.Book b d L → (Higher.Slots D × Option (Fin b) ↪ Fin n) → (Fin n → Bool) → ℤ :=
+fun {n d D b L} B e x => ∑ j, B.read fun k => x (e (j, k))
+def Higher.pin : {V : Type} → Finset V → ((V → Bool) → ℤ) → (V → Bool) → ℤ :=
+fun {V} s p x => p x + (-p fun x => false) * Higher.mon ∅ x + (p fun x => false) * Higher.mon s x
+inductive Higher.Low : {A : Type} → ℕ → (Higher.Mass A → ℤ) → Prop
+number of parameters: 1
+constructors:
+Higher.Low.const : ∀ {A : Type} (n : ℕ) (c : ℤ), Higher.Low n fun x => c
+Higher.Low.add : ∀ {A : Type} {n : ℕ} {p q : Higher.Mass A → ℤ},
+  Higher.Low n p → Higher.Low n q → Higher.Low n fun x => p x + q x
+Higher.Low.scale : ∀ {A : Type} {n : ℕ} {p : Higher.Mass A → ℤ} (c : ℤ), Higher.Low n p → Higher.Low n fun x => c * p x
+Higher.Low.step : ∀ {A : Type} {n : ℕ} {p : Higher.Mass A → ℤ} (f : A → ℤ),
+  Higher.Low n p → Higher.Low (n + 1) fun x => x f * p x
+Higher.construction {n d D b : ℕ} (hd : 0 < d) (hD : 0 < D) (hn : 3 * D * (b + 1) + d ≤ n) :
+  Higher.Hard n d D (b.choose d - 3 * D)
+Higher.sized {n d D k : ℕ} (hd : 0 < d) (hD : 0 < D) (hn : 12 * d * D * k ≤ n) (hk : 3 * D ≤ k ^ d) :
+  Higher.Hard n d D (k ^ d)
+Higher.tradeoff {n d D : ℕ} (hd : 0 < d) (hD : d ≤ D) (hn : 36 * d * D ^ 2 ≤ n) :
+  Higher.Hard n d D ((n / (12 * d * D)) ^ d)
+Higher.uniform {n d D : ℕ} (hd : 0 < d) (hD : d ≤ D) (hn : 36 * D ^ 3 ≤ n) : Higher.Hard n d D ((n / (12 * D ^ 2)) ^ d)
+Higher.linear {n D : ℕ} (hD : 0 < D) (hn : 36 * D ^ 2 ≤ n) : Higher.Hard n 1 D (n / (12 * D))
+Higher.root (n : ℕ) (hn : 36 ≤ n) : Higher.Hard n 1 (n.sqrt / 6) (3 * (n.sqrt / 6))
+Higher.range_le {ε : ℝ} (hε : 0 < ε) : ∀ᶠ (n : ℕ) in Filter.atTop, ⌊↑n ^ (1 / 2 - ε)⌋₊ ≤ n.sqrt / 6
+Higher.beigel {ε : ℝ} (hε : 0 < ε) : ∀ᶠ (n : ℕ) in Filter.atTop, Higher.Hard n 1 ⌊↑n ^ (1 / 2 - ε)⌋₊ (3 * (n.sqrt / 6))
+'Higher.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.sized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Book.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Book.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Book.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Book.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Book.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Hard.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Book.source_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Book.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Low.raise' does not depend on any axioms
+'Higher.Low.mono' does not depend on any axioms
+'Higher.Low.sub' depends on axioms: [propext, Quot.sound]
+'Higher.Low.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Low.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Low.translate' depends on axioms: [propext, Quot.sound]
+'Higher.Low.flat' depends on axioms: [propext]
+'Higher.Low.diff' depends on axioms: [propext, Quot.sound]
+'Higher.Low.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.balanced' depends on axioms: [propext, Quot.sound]
+'Higher.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.mono_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Realized.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.pin_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Realized.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Realized.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Realized.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Realized.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.symm_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.triples_length' depends on axioms: [propext, Quot.sound]
+'Higher.triples_eval' depends on axioms: [propext]
+'Higher.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.mon_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.mon_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.word_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.Hard.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.range_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Higher.beigel' depends on axioms: [propext, Classical.choice, Quot.sound]

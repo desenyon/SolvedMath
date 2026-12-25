@@ -1,0 +1,5 @@
+b=6 d=1 D=1 L=6  grid=7  patterns=9  OK
+b=9 d=1 D=2 L=9  grid=55  patterns=78  OK
+b=6 d=2 D=2 L=15  grid=136  patterns=171  OK
+b=5 d=2 D=3 L=10  grid=286  patterns=455  OK
+b=5 d=3 D=3 L=10  grid=286  patterns=455  OK
