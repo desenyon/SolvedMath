@@ -1,0 +1,162 @@
+def Weight.bit : Bool → ℝ :=
+fun v => if v = true then 1 else 0
+@[reducible] def Weight.Idx : (V : Type) → [DecidableEq V] → [Fintype V] → ℕ → Type :=
+fun V [DecidableEq V] [Fintype V] d => ↥(Weight.mons V d)
+def Weight.mons : (V : Type) → [DecidableEq V] → [Fintype V] → ℕ → Finset (Finset V) :=
+fun V [DecidableEq V] [Fintype V] d => {s | s.card ≤ d}
+def Weight.mon : {V : Type} → Finset V → (V → Bool) → ℝ :=
+fun {V} s x => ∏ v ∈ s, Weight.bit (x v)
+def Weight.Poly : (V : Type) → [DecidableEq V] → [Fintype V] → ℕ → Submodule ℝ ((V → Bool) → ℝ) :=
+fun V [DecidableEq V] [Fintype V] d => (Weight.eval V d).range
+def Weight.eval : (V : Type) →
+  [inst : DecidableEq V] → [inst_1 : Fintype V] → (d : ℕ) → (Weight.Idx V d → ℝ) →ₗ[ℝ] (V → Bool) → ℝ :=
+fun V [DecidableEq V] [Fintype V] d =>
+  { toFun := fun c x => ∑ i, c i * Weight.mon (↑i) x, map_add' := ⋯, map_smul' := ⋯ }
+def Weight.iev : {V : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype V] → {d : ℕ} → (Weight.Idx V d → ℤ) → (V → Bool) → ℝ :=
+fun {V} [DecidableEq V] [Fintype V] {d} c => (Weight.eval V d) fun i => ↑(c i)
+inductive Weight.Kind : Type
+number of parameters: 0
+constructors:
+Weight.Kind.sign : Weight.Kind
+Weight.Kind.exact : Weight.Kind
+def Weight.Reads : {V : Type} → Weight.Kind → ((V → Bool) → Prop) → ((V → Bool) → ℝ) → Prop :=
+fun {V} k f p =>
+  match k with
+  | Weight.Kind.sign => ∀ (x : V → Bool), (f x → 0 < p x) ∧ (¬f x → p x < 0)
+  | Weight.Kind.exact => ∀ (x : V → Bool), f x ↔ p x = 0
+def Weight.Hard : (V : Type) → [DecidableEq V] → [Fintype V] → ℕ → Weight.Kind → ℝ → Prop :=
+fun V [DecidableEq V] [Fintype V] d k L =>
+  ∃ f,
+    ∃ p ∈ Weight.Poly V d,
+      Weight.Reads k f p ∧ ∀ (c : Weight.Idx V d → ℤ), Weight.Reads k f (Weight.iev c) → ∃ x, L ≤ |Weight.iev c x|
+def Weight.Gate : {n : ℕ} → ((Fin n → Bool) → Prop) → ((Fin n → Bool) → ℝ) → Prop :=
+fun {n} f p => ∀ (x : Fin n → Bool), f x ↔ 0 ≤ p x
+def Weight.Total : {n d : ℕ} → (Weight.Idx (Fin n) d → ℤ) → ℕ :=
+fun {n d} c => ∑ i, (c i).natAbs
+def Weight.Covers : ℕ → ℕ → ℕ → Prop :=
+fun d n m =>
+  ∀ (f : (Fin n → Bool) → Prop),
+    ∀ p ∈ Weight.Poly (Fin n) d, Weight.Gate f p → ∃ c, Weight.Gate f (Weight.iev c) ∧ Weight.Total c ≤ m
+def Weight.gateWeight : ℕ → ℕ → ℕ :=
+fun d n => Nat.find ⋯
+def Extreme.W : ℕ → ℕ :=
+fun n => (Finset.range (n + 1)).sup fun d => Weight.gateWeight d n
+def Extreme.Ordinary : (n : ℕ) → ℕ → ((Fin n → Bool) → Prop) → ℕ → Prop :=
+fun n d f w =>
+  ∃ I x c a,
+    (∀ (i : I), (a i).length ≤ d) ∧
+      (Weight.Gate f fun x_1 => ∑ i, ↑(c i) * (List.map (fun j => Weight.bit (x_1 j)) (a i)).prod) ∧
+        ∑ i, (c i).natAbs = w
+def Extreme.Universal : ℕ → ℕ → Prop :=
+fun n r => ∀ (d : ℕ) (f : (Fin n → Bool) → Prop) (w : ℕ), Extreme.Ordinary n d f w → ∃ v ≤ r, Extreme.Ordinary n d f v
+def Extreme.Alphabet.addr : {B k : ℕ} → Extreme.Alphabet k B → (m : ℕ) → ℕ → Finset (Extreme.Data k m) :=
+fun {B k} A m t => Finset.univ.biUnion fun i => Finset.image (fun a => (i, a)) (A.digits (Extreme.word B m t i))
+def Extreme.Alphabet.active : {k B m : ℕ} → Extreme.Alphabet k B → Extreme.Places B m → Finset (Extreme.Var k B m) :=
+fun {k B m} A p => (A.addr m ↑p.1).disjSum {Extreme.tag B (↑p.1) p.2}
+def Extreme.Alphabet.response : {k B : ℕ} → Extreme.Alphabet k B → (m : ℕ) → (Extreme.Var k B m → Bool) → ℝ :=
+fun {k B} A m => ∑ u, (-2) ^ ↑u • A.piece u
+def Extreme.word : (B m : ℕ) → ℕ → Fin m → ZMod B :=
+fun B x x_1 => Nat.brecOn (motive := fun x => ℕ → Fin x → ZMod B) x (Extreme.word._f B) x_1
+Extreme.Alphabet.amplitude {k B : ℕ} (A : Extreme.Alphabet k B) [Fact (1 < B)] (m : ℕ) :
+  Weight.Amplifies (Weight.Poly (Extreme.Var k B m) (m * k + 1))
+    (Fintype.card (Weight.Idx (Extreme.Var k B m) (m * k + 1))) (2 ^ B ^ m)
+Extreme.finite_lower {n k m : ℕ} (hk : 0 < k) (hn : m * (2 * k) + k.centralBinom + 2 ≤ n) :
+  2 ^ k.centralBinom ^ m ≤ 2 * ↑(Extreme.W n) + 1
+Extreme.upper_log (n : ℕ) : Real.log ↑(Extreme.W n) ≤ (2 ^ n + 1) * (↑n * Real.log 2)
+Extreme.block {c : ℝ} (hc : c < Real.log 2) : ∃ k, 0 < k ∧ c * (2 * ↑k) < Real.log ↑k.centralBinom
+Extreme.exact_max (n r : ℕ) : Extreme.W n ≤ r ↔ Extreme.Universal n r
+Extreme.sharp : Filter.Tendsto (fun n => Real.log (Real.log ↑(Extreme.W n)) / ↑n) Filter.atTop (nhds (Real.log 2))
+'Weight.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.worst_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.worst_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.worst_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.worst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.large_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.as_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.as_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.covers_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.finite_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.gate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.gate_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.linear_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.gate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.prod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.det_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.margin_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.step_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.lift_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.restrict_iev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Hard.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mon_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.pt_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mon_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.free_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.free_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Free.add_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.eval_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mon_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.iev_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.iev_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.iev_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.large_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Amplifies.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.sample_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.eval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.tight_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.integral_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.reads_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.eval_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.gate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.from_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.upper_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.one_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.exact_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.entering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.active_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.loglog_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.loglog_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.response_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.hide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Alphabet.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Scheme.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Scheme.hide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Scheme.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.Scheme.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.eventual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Extreme.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mem_mons' depends on axioms: [propext, Classical.choice, Quot.sound]

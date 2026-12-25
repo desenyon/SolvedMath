@@ -1,0 +1,280 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\BB}{\binom{2k}{k}}
+\date{25 December 2026. Research draft.}
+\title[Maximum integer weight]{The maximum integer weight of a polynomial threshold gate}
+\hypersetup{pdftitle={The maximum integer weight of a polynomial threshold gate},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+For a Boolean function and a degree budget, minimize the sum of
+absolute integer coefficients of a polynomial threshold gate.
+Let $W(n)$ be the largest such minimum on $n$ variables over all
+functions and admissible budgets. We prove that $\log\log W(n)$
+is asymptotic to $n\log 2$. The key construction encodes a symbol
+by a middle-sized subset of a block of variables. A Gray order lets
+us compare successive words by changing only one block. The sum
+of the symbols then distinguishes the two words involved in that
+comparison from all other words that can occur at the same input.
+\end{abstract}
+\maketitle
+
+\section{The extremal problem}
+
+A polynomial threshold gate accepts $x\in\{0,1\}^n$ if $p(x)\ge0$,
+where $p$ has integer coefficients. Its weight is the sum of their
+absolute values, including the constant term. Let $W(f,d)$ be the
+minimum weight of such a gate computing $f$ with degree at most $d$.
+Take
+\[
+ W(n)=\max_d\ \max_f W(f,d),
+\]
+where only pairs admitting a gate enter the maximum.
+We may replace repeated powers of a variable by that variable and
+collect terms. On the Boolean cube this preserves all values and
+increases neither degree nor weight. Thus the maximum may be taken
+over $0\le d\le n$, with monomials $x_S=\prod_{i\in S}x_i$,
+including $x_\varnothing=1$.
+
+Podolskii \cite[Theorem 1.1]{P} proved $W(n)\ge 2^{\Omega(2^{2n/5})}$
+and recorded the upper bound $2^{O(n2^n)}$. We determine the leading
+constant between these bounds. All logarithms are natural.
+
+\begin{theorem}\label{main}
+\[
+ \lim_{n\to\infty}\frac{\log\log W(n)}{n}=\log 2 .
+\]
+\end{theorem}
+
+Our finite lower bound is the following.
+
+\begin{theorem}\label{finite}
+For integers $k,m\ge 1$, put $B=\BB$. If $n\ge 2km+B+2$, then
+\[
+ 2W(n)+1\ge 2^{B^m}.
+\]
+The construction uses degree $mk+1$.
+\end{theorem}
+
+A product of $m$ blocks is useful if the construction gains a
+constant factor at each of the $B^m$ words. We obtain a factor of
+two. The cost of indexing the comparisons is $B+2$ extra variables,
+paid once for the entire product. We first fix $k$ and let the
+number of blocks grow.
+
+\section{Interpolation and integer gates}
+
+Let $\mathcal P_d$ be the real span of the monomials of degree at
+most $d$ on the cube, and let $N$ be their number. Evaluations at
+the indicators $\ind_T$ with $|T|\le d$ form a triangular matrix
+with diagonal one, since $x_S(\ind_T)=\ind_{S\subseteq T}$.
+Thus $\dim\mathcal P_d=N$. Call a set of points free if arbitrary real
+values can be interpolated there in $\mathcal P_d$. A point can be
+adjoined to a free set if some polynomial in the space vanishes
+on the set but is nonzero at the point. A multiple of that
+polynomial adjusts the new value.
+
+We use the interpolation approach to large weights
+\cite{AV,BHPS}. The accompanying formalization reuses the general
+interpolation and determinant arguments of \cite{Fixed}.
+
+\begin{lemma}\label{signs}
+Suppose a free set of $N$ points contains $z$, and $q\in\mathcal P_d$
+is one at $z$ and zero at the remaining points of the set. Then
+$2W(n)+1\ge |q(x)|$ at every Boolean input $x$.
+\end{lemma}
+\begin{proof}
+Fix $x$. Evaluation at $x$ is a linear combination of evaluations
+on the free set. Denote the coefficients by $w_y$. Substitution of
+$q$ gives $w_z=q(x)$. Interpolate the values $-1$ for $w_y<0$
+and $1$ for $w_y\ge0$. Add a constant in $(0,1)$ avoiding the
+finitely many choices that leave a zero on the cube. The strict
+signs so obtained have an integer representation by the determinant
+argument below.
+
+For any integer gate $p$ of degree at most $d$ computing these signs,
+$2p+1$ is strictly positive on accepted inputs and strictly negative
+on rejected ones. Hence
+\[
+ 2p(x)+1=\sum_y w_y(2p(y)+1)\ge\sum_y |w_y|\ge|q(x)|.
+\]
+The absolute value of $p(x)$ is bounded by its weight. Minimize that
+weight to finish the proof.
+\end{proof}
+
+\begin{lemma}\label{upper}
+Every function given by a nonnegative test on $\mathcal P_d$ has
+an integer gate of degree at most $d$ and weight at most $N N^{N/2}$.
+\end{lemma}
+\begin{proof}
+First rescale to give the nonzero values magnitude at least one and add
+$1/2$. This gives strict signs. Rescale again to give all values
+magnitude at least one. Among polynomials satisfying these sign and
+margin constraints, choose one, $p$, with a largest possible free set
+of points where $|p|=1$.
+
+If a nonzero polynomial $a$ in the space vanishes on this set, choose
+a point minimizing $(|p|-1)/|a|$ where $a\ne0$. Add a multiple of
+$a$ of magnitude equal to that minimum, choosing the sign to move
+$p$ to the prescribed unit value at the chosen point. All constraints
+remain satisfied and the free set grows, a contradiction. Restriction
+to the set is therefore injective and surjective, so it has $N$ points.
+
+The evaluation matrix is binary with nonzero integer determinant.
+Multiplying $p$ by the absolute determinant gives integer coefficients
+by Cramer's rule. Each has magnitude at most $N^{N/2}$ by Hadamard's
+inequality, since the replacement column consists of unit signs.
+\end{proof}
+
+\section{Words and comparisons}
+
+Use $m$ disjoint blocks of $2k$ variables each. Label all $k$-subsets
+of the positions in a block by the residues modulo $B$. A word of
+length $m$ specifies an address, the union of its chosen subsets.
+For $0\le t<B^m$ write $t$ in base $B$ with digits
+$a_0,\ldots,a_{m-1}$, least significant first, and put $a_m=0$.
+Let $A_t$ be the address with symbols
+\[
+ a_j-a_{j+1}\pmod B,\qquad 0\le j<m.
+\]
+The symbols sum to $t$ modulo $B$. They determine the digits by
+successive addition starting from the high end. In passing from
+$t$ to $t+1$ the digits that change form an initial segment, all
+increasing by one modulo $B$. Only the last difference in that
+segment changes.
+
+\begin{lemma}\label{line}
+If $A_u\subseteq A_t\cup A_{t+1}$, then $u\equiv t\pmod B$
+implies $u=t$, and $u\equiv t+1\pmod B$ implies $u=t+1$.
+\end{lemma}
+\begin{proof}
+In each unchanged block the containment forces equality of the
+chosen $k$-subsets. The sum of the symbols determines the one
+remaining symbol. The word determines its index.
+\end{proof}
+
+Take $B$ more variables $z_0,\ldots,z_{B-1}$ with subscripts read
+modulo $B$, and two further variables $u,v$. Write $X_t=x_{A_t}$.
+At each index $t$ designate four active monomials, in order,
+\[
+ X_tz_t,\qquad X_tu,\qquad X_tv,\qquad X_tz_{t+1}.
+\]
+They all have degree $d=mk+1$. Define
+\[
+ q=\sum_{t=0}^{B^m-1}(-2)^t X_t(z_t-u-v+2z_{t+1}).
+\]
+For every inactive monomial of degree at most $d$ take the
+indicator of its support as an interpolation point. These points
+are free by triangularity and every active monomial vanishes there.
+
+Next, in increasing order of $t$, take four more points for each
+address. The table lists the variables set to one. All others are zero.
+For $t=0$ replace $A_{t-1}\cup A_t$ by $A_0$.
+\[
+\begin{array}{clll}
+\toprule
+ &\text{Block variables}&\text{Extra variables}&\text{New monomial}\\
+\midrule
+1&A_{t-1}\cup A_t&z_t& X_tz_t\\
+2&A_t&z_t,u& X_tu\\
+3&A_t&z_t,v& X_tv\\
+4&A_t&u,v,z_{t+1}& X_tz_{t+1}\\
+\bottomrule
+\end{array}
+\]
+On the last three rows only the current address can contribute.
+On the first row, with $t>0$, a visible active monomial must use
+$z_t$. Its index is therefore congruent to $t$ or $t-1$ modulo
+$B$. Lemma~\ref{line} leaves only $X_tz_t$ and $X_{t-1}z_t$.
+For $t=0$ only $X_0z_0$ contributes.
+
+Consequently each new monomial is one on its own row and zero on
+all preceding rows. Freeness is preserved at every step. There is now
+one point per monomial, giving $N$ free points. On the first row
+at $t=0$ the value of $q$ is one. At subsequent first rows the
+two terms cancel since $(-2)^t+2(-2)^{t-1}=0$. The other three
+rows give zero by the displayed formula for $q$.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Set $t=B^m-1$ and take just $A_t$ and $z_{t+1}$ to be one. The
+absolute value of $q$ is $2\cdot 2^t=2^{B^m}$. Lemma~\ref{signs}
+applies. Extra variables are harmless since an integer gate on the
+larger cube restricts to the original cube by setting them to zero,
+without increasing its degree or weight.
+\end{proof}
+
+\section{The limit}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $N\le 2^n$, Lemma~\ref{upper} gives
+\[
+ \log W(n)\le(2^n+1)n\log 2.
+\]
+Thus for large $n$ the double logarithm is at most
+$n\log 2+\log n+\log 2$.
+
+For the lower bound fix $0<c<\log 2$. Choose $k\ge4$ so large
+that $\log B>2kc$. This is possible by
+$4^k<k\binom{2k}{k}$ for $k\ge4$ and $\log k/k\to0$.
+With $B$ fixed let
+\[
+ m=\left\lfloor\frac{n-B-2}{2k}\right\rfloor .
+\]
+For $m\ge2$ we have $B^m\ge4$. Since $W(n)\ge1$, Theorem~\ref{finite}
+gives $4W(n)\ge2^{B^m}$. Taking logarithms yields
+\[
+ \log W(n)\ge \tfrac12 B^m\log 2,\qquad
+ \log\log W(n)\ge m\log B+\log\bigl((\log 2)/2\bigr).
+\]
+As $n<2km+B+2+2k$, the last expression exceeds $cn$ for every
+sufficiently large $n$. This proves the limit.
+\end{proof}
+
+\subsection*{Formal verification}
+The Lean project proves Theorem~\ref{main} in \texttt{Extreme.sharp}
+and Theorem~\ref{finite} in \texttt{Extreme.finite\_lower}.
+The declaration \texttt{Extreme.exact\_max} identifies the same
+extremum for expressions allowing repetitions of variables and
+monomials. The accompanying guide gives the dependencies and
+instructions for replay.
+
+\begin{thebibliography}{9}
+\bibitem{AV}
+N. Alon and V. H. V\~u,
+\href{https://doi.org/10.1006/jcta.1997.2780}{Anti-Hadamard matrices, coin weighing, threshold gates, and indecomposable hypergraphs},
+\emph{J. Combin. Theory Ser. A} \textbf{79} (1997), 133--160.
+
+\bibitem{BHPS}
+L. Babai, K. A. Hansen, V. V. Podolskii and X. Sun,
+\href{https://doi.org/10.1070/IM9113}{Weights of exact threshold functions},
+\emph{Izv. Math.} \textbf{85} (2021), 1039--1059.
+
+\bibitem{P}
+V. V. Podolskii,
+\href{https://lmcs.episciences.org/722}{Lower bound on weights of large degree threshold functions},
+\emph{Log. Methods Comput. Sci.} \textbf{9} (2013), no.~2, paper 13.
+
+\bibitem{Fixed}
+SolvedMath, \href{https://github.com/desenyon/SolvedMath/tree/1c2ef5c428daf03584b4ce0590c6a41cbcdd78e6/papers/15-threshold-weights}{Sharp integer weights for polynomial threshold functions of fixed degree}, research draft and Lean sources, 2026.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
