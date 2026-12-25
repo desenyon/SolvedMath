@@ -1,0 +1,57 @@
+Cited OpenAlex IDs	Citing record	Year	Title as indexed	DOI
+W2102956735	https://openalex.org/W7225381159	2026	On the Hardness of Compressing Weights	https://doi.org/10.1145/3859478
+W2969420622	https://openalex.org/W7235843570	2026	New Gate, Weight and Wire Complexity Bounds for Sigmoid Neural Networks	https://doi.org/10.48550/arxiv.2611.21910
+W3178609429	https://openalex.org/W7250083468	2026	Strict Supermultiplicativity And Uniform Exponential Amplification Of Integer Threshold Weights	https://doi.org/10.5281/zenodo.24992538
+W3178609429	https://openalex.org/W7254289847	2026	Prescribing the shortest trade in a simple game	https://doi.org/10.48550/arxiv.2612.39748
+W1988425761	https://openalex.org/W4410808126	2025	Automated Assessment of Marine Steel Corrosion Using Visible–Near-Infrared Hyperspectral Imaging	https://doi.org/10.3390/coatings15060645
+W2102956735	https://openalex.org/W4415154859	2025	The Orthogonal Vectors Conjecture and Nonuniform Circuit Lower Bounds	https://doi.org/10.1137/24m1718299
+W2102956735	https://openalex.org/W4391835394	2024	Nearest Neighbor Representations of Neurons	https://doi.org/10.48550/arxiv.2402.08748
+W1988425761,W3178609429	https://openalex.org/W4399522858	2024	Local Correction of Linear Functions over the Boolean Cube	https://doi.org/10.1145/3618260.3649746
+W2102956735	https://openalex.org/W4404848990	2024	The Orthogonal Vectors Conjecture and Non-Uniform Circuit Lower Bounds	https://doi.org/10.1109/focs61266.2024.00088
+W1485905488	https://openalex.org/W4220711215	2022	Classification and Enumeration of Linearly Separable Boolean Functions Based on Optimal Separation System	https://doi.org/10.1007/s11063-022-10781-1
+W2969420622	https://openalex.org/W4226053910	2022	Combined weight and density bounds on the polynomial threshold function representation of Boolean functions	https://doi.org/10.1016/j.disc.2022.112912
+W2102956735	https://openalex.org/W4289655351	2022	On Algebraic Constructions of Neural Networks with Small Weights	https://doi.org/10.1109/isit50566.2022.9834401
+W2969420622	https://openalex.org/W4312433103	2022	Lower Bounds on the PTF Weight of ODD-MAXBIT Function	https://doi.org/10.1587/transfun.2022dml0003
+W1988425761	https://openalex.org/W4313319348	2022	Approximate Degree in Classical and Quantum Computing	https://doi.org/10.1561/0400000107
+W1523834128,W1988425761,W2102956735	https://openalex.org/W3178609429	2021	Weights of exact threshold functions	https://doi.org/10.4213/im9113
+W1974805473	https://openalex.org/W3185339354	2021	Directed Projection Graph of N-Dimensional Hypercube and Subhypercube Decomposition of Balanced Linearly Separable Boolean Functions	https://doi.org/10.1142/s0218127421501388
+W2102956735	https://openalex.org/W3193618752	2021	On the Hardness of Compressing Weights	https://doi.org/10.4230/lipics.mfcs.2021.64
+W2102956735	https://openalex.org/W3197797236	2021	Neural Network Computations with DOMINATION Functions	https://doi.org/10.1109/isit45174.2021.9517872
+W1988425761	https://openalex.org/W3200234314	2021	The Large-Error Approximate Degree of AC^0 [title from DOI]	https://doi.org/10.4086/toc.2021.v017a007
+W2969420622	https://openalex.org/W3007102582	2020	On the Size of Depth-Two Threshold Circuits for the Inner Product Mod 2 Function	https://doi.org/10.1007/978-3-030-40608-0_16
+W1502463120	https://openalex.org/W2894201019	2019	The Large-Error Approximate Degree of AC^0	https://doi.org/10.4230/lipics.approx-random.2019.55
+W1988425761	https://openalex.org/W2942073256	2019	Polynomial Threshold Functions, Hyperplane Arrangements, and Random Tensors	https://doi.org/10.1137/19m1257792
+W2969420622	https://openalex.org/W2969710506	2019	Special Issue: Selected papers of the 10th International Conference on Language and Automata Theory and Applications, LATA 2016	https://doi.org/10.1016/j.ic.2019.104438
+W2102956735	https://openalex.org/W2783485039	2018	Self-Predicting Boolean Functions	https://doi.org/10.1137/18m1207119
+W2102956735	https://openalex.org/W2789121304	2018	Limits on Representing Boolean Functions by Linear Combinations of Simple Functions: Thresholds, ReLUs, and Low-Degree Polynomials	https://doi.org/10.4230/lipics.ccc.2018.6
+W2102956735	https://openalex.org/W2803418427	2018	Toward Super-Polynomial Size Lower Bounds for Depth-Two Threshold Circuits	https://doi.org/10.48550/arxiv.1805.10698
+W2102956735	https://openalex.org/W2807720393	2018	Binary Solutions to Some Systems of Linear Equations	https://doi.org/10.1007/978-3-319-93800-4_15
+W2102956735	https://openalex.org/W2885531927	2018	Bounds for the Diameter of the Weight Polytope	https://doi.org/10.2139/ssrn.3228524
+W1988425761	https://openalex.org/W7223741697	2018	Approximate Degree and the Complexity of Depth Three Circuits	https://doi.org/10.4230/lipics.approx-random.2018.35
+W1988425761	https://openalex.org/W7223755011	2018	Luby--Veličković--Wigderson revisited: Improved correlation bounds and pseudorandom generators for depth-two circuits	https://doi.org/10.4230/lipics.approx-random.2018.56
+W2102956735	https://openalex.org/W2728626493	2017	Nomura Parameters for S-Threshold Functions	https://doi.org/10.1109/ismvl.2017.53
+W1988425761	https://openalex.org/W2757708033	2017	A new central limit theorem and decomposition for Gaussian polynomials, with an application to deterministic approximate counting	https://doi.org/10.1007/s00440-017-0804-y
+W1974805473,W1988425761	https://openalex.org/W2330077710	2016	Characterization of Linearly Separable Boolean Functions: A Graph-Theoretic Perspective	https://doi.org/10.1109/tnnls.2016.2542205
+W1988425761	https://openalex.org/W1794695164	2014	Deterministic Approximate Counting for Juntas of Degree-2 Polynomial Threshold Functions	https://doi.org/10.1109/ccc.2014.31
+W1988425761	https://openalex.org/W2170631996	2014	Efficient deterministic approximate counting for low-degree polynomial threshold functions	https://doi.org/10.1145/2591796.2591800
+W1988425761	https://openalex.org/W2402751180	2014	A regularity lemma, and low-weight approximators, for low-degree polynomial threshold functions	https://doi.org/10.4086/toc.2014.v010a002
+W1988425761	https://openalex.org/W2962711677	2014	Deterministic Approximate Counting for Degree-2 Polynomial Threshold Functions	https://doi.org/10.14288/1.0043373
+W1988425761	https://openalex.org/W3137429815	2014	The communication complexity of addition	https://doi.org/10.1007/s00493-014-3078-3
+W1988425761	https://openalex.org/W1919816193	2013	Deterministic Approximate Counting for Degree-$2$ Polynomial Threshold Functions	https://doi.org/10.48550/arxiv.1311.7105
+W1988425761	https://openalex.org/W1974805473	2013	Lower Bound on Weights of Large Degree Threshold Functions	https://doi.org/10.2168/lmcs-9(2:13)2013
+W1502463120	https://openalex.org/W1981115804	2013	The Intersection of Two Halfspaces Has High Threshold Degree	https://doi.org/10.1137/100785260
+W1988425761,W2102956735	https://openalex.org/W1991504333	2013	Patience of matrix games	https://doi.org/10.1016/j.dam.2013.05.008
+W1988425761	https://openalex.org/W2169411284	2013	Deterministic Approximate Counting for Juntas of Degree-$2$ Polynomial Threshold Functions	https://doi.org/10.48550/arxiv.1311.7115
+W1988425761	https://openalex.org/W2399968470	2013	The communication complexity of addition	https://doi.org/10.1137/1.9781611973105.46
+W1988425761	https://openalex.org/W2950440990	2013	Deterministic Approximate Counting for Juntas of Degree-$2$ Polynomial Threshold Functions	NA
+W1988425761,W2102956735	https://openalex.org/W1485905488	2012	Lower Bound on Weights of Large Degree Threshold Functions	https://doi.org/10.1007/978-3-642-30870-3_60
+W2102956735	https://openalex.org/W1523834128	2011	A Better Upper Bound on Weights of Exact Threshold Functions	https://doi.org/10.1007/978-3-642-20877-5_13
+W1988425761	https://openalex.org/W2010761108	2011	Degree-uniform lower bound on the weights of polynomials with given sign function	https://doi.org/10.1134/s0081543811060149
+W1502463120	https://openalex.org/W2077740213	2011	The Pattern Matrix Method	https://doi.org/10.1137/080733644
+W1988425761	https://openalex.org/W2023578168	2010	A small decrease in the degree of a polynomial with a given sign function can exponentially increase its weight and length	https://doi.org/10.1134/s0001434610050263
+W1988425761	https://openalex.org/W2102956735	2010	Weights of Exact Threshold Functions	https://doi.org/10.1007/978-3-642-15155-2_8
+W1988425761	https://openalex.org/W2106552140	2010	A Regularity Lemma, and Low-Weight Approximators, for Low-Degree Polynomial Threshold Functions	https://doi.org/10.1109/ccc.2010.28
+W2102956735	https://openalex.org/W2128524323	2010	Exact Threshold Circuits	https://doi.org/10.1109/ccc.2010.33
+W1502463120	https://openalex.org/W1924308130	2009	Lower bounds in communication complexity and learning theory via analytic methods	NA
+W1502463120	https://openalex.org/W1988425761	2009	Perceptrons of large weight	https://doi.org/10.1134/s0032946009010062
+W1502463120	https://openalex.org/W1569748117	2008	A Uniform Lower Bound on Weights of Perceptrons	https://doi.org/10.1007/978-3-540-79709-8_27

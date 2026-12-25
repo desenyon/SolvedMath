@@ -1,0 +1,415 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\N}{N_d(n)}
+\newcommand{\lo}{\log}
+\date{25 December 2026. Research draft.}
+\title[Integer weights of polynomial threshold functions]{Sharp integer weights for polynomial threshold functions of fixed degree}
+\hypersetup{pdftitle={Sharp integer weights for polynomial threshold functions of fixed degree},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+How large an integer coefficient is needed to prescribe the signs of a
+polynomial of degree at most $d$ on the Boolean cube? For fixed $d\ge1$, the worst
+minimum has logarithm asymptotic to $d n^d\log n/(2d!)$. The same constant
+holds for prescribing the zero set, and for the total weight of a gate
+that accepts zero. The determinant upper bound counts every available
+monomial. To match it, we pair products of disjoint groups of variables
+so that the construction uses almost all degree-$d$ monomials. A signed
+sum of Boolean evaluations isolates one coefficient at a time, even
+when monomials from earlier pairs contribute to the same evaluations.
+\end{abstract}
+\maketitle
+
+\section{The extremal weight}
+
+Let $\PP_d(n)$ be the real span of the functions
+$x_S=\prod_{i\in S}x_i$ on $\{0,1\}^n$, for $|S|\le d$.
+We include $x_\varnothing=1$. We use the multilinear coefficients
+in this basis and take natural logarithms. Put
+\[
+ \N=\#\{S\subseteq[n]: |S|\le d\}.
+\]
+For a given test, consider all Boolean functions realized by polynomials
+in $\PP_d(n)$. For each function minimize the indicated weight over
+integer representations in the same space, then maximize over functions.
+We use the following three conventions, writing $p=\sum_S a_Sx_S$.
+\[
+\begin{array}{cll}
+\toprule
+\text{Maximum}&\text{Acceptance condition}&\text{Weight}\\
+\midrule
+ W_d^{\rm s}(n)&p(x)>0,\ \text{with no zeros on the cube}&\max_S |a_S|\\
+ W_d^{\rm e}(n)&p(x)=0&\max_S |a_S|\\
+ W_d^{\rm g}(n)&p(x)\ge0&\sum_S |a_S|\\
+\bottomrule
+\end{array}
+\]
+
+\begin{theorem}\label{main}
+For every fixed positive integer $d$ and each of the three conventions,
+\[
+ \lim_{n\to\infty}\frac{\log W_d(n)}{n^d\log n}=\frac{d}{2d!}.
+\]
+\end{theorem}
+
+The degree-one case belongs to the classical theory of large threshold
+weights \cite{Hastad,AV,BHPS}. Podolskii \cite{P} obtained the order
+$n^d\log n$ for the logarithm of the weight at fixed degree.
+Babai, Hansen, Podolskii and Sun \cite[Theorems 5, 10--12]{BHPS}
+developed the corresponding interpolation method for exact threshold
+functions. Podolskii \cite[p.~2]{Large} discusses the dependence of
+the bounds on $d$ for the total weight convention. A recent formal
+construction \cite{CS} forces a specified coefficient on a product
+of groups of variables. Here we determine the leading constant for
+every fixed $d\ge2$. We make no uniform assertion for growing $d$.
+
+The dimension $\N$ gives a natural upper bound through determinants.
+A lower bound that works on just one product of $d$ groups can only use
+monomials meeting each group once. To see the difficulty in combining
+products, consider $d=2$. If the next test uses variables from four
+groups $A,B,C,D$ to relate $AB$ to $CD$, it can also see $AC,AD,BC,BD$.
+We must allow the latter products to have already acquired large
+coefficients. Two steps resolve this difficulty. First, a binary labeling
+orders the pairs so that any other product visible at this step can be
+handled earlier. Second, a signed sum cancels its contribution. The
+construction selects just one actual Boolean input from each such sum.
+
+\section{Upper bound and interpolation}
+
+Write $N=\N$. Call a set of points free if arbitrary real values can
+be interpolated there in $\PP_d(n)$. The evaluations at the indicator
+vectors of all sets of size at most $d$ are triangular, since
+$x_S(\ind_T)=\ind_{S\subseteq T}$. In particular the space has dimension
+$N$. A free set stays free on adding a point if some polynomial vanishes
+on the old set and is nonzero at the new point. Indeed, add a multiple
+of this polynomial to adjust the new value.
+
+\begin{lemma}\label{upper}
+Both $W_d^{\rm s}(n)$ and $W_d^{\rm e}(n)$ are at most $N^{N/2}$.
+\end{lemma}
+\begin{proof}
+For a real polynomial $p$ in the space, require a polynomial $q$ to
+vanish wherever $p$ vanishes, to be at least $1$ where $p>0$ and
+at most $-1$ where $p<0$. Rescaling $p$ suffices initially, with the zero
+polynomial allowed. Choose a largest possible free set of points where
+$|q|\le1$, varying $q$ as well.
+
+If a nonzero polynomial $a$ vanishes on this set, it must vanish at
+every zero of $q$, or we could enlarge the set immediately. Choose a
+point minimizing
+\[
+ \frac{|q(x)|-1}{|a(x)|}\qquad (a(x)\ne0).
+\]
+Add a multiple of $a$ to $q$, of magnitude equal to this minimum and
+of sign chosen to bring the value at the selected point to $1$ or
+$-1$, preserving its sign. The change leaves every constraint valid
+and adds another free point. This contradiction proves that restriction
+to the chosen set is injective. Freeness makes it surjective, so the set
+has $N$ points.
+
+Its evaluation matrix $A$ has entries in $\{0,1\}$ and the prescribed
+values of $q$ there are in $\{0,\pm1\}$. Cramer's rule gives integer
+coefficients for $|\det A|q$, bounded in magnitude by $N^{N/2}$.
+Indeed, for any replacement matrix $D$ the eigenvalues of $D^tD$ are
+nonnegative with sum at most $N^2$, so their product is at most $N^N$.
+\end{proof}
+
+\begin{lemma}\label{response}
+Suppose $N$ free points include a point $z$ and that $q\in\PP_d(n)$
+has value $1$ at $z$ and zero at the other free points. If $|q(x)|\ge L$
+at a Boolean point $x$, then under each of the strict and exact
+conventions there is a function whose every integer realization takes
+a value of magnitude at least $L$.
+\end{lemma}
+\begin{proof}
+Write evaluation at $x$ as a linear combination of evaluations on the
+free set, with weights $w_y$. Then $w_z=q(x)$. For the exact test use
+the zero set of $q$. An integer realization has magnitude at least one
+at $z$ and vanishes at the remaining free points, proving the claim.
+
+For the strict test interpolate $-1$ where $w_y<0$ and $1$ elsewhere
+on the free set. Add a constant in $(0,1)$ avoiding the finitely many
+choices that produce a zero on the cube. For any integer realization
+$u$ of this sign pattern, $w_y u(y)\ge |w_y|$ at each free point.
+Consequently $u(x)\ge |w_z|$.
+\end{proof}
+
+\section{Boolean evaluations of products}
+
+Fix $d\ge 1$. Partition the variables into groups. A group $g$ of width $h_g$ contains
+$2^{h_g}$ variables $x_{g,s}$ indexed by subsets $s\subseteq[h_g]$.
+A width-zero group has one variable. We select a family of supports,
+each a set of $d$ distinct groups. The active monomials choose one
+variable in each group of a selected support. For each such support $A$
+use all tuples $\alpha=(\alpha_g)_{g\in A}$ with
+$\alpha_g\subseteq[h_g]$. Call $(A,\alpha)$ a mode. Its polynomial is
+\[
+ E_{A,\alpha}(x)=
+ \prod_{g\in A}\left(\sum_{s\subseteq[h_g]}
+          \chi_{\alpha_g}(s)x_{g,s}\right),
+ \qquad \chi_a(s)=(-1)^{|s\cap a|}.
+\]
+There are as many modes as active monomials. We set
+\[
+ V_A=\prod_{g\in A}2^{h_g},\qquad
+ D_{A,\alpha}=\prod_{g\in A}2^{h_g-|\alpha_g|},\qquad
+ G_{A,\alpha}=\frac{V_A}{2^dD_{A,\alpha}} .
+\]
+
+\begin{lemma}\label{order}
+Suppose all modes are listed once subject to the following conditions.
+\begin{enumerate}
+\item Within a support, a tuple precedes any strictly larger tuple
+in the order of coordinatewise inclusion.
+\item Consecutive supports $A,B$ are disjoint. Every support appearing
+after these two and contained in $A\cup B$ equals $A$ or $B$.
+\end{enumerate}
+For a nonempty list there are free points and a polynomial as in
+Lemma~\ref{response} with $L=\prod_{A,\alpha}G_{A,\alpha}$.
+\end{lemma}
+\begin{proof}
+Start with the indicator points of all inactive monomials, including
+the lower degrees. They are free by triangularity and every mode
+polynomial vanishes on them. We add one point per mode. The polynomial
+will be a sum of the mode polynomials, in list order.
+
+For a transition from $(A,\alpha)$ to $(B,\beta)$ choose signs
+$\epsilon_g\in\{\pm1\}$ on $A$. The test input is
+\begin{equation}\label{test}
+ x_{g,s}=
+ \begin{cases}
+  (1+\epsilon_g\chi_{\alpha_g}(s))/2 & g\in A,\\
+  \ind_{\beta_g\subseteq s} & g\in B,\\
+  0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+For this test the following cases of two character sums suffice.
+\[
+ \sum_s\chi_b(s)\chi_a(s)=2^{h_g}\ind_{a=b},
+ \qquad
+ \left|\sum_{s\supseteq a}\chi_b(s)\right|=
+ \begin{cases}
+  2^{h_g-|a|} & b=a,\\
+  0 & b\not\subseteq a .
+ \end{cases}
+\]
+They follow by multiplying the two choices in each free bit.
+Thus the current mode on $B$ has magnitude $D_{B,\beta}$.
+A mode on $B$ visible to this test has every index contained in the
+corresponding $\beta_g$. A visible mode on $A$ uses in each group
+either the empty index or $\alpha_g$. By the two ordering conditions
+every later mode vanishes. For the first mode use just the second line
+of \eqref{test} on its support, setting all other inputs to zero.
+Scale its polynomial to take value $1$ at this first point $z$.
+
+Suppose the last coefficient added was $a$ at $(A,\alpha)$, and let
+$P$ denote the polynomial so far. Sum its values in \eqref{test}
+against $\prod_{g\in A}\epsilon_g$. Any term missing a group of $A$
+cancels in that group's sign. A support containing all of $A$ equals
+$A$ because every support has size $d$. On $A$ the signed sum factors
+into the orthogonality sums above, leaving exactly $aV_A$. Some choice
+of signs therefore yields $|P(x)|\ge |a|V_A/2^d$. This also works for
+empty Walsh indices.
+
+At that input add $bE_{B,\beta}$ to make the new value zero. We have
+\[
+ |b|D_{B,\beta}=|P(x)|\ge |a|D_{A,\alpha}G_{A,\alpha}.
+\]
+Earlier values do not change, and the new point preserves freeness by
+the nonzero current evaluation. The initial coefficient times its
+diagonal magnitude has absolute value one. After the last mode, take
+one more signed sum with all inputs outside its support zero. The
+resulting large value includes the gain of the last mode. The free set
+already has $N$ points before this last evaluation.
+\end{proof}
+
+\section{Pairing the supports}
+
+Fix integers $B\ge d$ and $K,h\ge1$. Give each ordinary group a label
+$(i,c)$ where $i\in[B]$ and $c\in\{0,1\}^K$. Its width is $h$.
+Choose $d$ distinct first labels in increasing order. The $d$ strings
+attached to these labels form the rows of a binary array with $K$
+columns. Keep the arrays with at least one constant column. For such an
+array let $j$ be its first constant column. Pair the array having zeros
+in column $j$ with the one having ones there, keeping all other entries
+the same.
+
+Let $C_{d,K}$ count the arrays in which the first constant column
+exists and is zero. Write $I=I_{d,K,B}$ for the number of pairs. Then
+\begin{equation}\label{count}
+ I=\binom Bd C_{d,K},\qquad
+ 2C_{d,K}\ge (2^d)^K-(2^d-1)^K .
+\end{equation}
+Indeed, every array with a constant column is specified by a zero-side
+array and the value of that column. An array with no such column avoids
+at least the all-zero choice in every column.
+
+For each pair reserve a separate support of $d$ fresh width-zero groups.
+This support, called the separator, has only one mode. All ordinary
+supports in the pairs and all separators are selected. Thus the total
+number of variables is
+\[
+ n_0=B\,2^K2^h+dI.
+\]
+
+\begin{lemma}\label{paired}
+If $I>0$, both tests of Lemma~\ref{response} have witnesses on $n_0$
+variables with
+\begin{equation}\label{gain}
+ \log L=I\bigl((2^h)^d d(h-2)-d\bigr)\log 2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Process the pairs in decreasing order of $j$, resolving ties arbitrarily.
+At the start of a pair list its separator. For its two ordinary supports
+$A,B'$ list their modes alternately,
+\[
+ (A,\alpha_1),\ (B',\alpha_1),\
+ (A,\alpha_2),\ (B',\alpha_2),\ \ldots ,
+\]
+where the tuples are ordered by increasing $\sum_i|\alpha_i|$.
+This respects inclusion. The supports in a pair are disjoint, since the
+strings on the same first label differ at $j$. A separator is disjoint
+from every other support. No selected support can mix its groups with
+those of another support.
+
+Consider a selected ordinary support contained in $A\cup B'$. It must
+use the same $d$ first labels, choosing one string at each. All columns
+before $j$ are unchanged and nonconstant. If its column $j$ is constant,
+the support equals one of $A,B'$. Otherwise its first constant column
+is later than $j$, so the support has already been processed. This is the
+second condition of Lemma~\ref{order}. The array and its first constant
+column can be recovered from the support, so no mode is listed twice.
+
+The separator contributes $-d\log 2$ to the logarithm of the product.
+For the two ordinary supports the contributions at a tuple are each
+$(\sum_i|\alpha_i|-d)\log 2$. Complementing all $d$ subsets replaces
+their total size by $dh-\sum_i|\alpha_i|$. Summing over the $(2^h)^d$
+tuples and both supports now gives \eqref{gain}.
+\end{proof}
+
+\section{Passage to the limit}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set $\lambda=d/(2d!)$. We first show that for any $0<c<\lambda$ and
+all sufficiently large $n$, the value guaranteed in Lemma~\ref{response}
+can be taken at least $\exp(cn^d\log n)$. For fixed $K$,
+\[
+ \lim_{B\to\infty}\frac{I_{d,K,B}\,d}{((B+2)2^K)^d}
+ =\lambda\,\frac{2C_{d,K}}{(2^K)^d}.
+\]
+The last fraction is at least $1-(1-2^{-d})^K$ by \eqref{count}.
+Choose $K$ and then $B_0\ge d$ so the expression on the left before
+taking the limit exceeds $c$ for every $B\ge B_0$.
+
+For fixed $B$ put $m=(B+2)2^K2^h$. Comparing \eqref{gain} with
+$c m^d\log m$ after dividing both sides by $(2^h)^d h$ gives the
+limiting comparison
+\[
+ I_{d,K,B}\,d\log 2 > c\,((B+2)2^K)^d\log 2 .
+\]
+Consequently $\log L>c m^d\log m$ for all sufficiently large $h$.
+Take $h$ large enough that this holds and $dI\le 2^K2^h$ simultaneously
+for $B_0\le B\le 2(B_0+1)$. There are only finitely many such $B$.
+
+For a given large $n$ take the largest $h$ with
+$(B_0+1)2^K2^h\le n$ and put $B=\lfloor n/(2^K2^h)\rfloor-1$.
+Then $B$ lies in this finite range and $h$ tends to infinity with $n$.
+The extra space for separators gives
+\[
+ n_0\le (B+1)2^K2^h\le n\le m .
+\]
+Extend each function by ignoring the extra variables. Any integer
+representation restricts to one on the original cube by setting the
+extra variables to zero. This proves the desired value bound for all
+large $n$.
+
+An integer polynomial with maximum coefficient magnitude $W$ has values
+bounded by $NW$. Hence for each of the two tests,
+\[
+ c n^d\log n-\log N\le \log W_d(n)\le \tfrac12 N\log N .
+\]
+Since $N/n^d\to 1/d!$ by the fixed-order binomial asymptotic,
+$\log N/\log n\to d$. Dividing by $n^d\log n$ and taking $c$ up to
+$\lambda$ proves both limits.
+
+Finally, for a real gate accepting zero, normalize its nonzero values
+to have magnitude at least one and add $1/2$. This produces strict
+signs. For an integer gate $p$ the strict test of $2p+1$ gives the
+same function. Thus
+\[
+ W_d^{\rm s}(n)\le 2W_d^{\rm g}(n)+1,\qquad
+ W_d^{\rm g}(n)\le N W_d^{\rm s}(n).
+\]
+The everywhere false gate requires positive total weight. The first
+right-hand side is therefore at most $3W_d^{\rm g}(n)$, which gives
+the third limit.
+\end{proof}
+
+\subsection*{Formal verification}
+The accompanying Lean project proves Theorem~\ref{main} in
+\texttt{Weight.sharp} and \texttt{Weight.sharp\_gate}. It defines the
+extremal weights by the least sufficient integer bounds. The formal
+proof includes the interpolation argument, the construction for all
+large input sizes and the passage between the two sign conventions.
+The accompanying proof guide identifies the sources and the verification
+commands.
+
+\begin{thebibliography}{9}
+\bibitem{AV}
+N. Alon and V. H. V\~u,
+Anti-Hadamard matrices, coin weighing, threshold gates, and indecomposable
+hypergraphs, \emph{J. Combin. Theory Ser. A} \textbf{79} (1997), 133--160.
+\href{https://doi.org/10.1006/jcta.1997.2780}{doi:10.1006/jcta.1997.2780}.
+
+\bibitem{BHPS}
+L. Babai, K. A. Hansen, V. V. Podolskii and X. Sun,
+Weights of exact threshold functions,
+\emph{Izv. Math.} \textbf{85} (2021), 1039--1059.
+\href{https://doi.org/10.1070/IM9113}{doi:10.1070/IM9113}.
+
+\bibitem{CS}
+CSLib Frontier, \emph{Degree-$d$ PTF integer-weight lower bounds via
+boundary elimination}, Lean source,
+\href{https://github.com/cslib-community/cslib-frontier/blob/ecb640a3bf8e210e62b3006eada19b56d81df349/CslibFrontier/Foundations/BooleanAnalysis/PTFIntegerWeight/BoundaryElimination.lean}{revision \texttt{ecb640a}}, 2026.
+
+\bibitem{Hastad}
+J. H{\aa}stad, On the size of weights for threshold gates,
+\emph{SIAM J. Discrete Math.} \textbf{7} (1994), 484--492.
+\href{https://doi.org/10.1137/S0895480192235878}{doi:10.1137/S0895480192235878}.
+
+\bibitem{P}
+V. V. Podolskii, \href{https://doi.org/10.1134/S0032946009010062}{Perceptrons of large weight},
+\emph{Probl. Inf. Transm.} \textbf{45} (2009), 46--53.
+
+
+\bibitem{Large}
+V. V. Podolskii, Lower bound on weights of large degree threshold functions,
+\emph{Log. Methods Comput. Sci.} \textbf{9} (2013), no.~2, paper 13.
+\href{https://arxiv.org/abs/1204.2652}{arXiv:1204.2652}.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

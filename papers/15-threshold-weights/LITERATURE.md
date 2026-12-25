@@ -1,0 +1,29 @@
+# Literature and priority check
+
+Reviewed 25 December 2026. The question is to determine the sharp leading term of the logarithm of the worst minimum integer weight at every fixed positive degree on the full Boolean cube. The quantitative gap concerns degrees at least two. The underlying extremal problem is classical. I did not find a source giving the limit in the manuscript or a named conjecture stating that exact limit.
+
+## Which results were already known?
+
+| Source | Scope and relevance |
+| --- | --- |
+| [Håstad, On the size of weights for threshold gates](https://doi.org/10.1137/S0895480192235878), 1994 | The linear case. The power-of-two construction already attains the leading constant, with a much more precise error estimate. |
+| [Alon and Vũ, Anti-Hadamard matrices, coin weighing, threshold gates, and indecomposable hypergraphs](https://doi.org/10.1006/jcta.1997.2780), 1997, [author PDF](https://web.math.princeton.edu/~nalon/PDFS/av1.pdf) | Sections 2.1 and 3.3. The Walsh matrix, triangular perturbations and large inverse entries explain how bounded inputs can force very large coefficients. Their linear result includes general orders. |
+| [Podolskii, Perceptrons of large weight](https://doi.org/10.1134/S0032946009010062), 2009, [conference version](https://doi.org/10.1007/978-3-540-74510-5_33) | Establishes the order of growth in the exponent for each constant degree. The constants in the two estimates need not agree. |
+| [Babai, Hansen, Podolskii and Sun, Weights of exact threshold functions](https://doi.org/10.1070/IM9113), 2021, [earlier full manuscript](https://homepage.mi-ras.ru/~podolskii/files/ExactWeights.pdf) | Theorems 5, 10–12, Section 3.5 and the earlier appendices G–J. The proof embeds a product of groups of variables, uses a reflected order and doubles inputs to enforce a symmetry. Theorem 11 treats exact tests and Theorem 12 treats signs. These bounds leave different leading coefficients after writing them in terms of the actual number of variables. |
+| [Podolskii, Lower bound on weights of large degree threshold functions](https://arxiv.org/abs/1204.2652), 2013 | Page 2 and equation (1.1) explicitly discuss the constant in the fixed-degree exponent. The convention here accepts zero and charges the sum of absolute coefficients. The paper goes on to maximize over degrees. The present limit keeps the degree fixed. |
+| [CSLib Frontier, BoundaryElimination](https://github.com/cslib-community/cslib-frontier/blob/ecb640a3bf8e210e62b3006eada19b56d81df349/CslibFrontier/Foundations/BooleanAnalysis/PTFIntegerWeight/BoundaryElimination.lean), [documentation](https://www.cslib.io/cslib-frontier/CslibFrontier/Foundations/BooleanAnalysis/PTFIntegerWeight/BoundaryElimination.html) | A recent formal construction uses a designated top-degree witness, including a real unit-margin guarantee, on 2dk+8d inputs for dyadic k. The theorem here concerns optimal worst weights. It does not select a common witness monomial for all representations. |
+
+## Where the new argument enters
+
+In a product of disjoint groups only a fraction of all degree-d monomials can select one variable from each group. The proof orders many such products together. It pairs them by changing the first constant column of their group labels. Every mixed product that can still occur belongs to an earlier stage. An alternating sum then isolates the previous coefficient, even in the presence of terms from that stage. Summing the logarithmic gains uses the same leading number of degrees of freedom as the determinant upper bound. The proof uses the same interpolation system for strict signs and exact zero sets. The weak-sign total-weight convention is checked separately. All three statements are counted together.
+
+## Search record and exclusions
+
+Searches covered alphaXiv, arXiv, journal records, author manuscripts, Math-Net, CSLib Frontier, OpenAlex, DataCite and the local SolvedMath tree. Search terms included polynomial threshold functions, exact thresholds, integer weight, coefficient magnitude, perceptrons of large weight, anti-Hadamard, degree-uniform, leading constant, sharp asymptotics, weight-degree tradeoffs and Russian terms for perceptrons and threshold weights. I checked the titles returned by the OpenAlex citing-work queries for W2102956735, W3178609429, W1502463120, W1988425761, W1974805473, W1485905488, W1523834128 and W2969420622. The [screened list](citation-screen.tsv) identifies the records for follow-up. These are title screens, with closer reading for relevant matches.
+
+- [Podolskii, degree-uniform weights](https://m.mathnet.ru/php/archive.phtml?jrnid=tm&option_lang=eng&paperid=3327&wshow=paper) allows a larger representing degree. [Decision lists](https://arxiv.org/abs/2207.09371) form a restricted function family.
+- [Anthony, Logarithmic asymptotics for polynomial threshold functions](https://arxiv.org/abs/2610.34378) counts functions. [Chamber geometry and specification numbers](https://arxiv.org/abs/2606.29477) studies the point sets needed to identify them.
+- [Marchello, strict supermultiplicativity](https://doi.org/10.5281/zenodo.24992538) concerns linear threshold gates. The scope was checked using the DataCite abstract. [Sigmoid networks](https://arxiv.org/abs/2611.21910) and [threshold circuit lower bounds](https://arxiv.org/abs/2612.00720) concern different computational models.
+- The Boolean input basis, the treatment of zero and the inclusion of the constant coefficient are explicit in the theorem statements. No bound uniform in a growing degree, finer second term or new degree-one result is claimed.
+
+Publication delays and incomplete indexing limit this assessment. Formal verification cannot establish priority. Independent review of both the attribution and the correspondence with the source problems is pending.

@@ -1,0 +1,11 @@
+name = "weight"
+version = "1.0.0"
+defaultTargets = ["Weight"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Weight"

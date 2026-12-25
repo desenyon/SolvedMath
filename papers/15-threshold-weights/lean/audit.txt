@@ -1,0 +1,201 @@
+inductive Weight.Kind : Type
+number of parameters: 0
+constructors:
+Weight.Kind.sign : Weight.Kind
+Weight.Kind.exact : Weight.Kind
+def Weight.Reads : {V : Type} → Weight.Kind → ((V → Bool) → Prop) → ((V → Bool) → ℝ) → Prop :=
+fun {V} k f p =>
+  match k with
+  | Weight.Kind.sign => ∀ (x : V → Bool), (f x → 0 < p x) ∧ (¬f x → p x < 0)
+  | Weight.Kind.exact => ∀ (x : V → Bool), f x ↔ p x = 0
+@[reducible] def Weight.Idx : (V : Type) → [DecidableEq V] → [Fintype V] → ℕ → Type :=
+fun V [DecidableEq V] [Fintype V] d => ↥(Weight.mons V d)
+def Weight.mons : (V : Type) → [DecidableEq V] → [Fintype V] → ℕ → Finset (Finset V) :=
+fun V [DecidableEq V] [Fintype V] d => {s | s.card ≤ d}
+def Weight.mon : {V : Type} → Finset V → (V → Bool) → ℝ :=
+fun {V} s x => ∏ v ∈ s, Weight.bit (x v)
+def Weight.bit : Bool → ℝ :=
+fun v => if v = true then 1 else 0
+def Weight.Poly : (V : Type) → [DecidableEq V] → [Fintype V] → ℕ → Submodule ℝ ((V → Bool) → ℝ) :=
+fun V [DecidableEq V] [Fintype V] d => (Weight.eval V d).range
+def Weight.eval : (V : Type) →
+  [inst : DecidableEq V] → [inst_1 : Fintype V] → (d : ℕ) → (Weight.Idx V d → ℝ) →ₗ[ℝ] (V → Bool) → ℝ :=
+fun V [DecidableEq V] [Fintype V] d =>
+  { toFun := fun c x => ∑ i, c i * Weight.mon (↑i) x, map_add' := ⋯, map_smul' := ⋯ }
+def Weight.iev : {V : Type} →
+  [inst : DecidableEq V] → [inst_1 : Fintype V] → {d : ℕ} → (Weight.Idx V d → ℤ) → (V → Bool) → ℝ :=
+fun {V} [DecidableEq V] [Fintype V] {d} c => (Weight.eval V d) fun i => ↑(c i)
+def Weight.Suffices : Weight.Kind → ℕ → ℕ → ℕ → Prop :=
+fun k d n m =>
+  ∀ (f : (Fin n → Bool) → Prop),
+    ∀ p ∈ Weight.Poly (Fin n) d,
+      Weight.Reads k f p → ∃ c, Weight.Reads k f (Weight.iev c) ∧ ∀ (i : Weight.Idx (Fin n) d), (c i).natAbs ≤ m
+def Weight.worst : Weight.Kind → ℕ → ℕ → ℕ :=
+fun k d n => Nat.find ⋯
+Weight.sharp (k : Weight.Kind) {d : ℕ} (hd : 0 < d) :
+  Filter.Tendsto (fun n => Real.log ↑(Weight.worst k d n) / (↑n ^ d * Real.log ↑n)) Filter.atTop
+    (nhds (↑d / (2 * ↑d.factorial)))
+'Weight.count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.count_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.lim_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.lim_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.lead_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.log_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.log_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.sorted_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Block.groups_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Block.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Block.label_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Block.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Block.pack_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Block.log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.ink_col' depends on axioms: [propext]
+'Weight.Colors.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.base_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.scale_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.hard_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.subset_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.owns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.simple_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.paired_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.card_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.card_vars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.coeff_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.choose_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Design.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Design.ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Design.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Design.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.prod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.det_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.main_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.stub_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.card_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.card_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.mw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.ww' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.mm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Colors.no_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.margin_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.step_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Stage.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Stage.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Stage.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Stage.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.lift_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.restrict_iev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Hard.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Good.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Good.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Good.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Good.ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Good.hide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.gain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mem_mons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mon_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.pt_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mon_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.free_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.tensor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.tensor_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Good.nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.path_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mirror_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.prod_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.score_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.score_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.line_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.design_amplifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.free_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Free.add_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.extend_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.pick_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.label_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mem_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.test_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.test_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.diag_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.eval_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.mon_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.iev_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.iev_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.iev_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.large_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.Amplifies.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.weight_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.transfer_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.transfer_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.transfer_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.transfer_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.transfer_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.transfer_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.sample_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.eval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.tight_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.integral_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.reads_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.eval_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.wal_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.wal_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.cone_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.cone_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.cone_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.probe_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.probe_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.probe_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.probe_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.worst_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.worst_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.worst_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.worst_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.large_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Weight.Gate : {n : ℕ} → ((Fin n → Bool) → Prop) → ((Fin n → Bool) → ℝ) → Prop :=
+fun {n} f p => ∀ (x : Fin n → Bool), f x ↔ 0 ≤ p x
+def Weight.Total : {n d : ℕ} → (Weight.Idx (Fin n) d → ℤ) → ℕ :=
+fun {n d} c => ∑ i, (c i).natAbs
+def Weight.Covers : ℕ → ℕ → ℕ → Prop :=
+fun d n m =>
+  ∀ (f : (Fin n → Bool) → Prop),
+    ∀ p ∈ Weight.Poly (Fin n) d, Weight.Gate f p → ∃ c, Weight.Gate f (Weight.iev c) ∧ Weight.Total c ≤ m
+def Weight.gateWeight : ℕ → ℕ → ℕ :=
+fun d n => Nat.find ⋯
+Weight.sharp_gate {d : ℕ} (hd : 0 < d) :
+  Filter.Tendsto (fun n => Real.log ↑(Weight.gateWeight d n) / (↑n ^ d * Real.log ↑n)) Filter.atTop
+    (nhds (↑d / (2 * ↑d.factorial)))
+'Weight.as_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.as_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.covers_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.finite_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.gate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.gate_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.linear_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.gate_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.gate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weight.sharp_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
