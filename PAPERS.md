@@ -21,6 +21,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-14](https://github.com/desenyon/SolvedMath/commit/7aeea58e6cbf529719d933010f7c82b950511aa0) | **10** [Counting Two-Edge-Colorings Without a Monochromatic Three-Edge Star](papers/10-stars/main.pdf) | [Sharp bound, equality, stability and recurrence](papers/10-stars/) |
 | [2026-12-14](https://github.com/desenyon/SolvedMath/commit/7aeea58e6cbf529719d933010f7c82b950511aa0) | **11** [Color-Avoiding Ramsey Numbers of Double Stars](papers/11-double-stars/main.pdf) | [Limit and families. Threshold also uses SAT and a citation](papers/11-double-stars/) |
 | [2026-12-14](https://github.com/desenyon/SolvedMath/commit/808e3c45595fb6cb260c77a9c5908bc7d1bba8ef) | **13** [The Exact Growth Constant for Two-Colorings Without Monochromatic Four-Edge Stars](papers/13-four-star/main.pdf) | [All of Theorem 1 and the decimal bound](papers/13-four-star/) |
+| [2026-12-25](https://github.com/desenyon/SolvedMath/commit/eceb99ee8b0d1b705f41aa511b43927eca510852) | **14** [Star avoidance with many colors](papers/14-many-colors/main.pdf) | [Full theorem, both limits and quantitative estimates](papers/14-many-colors/) |
 
 ## Ranked by mathematical significance
 
@@ -41,5 +42,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | 11 | **06** [Golden-ratio bounds](papers/06-golden/main.pdf) | Exact extrema hold for every positive shift, including a single exceptional minimum. The proof uses finite checks for part of the range. |
 | 12 | **02** [Kurkov’s diagonal](papers/02-valuation/main.pdf) | An exact valuation formula covers every index of a particular sequence, including the even-index residue classes. |
 | 13 | **04** [Coincidences between shifts](papers/04-coincidences/main.pdf) | The first departure from constancy is explicit, with an additional sparsity result for a special pair of shifts. |
+| Pending review | **14** [Star avoidance with many colors](papers/14-many-colors/main.pdf) | The logarithmic growth is determined through the square-root term for every fixed star size. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11 and 13 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13 and 14 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).

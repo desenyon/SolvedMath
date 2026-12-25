@@ -23,6 +23,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 - [11](papers/11-double-stars/) proves the limit, linear gap, infinite families and spanning criterion. [Twenty axiom checks](verified/ramsey-audit.txt) audit the Lean development. The exact first failure also uses a cited case and [41 externally checked refutations](papers/11-double-stars/verification.txt). The paper gives the Boolean reduction and symmetry argument.
 - [13](papers/13-four-star/) has a [Lean proof](verified/Frontiers/Star.lean) of all four assertions in Theorem 1 and the decimal enclosure of the growth constant. This includes equality precisely for disjoint unions of copies of $K_{5,5}$. The [finite checks](papers/13-four-star/verification.txt) reproduce the truth tables, rational moments and block count.
 
+## Graph manuscript 14
+
+[Paper 14](papers/14-many-colors/) uses its own Lean 4.35.0 project. The [formal theorem](papers/14-many-colors/lean/Many/Main.lean) includes the two-sided estimate and the normalized limit for every fixed positive cap. The [proof guide](papers/14-many-colors/#proof-guide) maps the paper to all 17 modules. See the [axiom audit](papers/14-many-colors/lean/audit.txt), [kernel replay](papers/14-many-colors/lean/local-replay.txt) and [six-checker export results](papers/14-many-colors/lean/external.txt). The small-graph tests are independent diagnostics.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
