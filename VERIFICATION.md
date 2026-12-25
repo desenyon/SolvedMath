@@ -43,6 +43,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 18](papers/18-mixed-discriminants/) uses Lean 4.35.0. See the [statements](papers/18-mixed-discriminants/lean/Mixed.lean), [proof guide](papers/18-mixed-discriminants/#proof-guide), [audit](papers/18-mixed-discriminants/lean/audit.txt), [local replay](papers/18-mixed-discriminants/lean/local-replay.txt) and [six-checker export results](papers/18-mixed-discriminants/lean/external.txt). The export covers all 144 named theorems, including the coefficient definition, the original problem and the sharper bound.
 
+## Sign permanents manuscript 19
+
+[Paper 19](papers/19-sign-permanents/) uses Lean 4.35.0. See the [statements](papers/19-sign-permanents/lean/Range.lean), [proof guide](papers/19-sign-permanents/#proof-guide), [audit](papers/19-sign-permanents/lean/audit.txt), [local replay](papers/19-sign-permanents/lean/local-replay.txt) and [six-checker export results](papers/19-sign-permanents/lean/external.txt). The 74 named results include the identification of the range, an injection into ordered pairs of values, explicit bounds and the asymptotic theorem.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

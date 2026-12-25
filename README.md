@@ -8,7 +8,7 @@
   <a href="#open-problems">Open problems</a>
 </p>
 
-**SolvedMath** collects 18 manuscripts in combinatorics, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
+**SolvedMath** collects 19 manuscripts in combinatorics, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
 
 > **From the cover** · How many ways can you color the nine edges of $K_{3,3}$ with two colors so that every vertex sees both colors? The diagram shows one of 102. [Paper 10](papers/10-stars/) proves why disjoint copies of this graph attain the sharp bound.
 
@@ -33,7 +33,7 @@ Naitik Gupta reviewed the original proofs and calculations in these ten preprint
 | **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
 | **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
 
-### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17 and 18
+### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18 and 19
 
 These AI-generated manuscripts await independent human review of the arguments and their historical priority. Paper 11 also uses a cited case and 41 externally checked refutations for its finite threshold.
 
@@ -47,6 +47,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 | **16** | [Large Integer Weights for Higher-Degree Exact Representations](papers/16-exact-tradeoff/main.pdf)<br>[Notes](papers/16-exact-tradeoff/) · [Source](papers/16-exact-tradeoff/source.zip) | [Full tradeoff and linear corollary](papers/16-exact-tradeoff/#proof-guide) |
 | **17** | [The Maximum Integer Weight of a Polynomial Threshold Gate](papers/17-maximum-weight/main.pdf)<br>[Notes](papers/17-maximum-weight/) · [Source](papers/17-maximum-weight/source.zip) | [Full limit, finite bounds and arbitrary polynomial expressions](papers/17-maximum-weight/#proof-guide) |
 | **18** | [A Brégman–Minc Inequality for Mixed Discriminants](papers/18-mixed-discriminants/main.pdf)<br>[Notes](papers/18-mixed-discriminants/) · [Source](papers/18-mixed-discriminants/source.zip) | [Spectral inequality, trace bounds and eigenvalue cap](papers/18-mixed-discriminants/#proof-guide) |
+| **19** | [How many distinct permanents do sign matrices have?](papers/19-sign-permanents/main.pdf)<br>[Notes](papers/19-sign-permanents/) · [Source](papers/19-sign-permanents/source.zip) | [Sign matrices, path weights and range size](papers/19-sign-permanents/#proof-guide) |
 
 <details>
 <summary><strong>Scope, assumptions and prior work</strong></summary>
@@ -60,6 +61,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **16** addresses the [question of Babai, Hansen, Podolskii and Sun](papers/16-exact-tradeoff/LITERATURE.md) about representing an exact threshold function with a higher-degree polynomial.
 - **17** determines the leading double logarithm for [Podolskii’s maximum over all degrees](papers/17-maximum-weight/LITERATURE.md).
 - **18** answers [Barvinok’s upper-bound question](papers/18-mixed-discriminants/LITERATURE.md) for real positive semidefinite tuples under an eigenvalue cap.
+- **19** determines the [order of the logarithm of the number of distinct permanents](papers/19-sign-permanents/LITERATURE.md) of square sign matrices.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 
@@ -88,6 +90,7 @@ Each project records partial results and a remaining gap. All three conjectures 
 | Paper 16 | 4.35.0 | [Standalone proof and replay instructions](papers/16-exact-tradeoff/#verification) |
 | Paper 17 | 4.35.0 | [Standalone proof and replay instructions](papers/17-maximum-weight/#verification) |
 | Paper 18 | 4.35.0 | [Standalone proof and replay instructions](papers/18-mixed-discriminants/#verification) |
+| Paper 19 | 4.35.0 | [Standalone proof and replay instructions](papers/19-sign-permanents/#verification) |
 | Paper 03, Section 4 | 4.35.0 | [Calculus proof and comparison](calculus/) |
 | Open problems | 4.34.1 | [Project-specific replay instructions](research/#reproduction) |
 
