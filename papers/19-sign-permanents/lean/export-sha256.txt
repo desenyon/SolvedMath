@@ -1,0 +1,1 @@
+6b5aa9f833bf3da7f0ea18586323ae09b612f2222fa6dfeabb5afd09bb627339  .lake/full-closure.ndjson

@@ -1,0 +1,5 @@
+n=12, k=2, b=1, 4 distinct differences, common offset verified, direct comparison True
+n=16, k=2, b=2, 16 distinct differences, common offset verified, direct comparison True
+n=103, k=3, b=2, 64 distinct differences, common offset verified, direct comparison False
+n=184, k=4, b=1, 16 distinct differences, common offset verified, direct comparison False
+n=525, k=5, b=1, 32 distinct differences, common offset verified, direct comparison False
