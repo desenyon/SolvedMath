@@ -1,0 +1,68 @@
+module
+public import Range.Algebra
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Tactic.Positivity
+@[expose] public section
+namespace BinaryRange
+
+def rook : ℕ → (ℕ → ℤ) → ℕ → ℤ
+  | 0,f,h => f h
+  | 1,f,h => f h
+  | m+2,f,h => rook (m+1) f h - rook m f (h-1)
+
+def both (a b : ℕ) (f : ℕ → ℤ) (h : ℕ) := rook a (rook b f) h
+
+theorem left_two (a b : ℕ) (f : ℕ → ℤ) (h : ℕ) :
+    both (a+2) b f h = both (a+1) b f h - both a b f (h-1) := by
+  rw [both,rook,both,both]
+
+theorem right_two (a b : ℕ) (f : ℕ → ℤ) (h : ℕ) :
+    both a (b+2) f h = both a (b+1) f h - both a b f (h-1) := by
+  induction a using Nat.strong_induction_on generalizing h with
+  | h a ih =>
+    match a with
+    | 0 => simp [both,rook]
+    | 1 => simp [both,rook]
+    | n+2 =>
+      rw [left_two,ih (n+1) (by omega),ih n (by omega),left_two,left_two]
+      ring
+
+def cross (a b : ℕ) (f : ℕ → ℤ) (h : ℕ) :=
+  both a (b+1) f h - both (a+1) b f h
+
+theorem cassini (a b : ℕ) (f : ℕ → ℤ) (h : ℕ) :
+    cross a (b+a+1) f h = -rook b f (h-(a+1)) := by
+  induction a generalizing h with
+  | zero =>
+    rw [cross,both,both,rook,rook,rook]
+    ring
+  | succ a ih =>
+    have step (d : ℕ) : cross (a+1) (d+1) f h = cross a d f (h-1) := by
+      rw [cross,cross,right_two,left_two]
+      ring
+    rw [← Nat.add_assoc b a 1,step,ih,show h-1-(a+1)=h-(a+1+1) by omega]
+
+def fac (n : ℕ) : ℤ := n.factorial
+def weight (L h j : ℕ) : ℤ := rook (2*L-4*j-3) fac (h-(2*j+1))
+
+theorem adjacent (L h j : ℕ) (hj : 2*j+2≤L) :
+    both (2*j) (2*(L-j)) fac h - both (2*(j+1)) (2*(L-(j+1))) fac h =
+    -weight L h j := by
+  let b := 2*L-4*j-3
+  let t := b+2*j+1
+  have e : 2*(L-j)=t+2 := by unfold t b; omega
+  have e' : 2*(L-(j+1))=t := by unfold t b; omega
+  rw [e,e',Nat.mul_add,Nat.mul_one,right_two,left_two,sub_sub_sub_cancel_right]
+  change cross (2*j) (b+2*j+1) fac h = _
+  rw [cassini,weight]
+
+theorem fac_pos (h : ℕ) : 0 < fac h := by
+  unfold fac
+  exact_mod_cast Nat.factorial_pos _
+
+theorem fac_step (h : ℕ) (hp : 0<h) : fac h = h * fac (h-1) := by
+  obtain _|h := h
+  · omega
+  simp [fac,Nat.factorial_succ]
+
+end BinaryRange

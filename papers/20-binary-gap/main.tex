@@ -1,0 +1,330 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\date{25 December 2026. Research draft.}
+\title[The first missing permanent]{The first missing permanent of a zero-one matrix}
+\hypersetup{pdftitle={The first missing permanent of a zero-one matrix},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Let $g(n)$ be the smallest positive integer that is not the permanent of
+any $n\times n$ zero-one matrix. We prove
+$\log g(n)=n\log n-n+O((\log n)^2)$. In fact, every integer from zero
+through $(n-19-6\lfloor\log_2(n+3)\rfloor)!$ occurs, with the factorial
+argument truncated at zero. The construction uses a rectangular matrix
+whose zeros form a path. Differences of adjacent permanental minors
+give weights for successive integer divisions. A common set of binary
+columns implements the resulting coefficients.
+\end{abstract}
+\maketitle
+
+\section{The interval problem}
+
+Write $\per A=\sum_{\sigma\in S_n}\prod_{j=1}^n A_{\sigma(j),j}$ and
+\[
+  g(n)=\min\{z\in\Z_{>0}:z\ne\per A
+                     \text{ for every }A\in\{0,1\}^{n\times n}\}.
+\]
+This is sequence \href{https://oeis.org/A089477}{A089477}.
+Brualdi and Newman \cite[Corollary 2.2]{BN} constructed matrices
+realizing the entire interval from $0$ to $2^{n-1}$. Later
+constructions enlarged this interval by constant factors
+\cite{GT,GD}. Shitov \cite[Theorem 7]{S} proved
+$\log g(n)=n\log n-O(n\log\log n)$, establishing the leading term.
+We determine the term of order $n$. All logarithms without a
+subscript are natural.
+
+\begin{theorem}\label{main}
+For $n\ge1$ put $r(n)=19+6\lfloor\log_2(n+3)\rfloor$. Then
+\[
+  \big(\max\{n-r(n),0\}\big)!<g(n)\le n!+1.
+\]
+For $n\ge3$ we have
+\[
+  \big|\log g(n)-(n\log n-n)\big|\le62(\log n)^2.
+\]
+\end{theorem}
+
+A large set of permanent values can have an early gap. To avoid
+gaps we need control down to a unit change in the output. We use a
+path identity that also occurs in the study of sign matrices
+\cite{sign}. Here the edge weight in inclusion--exclusion is $-1$,
+and the last difference is exactly one. The larger differences allow
+us to build up an interval by division with remainder. This leaves a
+second difficulty. A difference of minors uses a negative coefficient.
+We absorb all negative coefficients by translating the interval,
+then cover the translation by a construction with two fewer path rows.
+
+\section{A common set of binary columns}
+
+Let $k\ge1$ and take $k$ rows numbered $0,\ldots,k-1$.
+In column $i$, for $1\le i<k$, place ones in rows $0,\ldots,i$ and
+zeros elsewhere. Write $B_k$ for this $k\times(k-1)$ matrix.
+
+\begin{lemma}\label{selector}
+Completing $B_k$ with one zero-one column realizes every permanent
+in $[0,2^{k-1}]\cap\Z$. An all-ones last column gives $2^{k-1}$.
+\end{lemma}
+\begin{proof}
+This is the binary construction of \cite{BN}. For $k=1$ both choices
+are immediate. In $B_{k+1}$ the new bottom row has just one available
+entry among the fixed columns, in the new all-ones column. If the
+completing column has top part $v$ and bottom entry $\epsilon$,
+expansion in the bottom row gives
+\[
+  \per[B_k\mid v]+\epsilon\,\per[B_k\mid\mathbf 1].
+\]
+The two choices of $\epsilon$ give adjacent intervals sharing their
+endpoint. Induction proves both assertions.
+\end{proof}
+
+For $h\ge1$ let $P$ have $h$ rows and $h+1$ columns, indexed from
+zero. Its entries are one except at $(i,i)$ and $(i,i+1)$ for
+$0\le i<h$, where they are zero. Let $E_j$ denote the permanent
+obtained by deleting column $j$ of $P$. For any integers
+$0\le c_j\le 2^{k-1}$ there is a zero-one matrix of order $k+h$
+with permanent
+\begin{equation}\label{sum}
+                      \sum_{j=0}^h c_j E_j .
+\end{equation}
+Indeed, use the matrix
+\[
+  \begin{pmatrix} B_k & V\\ 0 & P\end{pmatrix},
+  \qquad \per[B_k\mid V_j]=c_j ,
+\]
+where Lemma~\ref{selector} supplies each column $V_j$ independently.
+Exactly one column of the right block must be used in the top rows.
+Grouping permutations by that column gives \eqref{sum}.
+
+\section{Differences of the minors}
+
+For a sequence $f$ on the nonnegative integers let
+$(Sf)(q)=f(\max\{q-1,0\})$. Write $F(q)=q!$ and define operators
+\[
+  R_0=R_1=1,\qquad R_{a+2}=R_{a+1}-S R_a .
+\]
+They commute since they are polynomials in $S$. Write $R_a[q]$
+for $(R_a F)(q)$. All decrements used to count matchings occur at
+positive arguments.
+
+\begin{lemma}\label{diff}
+We have $E_j=(R_{2j}R_{2(h-j)}F)(h)$. For $2j+2\le h$ put
+$m=h-2j-1$. Then
+\begin{equation}\label{W}
+ W_j:= E_{j+1}-E_j=R_{2m-1}[m].
+\end{equation}
+\end{lemma}
+\begin{proof}
+The forbidden positions are edges of a path whose vertices alternate
+between columns and rows. Deleting column $j$ leaves paths on $2j$
+and $2(h-j)$ vertices. By inclusion--exclusion a matching of $a$
+forbidden edges contributes $(-1)^a(h-a)!$. At an endpoint one can
+leave the vertex unmatched or take the incident edge. These alternatives
+remove one or two vertices respectively, with the second applying
+$-S$. The independent choices on the two paths give the formula.
+
+For $C_{a,b}=R_aR_{b+1}-R_{a+1}R_b$, the recurrence gives
+\[
+ R_aR_{b+2}-R_{a+2}R_b=C_{a,b},\quad
+ C_{a+1,b+1}=S C_{a,b},\quad C_{0,r+1}=-S R_r .
+\]
+Take $a=2j$ and $b=2(h-j-1)$. Then $b-a-1=2m-1$.
+Applying these identities to $F$ at $h$ gives
+$E_j-E_{j+1}=-R_{2m-1}[m]$.
+\end{proof}
+
+\begin{lemma}\label{rook}
+For $0\le a\le 2q$ we have $0\le R_a[q]\le q!$. If $q\ge3$ then
+$R_a[q]\ge q!/32$.
+\end{lemma}
+\begin{proof}
+Induct on $q$. The recurrence and nonnegativity at smaller arguments
+show that $R_a[q]$ decreases weakly with $a$ through $2q$.
+At $a=0$ its value is $q!$. For $q=0,1,2,3,4$ the values at $a=2q$
+are respectively $1,0,0,1,3$.
+
+For $q\ge5$ use the truncated sums
+\[
+  T_d(a,q)=\sum_{i=0}^d(-1)^i\binom{a-i}{i}(q-i)!,
+  \qquad 0\le d\le q ,
+\]
+with a zero summand when $2i>a$. Even truncations bound $R_a[q]$
+above and odd truncations bound it below. For completeness, $d=0$
+uses the upper bound just obtained, and for $a=0,1$ all truncations
+are exact. Pascal's identity gives
+\[
+ T_{d+1}(a+2,q)=T_{d+1}(a+1,q)-T_d(a,q-1).
+\]
+Induction on the path length now gives the two bounds together,
+since subtraction reverses the bound on the second term. This
+argument uses only nonnegativity for arguments smaller than $q$.
+
+Write $q=x+5$. Expanding the six summands gives
+\begin{align*}
+ 120 T_5(2q,q)-4q!
+   = x!\big(&4x^5+140x^4+960x^3\\
+            &+2680x^2+3296x+1440\big).
+\end{align*}
+Thus $R_{2q}[q]\ge q!/30$, which completes the induction.
+\end{proof}
+
+\section{Covering the integers}
+
+For even $h\ge4$ set $s=h/2$ and $B=32(h+1)^2$.
+For $0\le j<s$ the integer $m=h-2j-1$ is odd. When $m=1$,
+\eqref{W} gives $W_{s-1}=1$ directly. Otherwise $m\ge3$, so
+Lemmas~\ref{diff} and \ref{rook} give, in both cases,
+\begin{equation}\label{radix}
+  m!/32\le W_j\le m!,\qquad (m+2)!\le B W_j .
+\end{equation}
+Also $h!/32\le E_0\le h!$. Summing the positive differences,
+each at most $h!$, gives $0\le E_j\le(h+1)h!$ for $0\le j\le s$.
+
+\begin{lemma}\label{digits}
+Put $T=B\sum_{j=0}^{s-1}E_j$. For every integer $0\le z<(h+1)!$,
+one can write $T+z$ as a sum of the form \eqref{sum} with
+nonnegative integer coefficients at most $sB$.
+\end{lemma}
+\begin{proof}
+Start with remainder $z$ and divide successively by
+$W_0,W_1,\ldots,W_{s-1}$, keeping each quotient $d_j$ and passing
+the remainder to the next step. Before step $j$ the remainder is
+less than $(m+2)!$. This holds initially, and after division the new
+remainder is less than $W_j\le m!$, as required for the next step.
+Thus $0\le d_j<B$ by \eqref{radix}. The last divisor is one, so the
+final remainder vanishes. Consequently
+\[
+ T+z=\sum_{j=0}^{s-1}
+       \big((B-d_j)E_j+d_j E_{j+1}\big).
+\]
+Each parenthesis contributes a total coefficient $B$. Collecting
+terms proves the lemma.
+\end{proof}
+
+For $h\ge0$ define
+\[
+ G(h)=32(h+3)^6 h!,\qquad C(h)=2048(h+3)^6 .
+\]
+The next lemma keeps the matrix order $n$ fixed while changing the
+number of rows used for the path.
+
+\begin{lemma}\label{interval}
+If $h$ is even, $0\le h<n$ and $C(h)\le2^{n-h-1}$, then every integer
+from $0$ through $G(h)$ is a permanent of order $n$.
+\end{lemma}
+\begin{proof}
+Induct on even $h$. For $h=0,2$ we have $G(h)\le C(h)$,
+so Lemma~\ref{selector} with $k=n$ suffices. Suppose $h\ge4$.
+The hypotheses persist at $h-2$, so the induction hypothesis
+covers the interval up to $G(h-2)$. The translation in
+Lemma~\ref{digits} satisfies
+\[
+ T\le sB(h+1)h!\le32(h+1)^6(h-2)!=G(h-2),
+\]
+using $s\le h+1$ and $h(h-1)\le(h+1)^2$.
+
+Let $G(h-2)\le y\le G(h)$ be an integer. Write $y-T=qE_0+z$ with
+$q\ge0$ and $0\le z<E_0$. Since $E_0\le h!$, Lemma~\ref{digits}
+applies to $z$. Add $q$ to the coefficient of $E_0$.
+As $E_0\ge h!/32$,
+\[
+ q\le1024(h+3)^6,\qquad sB+q\le C(h).
+\]
+Now take $k=n-h$. The hypothesis on $C(h)$ permits every coefficient
+in \eqref{sum}, which realizes $y$ and completes the induction.
+\end{proof}
+
+\section{Size of the first gap}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The upper bound follows from the $n!$ summands in the permanent.
+If $n\le r(n)$ the desired lower bound follows from
+Lemma~\ref{selector}. Otherwise put $\ell=\lfloor\log_2(n+3)\rfloor$
+and choose $h$ to be the smallest even integer at least $n-r(n)$.
+Then $h+18+6\ell\le n$ and $h+3\le 2^{\ell+1}$. Hence
+\[
+ C(h)\le 2^{11+6(\ell+1)}\le 2^{n-h-1}.
+\]
+Lemma~\ref{interval} applies, and $G(h)\ge h!\ge(n-r(n))!$.
+
+For the logarithmic estimate, the inequality $\log t\le t-1$
+applied to the two ratios of $x$ and $x+1$ gives
+\[
+ x\log((x+1)/x)\le1\le(x+1)\log((x+1)/x)\qquad (x>0).
+\]
+Induction starting at $n=1$ yields
+\[
+ n\log n-n\le\log n!\le n\log n-n+1+\log n .
+\]
+Indeed, the increment of $x\log x-x$ between consecutive positive
+integers lies between $\log x$ and $\log(x+1)$.
+The finite bounds give $n!\le g(n)n^{r(n)}$ by bounding each omitted
+factor by $n$, and $g(n)\le2n!$. For $n\ge3$ we have
+$\log n\ge\log 2\ge1/2$ and $n+3\le n^2$. Thus
+$r(n)\le19+24\log n\le62\log n$.
+The lower error is at most $r(n)\log n$ and the upper error is
+at most $1+\log n+\log 2\le62(\log n)^2$.
+\end{proof}
+
+\section*{Formal verification}
+
+The Lean definition \texttt{BinaryRange.gap} uses the least omitted
+positive integer for the Mathlib permanent. The theorem
+\texttt{gap\_spec} verifies minimality. The matrix construction uses
+commuting variables with square zero, one per row. In the product
+of column forms only permutations survive. The files
+\texttt{Chain.lean} and \texttt{Path.lean} implement the recurrence
+in this algebra, and \texttt{Output.lean} proves \eqref{sum}.
+The theorems \texttt{cover} and \texttt{interval} prove the two
+interval lemmas. The final statements are \texttt{finite\_bounds},
+\texttt{estimate} and \texttt{second\_order}.
+
+\begin{thebibliography}{9}
+\bibitem{BN}
+R. A. Brualdi and M. Newman,
+\href{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn3p159_A1b.pdf}{Some theorems on the permanent},
+\emph{J. Res. Nat. Bur. Standards Sect. B} \textbf{69B} (1965), 159--164.
+
+\bibitem{GD}
+A. E. Guterman and D. A. Dryabin,
+\href{https://www.mathnet.ru/eng/znsl7573}{Values of the permanent function on $(0,1)$- and $(-1,0,1)$-matrices},
+\emph{Zap. Nauchn. Sem. POMI} \textbf{542} (2025), 42--62.
+
+\bibitem{GT}
+A. E. Guterman and K. A. Taranin,
+\href{https://doi.org/10.1016/j.laa.2018.04.026}{On the values of the permanent of $(0,1)$-matrices},
+\emph{Linear Algebra Appl.} \textbf{552} (2018), 256--276.
+
+\bibitem{S}
+Y. Shitov,
+\href{https://doi.org/10.13140/RG.2.2.24021.69606}{The range of $0$--$1$ permanents},
+preprint, November 2025.
+
+\bibitem{sign}
+\href{https://github.com/desenyon/SolvedMath/tree/31bc90040316ba4e184fbd973e4676430c700158/papers/19-sign-permanents}{How many distinct permanents do sign matrices have?},
+SolvedMath research draft 19 (2026), \S4.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

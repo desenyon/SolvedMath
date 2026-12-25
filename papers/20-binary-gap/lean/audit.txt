@@ -1,0 +1,147 @@
+def BinaryRange.gap : ℕ → ℕ :=
+fun n => Nat.find ⋯
+def BinaryRange.Realized.{u_3} : (I : Type u_3) → [Fintype I] → [DecidableEq I] → ℤ → Prop :=
+fun I [Fintype I] [DecidableEq I] p => ∃ A, (∀ (i j : I), A i j = 1 ∨ A i j = 0) ∧ A.permanent = p
+def BinaryRange.squares.{u_1} : (I : Type u_1) → Ideal (MvPolynomial I ℤ) :=
+fun I => Ideal.span (Set.range fun i => MvPolynomial.X i ^ 2)
+def BinaryRange.var.{u_1} : {I : Type u_1} → I → BinaryRange.Box I :=
+fun {I} i => (Ideal.Quotient.mk (BinaryRange.squares I)) (MvPolynomial.X i)
+def BinaryRange.volume.{u_2} : (I : Type u_2) → [Fintype I] → [DecidableEq I] → BinaryRange.Box I :=
+fun I [Fintype I] [DecidableEq I] => ∏ i, BinaryRange.var i
+def BinaryRange.Column.{u_2} : {I : Type u_2} → [Fintype I] → BinaryRange.Box I → Prop :=
+fun {I} [Fintype I] a => ∃ f, (∀ (i : I), f i = 1 ∨ f i = 0) ∧ a = ∑ i, ↑(f i) * BinaryRange.var i
+def BinaryRange.Makes.{u_1} : {R : Type u_1} → [CommRing R] → (R → Prop) → ℕ → R → Prop :=
+fun {R} [CommRing R] P m a => ∃ l, l.length = m ∧ (∀ x ∈ l, P x) ∧ l.prod = a
+def BinaryRange.sign : Bool → ℤ :=
+fun b => if b = true then 1 else 0
+def BinaryRange.weight : ℕ → ℕ → ℕ → ℤ :=
+fun L h j => BinaryRange.rook (2 * L - 4 * j - 3) BinaryRange.fac (h - (2 * j + 1))
+def BinaryRange.E : ℕ → ℕ → ℤ :=
+fun h j => BinaryRange.both (2 * j) (2 * (h - j)) BinaryRange.fac h
+def BinaryRange.W : ℕ → ℕ → ℤ :=
+fun h j => BinaryRange.weight h h j
+def BinaryRange.capacity : ℕ → ℤ :=
+fun h => 2048 * (↑h + 3) ^ 6
+def BinaryRange.overhead : ℕ → ℕ :=
+fun n => 19 + 6 * Nat.log 2 (n + 3)
+def BinaryRange.goalSize : ℕ → ℤ :=
+fun h => 32 * (↑h + 3) ^ 6 * BinaryRange.fac h
+def BinaryRange.Coins : ℕ → ℤ → ℤ → Prop :=
+fun h b z => ∃ d, (∀ (j : ℕ), 0 ≤ d j ∧ d j ≤ b) ∧ ∑ j ∈ Finset.range (h + 1), d j * BinaryRange.E h j = z
+BinaryRange.expansion.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (A : Matrix I I ℤ) :
+  ∏ j, ∑ i, ↑(A i j) * BinaryRange.var i = ↑A.permanent * BinaryRange.volume I
+BinaryRange.selector.{u_1, u_2} {R : Type u_1} {J : Type u_2} [CommRing R] [DecidableEq J] {x : J → R}
+  (hx : ∀ (i : J), x i * x i = 0) (s : Finset J) (hs : s.Nonempty) :
+  ∃ B,
+    BinaryRange.Makes (BinaryRange.Subsum x s) (s.card - 1) B ∧
+      B * ∑ i ∈ s, x i = 2 ^ (s.card - 1) * ∏ i ∈ s, x i ∧
+        ∀ (d : ℤ), 0 ≤ d → d ≤ 2 ^ (s.card - 1) → ∃ v, BinaryRange.Subsum x s v ∧ B * v = ↑d * ∏ i ∈ s, x i
+BinaryRange.cofactor (k h L j : ℕ) [NeZero h] (hl : L ≤ h) (hj : j ≤ L) :
+  BinaryRange.mark k h * BinaryRange.total k h ^ (h - L) *
+      ∏ i ∈ (Finset.range (L + 1)).erase j, BinaryRange.path k h L i =
+    ↑(BinaryRange.both (2 * j) (2 * (L - j)) BinaryRange.fac h) * BinaryRange.volume (BinaryRange.Idx k h)
+BinaryRange.adjacent (L h j : ℕ) (hj : 2 * j + 2 ≤ L) :
+  BinaryRange.both (2 * j) (2 * (L - j)) BinaryRange.fac h -
+      BinaryRange.both (2 * (j + 1)) (2 * (L - (j + 1))) BinaryRange.fac h =
+    -BinaryRange.weight L h j
+BinaryRange.bounds (h m : ℕ) :
+  m ≤ 2 * h →
+    0 ≤ BinaryRange.rook m BinaryRange.fac h ∧
+      BinaryRange.rook m BinaryRange.fac h ≤ BinaryRange.fac h ∧
+        (3 ≤ h → BinaryRange.fac h ≤ 32 * BinaryRange.rook m BinaryRange.fac h)
+BinaryRange.output {k h : ℕ} [NeZero h] (hk : 0 < k) (d : ℕ → ℤ) (hd : ∀ (j : ℕ), 0 ≤ d j ∧ d j ≤ 2 ^ (k - 1)) :
+  BinaryRange.Realized (Fin (k + h)) (∑ j ∈ Finset.range (h + 1), d j * BinaryRange.E h j)
+BinaryRange.cover (h j t : ℕ) (hh : h % 2 = 0) (hn : 3 ≤ h) (hj : 2 * (j + t) = h) :
+  ∃ T,
+    0 ≤ T ∧
+      T ≤ ↑t * (BinaryRange.budget h * ((↑h + 1) * BinaryRange.fac h)) ∧
+        ∀ (z : ℤ), 0 ≤ z → z < BinaryRange.fac (h + 1 - 2 * j) → BinaryRange.Coins h (↑t * BinaryRange.budget h) (T + z)
+BinaryRange.large (h k : ℕ) (hh : h % 2 = 0) (hn : 3 ≤ h) (hk : 0 < k) (hc : BinaryRange.capacity h ≤ 2 ^ (k - 1))
+  (z : ℤ) (hz : BinaryRange.goalSize (h - 2) ≤ z) (he : z ≤ BinaryRange.goalSize h) :
+  BinaryRange.Realized (Fin (k + h)) z
+BinaryRange.interval (n h : ℕ) (hh : h % 2 = 0) (hn : h < n) (hc : BinaryRange.capacity h ≤ 2 ^ (n - h - 1)) (z : ℤ)
+  (hz : 0 ≤ z) (he : z ≤ BinaryRange.goalSize h) : BinaryRange.Realized (Fin n) z
+BinaryRange.reach (n : ℕ) (hn : 0 < n) (z : ℕ) (hz : z ≤ (n - BinaryRange.overhead n).factorial) :
+  BinaryRange.Realized (Fin n) ↑z
+BinaryRange.gap_spec (n : ℕ) :
+  0 < BinaryRange.gap n ∧
+    ¬BinaryRange.Realized (Fin n) ↑(BinaryRange.gap n) ∧
+      ∀ (z : ℕ), 0 < z → z < BinaryRange.gap n → BinaryRange.Realized (Fin n) ↑z
+BinaryRange.finite_bounds (n : ℕ) (hn : 0 < n) :
+  (n - BinaryRange.overhead n).factorial < BinaryRange.gap n ∧ BinaryRange.gap n ≤ n.factorial + 1
+BinaryRange.estimate (n : ℕ) (hn : 3 ≤ n) :
+  |Real.log ↑(BinaryRange.gap n) - (↑n * Real.log ↑n - ↑n)| ≤ 62 * Real.log ↑n ^ 2
+BinaryRange.second_order :
+  (fun n => Real.log ↑(BinaryRange.gap n) - (↑n * Real.log ↑n - ↑n)) =O[Filter.atTop] fun n => Real.log ↑n ^ 2
+'BinaryRange.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.volume_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.product_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.E_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.W_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.W_last' depends on axioms: [propext, Quot.sound]
+'BinaryRange.E_step' depends on axioms: [propext, Quot.sound]
+'BinaryRange.chain_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.eval_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.rook_offset' depends on axioms: [propext, Quot.sound]
+'BinaryRange.eval_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.Coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.E_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.Makes.empty' depends on axioms: [propext, Quot.sound]
+'BinaryRange.Makes.one' depends on axioms: [propext, Quot.sound]
+'BinaryRange.Makes.mul' depends on axioms: [propext]
+'BinaryRange.Makes.weaken' does not depend on any axioms
+'BinaryRange.Makes.pow' depends on axioms: [propext, Quot.sound]
+'BinaryRange.Makes.absorb' depends on axioms: [propext]
+'BinaryRange.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.max_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.exists_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.gap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.log_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.log_fac_est' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.log2_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.fac_drop' depends on axioms: [propext, Quot.sound]
+'BinaryRange.lin_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.volume_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.index_eq' depends on axioms: [propext]
+'BinaryRange.path_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.makes_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.signed_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.path_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.erase_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.term_step' depends on axioms: [propext, Quot.sound]
+'BinaryRange.tr_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.small_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.tr_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.left_two' does not depend on any axioms
+'BinaryRange.right_two' depends on axioms: [propext, Quot.sound]
+'BinaryRange.cassini' depends on axioms: [propext, Quot.sound]
+'BinaryRange.adjacent' depends on axioms: [propext, Quot.sound]
+'BinaryRange.fac_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.fac_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryRange.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]

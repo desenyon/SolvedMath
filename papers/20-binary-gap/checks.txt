@@ -1,0 +1,6 @@
+Direct check at k=1, h=4 passed for 18 matrices.
+Direct check at k=4, h=4 passed for 18 matrices.
+Direct check at k=4, h=6 passed for 18 matrices.
+Direct check at k=5, h=8 passed for 18 matrices.
+Direct check at k=3, h=10 passed for 18 matrices.
+Interval endpoints and division checks passed for 23 even sizes up to 200.
