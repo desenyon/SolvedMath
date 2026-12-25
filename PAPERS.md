@@ -23,6 +23,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-14](https://github.com/desenyon/SolvedMath/commit/808e3c45595fb6cb260c77a9c5908bc7d1bba8ef) | **13** [The Exact Growth Constant for Two-Colorings Without Monochromatic Four-Edge Stars](papers/13-four-star/main.pdf) | [All of Theorem 1 and the decimal bound](papers/13-four-star/) |
 | [2026-12-25](https://github.com/desenyon/SolvedMath/commit/eceb99ee8b0d1b705f41aa511b43927eca510852) | **14** [Star avoidance with many colors](papers/14-many-colors/main.pdf) | [Full theorem, both limits and quantitative estimates](papers/14-many-colors/) |
 | [2026-12-25](https://github.com/desenyon/SolvedMath/commit/1c2ef5c428daf03584b4ce0590c6a41cbcdd78e6) | **15** [Sharp Integer Weights for Polynomial Threshold Functions of Fixed Degree](papers/15-threshold-weights/main.pdf) | [Full proof for strict, exact and nonnegative tests](papers/15-threshold-weights/) |
+| [2026-12-25](https://github.com/desenyon/SolvedMath/commit/0db8931249fd6c2dbc6addf4adffba286f1c5360) | **16** [Large Integer Weights for Higher-Degree Exact Representations](papers/16-exact-tradeoff/main.pdf) | [Full tradeoff, designated coefficient and degree range](papers/16-exact-tradeoff/) |
 
 ## Ranked by mathematical significance
 
@@ -45,5 +46,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | 13 | **04** [Coincidences between shifts](papers/04-coincidences/main.pdf) | The first departure from constancy is explicit, with an additional sparsity result for a special pair of shifts. |
 | Pending review | **14** [Star avoidance with many colors](papers/14-many-colors/main.pdf) | The logarithmic growth is determined through the square-root term for every fixed star size. |
 | Pending review | **15** [Sharp Integer Weights for Polynomial Threshold Functions of Fixed Degree](papers/15-threshold-weights/main.pdf) | Determines the leading constant in the logarithm of the worst integer weight for every fixed positive degree. |
+| Pending review | **16** [Large Integer Weights for Higher-Degree Exact Representations](papers/16-exact-tradeoff/main.pdf) | An exact threshold equation can force a large nonconstant coefficient even when the representing degree increases. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14 and 15 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15 and 16 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).

@@ -31,6 +31,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 15](papers/15-threshold-weights/) uses a standalone Lean 4.35.0 project. The [strict and exact theorem](papers/15-threshold-weights/lean/Weight/Core.lean) and [nonnegative gate theorem](papers/15-threshold-weights/lean/Weight.lean) cover all of Theorem 1. The [proof guide](papers/15-threshold-weights/#proof-guide) maps the argument to 24 modules. See the [axiom audit](papers/15-threshold-weights/lean/audit.txt), [kernel replay](papers/15-threshold-weights/lean/local-replay.txt) and [six-checker export results](papers/15-threshold-weights/lean/external.txt). The rational examples are separate diagnostics.
 
+## Higher-degree exact representations manuscript 16
+
+[Paper 16](papers/16-exact-tradeoff/) uses a standalone Lean 4.35.0 project. The [degree tradeoff](papers/16-exact-tradeoff/lean/Higher/Bounds.lean) and [linear case](papers/16-exact-tradeoff/lean/Higher.lean) cover Theorem 1 and Corollary 2. See the [proof guide](papers/16-exact-tradeoff/#proof-guide), [audit](papers/16-exact-tradeoff/lean/audit.txt), [local replay](papers/16-exact-tradeoff/lean/local-replay.txt) and [six-checker export results](papers/16-exact-tradeoff/lean/external.txt). The proof is independent of paper 15.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
