@@ -47,6 +47,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 19](papers/19-sign-permanents/) uses Lean 4.35.0. See the [statements](papers/19-sign-permanents/lean/Range.lean), [proof guide](papers/19-sign-permanents/#proof-guide), [audit](papers/19-sign-permanents/lean/audit.txt), [local replay](papers/19-sign-permanents/lean/local-replay.txt) and [six-checker export results](papers/19-sign-permanents/lean/external.txt). The 74 named results include the identification of the range, an injection into ordered pairs of values, explicit bounds and the asymptotic theorem.
 
+## Binary permanents manuscript 20
+
+[Paper 20](papers/20-binary-gap/) uses Lean 4.35.0. See the [statements](papers/20-binary-gap/lean/Range.lean), [proof guide](papers/20-binary-gap/#proof-guide), [audit](papers/20-binary-gap/lean/audit.txt), [local replay](papers/20-binary-gap/lean/local-replay.txt) and [six-checker export results](papers/20-binary-gap/lean/external.txt). The 72 named results cover the binary matrix construction, the initial interval, the least omitted positive integer and its second-order logarithmic estimate.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

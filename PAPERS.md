@@ -27,6 +27,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-25](https://github.com/desenyon/SolvedMath/commit/5d16935b4b55660c33988383c0197a22993fb4e6) | **17** [The Maximum Integer Weight of a Polynomial Threshold Gate](papers/17-maximum-weight/main.pdf) | [Main theorem, finite bounds and conventions](papers/17-maximum-weight/) |
 | [2026-12-25](https://github.com/desenyon/SolvedMath/commit/99e3680e69dcffe01be4f60137e1e66135d3f8bc) | **18** [A Brégman–Minc Inequality for Mixed Discriminants](papers/18-mixed-discriminants/main.pdf) | [Trace and cap bounds, equality and permanent](papers/18-mixed-discriminants/) |
 | [2026-12-25](https://github.com/desenyon/SolvedMath/commit/faeceffe02e83fea88b1b5743789999761e3981e) | **19** [How many distinct permanents do sign matrices have?](papers/19-sign-permanents/main.pdf) | [Paired construction, bounds and asymptotics](papers/19-sign-permanents/) |
+| [2026-12-25](https://github.com/desenyon/SolvedMath/commit/31fbb70f548f01e5b4a96028af61c1c4f5f1c8f5) | **20** [The first missing permanent of a zero-one matrix](papers/20-binary-gap/main.pdf) | [Interval construction and second-order estimate](papers/20-binary-gap/) |
 
 ## Ranked by mathematical significance
 
@@ -53,5 +54,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **17** [The Maximum Integer Weight of a Polynomial Threshold Gate](papers/17-maximum-weight/main.pdf) | Determines the leading growth of the double logarithm of the maximum weight over all degrees. |
 | Pending review | **18** [A Brégman–Minc Inequality for Mixed Discriminants](papers/18-mixed-discriminants/main.pdf) | Gives the upper bound asked for by Barvinok, allowing singular matrices. |
 | Pending review | **19** [How many distinct permanents do sign matrices have?](papers/19-sign-permanents/main.pdf) | Proves that the logarithm of the number of values has order n log n. |
+| Pending review | **20** [The first missing permanent of a zero-one matrix](papers/20-binary-gap/main.pdf) | Gives log g(n) = n log n − n + O((log n)²) for the first missing positive value. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18 and 19 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19 and 20 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
