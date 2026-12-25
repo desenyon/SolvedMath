@@ -1,0 +1,6 @@
+n=1   normalization, equality and zero checks passed   12 random tuples passed
+n=2   normalization, equality and zero checks passed   12 random tuples passed
+n=3   normalization, equality and zero checks passed   12 random tuples passed
+n=4   normalization, equality and zero checks passed   12 random tuples passed
+n=5   normalization, equality and zero checks passed   4 random tuples passed
+Noncommuting rank-one pair gives 16/25

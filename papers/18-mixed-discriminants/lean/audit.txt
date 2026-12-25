@@ -1,0 +1,230 @@
+@[reducible] def Mixed.Sq.{u_1} : Type u_1 → Type u_1 :=
+fun I => Matrix I I ℝ
+def Mixed.pencil.{u_1} : {I : Type u_1} → [Fintype I] → (I → Mixed.Sq I) → Matrix I I (MvPolynomial I ℝ) :=
+fun {I} [Fintype I] A => Matrix.of fun i j => ∑ k, MvPolynomial.C (A k i j) * MvPolynomial.X k
+def Mixed.ones.{u_2} : (I : Type u_2) → [Fintype I] → [DecidableEq I] → I →₀ ℕ :=
+fun I [Fintype I] [DecidableEq I] => ∑ i, Finsupp.single i 1
+def Mixed.mixed.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → (I → Mixed.Sq I) → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] A => (Mixed.pencil A).det.coeff (Mixed.ones I)
+def Mixed.signR.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → Equiv.Perm I → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] σ => ↑↑(Equiv.Perm.sign σ)
+def Mixed.disc.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → (I → Mixed.Sq I) → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] A => ∑ τ, Mixed.signR τ * ∑ σ, Mixed.signR σ * ∏ i, A i (σ i) (τ i)
+def Mixed.Contract.{u_1} : {I : Type u_1} → [DecidableEq I] → Mixed.Sq I → Prop :=
+fun {I} [DecidableEq I] A => Matrix.PosSemidef A ∧ Matrix.PosSemidef (1 - A)
+def Mixed.Orth.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → Mixed.Sq I → Prop :=
+fun {I} [Fintype I] [DecidableEq I] U => Matrix.transpose U * U = 1
+def Mixed.rep.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → Mixed.Sq I → (I → ℝ) → Matrix I I ℝ :=
+fun {I} [Fintype I] [DecidableEq I] U a => U * Matrix.diagonal a * Matrix.transpose U
+def Mixed.UnitRow.{u_1} : {I : Type u_1} → (I → ℝ) → Prop :=
+fun {I} a => ∀ (i : I), 0 ≤ a i ∧ a i ≤ 1
+def Mixed.Certain.{u_1} : {I : Type u_1} → (I → ℝ) → Finset I → Prop :=
+fun {I} a s => ∃ i ∈ s, a i = 1
+def Mixed.law.{u_1} : {I : Type u_1} → (I → ℝ) → Finset I → Polynomial ℝ :=
+fun {I} a s => ∏ i ∈ s, (Polynomial.C (1 - a i) + Polynomial.C (a i) * Polynomial.X)
+def Mixed.avg : Polynomial ℝ → (ℕ → ℝ) → ℝ :=
+fun p f => p.sum fun k r => r * f k
+def Mixed.g : ℕ → ℝ :=
+fun k => if k = 0 then -1 else Real.log ↑k.factorial / ↑k
+def Mixed.delta : ℕ → ℝ :=
+fun k => Mixed.g k - Mixed.g (k - 1)
+def Mixed.value.{u_1} : {I : Type u_1} → (I → ℝ) → Finset I → ℝ :=
+fun {I} a s => Mixed.avg (Mixed.law a s) Mixed.g
+def Mixed.drop.{u_1} : {I : Type u_1} → [DecidableEq I] → (I → ℝ) → Finset I → I → ℝ :=
+fun {I} [DecidableEq I] a s i => Mixed.value a s - Mixed.value a (s.erase i)
+def Mixed.Bound.{u_1} : (I : Type u_1) → [Fintype I] → [DecidableEq I] → Prop :=
+fun I [Fintype I] [DecidableEq I] =>
+  ∀ (U : I → Mixed.Sq I) (a : I → I → ℝ),
+    (∀ (i : I), Mixed.Orth (U i)) →
+      (∀ (i : I), Mixed.UnitRow (a i)) →
+        0 ≤ Mixed.disc (Mixed.family U a) ∧ Mixed.disc (Mixed.family U a) ≤ Real.exp (Mixed.amount a)
+Mixed.row.{u_1} {I : Type u_1} [DecidableEq I] {a : I → ℝ} {s : Finset I} (ha : Mixed.UnitRow a)
+  (hc : Mixed.Certain a s) :
+  ∑ i ∈ s, a i * Real.exp (Mixed.drop a s i - Mixed.value a s - ∑ j ∈ s, Mixed.drop a s j) ≤ 1
+Mixed.scale.{u_1} {I : Type u_1} [DecidableEq I] {a : I → ℝ} (ha : Mixed.UnitRow a) (s : Finset I) {u : ℝ} (hu : 0 < u)
+  (hu' : u ≤ 1) : Mixed.value a s + Real.log u ≤ Mixed.value (fun j => u * a j) s
+Mixed.compress.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {U : Mixed.Sq I} (h : Mixed.Orth U) (a : I → ℝ) (i : I)
+  {W : Mixed.Sq (Mixed.Gone i)} {b : Mixed.Gone i → ℝ} (hW : Mixed.Orth W)
+  (he : Mixed.chop i (Mixed.rep U a) = Mixed.rep W b) :
+  Mixed.value b Finset.univ = Mixed.value a Finset.univ - ∑ k, U i k ^ 2 * Mixed.drop a Finset.univ k
+Mixed.maximize.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (U : I → Mixed.Sq I) (a : I → I → ℝ)
+  (hu : ∀ (i : I), Mixed.Orth (U i)) :
+  ∃ W,
+    (∀ (i : I), Mixed.Orth (W i)) ∧
+      Mixed.Aligned W (Mixed.family W a) ∧ Mixed.disc (Mixed.family U a) ≤ Mixed.disc (Mixed.family W a)
+Mixed.balance.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (U : I → Mixed.Sq I) (a : I → I → ℝ)
+  (hu : ∀ (i : I), Mixed.Orth (U i)) (ha : Mixed.Aligned U (Mixed.family U a)) :
+  ∑ i, ∑ k, Mixed.mass U a i k * Mixed.total U a (Matrix.col (U i) k) =
+    ∑ j, Mixed.disc (Mixed.family U a) * Mixed.budget a j
+Mixed.bound_all.{u_2} (I : Type u_2) [Fintype I] [DecidableEq I] : Mixed.Bound I
+Mixed.trace_bound.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (A : I → Mixed.Sq I)
+  (hA : ∀ (i : I), Mixed.Contract (A i)) (r : I → ℕ) (hr : ∀ (i : I), 1 ≤ r i)
+  (ht : ∀ (i : I), Matrix.trace (A i) ≤ ↑(r i)) : 0 ≤ Mixed.disc A ∧ Mixed.disc A ≤ Real.exp (∑ i, Mixed.g (r i))
+Mixed.mixed_eq.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (A : I → Mixed.Sq I) : Mixed.mixed A = Mixed.disc A
+Mixed.bregman.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (A : I → Mixed.Sq I) (r : I → ℕ)
+  (hr : ∀ (i : I), 1 ≤ r i) (hp : ∀ (i : I), Matrix.PosSemidef (A i)) (hq : ∀ (i : I), Matrix.PosSemidef (1 - A i))
+  (ht : ∀ (i : I), Matrix.trace (A i) ≤ ↑(r i)) : Mixed.mixed A ≤ ∏ i, ↑(r i).factorial ^ (1 / ↑(r i))
+Mixed.normalized_cap.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (A : I → Mixed.Sq I) (r : I → ℕ)
+  (hr : ∀ (i : I), 1 ≤ r i) (hp : ∀ (i : I), Matrix.PosSemidef (A i))
+  (hq : ∀ (i : I), Matrix.PosSemidef (1 - ↑(r i) • A i)) (ht : ∀ (i : I), Matrix.trace (A i) ≤ 1) :
+  Mixed.mixed A ≤ ∏ i, ↑(r i).factorial ^ (1 / ↑(r i)) / ↑(r i)
+Mixed.barvinok.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] [Nonempty I] (Q : I → Mixed.Sq I) {α : ℝ} (hα : 1 ≤ α)
+  (hp : ∀ (i : I), Matrix.PosSemidef (Q i)) (ht : ∀ (i : I), Matrix.trace (Q i) ≤ 1)
+  (he : ∀ (i k : I), ⋯.eigenvalues k ≤ α / ↑(Fintype.card I)) :
+  Mixed.mixed Q ≤ Real.exp (-↑(Fintype.card I) + α * (2 + Real.log ↑(Fintype.card I)))
+Mixed.identity_value.{u_2} (I : Type u_2) [Fintype I] [DecidableEq I] :
+  (Mixed.mixed fun x => 1) = ↑(Fintype.card I).factorial
+Mixed.original {n : ℕ} (hn : 1 ≤ n) (Q : Fin n → Mixed.Sq (Fin n)) {α : ℝ} (hα : 1 ≤ α)
+  (hp : ∀ (i : Fin n), Matrix.PosSemidef (Q i)) (ht : ∀ (i : Fin n), Matrix.trace (Q i) = 1) (_hs : ∑ i, Q i = 1)
+  (he : ∀ (i k : Fin n), ⋯.eigenvalues k ≤ α / ↑n) : Mixed.mixed Q ≤ Real.exp (2 * α) * ↑n ^ α * Real.exp (-↑n)
+Mixed.spectral_bound.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (U : I → Mixed.Sq I) (a : I → I → ℝ)
+  (hu : ∀ (i : I), Mixed.Orth (U i)) (ha : ∀ (i : I), Mixed.UnitRow (a i)) :
+  0 ≤ Mixed.mixed (Mixed.family U a) ∧ Mixed.mixed (Mixed.family U a) ≤ Real.exp (∑ i, Mixed.value (a i) Finset.univ)
+Mixed.identity_sharp.{u_2} (I : Type u_2) [Fintype I] [DecidableEq I] [Nonempty I] :
+  (Mixed.mixed fun x => 1) = ∏ x, ↑(Fintype.card I).factorial ^ (1 / ↑(Fintype.card I))
+Mixed.diagonal_case.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (M : Mixed.Sq I) :
+  (Mixed.mixed fun i => Matrix.diagonal (M i)) = Matrix.permanent M
+'Mixed.expand_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.outer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slot_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slot_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.own_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Orth.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Orth.tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Orth.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Orth.col_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Orth.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.Orth.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.proj_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slot_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slot_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slot_basic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slot_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.bregman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.normalized_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.pick_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.onto_of_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.linear_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.sign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.mixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.chop_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.orth_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.orth_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.gen_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.det_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.chop_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.delta_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.delta_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.g_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.upper_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.trace_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.disc_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.disc_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.disc_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.disc_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.disc_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.disc_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.disc_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slot_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slot_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.outside_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.basic_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.entropy_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.g_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.g_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.delta_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.g_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.g_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.g_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.delta_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.g_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.delta_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.trap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.exp_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.delta_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.family_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.bound_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_add_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.law_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.size_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.avg_pos_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.certain_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.log_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.compact_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.continuous_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.continuous_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.choose_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.drop_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.drop_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.drop_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.drop_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.exp_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.total_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.slope_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.chop_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.spectral_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.sum_gone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.paid_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.aligned_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rep_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.turn_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.turn_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.force_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.turn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.cap_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.barvinok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.identity_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.diagonal_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.identity_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,428 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\date{25 December 2026. Research draft.}
+\title[Mixed discriminants]{A Br\'egman--Minc inequality for mixed discriminants}
+\hypersetup{pdftitle={A Brégman–Minc inequality for mixed discriminants},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Let $A_1,\ldots,A_n$ be real positive semidefinite contractions on
+$\R^n$ with $\tr A_i\le r_i$, where the $r_i$ are positive integers.
+We bound the coefficient of $t_1\cdots t_n$ in $\det(\sum_i t_i A_i)$
+by $\prod_i(r_i!)^{1/r_i}$. In particular, for trace-one matrices
+with largest eigenvalue at most $\alpha/n$, the coefficient is at most
+$e^{2\alpha}n^\alpha e^{-n}$. This answers a question of Barvinok
+and allows singular matrices. The proof associates to each spectrum
+an expectation over independent Bernoulli variables. Its change under
+compression to a hyperplane is a quadratic form in the normal vector.
+\end{abstract}
+\maketitle
+
+\section{The upper bound}
+
+For real $n\times n$ matrices write
+\[
+ D(A_1,\ldots,A_n)=[t_1\cdots t_n]\det\Big(\sum_{i=1}^n t_i A_i\Big).
+\]
+In this normalization $D(I,\ldots,I)=n!$. We use the positive
+semidefinite order on real symmetric matrices.
+
+\begin{theorem}\label{main}
+If $0\le A_i\le I$ and $\tr A_i\le r_i$ for positive integers $r_i$, then
+\[
+ 0\le D(A_1,\ldots,A_n)\le\prod_{i=1}^n(r_i!)^{1/r_i}.
+\]
+Equality in the upper bound holds when every $A_i=I$ and every $r_i=n$.
+\end{theorem}
+
+Taking $A_i$ diagonal with the entries of row $i$ of a matrix $M$
+gives $D=\operatorname{per} M$, by expanding the product of the diagonal
+entries. This includes the Br\'egman--Minc inequality \cite{B} for
+zero-one matrices with positive row sums $r_i$. Multilinearity gives
+the normalized version
+\[
+  D(Q_1,\ldots,Q_n)\le\prod_i\frac{(r_i!)^{1/r_i}}{r_i}
+  \qquad (0\le r_i Q_i\le I,\ \tr Q_i\le1).
+\]
+
+Barvinok \cite[Theorem 1.4 and end of \S1.7]{A} asked whether the
+upper estimate for well-conditioned doubly stochastic tuples persists
+under the sole spectral restriction $\lambda_{\max}(Q_i)\le\alpha/n$.
+Here double stochasticity means $\tr Q_i=1$ for each $i$ and
+$\sum_i Q_i=I$, with all $Q_i$ positive semidefinite. Even the
+condition on the sum can be dropped.
+
+\begin{corollary}\label{bar}
+Let $n\ge1$ and $\alpha\ge1$. If $0\le Q_i\le(\alpha/n)I$ and
+$\tr Q_i\le1$ for every $i$, then
+\[
+ D(Q_1,\ldots,Q_n)\le e^{2\alpha} n^\alpha e^{-n}.
+\]
+\end{corollary}
+
+\begin{proof}
+Put $c=n/\alpha$ and $r=\lceil c\rceil\le n$. Apply
+Theorem~\ref{main} to $cQ_i$ with all trace bounds $r$. This gives
+$D(Q_1,\ldots,Q_n)\le\exp(n(\log(r!)/r-\log c))$.
+We have
+$\log(r!)\le r(\log r-1)+1+\log r$ by induction from $r=1$,
+using $(r+1)(\log(r+1)-\log r)\ge1$ in the step. Hence
+\[
+ c\left(\frac{\log(r!)}r-\log c\right)
+ \le -c+c\log(r/c)+\frac cr(1+\log r)
+ \le -c+2+\log n,
+\]
+since $c\log(r/c)\le r-c\le1$. Multiply by $\alpha$.
+\end{proof}
+
+Two earlier identities enter the proof. A rank-one argument of $D$
+compresses all the other matrices to a hyperplane
+\cite[Lemma 2.5]{A}. Gurvits's Eulerian identity \cite[Fact 8]{G}
+balances the resulting directions when the eigenbases maximize $D$.
+The missing ingredient is a function of the spectrum whose losses under
+these compressions can be summed exactly. We construct it below.
+Recent permanent bounds of Sra \cite{S} and Nguyen \cite{N} also
+involve scalar inequalities for individual rows. The spectral bound
+here uses a different factor. We leave open the extension of the
+specific factor in \cite[Theorem 1.2 and \S11, question 6]{N}.
+
+\section{A function of the spectrum}
+
+For integers $k\ge0$ set
+\[
+ g(0)=-1,\qquad g(k)=\frac{\log(k!)}{k}\quad(k\ge1),\qquad
+ \delta_k=g(k)-g(k-1)\quad(k\ge1),\qquad \delta_0=0.
+\]
+For a list $a$ in $[0,1]$ let $X_j$ be independent Bernoulli variables
+with means $a_j$. Write $K=\sum_jX_j$ and $K_j=K-X_j$. Define
+\begin{equation}\label{F}
+ F(a)=\E g(K),\qquad d_j=F(a)-\E g(K_j)=\E X_j\delta_K,\qquad
+ B=\sum_jd_j=\E K\delta_K .
+\end{equation}
+For a positive semidefinite contraction $A$, we write $F(A)$ for
+$F$ applied to its eigenvalues, including multiplicities.
+
+\begin{theorem}\label{spec}
+For any real positive semidefinite contractions on $\R^n$,
+\[
+ 0\le D(A_1,\ldots,A_n)\le \exp\Big(\sum_i F(A_i)\Big).
+\]
+\end{theorem}
+
+We first give the elementary estimates which connect the two theorems
+and allow us to normalize the largest eigenvalue.
+
+\begin{lemma}\label{slopes}
+For $k\ge1$, the differences $\delta_k$ are nonincreasing and satisfy
+$2/3\le k\delta_k\le1$. For a positive integer $r$ and $0<t\le1$,
+\[
+ \sum_j a_j\le r\ \Longrightarrow\ F(a)\le g(r),
+ \qquad F(ta)\ge F(a)+\log t .
+\]
+\end{lemma}
+
+\begin{proof}
+The factorial recurrence gives $k\delta_k=\log k-g(k-1)$.
+At $k=1$ this is $1$. For $k\ge2$ the arithmetic mean of
+$1,\ldots,k-1$ is $k/2$, so $k\delta_k\ge\log 2\ge2/3$.
+For the reverse estimate, $g(m)\ge\log(m+1)-1$ by induction
+from $m=0$. Indeed $(m+1)g(m+1)=mg(m)+\log(m+1)$ and
+$(m+1)(\log(m+2)-\log(m+1))\le1$.
+This gives the upper bound. Next,
+\[
+ (k+1)\delta_{k+1}=(k-1)\delta_k+\log(1+1/k)
+ \le (k+1)\delta_k
+\]
+since $1/k\le2\delta_k$. Thus for every integer $k\ge0$,
+$g(k)\le g(r)+(k-r)\delta_r$. Taking expectations proves the
+trace estimate.
+
+The expectation in \eqref{F} is affine in each coordinate separately.
+Its partial derivative in coordinate $j$ is $\E\delta_{K_j+1}$.
+Consequently $t\,\frac{d}{dt}F(ta)=B(ta)\le1$ by the bound on
+$k\delta_k$. Integration from $t$ to 1 gives the other estimate.
+\end{proof}
+
+Theorem~\ref{main} follows from Theorem~\ref{spec} and the first
+estimate of Lemma~\ref{slopes}, since the eigenvalues sum to the trace.
+We turn to the inequality that will be used for each normalized spectrum.
+
+\section{The scalar inequality}
+
+\begin{lemma}\label{row}
+If at least one entry of $a$ is 1, then
+\[
+ \sum_j a_j\exp(d_j-F(a)-B)\le1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\mu=\sum_j a_j\ge1$, $v_j=a_j(1-a_j)$ and
+$h(k)=1-e^{-\delta_k}$. We have $K\ge1$ almost surely.
+Terms with factor $v_j=0$ will be omitted whenever $\log K_j$ occurs.
+For all remaining indices $K_j\ge1$ almost surely.
+
+For $k\ge1$ the identity $g(k)+k\delta_k=\log k+\delta_k$ gives
+$F(a)+B=\E\log K+\E\delta_K$. By convexity of the exponential,
+\begin{align}
+ \sum_j a_j\exp(d_j-\E\delta_K)
+ &=\sum_j a_j\exp\big(-\E[(1-X_j)\delta_K]\big)\notag\\
+ &\le\sum_j a_j\E\exp\big(-(1-X_j)\delta_K\big)
+ =\mu-\sum_j v_j\E h(K_j). \label{discount}
+\end{align}
+The last step conditions on $X_j$. We will show that
+\begin{equation}\label{need}
+ \sum_j v_j\E h(K_j)\ge\mu(\log\mu-\E\log K).
+\end{equation}
+This suffices since $\mu(1+\E\log K-\log\mu)\le\exp(\E\log K)$.
+
+For any function $f$ on the possible counts, conditioning each term
+of $\sum_j\E[(X_j-a_j)f(K)]$ gives
+\begin{equation}\label{cov}
+ \E[(K-\mu)f(K)]=\sum_j v_j\E[f(K_j+1)-f(K_j)] .
+\end{equation}
+With $f=\log$ on positive counts and any value at zero, the left side is
+$\mu(\log\mu-\E\log K)+H$, where $H=\E[K\log(K/\mu)]$.
+To deduce \eqref{need}, it remains to check that $H$ covers the
+error in replacing the logarithmic increments by $h$.
+
+First we bound this error pointwise. For $k\ge1$,
+\begin{equation}\label{err}
+ \log(1+1/k)-h(k)\le\frac{1}{2(k+2)}.
+\end{equation}
+Indeed, the inequality $\log x\le(x-1/x)/2$ for $x\ge1$ (by differentiation) gives
+$\log(1+1/k)\le(1/k+1/(k+1))/2$.
+For $k=1,2$ use $e^{-1}\le2/5$ and $1/\sqrt2\le17/24$,
+respectively. For $k\ge3$ use Lemma~\ref{slopes} to obtain
+$e^{-\delta_k}\le e^{-2/(3k)}\le1-2/(3k)+2/(9k^2)$.
+Clearing denominators reduces the bound to
+$3k^3-4k^2-6k-8\ge0$, which holds on expanding about $k=3$.
+
+For any sum $S$ of independent Bernoulli variables of means $p_j$,
+write $S_j$ for the sum with term $j$ omitted. Then
+\[
+ \E\frac{S}{1+S}=\sum_j p_j\E\frac{1}{2+S_j}
+ \ge(\E S)\E\frac{1}{2+S}.
+\]
+Adding $\E[1/(1+S)]$ shows $\E[1/(2+S)]\le1/(1+\E S)$.
+Thus the total error from \eqref{err} is at most
+$\sum_j v_j/(2(\mu-a_j+1))$.
+
+Finally for $x>0$,
+\[
+ x\log(x/\mu)-(x-\mu)
+ \ge\frac{(x-\mu)^2}{2\mu}-\frac{(x-\mu)^3}{6\mu^2}.
+\]
+The difference and its derivative vanish at $\mu$, and its second
+derivative is $(x-\mu)^2/(x\mu^2)$. Taking $f(k)=k-\mu$ and
+$f(k)=(k-\mu)^2$ in \eqref{cov} gives the second and third central
+moments $\sum_j v_j$ and $\sum_j v_j(1-2a_j)$. It follows that
+\[
+ H\ge\sum_jv_j\left(\frac1{2\mu}-\frac{1-2a_j}{6\mu^2}\right)
+ \ge\sum_j\frac{v_j}{2(\mu-a_j+1)} .
+\]
+For the last inequality, multiply the difference in each pair of
+factors by $6\mu^2(\mu-a_j+1)$. The result is
+$(2-a_j)\mu-(1-2a_j)(1-a_j)\ge0$ since $\mu\ge1$.
+This proves \eqref{need} and hence the lemma.
+\end{proof}
+
+\section{Restriction to a hyperplane}
+
+Let $A$ have eigenvalues $a_j$ and corresponding orthonormal
+eigenvectors $u_j$. For a unit vector $v$, let $A|_{v^\perp}$ denote
+the matrix of the quadratic form restricted to $v^\perp$, in any
+orthonormal basis of that space. It is again a positive semidefinite
+contraction if $A$ is one.
+
+\begin{lemma}\label{loss}
+With $d_j$ as in \eqref{F},
+\[
+ F(A)-F(A|_{v^\perp})=\sum_j d_j\langle v,u_j\rangle^2.
+\]
+\end{lemma}
+
+\begin{proof}
+The probability generating polynomial for $K$ is
+$\det(I+(z-1)A)=\prod_j(1-a_j+a_jz)$. In a basis beginning with $v$,
+the corresponding polynomial for the restriction is the first
+principal cofactor. In the eigenbasis it is therefore
+\[
+ v^\top\operatorname{adj}(I+(z-1)A)v
+   =\sum_j\langle v,u_j\rangle^2\prod_{\ell\ne j}(1-a_\ell+a_\ell z).
+\]
+This polynomial identity also applies at singular values of the matrix
+pencil. Apply the linear functional sending $z^k$ to $g(k)$.
+The products give $\E g(K_j)$ and the weights sum to one.
+\end{proof}
+
+Fix a tuple and abbreviate its mixed discriminant by $D$. Write $D_i(X)$
+for the value obtained on replacing $A_i$ by $X$. Expansion of the
+determinant gives
+\begin{equation}\label{double}
+ D=\sum_{\sigma,\tau\in S_n}\sgn(\sigma)\sgn(\tau)
+ \prod_{i=1}^n (A_i)_{\sigma(i),\tau(i)} .
+\end{equation}
+Indeed, a contribution to the desired monomial assigns a different
+matrix to each row. The row and column of the entry assigned to
+matrix $i$ are $\sigma(i)$ and $\tau(i)$, and the determinant
+permutation is $\tau\sigma^{-1}$. This proves linearity in each slot
+and gives $D_i(X^\top)=D_i(X)$ when the other matrices are symmetric.
+
+Simultaneous orthogonal conjugation preserves $D$ by its definition.
+For any unit $v$ we have
+\begin{align}
+ D_i(vv^\top)&=D\big((A_j|_{v^\perp})_{j\ne i}\big),
+     \label{reduce}\\
+ \sum_i D_i(A_i vv^\top)&=D . \label{euler}
+\end{align}
+For \eqref{reduce} take $v$ to the first coordinate and extract the
+coefficient of $t_i$ by cofactor expansion. For \eqref{euler} use
+the same coordinates. Right multiplication by $vv^\top$ keeps just
+the first column, so each term of \eqref{double} occurs exactly once,
+for the unique $i$ with $\tau(i)=1$.
+
+\begin{lemma}\label{align}
+Fix the eigenvalue list $(a_{ik})_k$ of each $A_i$.
+Among tuples maximizing $D$ with these lists, one can choose
+orthonormal eigenbases $(u_{ik})_k$ for which
+\[
+ D_i(u_{ik}u_{i\ell}^\top)=0\qquad(k\ne\ell).
+\]
+\end{lemma}
+
+\begin{proof}
+A maximizing tuple exists by continuity on a product of compact
+orthogonal groups. Fix it. In slot $i$, rotate two eigenvectors $u,w$
+of eigenvalues $a,b$ to
+$(u+tw)/\sqrt{1+t^2}$ and $(w-tu)/\sqrt{1+t^2}$. The change in $D$ is
+\[
+ \frac{a-b}{1+t^2}
+ \left(2t D_i(uw^\top)+t^2(D_i(ww^\top)-D_i(uu^\top))\right).
+\]
+It is nonpositive for both signs of $t$, so the linear coefficient
+vanishes. This gives the assertion if $a\ne b$.
+
+To handle ties, for each fixed $A_i$ maximize
+$\sum_k k D_i(u_{ik}u_{ik}^\top)$ over its orthonormal eigenbases
+with the prescribed ordering of eigenvalues. This set is compact.
+When $a=b$ the same rotation keeps $A_i$ fixed, and now the two
+weights in the change formula are distinct indices. This gives
+vanishing for equal eigenvalues as well. The choices in different
+slots preserve the tuple and hence all the functionals $D_i$.
+\end{proof}
+
+\section{Summing the compression estimates}
+
+\begin{proof}[Proof of Theorem~\ref{spec}]
+Induct on $n$, starting with the empty determinant $1$.
+For $n>0$, expansion of any one slot into its spectral projections
+and \eqref{reduce} give nonnegativity by induction. A zero matrix
+gives $D=0$. Otherwise divide each $A_i$ by its largest eigenvalue
+$t_i\in(0,1]$. By multilinearity and Lemma~\ref{slopes} it suffices to
+prove the upper bound for these normalized matrices. Indeed,
+$F(A_i)\ge\log t_i+F(A_i/t_i)$.
+
+We may now take a maximizing tuple with the same spectra and the
+bases from Lemma~\ref{align}, since the proposed upper bound depends
+only on the spectra. For each $i$ use the notation $F_i,d_{ik},B_i$
+of \eqref{F} for the eigenvalue list of $A_i$. Set
+\[
+ T=\sum_i F_i,\qquad
+ L_i(v)=\sum_k d_{ik}\langle v,u_{ik}\rangle^2,\qquad
+ L(v)=\sum_i L_i(v),\qquad
+ w_{ik}=a_{ik} D_i(u_{ik}u_{ik}^\top).
+\]
+These weights are nonnegative and $\sum_k w_{ik}=D$ for each $i$.
+Expand $v$ in the $i$th basis in each term of \eqref{euler}.
+Lemma~\ref{align} eliminates all off-diagonal terms, giving
+\[
+ \sum_{i,k} w_{ik}\langle v,u_{ik}\rangle^2=D
+ \qquad(\|v\|=1).
+\]
+Take $v=u_{j\ell}$, multiply by $d_{j\ell}$ and sum over $j,\ell$.
+We obtain the balance identity
+\begin{equation}\label{bal}
+ \sum_{i,k} w_{ik}L(u_{ik})=D\sum_j B_j .
+\end{equation}
+
+For a fixed term $w_{ik}$, apply \eqref{reduce} and the induction
+hypothesis on the hyperplane normal to $u_{ik}$. By Lemma~\ref{loss}
+the spectral sum of the remaining slots decreases by
+$L(u_{ik})-d_{ik}$, since $L_i(u_{ik})=d_{ik}$. Thus
+\[
+ w_{ik}\le a_{ik}\exp\big(T-F_i-L(u_{ik})+d_{ik}\big).
+\]
+Multiplying by $\exp(L(u_{ik})-B_i)$ and using $1+x\le e^x$ yields
+\[
+ w_{ik}\big(1+L(u_{ik})-B_i\big)
+ \le e^T a_{ik}\exp(d_{ik}-F_i-B_i).
+\]
+Sum over $i,k$. On the left \eqref{bal} cancels the two correction
+terms, leaving $nD$. On the right Lemma~\ref{row} applies to each of
+the $n$ lists because each contains 1. Hence $nD\le ne^T$, as required.
+\end{proof}
+
+\clearpage
+\section*{Formal verification}
+The accompanying Lean development begins with the coefficient of the
+multivariate determinant. In namespace \texttt{Mixed}, the results
+\texttt{spectral\_bound}, \texttt{bregman} and \texttt{barvinok} give
+the three bounds above. The statement \texttt{original} includes
+the full double stochasticity assumptions. The files
+\texttt{Row.lean}, \texttt{Compress.lean} and \texttt{Balance.lean}
+contain the scalar inequality, the restriction formula and the
+balance identity, respectively.
+
+\begin{thebibliography}{99}
+\bibitem{A}
+A. Barvinok,
+\href{https://doi.org/10.1016/j.laa.2015.11.040}{Concentration of the mixed discriminant of well-conditioned matrices},
+\emph{Linear Algebra Appl.} \textbf{493} (2016), 120--133.
+
+\bibitem{B}
+L. M. Br\'egman,
+Certain properties of nonnegative matrices and their permanents,
+\emph{Dokl. Akad. Nauk SSSR} \textbf{211} (1973), 27--30.
+
+\bibitem{G}
+L. Gurvits,
+\href{https://doi.org/10.1016/j.aim.2004.12.002}{The van der Waerden conjecture for mixed discriminants},
+\emph{Adv. Math.} \textbf{200} (2006), 435--454.
+See also \href{https://arxiv.org/abs/math/0406420}{arXiv:math/0406420}.
+
+\bibitem{N}
+T. Nguyen,
+\href{https://arxiv.org/abs/2612.40351v1}{Random-order entropy bounds for permanents and two conjectures of Gurvits and Samorodnitsky},
+arXiv:2612.40351v1 (2026).
+
+\bibitem{S}
+S. Sra,
+\href{https://hexagonmath.org/pdf/2610.00731v1}{A sharp Br\'egman--Minc bound for permanents},
+Hexagon 2610.00731v1 (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
