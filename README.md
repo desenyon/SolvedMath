@@ -8,7 +8,7 @@
   <a href="#open-problems">Open problems</a>
 </p>
 
-**SolvedMath** collects 14 manuscripts in combinatorics, number theory and spectral graph theory. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
+**SolvedMath** collects 15 manuscripts in combinatorics, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
 
 > **From the cover** · How many ways can you color the nine edges of $K_{3,3}$ with two colors so that every vertex sees both colors? The diagram shows one of 102. [Paper 10](papers/10-stars/) proves why disjoint copies of this graph attain the sharp bound.
 
@@ -33,7 +33,7 @@ Naitik Gupta reviewed the original proofs and calculations in these ten preprint
 | **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
 | **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
 
-### Unsigned research drafts · 10, 11, 13 and 14
+### Unsigned research drafts · 10, 11, 13, 14 and 15
 
 These AI-generated manuscripts await independent human review of the arguments and their historical priority. Paper 11 also uses a cited case and 41 externally checked refutations for its finite threshold.
 
@@ -43,6 +43,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 | **11** | [Color-Avoiding Ramsey Numbers of Double Stars](papers/11-double-stars/main.pdf)<br>[Notes](papers/11-double-stars/) · [Source](papers/11-double-stars/source.zip) | [Limit and infinite families](verified/Ramsey/)<br>[Separate SAT checks](papers/11-double-stars/checks/) |
 | **13** | [The Exact Growth Constant for Two-Colorings Without Monochromatic Four-Edge Stars](papers/13-four-star/main.pdf)<br>[Notes](papers/13-four-star/) · [Source](papers/13-four-star/source.zip) | [All of Theorem 1 and the decimal bound](verified/Frontiers/Star.lean) |
 | **14** | [Counting Edge Colorings Without a Monochromatic Star as the Number of Colors Grows](papers/14-many-colors/main.pdf)<br>[Notes](papers/14-many-colors/) · [Source](papers/14-many-colors/source.zip) | [Theorem 1, both limits and the explicit bounds](papers/14-many-colors/lean/Many/Main.lean) |
+| **15** | [Sharp Integer Weights for Polynomial Threshold Functions of Fixed Degree](papers/15-threshold-weights/main.pdf)<br>[Notes](papers/15-threshold-weights/) · [Source](papers/15-threshold-weights/source.zip) | [All three limits at every fixed positive degree](papers/15-threshold-weights/#proof-guide) |
 
 <details>
 <summary><strong>Scope, assumptions and prior work</strong></summary>
@@ -52,6 +53,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **05 and 06** treat different weights. Paper 05 covers the weighted rows in the two source tables. Positivity for arbitrary longer shifts remains open. Paper 06 treats unit weights for every positive shift.
 - **08** builds on Singh’s counterexample to Stanley’s original conjecture. **09** credits the earlier trureturing counterexamples and studies a smaller tree and asymptotic bounds.
 - **14** combines a new upper estimate with the [existing hypercube lower bound](verified/Frontiers/ManyLower.lean). The [literature review](papers/14-many-colors/LITERATURE.md) distinguishes growing palettes from fixed-palette results.
+- **15** determines the leading constant for fixed degrees two and above. The [literature review](papers/15-threshold-weights/LITERATURE.md) covers previous weight bounds and the known linear case.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 
@@ -76,6 +78,7 @@ Each project records partial results and a remaining gap. All three conjectures 
 | Papers 00–09 | 4.19.0 | [Root library](SolvedMath/) · [Axiom audit](scripts/Audit.lean) |
 | Papers 10, 11 and 13 | 4.19.0 | [Graph library and build instructions](verified/) |
 | Paper 14 | 4.35.0 | [Standalone proof and replay instructions](papers/14-many-colors/#verification) |
+| Paper 15 | 4.35.0 | [Standalone proof and replay instructions](papers/15-threshold-weights/#verification) |
 | Paper 03, Section 4 | 4.35.0 | [Calculus proof and comparison](calculus/) |
 | Open problems | 4.34.1 | [Project-specific replay instructions](research/#reproduction) |
 

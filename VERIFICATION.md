@@ -27,6 +27,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 14](papers/14-many-colors/) uses its own Lean 4.35.0 project. The [formal theorem](papers/14-many-colors/lean/Many/Main.lean) includes the two-sided estimate and the normalized limit for every fixed positive cap. The [proof guide](papers/14-many-colors/#proof-guide) maps the paper to all 17 modules. See the [axiom audit](papers/14-many-colors/lean/audit.txt), [kernel replay](papers/14-many-colors/lean/local-replay.txt) and [six-checker export results](papers/14-many-colors/lean/external.txt). The small-graph tests are independent diagnostics.
 
+## Threshold weights manuscript 15
+
+[Paper 15](papers/15-threshold-weights/) uses a standalone Lean 4.35.0 project. The [strict and exact theorem](papers/15-threshold-weights/lean/Weight/Core.lean) and [nonnegative gate theorem](papers/15-threshold-weights/lean/Weight.lean) cover all of Theorem 1. The [proof guide](papers/15-threshold-weights/#proof-guide) maps the argument to 24 modules. See the [axiom audit](papers/15-threshold-weights/lean/audit.txt), [kernel replay](papers/15-threshold-weights/lean/local-replay.txt) and [six-checker export results](papers/15-threshold-weights/lean/external.txt). The rational examples are separate diagnostics.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
