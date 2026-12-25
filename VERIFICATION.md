@@ -35,6 +35,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 16](papers/16-exact-tradeoff/) uses a standalone Lean 4.35.0 project. The [degree tradeoff](papers/16-exact-tradeoff/lean/Higher/Bounds.lean) and [linear case](papers/16-exact-tradeoff/lean/Higher.lean) cover Theorem 1 and Corollary 2. See the [proof guide](papers/16-exact-tradeoff/#proof-guide), [audit](papers/16-exact-tradeoff/lean/audit.txt), [local replay](papers/16-exact-tradeoff/lean/local-replay.txt) and [six-checker export results](papers/16-exact-tradeoff/lean/external.txt). The proof is independent of paper 15.
 
+## Maximum threshold weight manuscript 17
+
+[Paper 17](papers/17-maximum-weight/) uses a standalone Lean 4.35.0 project. The [limit](papers/17-maximum-weight/lean/Extreme.lean) and [polynomial expressions](papers/17-maximum-weight/lean/Extreme/Ordinary.lean) are covered in the [proof guide](papers/17-maximum-weight/#proof-guide). See the [audit](papers/17-maximum-weight/lean/audit.txt), [local replay](papers/17-maximum-weight/lean/local-replay.txt), [six-checker export results](papers/17-maximum-weight/lean/external.txt) and [sources for the shared library](papers/17-maximum-weight/lean/SOURCES.md).
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
