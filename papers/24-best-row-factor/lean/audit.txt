@@ -1,0 +1,217 @@
+def Best.Mat : ℕ → Type :=
+fun n => Fin n → Fin n → ℝ
+def Best.perm : {n : ℕ} → Best.Mat n → ℝ :=
+fun {n} A => ∑ σ, Best.weight A σ
+def Best.Pad : {n k : ℕ} → (Fin k → ℝ) → (Fin n → ℝ) → Prop :=
+fun {n k} a b => ∃ f, (∀ (t : Fin k), b (f t) = a t) ∧ ∀ (j : Fin n), b j ≠ 0 → ∃ t, f t = j
+@[reducible] def Best.Factor : Type :=
+(n : ℕ) → (Fin n → ℝ) → ℝ
+def Best.Admissible : Best.Factor → Prop :=
+fun N =>
+  (∀ {r s : ℕ} {b : Fin r → ℝ} {d : Fin s → ℝ}, (∀ (i : Fin r), 0 ≤ b i) → Best.Pad b d → N r b = N s d) ∧
+    ∀ (n : ℕ) (A : Best.Mat n), (∀ (i j : Fin n), 0 ≤ A i j) → Best.perm A ≤ ∏ i, N n (A i)
+def Best.Valid : Best.Factor → Prop :=
+fun N =>
+  (∀ (n : ℕ) (b : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ b i) → 0 ≤ N n b) ∧
+    (∀ {r s : ℕ} {b : Fin r → ℝ} {d : Fin s → ℝ}, (∀ (i : Fin r), 0 ≤ b i) → Best.Pad b d → N r b = N s d) ∧
+      ∀ (n : ℕ) (A : Best.Mat n), (∀ (i j : Fin n), 0 ≤ A i j) → Best.perm A ≤ ∏ i, N n (A i)
+def Best.active : {n : ℕ} → (Fin n → ℝ) → Finset (Fin n) :=
+fun {n} b => {j | 0 < b j}
+def Best.unequal : {n : ℕ} → (Fin n → ℝ) → Prop :=
+fun {n} b => ∃ i ∈ Best.active b, ∃ j ∈ Best.active b, b i ≠ b j
+def Best.objective : {I : Type} → [Fintype I] → [LinearOrder I] → (I → ℝ) → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] [LinearOrder I] a q =>
+  ∑ j, q j * ((Real.log (a j) + Best.avg fun π => Real.log (Best.mass q π j)) - Real.log (q j))
+def Best.prob : {I : Type} → [Fintype I] → (I → ℝ) → Prop :=
+fun {I} [Fintype I] q => (∀ (j : I), 0 ≤ q j) ∧ ∑ j, q j = 1
+def Best.supported : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → Prop :=
+fun {n} b q => ∀ (j : Fin n), b j = 0 → q j = 0
+def Best.nguyen : {n : ℕ} → (Fin n → ℝ) → ℝ :=
+fun {n} b =>
+  if ∑ j, b j = 0 then 0 else Real.exp (sSup {v | ∃ q, Best.prob q ∧ Best.supported b q ∧ Best.objective b q = v})
+def Best.R : {I : Type} → [Fintype I] → [LinearOrder I] → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] [LinearOrder I] a => Real.exp (sSup {v | ∃ q, Best.prob q ∧ Best.objective a q = v})
+def Best.special : {k : ℕ} → (Fin k → ℝ) → ℝ → Best.Factor :=
+fun {k} a z x b => if Best.Pad a b then Real.exp z else ∑ j, b j
+def Best.Homogeneous : Best.Factor → Prop :=
+fun N => ∀ (n : ℕ) (b : Fin n → ℝ) (t : ℝ), 0 ≤ t → (N n fun i => t * b i) = t * N n b
+def Best.rebate : ℕ → ℝ → ℝ :=
+fun k δ => δ / (↑k * (↑(k + k + 2) * ↑(k + k + 2)))
+Best.best_row_factor (n : ℕ) (b : Fin n → ℝ) (hb : ∀ (j : Fin n), 0 ≤ b j) :
+  (∀ (N : Best.Factor), Best.Admissible N → Best.nguyen b ≤ N n b) ↔
+    (Best.active b).card ≤ 2 ∨ ∀ i ∈ Best.active b, ∀ j ∈ Best.active b, b i = b j
+Best.question5 {n : ℕ} {b : Fin n → ℝ} (hb : ∀ (j : Fin n), 0 ≤ b j) :
+  (∃ N, Best.Valid N ∧ N n b < Best.nguyen b) ↔ 3 ≤ (Best.active b).card ∧ Best.unequal b
+Best.improve {n : ℕ} {b : Fin n → ℝ} (hb : ∀ (j : Fin n), 0 ≤ b j) (hk : 3 ≤ (Best.active b).card)
+  (hu : Best.unequal b) : ∃ N, Best.Valid N ∧ Best.Homogeneous N ∧ N n b < Best.nguyen b
+Best.no_improvement {n : ℕ} {b : Fin n → ℝ} (hb : ∀ (j : Fin n), 0 ≤ b j)
+  (h : ¬(3 ≤ (Best.active b).card ∧ Best.unequal b)) {N : Best.Factor} (hn : Best.Valid N) : Best.nguyen b ≤ N n b
+Best.attainable {n : ℕ} {b : Fin n → ℝ} (hb : ∀ (j : Fin n), 0 ≤ b j) :
+  ∃ N, Best.Valid N ∧ Best.Homogeneous N ∧ N n b = Best.nguyen b
+Best.nguyen_valid : Best.Valid fun x b => Best.nguyen b
+Best.product_bound {n : ℕ} (A : Best.Mat n) (ha : ∀ (i j : Fin n), 0 ≤ A i j) : Best.perm A ≤ ∏ i, Best.nguyen (A i)
+Best.marked_bound {n k : ℕ} {a x : Fin k → ℝ} (D : Best.Table a x n) {c δ : ℝ} (hk : 3 ≤ k) (hb : Best.balanced a x c)
+  (hd : Best.floorCost a x δ) (hv : Best.varied a) (hn : (Best.live D).Nonempty) :
+  Real.log (Best.perm D.A) ≤ ∑ i, Best.base D c i - ↑D.M.card * Best.rebate k δ
+Best.floor_exists {k : ℕ} (a x : Fin k → ℝ) : ∃ δ, Best.floorCost a x δ
+Best.balanced_R {I : Type} [Fintype I] [LinearOrder I] [Nonempty I] {a x : I → ℝ} {c : ℝ} (h : Best.balanced a x c) :
+  Best.R a = Real.exp c
+Best.not_both {k : ℕ} {a x : Fin k → ℝ} {c : ℝ} (ha : ∀ (t : Fin k), 0 < a t) (hb : Best.balanced a x c) (hk : 3 ≤ k)
+  {t s : Fin k} (hd : a t ≠ a s) (u v : Fin k) :
+  Best.splitProb (a t * a u) (a s * a v) ≠ Best.splitProb (Real.exp (x t)) (Real.exp (x s)) ∨
+    Best.splitProb (a t * a u) (a s * a v) ≠ Best.splitProb (Real.exp (x u)) (Real.exp (x v))
+Best.pair_power {a : Fin 2 → ℝ} (ha : ∀ (t : Fin 2), 0 < a t) : Best.R a ^ 2 = a 0 ^ 2 + a 1 ^ 2
+Best.uniform_power {k : ℕ} {a : Fin k → ℝ} (ha : ∀ (t : Fin k), 0 < a t) (hu : ¬Best.varied a) (i : Fin k) :
+  Best.R a ^ k = ↑k.factorial * a i ^ k
+'Best.total_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.all_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.row_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.nguyen_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.any_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.span_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.span_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.le_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.span_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.continuous_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.continuous_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.U_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.U_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.span_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.span_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.in_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.self_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.mass_exp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.bill_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.bill_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.bill_if_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.bill_if_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.pay_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.rebate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.marked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.sharp_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.no_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.question5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.weight_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.flip_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.act_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.swap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.one_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.objective_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.balanced_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.hist_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.total_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.chance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.block_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.refine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.in_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.homog_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.scale_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.scale_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.perm_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.homog_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.lift_home' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.rank_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.order_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.move_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.last_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.avg_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.restrict_obj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.nguyen_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.feasible_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.product_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.nguyen_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.nguyen_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.pad_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.pad_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.pad_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.pad_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.special_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.special_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.special_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.make_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.forced_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.best_row_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.base_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.special_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.at_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.strict_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.owner_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.denom_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.ref_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.cost_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.gap_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.entropy_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.mass_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.prod_mass_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.sum_U_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.uniform_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.two_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.U_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.pair_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.split_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.split_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.split_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.ratio_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.not_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.floor_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.charge_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.charge_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.tail_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.tail_swap_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.paired_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.paired_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.paired_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.log_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.U_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.rank_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.past_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.live_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.live_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.sum_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.score_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.score_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.mem_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.ref_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.act_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.same_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.ref_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.support_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.window_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.support_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.available_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.ref_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.free_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Best.act_only' depends on axioms: [propext, Classical.choice, Quot.sound]

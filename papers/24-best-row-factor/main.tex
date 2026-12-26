@@ -1,0 +1,345 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\one}{\mathbf 1}
+\date{26 December 2026. Research draft.}
+\title[Sharp rows in the random-order bound]{When is the random-order bound for permanents sharp at a row?}
+\hypersetup{pdftitle={When is the random-order bound for permanents sharp at a row?},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Nguyen asked whether the random-order factor in the permanent bound
+can be decreased at a given nonuniform row. We prove that it can be
+decreased exactly when the row has at least three positive entries
+and they are not all equal. The competing factor can be chosen
+homogeneous. The proof compares the two orders in which a pair of
+rows can be exposed last among the owners of their columns. The
+conditional odds agree in both experiments, while the reference odds
+cannot both be correct. Counting how often a row can receive this loss
+gives a saving independent of the dimension.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The pointwise question}
+Call a real-valued function $N$ of finite nonnegative vectors
+\emph{admissible} if it is symmetric, is unchanged by adjoining zeros,
+and satisfies
+\[
+ \per A=\sum_{\sigma\in S_n}\prod_{i=1}^n A_{i,\sigma(i)}
+ \ \le\ \prod_{i=1}^n N(A_i)
+\]
+for every nonnegative square matrix $A$ with rows $A_i$, in every
+dimension. The same function must work for all the rows.
+
+For a uniformly random order $\pi$ of the coordinates, write $S_j$
+for the set of coordinates at or after $j$ and $q(S)=\sum_{l\in S}q_l$.
+Nguyen's random-order factor \cite[(1.3)--(1.4)]{N} is given by
+\begin{equation}\label{variational}
+ \log\R(a)=\max_q\sum_j q_j
+ \left(\log a_j+\E_\pi\log q(S_j)-\log q_j\right).
+\end{equation}
+Here $a\ne0$ and $q$ ranges over probability vectors supported on
+the positive coordinates of $a$. Terms with $q_j=0$ vanish.
+Set $\R(0)=0$. Deleting zero coordinates leaves the same optimization
+because the induced order on the remaining coordinates is uniform.
+Indeed, relabeling any selected coordinates preserves the uniform law
+and acts transitively on their relative orders.
+
+\begin{theorem}\label{main}
+The factor $\R$ is admissible. For a nonnegative row $a$,
+\[
+ \R(a)\le N(a)\quad\text{for every admissible }N
+\]
+holds if and only if $a$ has at most two positive entries or all its
+positive entries are equal. In every other case there is a homogeneous
+admissible $N$ with $N(a)<\R(a)$.
+\end{theorem}
+
+This answers \cite[\S11, Question 5]{N} pointwise. We choose the
+exceptional row before constructing $N$. On rows outside its positive
+scalar multiples, permutations and zero extensions, our homogeneous
+competitor uses the row sum. We make no assertion of simultaneous
+improvement over $\R$.
+
+The product bound for $\R$ is Nguyen's Proposition 1.1 and follows
+from the random-order method of Anari and Rezaei \cite[\S4]{AR}.
+We include a proof to track its loss. The idea of leaving selected
+vertices until the end also occurs in the unweighted matching bounds
+of Du and Xue \cite{DX}. Here we keep a second order for the
+comparison probabilities. This lets a row incur a loss even when
+some of its columns have already been taken by the rows exposed first.
+
+\section{Balancing a positive row}
+
+Write $a=(a_1,\ldots,a_k)>0$ after deleting zeros. For
+$x\in\mathbb R^k$ put
+\[
+ U_j(x)=\E_\pi\log\sum_{l\in S_j} e^{x_l},
+ \qquad T_j(x)=\log a_j+U_j(x).
+\]
+\begin{lemma}\label{balance}
+There are $x$ and $c$ with $T(x)=x+c\one$. For any such choice,
+$c=\log\R(a)$. If $k\ge3$ and $x_t>x_s$, then
+\begin{equation}\label{half}
+ \log a_t-\log a_s>\tfrac12(x_t-x_s).
+\end{equation}
+If $x_t=x_s$, then $a_t=a_s$.
+\end{lemma}
+\begin{proof}
+For $x_t\ge x_s$ we have
+\begin{equation}\label{pair}
+ 0\le 2(U_t(x)-U_s(x))\le x_t-x_s.
+\end{equation}
+For distinct indices, pair each order with the order interchanging
+$t$ and $s$. The log sums at the earlier position cancel. The sum of
+the two differences is
+$\log(C+e^{x_t})-\log(C+e^{x_s})$, where $C$ is the mass strictly
+after the later position. This lies between zero and $x_t-x_s$.
+When $k\ge3$ and $x_t>x_s$, some orders have $C>0$, making the
+upper bound strict on average. Substitution in the balancing equation
+gives \eqref{half} and the assertion for ties.
+
+For a vector $z$ put $\osc z=\max z-\min z$. By \eqref{pair},
+$\osc T(x)\le\osc(\log a)+\tfrac12\osc x$. Also
+\begin{equation}\label{contract}
+ \osc(T(x)-T(y))<\osc(x-y)
+\end{equation}
+whenever $x-y$ is nonconstant. Indeed each log sum changes by a
+quantity between the extreme coordinates of $x-y$. Both inequalities
+are strict when $j$ is first, since the ratio of the sums is then a
+positive weighted average of all $e^{x_l-y_l}$. Averaging gives the
+strict inequalities for every $j$.
+
+On the nonempty compact set $x_1=0$, $\osc x\le2\osc(\log a)$,
+minimize the continuous function $\osc(T(x)-x)$. The vector
+$T(x)-T_1(x)\one$ belongs to the same set. Since $T$ commutes with
+addition of constants, \eqref{contract} would decrease a positive
+minimum. Thus $T(x)-x=c\one$.
+
+Put $p_j=e^{x_j}/\sum_l e^{x_l}$. The quantity in parentheses
+in \eqref{variational} equals $c$ at $p$ for every $j$.
+For any $q$ we have
+\begin{equation}\label{mass}
+ \sum_j \E_\pi\frac{p_jq(S_j)}{p(S_j)}=1.
+\end{equation}
+Expand $q(S_j)$ and interchange $j$ and $l$ in the order for
+the term $p_jq_l$ with $l\in S_j$. The same set now starts at $l$.
+The sum becomes $\sum_l q_l\E_\pi\sum_{j\in S_l}p_j/p(S_l)=1$.
+For $q_j>0$, subtract $c$ from the parentheses in \eqref{variational} and multiply by $q_j$ to obtain
+\[
+ \E_\pi q_j\log\frac{p_jq(S_j)}{q_jp(S_j)}
+ \ \le\ \E_\pi\frac{p_jq(S_j)}{p(S_j)}-q_j .
+\]
+For $q_j=0$ the
+right side is nonnegative. Summing and using \eqref{mass} proves
+maximality.
+\end{proof}
+
+\section{The loss in the product bound}
+
+Suppose $\per A>0$. Draw a permutation $\sigma$ with probability
+$W(\sigma)/\per A$, where $W(\sigma)=\prod_i A_{i,\sigma(i)}$.
+Call $\sigma^{-1}(j)$ the owner of column $j$. Independently choose
+a uniform order $\pi$ of all rows.
+
+Fix the positive profile $a$ and a solution $x,c$ of
+Lemma~\ref{balance}. Mark the set $M$ of rows obtained from $a$ by
+permuting and adding zeros. For each marked row fix a labeling of its
+positive columns by the slots $1,\ldots,k$ of $a$. Reveal first all
+unmarked rows, then all marked rows, preserving $\pi$ within the two
+groups. Write $u_i$ for the conditional probability of the observed
+column $\sigma(i)$ given the order and the preceding assignments.
+Write $v_i$ for its probability under the following reference law.
+
+\begin{itemize}
+\item At an unmarked row take the full row divided by its sum and set
+$c_i=\log\sum_j A_{ij}$.
+\item At a marked row give slot $t$ weight $e^{x_t}$ and give the
+columns outside the support weight zero. Normalize over all
+columns whose owners are at or after $i$ in $\pi$, and set $c_i=c$.
+\end{itemize}
+
+The second law uses only the history. Every row earlier in $\pi$
+than the current marked row has been revealed. Columns of unmarked
+rows later in $\pi$ still enter the normalization, even though they
+are unavailable. The observed column always has positive probability
+under both laws.
+
+\begin{lemma}\label{budget}
+For $D(u,v)=v/u-1-\log(v/u)$, we have
+\begin{equation}\label{budgeteq}
+ \log\per A\le\sum_i c_i-\E_{\sigma,\pi}\sum_i D(u_i,v_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a fixed history, the conditional mean of $v_i/u_i$ is the total
+reference probability of the possible next choices, hence at most
+one. Thus $\E D(u_i,v_i)\le\E(\log u_i-\log v_i)$.
+The conditional probabilities are ratios of the total weights of
+permutations agreeing with the history after and before the next
+choice. Multiplication telescopes to $W(\sigma)/\per A$.
+
+For fixed $\sigma$,
+\[
+ \E_\pi\log v_i=\log A_{i,\sigma(i)}-c_i.
+\]
+For a marked row assigned slot $t$, the owners of its $k$ columns
+have uniform relative order, so the left side is $x_t-U_t(x)$.
+For an unmarked row the formula follows from normalization.
+Sum over $i$ and cancel $\log W(\sigma)$.
+\end{proof}
+
+To recover the ordinary product bound, reveal all rows in $\pi$
+order and give each its own balanced weights on its positive support.
+The history argument and the computation of $\E_\pi\log v_i$ apply
+row by row, now with $c_i=\log\R(A_i)$. Since $D(u,v)\ge0$ for
+$u,v>0$, this proves the bound. If $\per A=0$ it follows directly
+from nonnegativity. Together with invariance under relabeling and
+padding, this proves admissibility of $\R$.
+
+\section{Two final rows}
+
+Assume $k\ge3$ and the entries of $a$ are not all equal.
+For slots $t,s,r,h$ define
+\[
+ V_{ts}=\frac{e^{x_t}}{e^{x_t}+e^{x_s}},
+ \qquad
+ P_{tsrh}=\frac{a_t a_r}{a_t a_r+a_s a_h}.
+\]
+Let $\delta$ be the minimum of $1$ and all strictly positive numbers
+$D(u,v)$ obtained with $u$ equal to $1$ or any $P_{tsrh}$ and $v$
+equal to any $V_{ts}$. This finite choice gives $\delta>0$ independent
+of $n$. In particular $D(1,V_{ts})\ge\delta$, since the log inequality
+is strict away from one.
+
+\begin{lemma}\label{loss}
+For every fixed $\sigma$ with positive weight,
+\[
+ \sum_i \E_\pi D(u_i,v_i)\ \ge\ |M|\,\varepsilon,
+ \qquad \varepsilon=\frac{\delta}{k(2k+2)^2}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $i\in M$. Let $j=\sigma(i)$ have slot $t$, choose a slot $s$
+with $a_s\ne a_t$, and let $l$ be its column. Write $b=\sigma^{-1}(l)$.
+Form a set $F$ consisting of $i,b$ and the owners of all positive
+columns of $i$ and, if marked, of $b$. Thus $|F|\le2k+2$.
+
+Consider orders in which $i,b$ are last in $F$, in that order.
+For any nonnegative function $g$ of the order with $g\ge\delta$
+on this event,
+\begin{equation}\label{event}
+ |F|^2\E_\pi g\ge\delta.
+\end{equation}
+Indeed, from any order one can move $b$ to the last position in $F$
+by a swap and then $i$ to the penultimate position by a swap.
+Sum $g$ over all $|F|^2$ choices of the two swap partners in $F$,
+allowing identity swaps. At least one summand is at least $\delta$,
+and each fixed pair of swaps preserves the uniform law.
+
+On this event $v_i=V_{ts}$. Only $j,l$ among the positive columns
+of $i$ can still be used. If $b$ is unmarked, $l$ has already been
+used. If $b$ is marked and $A_{bj}=0$, then $b$ must take $l$.
+In either case $u_i=1$, and \eqref{event} applies to $D(u_i,v_i)$.
+
+Otherwise $b$ is marked and has slots $r,h$ at $l,j$ respectively.
+The two rows must use $j,l$ between them. Swapping their assignments
+pairs the continuations of the history bijectively and preserves all
+other factors of the weight. Consequently $u_i=P_{tsrh}$. If we
+instead put $b,i$ last in $F$, in that order, we obtain
+$u_b=P_{tsrh}$ and $v_b=V_{rh}$ by the same argument.
+
+If both reference probabilities were correct, taking log odds would give
+\[
+ d=x_t-x_s=x_r-x_h
+   =(\log a_t-\log a_s)+(\log a_r-\log a_h).
+\]
+A zero difference contradicts $a_t\ne a_s$. For $d>0$ both terms
+on the right exceed $d/2$ by \eqref{half}. For $d<0$ both are
+less than $d/2$ by reversing the pairs. Thus in at least one order
+the discrepancy is at least $\delta$.
+
+We have associated to each marked $i$ a marked row $w$, either $i$
+or $b$, with $A_{w,\sigma(i)}>0$ and
+$\E_\pi D(u_w,v_w)\ge\delta/(2k+2)^2$. Each $w$ has only $k$
+positive columns and the columns $\sigma(i)$ are distinct.
+Summing with multiplicity at most $k$ proves the claim.
+\end{proof}
+
+\section{Construction and sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $a$ as in Lemma~\ref{loss}. Set $B(y)=e^{c-\varepsilon}$ on
+permutations and zero extensions of $a$, and $B(y)=\sum_j y_j$
+elsewhere. This symmetric function is unchanged by padding.
+Lemmas \ref{budget} and \ref{loss} prove the product bound when
+$\per A>0$, and $B\ge0$ handles $\per A=0$.
+For nonzero $y$ put $\lambda(y)=\sum_j y_j/\sum_t a_t$ and define
+\[
+ N(y)=\lambda(y)B\big(y/\lambda(y)\big),\qquad N(0)=0.
+\]
+This homogeneous factor is admissible by row scaling if every row
+is nonzero, and trivially if a row vanishes. Moreover
+$N(a)=e^{c-\varepsilon}<\R(a)$.
+
+It remains to check the forced values. Any admissible $N$ has
+$N((1))\ge1$ by the one-dimensional inequality. For a row $y$ of
+length $n$, append a leading zero and take the other $n$ rows equal
+to the first coordinate vector. Nonnegativity of the permanent gives
+$0\le N(y)N((1))^n$, so $N(y)\ge0$, covering also the zero row.
+
+For a positive constant row with $k$ entries equal to $a_1$, $U_j(0)$
+is independent of $j$ and $\sum_j U_j(0)=\log(k!)$, since the tail
+sizes in any order are $1,\ldots,k$. Thus $x=0$ gives
+$\R(a)^k=k!a_1^k$. Taking all $k$ rows equal to $a$ forces
+$N(a)^k\ge k!a_1^k$.
+
+Finally, for two positive entries $a_1,a_2$, the two possible
+orders give
+$2U_j(x)=x_j+\log(e^{x_1}+e^{x_2})$.
+Taking $x_j=2\log a_j$ in Lemma~\ref{balance} yields
+$\R(a)^2=a_1^2+a_2^2$. This is the permanent of the matrix with
+rows $(a_1,a_2)$ and $(a_2,a_1)$, so $N(a)^2\ge\R(a)^2$.
+Zero padding gives all the stated cases.
+\end{proof}
+
+\subsection*{Formal verification}
+The main Lean theorems in \texttt{Best}
+are \texttt{best\_row\_factor}, \texttt{improve} and \texttt{nguyen\_valid}.
+See the archive for replay instructions.
+
+\begin{thebibliography}{9}
+\bibitem{AR} N. Anari and A. Rezaei,
+\emph{A tight analysis of Bethe approximation for permanent},
+arXiv:1811.02933v2 (2019).
+\bibitem{DX} Y. Du and B. Xue,
+\emph{Alternative entropy bounds for perfect matchings in bipartite graphs},
+arXiv:2607.15549v1 (2026).
+\bibitem{N} T. Nguyen,
+\emph{Random-order entropy bounds for permanents and two conjectures of
+Gurvits and Samorodnitsky}, arXiv:2612.40351v1 (2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

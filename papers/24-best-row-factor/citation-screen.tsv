@@ -1,0 +1,257 @@
+record	queries	title
+https://aixiv.online/abs/2609.00098	permanent	Faster FPRAS for the Permanent via Restricted Poincaré Inequalities and Coupled Flows
+https://aixiv.online/abs/2609.00138	permanent	Optimal $e^{(γ+o(1))n}$-Approximation of the Permanent of Positive Semidefinite Matrices
+https://aixiv.online/abs/2609.00142	permanent	Beyond the Bethe Approximation of the Permanent
+https://aixiv.online/abs/2609.00391	permanent	A counterexample to the Foregger-Sinkhorn tie-point conjecture
+https://aixiv.online/abs/2609.00553	row factor	Entry growth in Gaussian elimination
+https://aixiv.online/abs/2609.00585	row factor	A central limit theorem for the random assignment problem
+https://aixiv.online/abs/2609.00713	permanent	Zero-Sum Cycles in Regular Digraphs
+https://aixiv.online/abs/2609.01001	row factor	Bang--bang representation of $3\times 3$ embeddable stochastic matrices
+https://aixiv.online/abs/2609.01455	row factor	Short Second Proof of the Odd-Modulus Directed Torus Hamilton Decomposition Theorem
+https://aixiv.online/abs/2609.01595	permanent	Sun-type determinant and permanent congruences
+https://aixiv.online/abs/2609.01901	row factor	A $(\log n)^{1/4}$ Bound for the Komlós Problem
+https://aixiv.online/abs/2609.01908	Gurvits, permanent	Optimal girth-dependent bounds for the Bethe approximation of the permanent
+https://aixiv.online/abs/2609.01972	row factor	Computing Lewis Weights to High Precision by Fixed-Point Iteration
+https://aixiv.online/abs/2609.02102	permanent	A deterministic $(1+\varepsilon)^n$ approximation for the permanent of a nonnegative matrix
+https://aixiv.online/abs/2609.02114	permanent	Subexponential Approximation of the Permanent in Deterministic Polynomial Time
+https://aixiv.online/abs/2609.02711	Gurvits	High-Dimensional Ultra-Log-Concave Distributions
+https://aixiv.online/abs/2609.02714	row factor	Restricted isometry of sampled Fourier and Hadamard matrices via entropic descent
+https://aixiv.online/abs/2609.02976	Minc, permanent	The Marcus-Minc Transform Inequality
+https://aixiv.online/abs/2609.03265	permanent	The Maximum Permanent of a Stochastic Matrix of Bounded Rank
+https://aixiv.online/abs/2609.03274	row factor	Autocorrelation Phase Lattices on Cyclic Groups: Unit Supports, 2pq Orbit Profiles, and Binary Reconstruction
+https://aixiv.online/abs/2609.03275	row factor	Determinant Divisibility of Centered Latin Squares: Binary Criteria, Universal Counterexamples, and p-Adic Bounds
+https://aixiv.online/abs/2610.00022	Gurvits	Log-concavity and Approximate Counting for Totally Unimodular Polytopes
+https://aixiv.online/abs/2610.00960	permanent	A strict four-row permanent inequality and permutation moments
+https://aixiv.online/abs/2610.00985	permanent	A cubic lower bound for border determinantal complexity of the permanent
+https://aixiv.online/abs/2610.01379	permanent	A padding proof of a conjectured permanent inequality
+https://aixiv.online/abs/2610.01400	permanent	An explicit positive-definite counterexample to half-line q-permanent monotonicity
+https://aixiv.online/abs/2610.01411	row factor	Modular periodicity of factorial Stirling transforms: a general proof and SyntheticMind integration
+https://aixiv.online/abs/2610.01479	permanent	The exact norm of the complex three-row permanent-determinant pencil
+https://aixiv.online/abs/2610.01489	permanent	The sharp four-row permanent--determinant inequality and its complete equality classification
+https://aixiv.online/abs/2610.01757	row factor	The Selected Higher-Star Defect of a Design Incidence Lattice
+https://aixiv.online/abs/2610.01846	row factor	Exact Standard-Channel Rank of a Signed-Reversal Incidence Layer
+https://aixiv.online/abs/2610.02330	row factor	Undistillability of Werner states from three, four and five copies
+https://aixiv.online/abs/2610.02760	row factor	Chen's theorem under GRH: a lower explicit threshold from positivity of the main term
+https://aixiv.online/abs/2610.02762	Minc	Machine-checked results on the minimum number of monochromatic 3-term arithmetic progressions in two-colourings (Erdős Problem 1186, case k = 3)
+https://aixiv.online/abs/2610.03021	row factor	A radial Laplace estimate for randomized sums
+https://aixiv.online/abs/2610.03047	row factor	CONDITIONAL on GRH and four cited theorems: an explicit Chen threshold exp(exp 13.375), after Bordignon and Starichkova
+https://aixiv.online/abs/2610.03054	row factor	The rank of 4×4 matrix multiplication over F2 is at least 35
+https://aixiv.online/abs/2610.03170	permanent	Cubic lower bounds for the permanent in odd characteristic, for Pfaffian representations, and for polynomial entries
+https://aixiv.online/abs/2610.03224	row factor	JT gravity as a conformal scaling limit of random flat combinatorial disks
+https://aixiv.online/abs/2610.03226	row factor	Rate-Optimal Spectral Likelihood-Ratio Clustering in Stochastic Block Models
+https://aixiv.online/abs/2611.00029	Gurvits, Minc	A sharp Brégman–Minc bound for permanents
+https://aixiv.online/abs/2611.00058	permanent	Lower bounds for the quantum permanent
+https://aixiv.online/abs/2611.00071	permanent	The Macdonald $(q,t)$-permanent I: Algebra and positivity
+https://aixiv.online/abs/2611.00077	permanent	The Macdonald $(q,t)$-permanent II: Probability laws and their regions of validity
+https://aixiv.online/abs/2611.00208	Minc, permanent	Get Permanent Results Faster by Counting Stars
+https://aixiv.online/abs/2611.00209	Gurvits	An $\mathsf{FPRAS}$ for Mixed Volumes
+https://aixiv.online/abs/2611.00242	row factor	Full-Rank Constructions of Explicit Lossless Expanders and Good Small-Set qLTCs
+https://aixiv.online/abs/2611.00513	permanent	Ulam Metric \(k\)-Center in Parameterized Linear Time
+https://aixiv.online/abs/2611.00582	row factor	Counting low-degree cluster variables in Grassmannians
+https://aixiv.online/abs/2611.00585	Gurvits	Equality cases and every-copy results for the Werner endpoint inequality
+https://aixiv.online/abs/2611.00623	Gurvits, permanent	A new proof of van der Waerden's inequality, and beyond
+https://aixiv.online/abs/2611.00692	row factor	The L’vov–Kaplansky conjecture in degrees five and six
+https://aixiv.online/abs/2611.00724	permanent	What the ETH refutations do not give: barriers for the counting engines, with machine-checked lemmas
+https://aixiv.online/abs/2611.00744	permanent	Foregger's Conjecture on Minimum Permanents of Nearly Decomposable Doubly Stochastic Matrices
+https://aixiv.online/abs/2611.00836	row factor	Row-sparse ah-symmetric reflexive generalized inverses with a few extra rows: local search with approximation guarantees
+https://aixiv.online/abs/2611.00889	permanent	Complex and real counterexamples to an inequality arising from Drury's conjecture
+https://aixiv.online/abs/2611.01173	Minc, permanent	The Marcus-Minc Transform Inequality
+https://aixiv.online/abs/2611.01183	permanent	The Maximum Permanent of a Stochastic Matrix of Bounded Rank
+https://aixiv.online/abs/2611.01190	permanent	A counterexample to the Foregger-Sinkhorn tie-point conjecture
+https://aixiv.online/abs/2611.01237	row factor	The Gasca–Maeztu conjecture in degree six
+https://aixiv.online/abs/2611.01266	permanent	Real positive definite counterexamples to a monotonicity conjecture for the $q$-permanent
+https://aixiv.online/abs/2611.01420	Minc	The Sharp Exponential Constant for 6-Regular Circulant Matrices
+https://aixiv.online/abs/2611.01422	permanent	An order-eleven counterexample to triangular realization of sign matrix permanents
+https://aixiv.online/abs/2611.01427	permanent	A Conjecture on the Permanent of Positive Semidefinite Matrices
+https://aixiv.online/abs/2611.01759	permanent	Möbius-Pseudorandomness for Algebraic Circuits
+https://aixiv.online/abs/2611.02189	row factor	A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger--Horne--Zeilinger States Discovered with AlphaProof Nexus
+https://aixiv.online/abs/2611.02477	permanent	VP $\neq$ VNP over every field
+https://aixiv.online/abs/2611.02520	row factor	An irrationality measure for $\zeta(5)$
+https://aixiv.online/abs/2611.02637	permanent	vp-vnp: VP ≠ VNP over every field (Lean 4 formalization with written proof)
+https://aixiv.online/abs/2611.02650	row factor	Mixing time and logarithmic Sobolev inequalities for the torus shuffle
+https://aixiv.online/abs/2611.02782	permanent	VP and VNP are different
+https://aixiv.online/abs/2611.02786	permanent	Circuit lower bounds for Hamiltonian cycle and the permanent
+https://aixiv.online/abs/2611.03017	Minc	Lieb's permanental dominance conjecture for all subgroups of S5
+https://aixiv.online/abs/2611.03024	permanent	Koszul-Kernel Border Determinant Upper Bounds for the Permanent: Beating 2^n - 1 for All n >= 4 with Super-Polynomial Savings Over Every Ring
+https://aixiv.online/abs/2611.03038	row factor	Positive correlation of bond energies in the O(3) and O(4) models
+https://aixiv.online/abs/2611.03102	row factor	Tensor stability, finite-power flatness and geometric obstructions for entrywise matrix energies
+https://aixiv.online/abs/2611.03103	row factor	Phase geometry, discrete traps, and exact rounding for Hadamard matrices
+https://aixiv.online/abs/2611.03115	permanent, row factor	The tensor rank of the permanent
+https://aixiv.online/abs/2611.03127	permanent	The border rank of the five-row permanent
+https://aixiv.online/abs/2611.03169	row factor	The eleven terms of OEIS A389150
+https://aixiv.online/abs/2611.03206	permanent	Chollet's Permanent Conjecture Through Order Ten
+https://aixiv.online/abs/2611.03272	permanent	Exact Matching (Papadimitriou–Yannakakis, 1982) in Deterministic Time 2^(n^o(1)) from Permanent Lower Bounds
+https://aixiv.online/abs/2611.03344	permanent	A Computer-Assisted Proof of the Lih–Wang Permanent Convexity Conjecture for Order Five
+https://aixiv.online/abs/2611.03358	row factor	The free von Neumann algebra zoo
+https://aixiv.online/abs/2611.03365	permanent	A seventh-root neighbourhood and six-permutation mixtures for Gyires's permanent ratio
+https://aixiv.online/abs/2611.03410	permanent	Valiant's conjecture: $\mathsf{VP}\ne\mathsf{VNP}$ over every field
+https://aixiv.online/abs/2611.03428	row factor	An upper bound of 2^{O(n^2/log n)} on the number of Hadamard matrices
+https://aixiv.online/abs/2611.03487	permanent	The ordinary Chow rank of the permanent in orders three through ten
+https://aixiv.online/abs/2611.03532	row factor	Factoring every integer $N\ge2$ in expected randomized bit time $L_N[1/3, 1.9431417]$ assuming RH, GRH for Dirichlet $L$-functions and the corrected KeyBreak estimates
+https://aixiv.online/abs/2611.03540	permanent	The permanent of the complement of the projective plane of order three is minimal
+https://aixiv.online/abs/2612.00018	Minc, permanent	The Permanent Minimum for Zero-Diagonal Doubly Stochastic Matrices
+https://aixiv.online/abs/2612.00326	row factor	Floor paths, miss bounds, and finite-support certificates for CLIMB caches
+https://aixiv.online/abs/2612.00343	permanent	A signed-minor bound in a large-permanent block of Sun's prime-indicator matrix (OEIS A071524)
+https://aixiv.online/abs/2612.00419	permanent	The determinant nonvanishing problem in OEIS A071524: A linear-size permanent bound
+https://aixiv.online/abs/2612.00474	row factor	Optimal Matrix Completion
+https://aixiv.online/abs/2612.00489	row factor	Optimal $\ell_p$ Row Sparsification
+https://aixiv.online/abs/2612.00610	row factor	Row-Private Symmetric Cone Programming: Scale-Efficient Algorithm and Lower Bound
+https://aixiv.online/abs/2612.00655	row factor	Gaussian Self-Attention at Long Contexts: Sharp Rates, Score Rank, and Causal Masks
+https://aixiv.online/abs/2612.00781	Minc, permanent	Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Complete Exact Resolution at Order Four and Quantitative All-$n$ Theorems
+https://aixiv.online/abs/2612.01157	permanent	Vector Packing and Sharp Bounds for Matrices of Bounded Rank
+https://aixiv.online/abs/2612.01312	Minc	Lieb's permanental dominance conjecture for all subgroups of S5
+https://aixiv.online/abs/2612.01688	permanent	Deterministic Exact Matching in Subexponential Time
+https://aixiv.online/abs/2612.01888	row factor	The base-$b$ irrationality exponent of the logarithm of a rational number is one
+https://aixiv.online/abs/2612.01921	permanent	Multiplicity gaps and degree bounds in Mulmuley and Sohoni's permanent-determinant program
+https://aixiv.online/abs/2612.02231	row factor	A proof of Mathar’s Conjectures 25–30
+https://aixiv.online/abs/2612.02287	row factor	Sharp rational reconstruction of determinant-weighted complex spherical moments
+https://aixiv.online/abs/2612.02326	row factor	The irrationality exponent of a p-adic logarithm: adelic approximation and prime divisors of the denominator
+https://aixiv.online/abs/2612.02334	row factor	Optimal exponents for adelic linear forms in logarithms
+https://aixiv.online/abs/2612.02353	row factor	The base-$b$ irrationality exponent of $π$ is one
+https://aixiv.online/abs/2612.02401	row factor	Ridout's theorem for logarithms of rational numbers: the denominator form
+https://aixiv.online/abs/2612.02456	permanent	Analytic bounds and convergence for the real van der Waerden radius
+https://aixiv.online/abs/2612.02462	permanent	Motives and apolar algebras of immanants
+https://aixiv.online/abs/2612.02497	permanent	A solution to Chollet's permanent conjecture
+https://aixiv.online/abs/2612.02578	row factor	Ergodic invariant measures of full support on Ledrappier's three-dot shift that are not Haar
+https://aixiv.online/abs/2612.03275	permanent	The Tensor Rank of the $n \times n$ Determinant over $\mathbb{F}_2$ is $2^n - n$
+https://aixiv.online/abs/2612.03343	row factor	An explicit 19/5 covering bound for four-partite hypergraphs
+https://aixiv.online/abs/2612.03362	permanent	Border rank at least fifty-two for the 4×4 determinant and permanent coefficient tensors via Hauenstein–Oeding–Ottaviani–Sommese flattenings
+https://aixiv.online/abs/2612.03465	row factor	Integral Rigidity of Tensor Products of Regular Matroids
+https://aixiv.online/abs/2612.03603	permanent	Lieb's Permanental Dominance Conjecture for Primitive Groups, All Subgroups of S_7, and Large-Degree Alternating and Symmetric Characters
+https://aixiv.online/abs/2612.03637	permanent	The permanent in the squarefree Nullsack and Knapsack polynomials
+https://aixiv.online/abs/2612.03659	permanent	Pierce's conjecture on permanents of singular correlation matrices in orders three, four and five
+https://aixiv.online/abs/2612.03707	Gurvits	Open-Neighborhood Clifford-Symplectic Theorems for Christandl's Complex PPT^2 Conjecture in Dimension Four
+https://aixiv.online/abs/2612.03710	row factor	Unconditional LDU decomposition of the five-parameter ASEP bimoment matrix and resolution of the Brak-Moore conjecture
+https://aixiv.online/abs/2612.03829	permanent	Lower bounds for determinantal complexity via affine linear subspaces and Hessian rank loci
+https://aixiv.online/abs/2612.03863	row factor	The lower fluctuation of the smaller invariant factor in cubic constant gluing
+https://aixiv.online/abs/2612.03904	permanent	The permanent graph lies outside the complex polynomial hierarchy
+https://aixiv.online/abs/2612.03970	permanent	Permanent minimization on Brualdi's family of faces
+https://aixiv.online/abs/2612.03991	permanent	Pierce's conjecture on permanents of singular correlation matrices in orders three to eight
+https://aixiv.online/abs/2612.03992	row factor	Lavi's quadratic permanental conjecture on cactus supports and for the partitions (2,1^(n-2)), (2,2,1^(n-4)) and (3,1^(n-3)), with order six for (4,1,1) and (2,2,2)
+https://aixiv.online/abs/2612.04016	Gurvits	Open-Neighborhood Clifford-Symplectic Theorems for Christandl's Complex PPT^2 Conjecture in Dimension Four
+https://aixiv.online/abs/2612.04022	permanent	Permanent monotonicity in order four via flags of the Birkhoff polytope
+https://aixiv.online/abs/2612.04067	permanent	A proof that OEIS A403328(n) = A403267(n) for all n >= 7 (maximum permanent of Hessenberg-Toeplitz matrices on 1..n+1) (v1.1)
+https://aixiv.online/abs/2612.04078	row factor	Universal q-Alphabet Generalization of Hardin's 2x3 / 3x2 Cyclic-Ascent Arrays and Complete Resolution of OEIS A207042–A207050
+https://aixiv.online/abs/2612.04103	Gurvits	A complementary-projection obstruction to optimal Schmidt witnesses
+https://aixiv.online/abs/2612.04287	permanent	Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of S_7
+https://aixiv.online/abs/2612.04568	row factor	Every Simple Directed Graph Has a Signed Lyapunov Minor That Is a Sum of Squares in Every Cholesky Order
+https://aixiv.online/abs/2612.04605	Minc, permanent	Strong Modulus Marcus Inequality and Sub-Pate Permanental Domination for Rank-One Diagonal Block Matrices Across All m >= 1, k >= 3
+https://aixiv.online/abs/2612.04607	permanent	Two-hub circuit bounds with a mean-width charge have optimal bridge width $\Theta(B^{3/2}/(\log B)^{1/4})$
+https://aixiv.online/abs/2612.04614	row factor	A Purely Analytic All-q Resolution of the Wide Partition and Latin Tableau Conjectures Under the Half-Bounded Aspect Condition lambda_1 <= 2 lambda_ell
+https://aixiv.online/abs/2612.04629	row factor	Stringy poles and negative Hodge numbers in symmetric powers
+https://aixiv.online/abs/2612.04658	row factor	The lower fluctuation of the smaller invariant factor in cubic constant gluing
+https://aixiv.online/abs/2612.04745	row factor	The average number of pinned distances in a convex polygon
+https://aixiv.online/abs/2612.04775	permanent	Lieb's permanental dominance conjecture for immanants
+https://aixiv.online/abs/2612.04786	permanent	Ordinary permanental dominance by exchange and Gaussian dilution
+https://aixiv.online/abs/2612.04859	row factor	The diameter of the $n\times n\times 1$ Rubik's Square: the exact leading constant
+https://aixiv.online/abs/2612.04924	permanent	Pierce's conjecture on permanents of singular correlation matrices in orders three to eight
+https://aixiv.online/abs/2612.04925	Minc, permanent	The line-sum n−1 case of Minc's Conjecture 24
+https://aixiv.online/abs/2612.04936	Minc, permanent	Complete Unconditional Resolution of Marcus's Block-Permanent Conjecture at Order Six via a Three-Channel Multi-Bend Walled-Brauer Decomposition and Exact Rational LDL^T Certificates
+https://aixiv.online/abs/2612.04975	permanent	Singular values of a matrix, its permanent and the cost of sampling without replacement
+https://aixiv.online/abs/2612.04977	row factor	RSK shapes with prescribed margins and high moments of secular coefficients
+https://aixiv.online/abs/2612.05105	Gurvits	Sharp spectral guarantees for Schmidt number
+https://aixiv.online/abs/2612.05192	permanent	Lieb's permanental dominance conjecture for ordinary immanants
+https://aixiv.online/abs/2612.05256	permanent	Virtual extended formulations from efficient optimization
+https://aixiv.online/abs/2612.05272	row factor	The triangular Hilbert transform: the full Hölder range and maximal truncations
+https://aixiv.online/abs/2612.05435	row factor	Depth Separation for Norm-Constrained ReLU Networks and a Conjecture of Yang and Zhou
+https://aixiv.online/abs/2612.05437	permanent	Exponential Equidistribution of the Permanent in Odd Characteristic
+https://aixiv.online/abs/2612.05553	row factor	Optimal binary words with distinct pairwise Hamming distances
+https://aixiv.online/abs/2612.05615	row factor	Von Neumann algebras of large free spheres
+https://aixiv.online/abs/2612.05694	row factor	Constant-factor hardness of complex tensor border rank
+https://aixiv.online/abs/2612.05724	permanent	Machine-checked lower bounds for regular determinantal representations of the permanents of size 5, 6 and 7
+https://aixiv.online/abs/2612.05736	row factor	Von Neumann algebras of sparse quantum matrices
+https://aixiv.online/abs/2612.06027	row factor	Uniform Convergence for VC Classes under Dobrushin Dependence
+https://aixiv.online/abs/2612.06054	row factor	Learning After Commitment: Minimax Rates for Irreversible Shortlists Across Related Bandits
+https://aixiv.online/abs/2612.06064	row factor	How Many Rounds Does a Macro-F1 Comparison Need?
+https://aixiv.online/abs/2612.06076	row factor	A strict 149/200 bound for domination in Cartesian products of graphs
+https://aixiv.online/abs/2612.06098	row factor	Structural Obstructions to Latin-Square Gram Matrices: Alternating Cycles, Prime Valuations and Figure-Eight Supports
+https://aixiv.online/abs/2612.06111	row factor	Automatic traciality at finite couplings and quantitative obstructions to hypertraces
+https://aixiv.online/abs/2612.06272	row factor	Mixed Packing and Covering LPs in O(N/ε) Time
+https://aixiv.online/abs/2612.06277	row factor	A strict 149/200 bound for domination in Cartesian products of graphs
+https://aixiv.online/abs/2612.06279	permanent	Pierce's conjecture on permanents of singular correlation matrices in orders three to eight
+https://aixiv.online/abs/2612.06285	row factor	Universal Inequalities for Zero-Error Codes, Shannon Capacity and Field Bounds
+https://aixiv.online/abs/2612.06306	row factor	A geometric formula for suprema of decoupled Gaussian chaoses
+https://aixiv.online/abs/2612.06505	row factor	Arbitrarily long squares that remain square after a base-47 digit shift
+https://aixiv.online/abs/2612.06608	row factor	Formal Lean 4 Proof Discharging the Five-Dimensional 60-Block Zonal Positivity Hypothesis (Cos13.ZonalPSD 5 Cos13.cfg543)
+https://aixiv.online/abs/2612.06628	row factor	Vizing's domination conjecture when both domination numbers are four
+https://aixiv.online/abs/2612.06724	permanent	A sharp cut inequality and four-block bounds for Marcus's block-permanent conjecture with $2\times2$ blocks
+https://aixiv.online/abs/2612.06737	permanent	An Explicit, Asymptotically Sharp Lower Bound for the Chow Rank of the Permanent
+https://aixiv.online/abs/2612.06861	permanent	Limits of Coupled Flattenings and Polynomial Certificates for the Permanent
+https://aixiv.online/abs/2612.07031	permanent	Proof of the Weighted Permanent Conjecture
+https://aixiv.online/abs/2612.07097	row factor	Nonexistence of existential embeddings of free group factors into matrix ultraproducts
+https://aixiv.online/abs/2612.07100	row factor	One Proof of All Three Cases of the Kannan-Tetali-Vempala Conjecture
+https://aixiv.online/abs/2612.07232	row factor	Free transport and large submatrices of quantum rotations
+https://aixiv.online/abs/2612.07309	row factor	Orthogonal quantum Latin squares of maximal cardinality in every sufficiently large order
+https://aixiv.online/abs/2612.07420	row factor	Finite-Variance Universality for the Typical Number of Nash Equilibria
+https://aixiv.online/abs/2612.07440	Gurvits	The Typical Random Game Has Fewer Nash Equilibria Than the Average
+https://aixiv.online/abs/2612.07443	Minc	The Cost of Private Randomization
+https://aixiv.online/abs/2612.07571	row factor	Tight Projection Complexity for Approximate Solutions of Linear Systems
+https://aixiv.online/abs/2612.07630	row factor	The Exact $\mathbb{F}_2$-Rank of $2\times3$ by $3\times4$ Matrix Multiplication
+https://aixiv.online/abs/2612.07635	row factor	Approximating classical and quantum zero-error capacity at every block length
+https://aixiv.online/abs/2612.07668	permanent	A Sharp Joint Carlen–Lieb–Loss Inequality for the Permanent and Determinant of Complex Matrices
+https://aixiv.online/abs/2612.07698	permanent	Super-Exponential Border Chow Rank of Inversion-Weighted $q$-Permanents over Arbitrary Fields
+https://aixiv.online/abs/2612.08018	row factor	Sharp Additive Constants for Prefix Matrix Factorizations and Triangular Truncation
+https://aixiv.online/abs/2612.08045	permanent	On the support of a product of linear forms, weighted permanents and additive bases
+https://aixiv.online/abs/2612.08141	permanent	Nonzero permanents in characteristic p: a sufficient condition for the Wu–Yang theorem, with a uniform proof of small cases of Kahn's conjecture
+https://aixiv.online/abs/2612.08186	row factor	A balance criterion for binomial digit descent
+https://aixiv.online/abs/2612.08216	row factor	A proof of Ziegler's conjecture on cubic Thue equations over C[T]
+https://aixiv.online/abs/2612.08233	Minc	Same capital, different saving: believed to 0.003%, proved to 0.1%
+https://aixiv.online/abs/2612.08293	permanent	$\NPR\neq\PARR$, $\Sigma_2^{\RR}\neq\PARR$, and $\BIPR\neq\PARR$
+https://aixiv.online/abs/2612.08525	Minc	The minimum signed Wiener index of a tree
+https://aixiv.online/abs/2612.08586	permanent	Lieb's permanental dominance conjecture: does the permanent of a positive semidefinite matrix dominate every normalized immanant?
+https://aixiv.online/abs/2612.08644	permanent	Weak and strong edge weightings of hypergraphs and the list 1-2-3 conjecture via Saxton's permanent conjecture
+https://aixiv.online/abs/2612.09143	row factor	Stein's (1979) Cone Multiplier Conjecture Is True in Every Dimension
+https://aixiv.online/abs/2612.09528	permanent	The ADE Kernel-Lattice Tower, E_8 Permanent All-Base Disconnection, and Higher-Rank Toric Flops of Positive-Definite Nahm Sums
+https://aixiv.online/abs/2612.09874	row factor	Integer Domination on Cartesian Products: the Brešar–Henning–Klavžar Inequality for $k \ge 3$ in Lean 4 and Bounds for $k = 2$
+https://aixiv.online/abs/2612.09952	permanent	Minimum and maximum of the permanent of polystochastic matrices of order $3$
+https://aixiv.online/abs/2612.10251	row factor	Prime-power root counts and joint moments for two sextics
+https://aixiv.online/abs/2612.10255	row factor	The gcd spectrum of repunits with one digit set to zero in a pair of adjacent columns
+https://aixiv.online/abs/2612.10270	Gurvits, Minc, permanent, row factor	Random-order entropy bounds for permanents and two conjectures of Gurvits and Samorodnitsky
+https://aixiv.online/abs/2612.10352	permanent	Soules' conjecture for real positive semidefinite matrices holds exactly through order five
+https://aixiv.online/abs/2612.10369	permanent	Smaller circuits for permanents and hafnians
+https://aixiv.online/abs/2612.10729	row factor	Row and column thresholds for three-zero sign patterns
+https://aixiv.online/abs/2612.10836	permanent	Monotone approximation of the permanent near the all-ones matrix: a sharp threshold, the partition principle and random formulas
+https://aixiv.online/abs/2612.10849	row factor	Circulant Butson Hadamard matrices $BH(n,4)$ with few odd prime factors
+https://aixiv.online/abs/2612.10872	row factor	Prescribing the size of maximal partial Hadamard matrices
+https://aixiv.online/abs/2612.10948	row factor	Exponential Growth at the Undirected Threshold on at Least 22 Letters
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-27-000019	permanent	yuhangshi888/sun-cotangent-permanent-counterexample-lean
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-29-000006	permanent	nimaanari/formalization-beyond-bethe
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-08-000007	permanent	Sharp robustness and stability of the four-row permanent inequality
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-14-000005	row factor	Heterogeneous Hegselmann–Krause dynamics: counterexamples to two conjectures and a theorem of Mirtabatabaei and Bullo
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-22-000017	Gurvits, permanent	Counting Steiner triple systems: Wilson (1974) and Linial–Luria (2013)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-03-000025	row factor	Goldbach numbers in short intervals of length x^(26/1075+ε)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-13-000003	permanent	OEIS A002454: the odd-order permanent identity (She–Sun–Xia)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-21-000005	permanent	Numerical Linear Algebra, Explained: Twenty Problem Resolutions
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000016	row factor	Tensor stability and flat orthogonal optimization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078	permanent	Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000009	permanent	Exact Matching in Subexponential Time
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000089	permanent	Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000067	permanent	Counterexamples to the Brualdi–Cao–Goldwasser full indecomposability conjecture
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000026	row factor	Breaking and Mapping the Clifford Ceiling: Conditional HGP Schur Saturation, Prime-Power Frobenius Obstructions, Two-Local Escape, and a Finite 21-Representative AGL(4,2) Cocycle Reduction
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000017	Gurvits	Open Quantum Problem 15: the Gurvits–Barnum purity criterion
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000032	permanent	Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000045	permanent	The stochastic corrector collapses at large copy number below the Eigen threshold qσ = 1
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000050	permanent	Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000033	row factor	Unconditional Sub-Exponential abc Inequality over Arbitrary Algebraic Number Fields
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000049	permanent	Composite-modulus divisibility of half-order even-power additive permanents (OEIS A278847)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000022	row factor	Every Simple Directed Graph Has a Signed Lyapunov Minor That Is a Sum of Squares in Every Cholesky Order
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000029	row factor	Inversive distance and the capacity of Maxwell channels, passive relays and gravity
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000088	permanent	Lieb's permanental dominance conjecture for ordinary immanants and its equality cases
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000129	permanent	Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000031	row factor	Instantaneous Uniform Mixing on Cycle Graphs: Unconditional Exclusion of Even Cycles and Complete Characterization Under Schanuel's Conjecture
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000047	permanent	Schur tests for the record function of a rooted forest
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000121	Gurvits	Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000325	row factor	Approximate Duality from the Entropy of Linear Combinations
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000015	Gurvits, permanent	Square-root cancellation for the signs of Latin squares (Alpoge)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000029	permanent	Specification Fidelity and Permanent Boundaries in Formalized Algebraic Circuit Lower Bounds
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000028	Gurvits	Universal Matrix-Level Bounds on Open Quantum Problem 15 (Explicit Purity Band, Antisymmetric Flip Neighborhood, Universal Rank-3 Sharp Theory, and Two-Peak Families) in Lean 4
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000045	row factor	A Logarithmic Lower Bound for Entanglement in Prime Marginals
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000094	row factor	DK10 MarkovClinical: Certified Degree-Optimal Markov Bases, Exact Markov Degrees, and Sharp Positive-Margin Fiber-Connectivity Thresholds for Stratified Clinical Trials and Diploid Genetic Epistasis
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000106	row factor	Large deviation local limit theorems and limits of biconditioned planar maps
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000235	row factor	Scale-free contraction bounds, saturation floors, Harary-Wielandt sign cancellation, gain sensitivity, and modular stability of firing-rate connectomes
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000322	Gurvits	Open Quantum Problem 15 (Suite v3): Universal 1,600x Purity Collar, Single-Negative-Eigenvalue Witness Exclusion, Conditional Purity, Sharp 3x3 Bell Radii, and Strictly-PPT Obstructions in Lean 4
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000328	permanent	Global threshold theorems for network SIRS epidemics with births, deaths, vaccination and saturation
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000004	permanent	Sign matrices with zero permanent: Teichert's characterization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000066	permanent	Sharp margins, permanent premises and the cost of certifying a point
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000141	permanent	Simultaneous next wins, normalized frequencies and affine rank
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000142	permanent	Sharp stabilization and integer realization for two probes

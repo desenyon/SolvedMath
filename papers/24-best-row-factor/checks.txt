@@ -1,0 +1,6 @@
+Uniform rows through size 6 and three two-entry rows passed.
+(1, 1, 2) R 2.5347369366  diagnostic saving 2.481e-06  matrices 216  max ratio 0.9824818
+(1, 2, 3) R 3.8479959320  diagnostic saving 7.639e-11  matrices 216  max ratio 0.9477416
+(1, 1, 4, 4) R 6.0852951615  diagnostic saving 3.059e-06  matrices 180  max ratio 0.7880617
+(1, 2, 3, 4, 5) R 8.2273539699  diagnostic saving 8.552e-14  matrices 132  max ratio 0.8680914
+(1, 2, 2, 3, 3, 4) R 7.7104328011  diagnostic saving 5.723e-10  matrices 72  max ratio 0.8779498
