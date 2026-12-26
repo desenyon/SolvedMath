@@ -1,0 +1,443 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\AF}{\operatorname{AF}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathcal D}
+\date{26 December 2026. Research draft.}
+\title[The Alexandrov--Fenchel constant of mixed discriminants]{A strict upper bound for the Alexandrov--Fenchel constant of mixed discriminants}
+\hypersetup{pdftitle={A strict upper bound for the Alexandrov-Fenchel constant of mixed discriminants},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Gurvits conjectured that the optimal additive loss in a generalized
+Alexandrov--Fenchel inequality for mixed discriminants grows as $n$.
+We prove that the loss is at most $15n/16$ for every $n\ge2$.
+The main estimate bounds the mixed discriminant of trace-one positive
+definite matrices by an exponential in the sum of their squared
+Hilbert--Schmidt norms. To choose a slot for the induction, we average
+reciprocals of quadratic forms over the eigenvectors of all the matrices.
+After scaling, the same sum of squared norms occurs in the spectral
+lower bound of Gurvits and Leake. The barycenter condition allows us to
+compare the two estimates even when matrices are repeated.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The conjecture}
+
+For an ordered list $B=(B_1,\ldots,B_n)$ of Hermitian matrices of order
+$n$, use the normalization
+\[
+ \dd(B)=[x_1\cdots x_n]\det\Big(\sum_i x_i B_i\Big).
+\]
+Fix positive semidefinite Hermitian matrices $A_1,\ldots,A_n$ over $\C$.
+For $\alpha\in\mathbb N^n$ with $\sum_i\alpha_i=n$, allowing zero entries,
+write $M(\alpha)$ for $\dd$ of a list containing $\alpha_i$ copies of $A_i$.
+Permuting the list just renames the variables. Suppose
+\begin{equation}\label{mean}
+ \alpha=\sum_{r=1}^m\gamma_r\alpha^{(r)},\qquad
+ \gamma_r\ge0,\qquad \sum_{r=1}^m\gamma_r=1,
+\end{equation}
+where each $\alpha^{(r)}$ is another such multiplicity vector.
+Let $\AF(n)$ be the infimum of the real numbers $c$ for which
+\begin{equation}\label{goal}
+ \prod_r M(\alpha^{(r)})^{\gamma_r}\le e^c M(\alpha)
+\end{equation}
+holds for all these data, with $0^0=1$.
+When all terms are positive, $c$ bounds the excess of the weighted
+average of the endpoint logarithms over the logarithm at the center.
+The product form includes singular tuples.
+
+Gurvits \cite[\S5.1, Theorem 5.2]{G} proved the bound
+$\log(n^n/n!)$ and gave a cyclic example with a loss of linear order.
+Conjecture 5.3 in the same preprint predicts $\AF(n)/n\to1$.
+
+\begin{theorem}\label{main}
+For every $n\ge2$ one has $\AF(n)\le15n/16$.
+In particular, Conjecture 5.3 of \cite{G} is false.
+\end{theorem}
+
+The proof compares two estimates. Put $p(B)=\tr(B^2)$ for a Hermitian
+matrix $B$. For positive definite matrices of trace one we prove
+\begin{equation}\label{high}
+ \log\dd(B_1,\ldots,B_n)\le-\frac1{16}\sum_i(1-p(B_i)).
+\end{equation}
+There is no restriction on $\sum_i B_i$ in this estimate.
+If in addition $\sum_i B_i=I$, the lower bound of Gurvits and Leake
+\cite[\S7.3]{GL} gives
+\begin{equation}\label{low}
+ \log\dd(B_1,\ldots,B_n)\ge -n+\frac14\sum_i p(B_i).
+\end{equation}
+Thus a small sum of squared norms improves the upper bound and a
+large sum improves the lower bound. We first explain how to apply
+these inequalities to different lists.
+
+\section{Balancing the central list}
+
+Assume for now that every $A_i$ is positive definite.
+Write $B_1,\ldots,B_n$ for the central list, with repetitions.
+The coefficient definition gives
+\begin{equation}\label{rules}
+ \dd((c_i T^*B_iT)_i)=|\det T|^2\Big(\prod_i c_i\Big)\dd(B).
+\end{equation}
+Indeed, the two determinants factor out and each variable is used
+once. For an invertible $T$ replace every $A_i$ by
+\[
+ \widehat A_i=\frac{T^*A_iT}{\tr(T^*A_iT)} .
+\]
+Both sides of \eqref{goal} acquire the factor
+$|\det T|^2\prod_i\tr(T^*A_iT)^{-\alpha_i}$, by \eqref{mean}.
+
+\begin{lemma}\label{scale}
+One can choose $T$ invertible so that the normalized central list
+$\widehat B$ satisfies $\sum_i\widehat B_i=I$.
+\end{lemma}
+\begin{proof}
+Maximize
+\[
+ \frac{|\det T|^2}{\prod_i\tr(T^*B_iT)}
+\]
+on the unit sphere of matrices for the maximum entry norm.
+Every denominator factor is positive for $T\ne0$, since some column
+is nonzero. Compactness gives a maximum, positive by comparison
+with the identity. Thus a maximizer is invertible. Homogeneity
+makes it a maximizer over all nonzero matrices.
+
+For an invertible $N$, comparison with $TN$ yields
+$|\det N|^2\le\prod_i\tr(N^*\widehat B_i N)$.
+Choose a unitary $V$ diagonalizing $\sum_i\widehat B_i$. For a column
+$u$ of $V$ take $N$ to be $V$ with this column multiplied by a real
+number $t$ near 1. Then
+\[
+ t^2\le\prod_i\big(1+(t^2-1)u^*\widehat B_i u\big).
+\]
+The difference has a minimum of zero at $t=1$. Differentiating there
+gives $\sum_i u^*\widehat B_i u=1$. This holds for each column, so
+every eigenvalue of the sum equals 1.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming \eqref{high} and \eqref{low}]
+Use Lemma~\ref{scale} and work with the normalized matrices. Put
+$P=\sum_i\alpha_i p(\widehat A_i)$.
+By \eqref{mean} the corresponding sums at the endpoints have weighted
+average $P$. Apply \eqref{high} at every endpoint and \eqref{low} at
+the center. The logarithmic excess is at most
+\[
+ \frac{P-n}{16}-\left(-n+\frac P4\right)
+ =\frac{15n-3P}{16}\le\frac{15n}{16}.
+\]
+By \eqref{rules} the same product inequality holds before normalization.
+
+For semidefinite inputs apply this inequality to $A_i+\varepsilon I$,
+$\varepsilon>0$, and let $\varepsilon$ decrease to zero.
+The coefficient is a polynomial in the entries and is nonnegative
+in the limit by positivity in the definite case, established below.
+Each positive power is continuous on $[0,\infty)$, and zero weights
+give constant factors. This proves \eqref{goal} in full generality.
+In particular, a positive product forces a positive central value.
+Taking identical lists of identity matrices shows that admissible
+constants are nonnegative. Hence the infimum is well defined and
+the asserted upper bound follows.
+\end{proof}
+
+\section{The upper estimate}
+
+Expand each trace-one positive definite matrix in an orthonormal
+eigenbasis,
+\[
+ B_i=\sum_j a_{ij}u_{ij}u_{ij}^*,\qquad a_{ij}>0,\qquad \sum_j a_{ij}=1 .
+\]
+Write $S=\sum_i B_i$ and $s_{ij}=u_{ij}^*S u_{ij}$.
+The quantity $s_{ij}-a_{ij}$ is the total trace lost from the other
+matrices on restriction to $u_{ij}^\perp$.
+
+\begin{lemma}\label{choose}
+There is an index $i$ for which
+\[
+ \sum_j a_{ij}\exp\big(-\tfrac78(s_{ij}-a_{ij})\big)
+ \le\exp\big((p(B_i)-1)/16\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $S$ have eigenvalues $b_k>0$ and orthonormal eigenvectors $v_k$.
+For $q_{ijk}=|v_k^*u_{ij}|^2$ we have
+$\sum_k q_{ijk}=1$, $s_{ij}=\sum_k q_{ijk}b_k$, and
+$\sum_{i,j}a_{ij}q_{ijk}=b_k$. Convexity of the reciprocal gives
+\[
+ \sum_{i,j}\frac{a_{ij}}{s_{ij}}
+ \le\sum_k\frac{\sum_{i,j}a_{ij}q_{ijk}}{b_k}=n .
+\]
+Choose $i$ with $\sum_j a_{ij}/s_{ij}\le1$.
+
+For $s>0$ and $0\le a\le s$, set $x=s-a$ and $y=2-a-1/s$.
+Then $y\le x$ by $s+1/s\ge2$, and $y\le2$. Consequently
+$y(1+7x/8)\le x+7x/4\le 6(7x/8)$, so
+\[
+ e^{-7x/8}\le\frac1{1+7x/8}\le1-\frac{(1-a)+(1-1/s)}6 .
+\]
+Average with weights $a_{ij}$ in the chosen slot.
+The second parenthesis has nonnegative average, and the first has
+average $1-p(B_i)\ge0$. The resulting upper bound
+$1-(1-p(B_i))/6$ is at most $\exp((p(B_i)-1)/16)$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{high}]
+Write $c(B)=(p(B)-1)/16$. We prove positivity and the upper bound
+by induction on the dimension. In dimension one the trace-one matrix
+is $[1]$ and there is equality. Positive rescaling then gives
+positivity for arbitrary positive definite arguments.
+
+For $n\ge2$ choose $i$ by Lemma~\ref{choose}. By multilinearity, we can
+replace $B_i$ by $uu^*$ for $u=u_{ij}$ and average the answers with
+weights $a_{ij}$. In a unitary basis containing $u$, extracting the
+variable of $uu^*$ takes a principal cofactor. Thus the answer for
+this $j$ is the mixed discriminant of the other matrices compressed
+to $u^\perp$ \cite[Lemma 2.5]{B}.
+
+For $l\ne i$ write $C_l$ for the compression of $B_l$,
+$b=u^*B_lu$, $t=1-b=\tr C_l$, and $R_l=C_l/t$.
+Here $t>0$ and $R_l$ is positive definite of trace one.
+In the chosen basis the squared Hilbert--Schmidt norm is a sum of
+squared entry moduli, so $t^2p(R_l)\le p(B_l)$. Since $p(R_l)\le1$,
+\[
+ p(R_l)-p(B_l)\le (1-t^2)p(R_l)\le 2b.
+\]
+Together with $1-b\le e^{-b}$ this yields
+\[
+ t\exp c(R_l)\le \exp\big(c(B_l)-7b/8\big).
+\]
+The induction hypothesis applied to the normalized compressions now
+bounds the positive cofactor by
+\[
+ \exp\Big(\sum_{l\ne i}c(B_l)-\tfrac78(s_{ij}-a_{ij})\Big).
+\]
+Averaging and applying Lemma~\ref{choose} proves \eqref{high}.
+\end{proof}
+
+\section{The spectral lower bound}
+
+For completeness we give the argument for the lower estimate used
+in the proof. The sharper product in \eqref{GL} below is due to
+Gurvits and Leake \cite[\S7.3]{GL}. Their normalization divides
+$\dd$ by $n!$. We use the stable polynomial pairing method of
+Anari and Oveis Gharan \cite[\S4]{AO}, writing the complementary
+monomials explicitly.
+
+A polynomial is stable if it has no zero when each variable has
+positive imaginary part. It is multiaffine if it is affine separately
+in each variable. For a distinguished pair $x,y$ write
+\[
+ f=a+bx+cy+dxy,\qquad L_{x,y} f=b+c,
+\]
+with coefficients depending on the remaining variables.
+
+\begin{lemma}\label{pair}
+Let $f$ be stable, multiaffine and nonnegative on the nonnegative
+orthant. Suppose that for all positive real inputs
+\[
+ f(x,y,z)\ge H(z)x^u y^v,\qquad H(z)>0,\quad u,v>0,\quad u+v=1.
+\]
+Then $L_{x,y}f$ is stable and multiaffine and satisfies
+\[
+ (L_{x,y}f)(z)\ge u^u v^v H(z)
+\]
+for positive $z$. It is nonnegative on the nonnegative orthant.
+\end{lemma}
+
+\begin{proof}
+Fix real nonnegative $z$. The coefficients $a,b,c,d$ are nonnegative,
+as is seen by setting a variable to zero or taking successive leading
+slopes on $[0,\infty)$. Also $ad\le bc$. Indeed, if $ad>bc$, setting
+$x=\mathrm i$ gives a root
+$y=-(a+b\mathrm i)/(c+d\mathrm i)$ with imaginary part
+$(ad-bc)/(c^2+d^2)>0$. The denominator stays nonzero and the root
+stays in the upper half-plane under a small positive imaginary shift
+of the remaining variables. This contradicts stability.
+
+For positive $z$ suppose first that $a,b,c>0$. Set
+$x=au/(bv)$ and $y=av/(cu)$. Then $dxy\le a$ and
+\[
+ H(z)x^u y^v\le f(x,y,z)\le a/(uv).
+\]
+Rearranging and using weighted arithmetic--geometric mean gives
+\[
+ u^u v^v H(z)\le (b/u)^u(c/v)^v\le b+c .
+\]
+For zeros, increase $b,c$ by $\varepsilon>0$ and $a$ by
+$\varepsilon^2/(1+d)$. The lower bound persists, as does $ad\le bc$
+for the modified coefficients. Let $\varepsilon$ tend to zero.
+
+We include the stability argument to cover possible drops in degree.
+A pointwise limit of stable multiaffine polynomials in a fixed finite
+list of variables is either stable or identically zero. Indeed, the
+limit is affine in each variable. At a zero in the product of upper
+half-planes a nonzero slope in one variable would force nearby zeros of
+the approximants, by the formula for the root of a linear polynomial.
+Thus the limit vanishes along each coordinate line through this point.
+Changing one coordinate at a time within the half-planes propagates the
+zero to their whole product. Affine interpolation finishes the claim.
+
+Set $g(t)=f(t,t,z)=a+(b+c)t+dt^2$. Sending $R$ to infinity in
+$g(\mathrm iR)/(\mathrm iR)^2$ shows that $d$ is stable or identically
+zero as a polynomial in $z$. In the latter case use
+$g(\mathrm iR)/(\mathrm iR)$ for $b+c$. Otherwise, at every upper
+half-plane input $z$ the quadratic has both roots in the closed lower
+half-plane. Their midpoint, the root of $g'$, lies there as well.
+Thus $b+c+2d\mathrm i t$ is stable in $z$ for $t>0$. Letting $t$
+decrease to zero gives the same alternative for $b+c$.
+The positive lower bound excludes the zero polynomial.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{low}]
+Retain the spectral notation from Section 3 and assume $\sum_iB_i=I$.
+Now $0<a_{ij}<1$ since $n\ge2$. Define
+\[
+ P(x)=\det\Big(\sum_{i,j}x_{ij}a_{ij}u_{ij}u_{ij}^*\Big),\qquad
+ Q(y)=\prod_i\Big(\sum_j\prod_{k\ne j}y_{ik}\Big).
+\]
+Both polynomials are multiaffine. For $P$, changing one variable
+changes a single diagonal entry in a suitable basis. The product
+$PQ$ is nonnegative at real nonnegative inputs. If every input lies
+in the open upper half-plane, the matrix in $P$ has positive definite
+imaginary part, since the sum of its coefficient matrices is $I$.
+It has no kernel. Each factor of $Q$ is
+$(\prod_j y_{ij})\sum_j 1/y_{ij}$, with the sum having strictly
+negative imaginary part. Thus $PQ$ is stable.
+
+For $x>0$ let $v_k$ be orthonormal eigenvectors of the matrix in $P$,
+of eigenvalues $\lambda_k$. For each $k$ the numbers
+$a_{ij}|v_k^*u_{ij}|^2$ sum to one over $i,j$ and express
+$\lambda_k$ as a weighted average of $x_{ij}$. Applying concavity of
+the logarithm and summing over $k$ gives
+\[
+ \log P(x)\ge\sum_{i,j} a_{ij}\log x_{ij}.
+\]
+For $y>0$ apply the same concavity with weights $a_{ij}$ to the
+numbers $1/(a_{ij}y_{ij})$ at each fixed $i$. This gives
+\[
+ \log Q(y)\ge\sum_{i,j}
+ \big((1-a_{ij})\log y_{ij}-a_{ij}\log a_{ij}\big).
+\]
+
+Apply Lemma~\ref{pair} successively to all pairs $x_{ij},y_{ij}$
+with $u=a_{ij}$, $v=1-a_{ij}$. In the logarithm of the bound the
+contribution $a_{ij}\log a_{ij}$ cancels the corresponding negative
+term from $Q$. The final constant is therefore at least
+$\prod_{i,j}(1-a_{ij})^{1-a_{ij}}$.
+
+To identify this constant, each monomial of $Q$ omits exactly one
+index $j_i$ in each row. Elimination retains only terms using exactly
+one variable from each pair. Thus in $P$ only the monomial
+$\prod_i x_{i j_i}$ contributes to this choice. Its coefficient is
+$\dd((a_{i j_i}u_{i j_i}u_{i j_i}^*)_i)$, by setting all other
+variables to zero. Summing over choices gives $\dd(B)$ by
+multilinearity. We have proved
+\begin{equation}\label{GL}
+ \dd(B)\ge\prod_{i,j}(1-a_{ij})^{1-a_{ij}}.
+\end{equation}
+Finally, for $0<a<1$ put $s=\sqrt{1-a}$. The inequality
+$\log(1/s)\le1/s-1$ gives
+\[
+ (1-a)\log(1-a)\ge 2s^2-2s=-a+(1-s)^2\ge -a+a^2/4 .
+\]
+Summing gives \eqref{low}.
+\end{proof}
+
+\clearpage
+\section*{Scope and formal verification}
+
+Theorem~\ref{main} rules out the proposed limit. It leaves the sharp
+asymptotic loss open. For diagonal matrices, Nguyen
+\cite[Theorem 1.3]{N} gives a stronger upper estimate for permanents,
+with the factor on the right of \eqref{GL} multiplied by $2^{n/2}$.
+The present upper estimate does not establish that factor for
+Hermitian matrices. The more general question about stable polynomials
+in \cite[\S3, question 3]{NW} also remains outside the theorem.
+
+There are two different uses of the spectrum in this argument.
+In Lemma~\ref{choose} the eigenvectors of the sum need only resolve
+the identity. The resulting reciprocal estimate selects one matrix
+before the compression step. In \eqref{GL} the identity sum itself is
+needed to make each weighted average a probability average. This
+distinction matters because a single change of basis and scale balances
+the central list, while the sums of the endpoint lists can differ.
+
+The Lean development in namespace \texttt{AF} uses a word of length
+$n$ to specify a list. The results \texttt{word\_exists} and
+\texttt{count\_total} relate words and multiplicity vectors.
+The definition \texttt{mixed} uses the determinant coefficient, and
+\texttt{mixed\_value} identifies it with the nonnegative quantity used
+in the product inequality. The estimates \eqref{high} and \eqref{GL}
+are \texttt{upper} and \texttt{spectral\_lower}. The proofs of
+\texttt{scaling} and \texttt{defect\_invariant} justify the change of
+matrices. The statements \texttt{geometric\_bound} and
+\texttt{weighted\_log\_bound} include semidefinite inputs.
+The final results are \texttt{af\_bound} and \texttt{conjecture\_5\_3}.
+
+Parts of the coefficient and change-of-basis code adapt the real
+matrix formalization from the earlier draft on mixed discriminants
+in this collection (paper 18). The verification files accompanying
+this paper include the complex versions and the full proof of the
+stable polynomial estimate.
+
+\begin{thebibliography}{99}
+\bibitem{AO}
+N. Anari and S. Oveis Gharan,
+\href{https://arxiv.org/abs/1702.02937v1}{A generalization of permanent
+inequalities and applications in counting and optimization},
+arXiv:1702.02937v1 (2017).
+
+\bibitem{B}
+A. Barvinok,
+\href{https://doi.org/10.1016/j.laa.2015.11.040}{Concentration of the
+mixed discriminant of well-conditioned matrices},
+\emph{Linear Algebra Appl.} \textbf{493} (2016), 120--133.
+
+\bibitem{G}
+L. Gurvits,
+\href{https://doi.org/10.1016/j.aim.2004.12.002}{The van der Waerden
+conjecture for mixed discriminants},
+\emph{Adv. Math.} \textbf{200} (2006), 435--454.
+Numbering follows
+\href{https://arxiv.org/abs/math/0406420v1}{arXiv:math/0406420v1}
+(2004), pp.~13--15.
+
+\bibitem{NW}
+L. Gurvits,
+\href{https://mathweb.ucsd.edu/~helton/MTNSHISTORY/CONTENTS/2008BLACKSBURG/DIGITALARCHIVE/Papers/042.pdf}{On Newton(like) inequalities for multivariate homogeneous polynomials},
+MTNS (2008).
+
+\bibitem{GL}
+L. Gurvits and J. Leake,
+\href{https://arxiv.org/abs/2609.21083v2}{Unique minimizers for
+permanents, mixed discriminants, and log-concave polynomials},
+arXiv:2609.21083v2 (2026).
+
+\bibitem{N}
+T. Nguyen,
+\href{https://arxiv.org/abs/2612.40351v1}{Random-order entropy bounds
+for permanents and two conjectures of Gurvits and Samorodnitsky},
+arXiv:2612.40351v1 (2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

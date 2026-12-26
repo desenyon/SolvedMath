@@ -1,0 +1,5 @@
+Dimension 2 passed 15 trials and uniform and singular controls
+Dimension 3 passed 15 trials and uniform and singular controls
+Dimension 4 passed 15 trials and uniform and singular controls
+Dimension 5 passed 15 trials and uniform and singular controls
+Dimension 6 passed 15 trials and uniform and singular controls

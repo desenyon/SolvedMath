@@ -1,0 +1,307 @@
+def AF.Sq.{u_1} : Type u_1 → Type u_1 :=
+fun I => Matrix I I ℂ
+def AF.pencil.{u_1} : {I : Type u_1} → [Fintype I] → (I → AF.Sq I) → Matrix I I (MvPolynomial I ℂ) :=
+fun {I} [Fintype I] A => Matrix.of fun i j => ∑ k, MvPolynomial.C (A k i j) * MvPolynomial.X k
+def AF.ones.{u_2} : (I : Type u_2) → [Fintype I] → [DecidableEq I] → I →₀ ℕ :=
+fun I [Fintype I] [DecidableEq I] => ∑ i, Finsupp.single i 1
+def AF.mixed.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → (I → AF.Sq I) → ℂ :=
+fun {I} [Fintype I] [DecidableEq I] A => (AF.pencil A).det.coeff (AF.ones I)
+def AF.disc.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → (I → AF.Sq I) → ℂ :=
+fun {I} [Fintype I] [DecidableEq I] A => ∑ τ, AF.signR τ * ∑ σ, AF.signR σ * ∏ i, A i (σ i) (τ i)
+def AF.Orth.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → AF.Sq I → Prop :=
+fun {I} [Fintype I] [DecidableEq I] U => Matrix.conjTranspose U * U = 1
+def AF.purity : {I : Type} → [Fintype I] → AF.Sq I → ℝ :=
+fun {I} [Fintype I] A => AF.tr (Matrix.conjTranspose A * A)
+def AF.charge : {I : Type} → [Fintype I] → AF.Sq I → ℝ :=
+fun {I} [Fintype I] A => (AF.purity A - 1) / 16
+def AF.Upper : (I : Type) → [Fintype I] → [DecidableEq I] → Prop :=
+fun I [Fintype I] [DecidableEq I] =>
+  ∀ (A : I → AF.Sq I),
+    (∀ (i : I), Matrix.PosDef (A i)) →
+      (∀ (i : I), AF.tr (A i) = 1) → ∃ r, AF.disc A = ↑r ∧ 0 < r ∧ r ≤ Real.exp (∑ i, AF.charge (A i))
+def AF.plane : {J : Type} → (J → ℂ) → Prop :=
+fun {J} z => ∀ (i : J), 0 < (z i).im
+def AF.Stable : {J : Type} → ((J → ℂ) → ℂ) → Prop :=
+fun {J} f => ∀ (z : J → ℂ), AF.plane z → f z ≠ 0
+def AF.linearVar : {J : Type} → [DecidableEq J] → ((J → ℂ) → ℂ) → Prop :=
+fun {J} [DecidableEq J] f =>
+  ∀ (z : J → ℂ) (i : J) (x : ℂ),
+    f (Function.update z i x) = f (Function.update z i 0) + (f (Function.update z i 1) - f (Function.update z i 0)) * x
+structure AF.Good {J : Type} [DecidableEq J] (f : (J → ℂ) → ℂ) : Prop
+number of parameters: 3
+fields:
+  AF.Good.cont : Continuous f
+  AF.Good.lin : AF.linearVar f
+  AF.Good.stable : AF.Stable f
+  AF.Good.pos : ∀ (z : J → ℝ), (∀ (i : J), 0 ≤ z i) → 0 ≤ f fun i => ↑(z i)
+constructor:
+  AF.Good.mk {J : Type} [DecidableEq J] {f : (J → ℂ) → ℂ} (cont : Continuous f) (lin : AF.linearVar f)
+    (stable : AF.Stable f) (pos : ∀ (z : J → ℝ), (∀ (i : J), 0 ≤ z i) → 0 ≤ f fun i => ↑(z i)) : AF.Good f
+def AF.cost : ℝ → ℝ :=
+fun a => a * Real.log a + (1 - a) * Real.log (1 - a)
+def AF.bill : {J : Type} → (J → ℝ) → (J ⊕ J → ℝ) → J → ℝ :=
+fun {J} p z i => p i * Real.log (z (Sum.inl i)) + (1 - p i) * Real.log (z (Sum.inr i))
+def AF.capacity : {J : Type} → (J → ℝ) → Finset J → ℝ → AF.Joint J → Prop :=
+fun {J} p s K f =>
+  ∀ (z : J ⊕ J → ℝ), (∀ (i : J ⊕ J), 0 < z i) → Real.exp (K + ∑ i ∈ s, AF.bill p z i) ≤ (f fun i => ↑(z i)).re
+def AF.elim : {J : Type} → [DecidableEq J] → J → J → ((J → ℂ) → ℂ) → (J → ℂ) → ℂ :=
+fun {J} [DecidableEq J] i j f z => AF.dx i j f z + AF.dy i j f z
+def AF.contract : {J : Type} → [DecidableEq J] → List J → AF.Joint J → AF.Joint J :=
+fun {J} [DecidableEq J] x x_1 => List.brecOn (motive := fun x => AF.Joint J → AF.Joint J) x AF.contract._f x_1
+def AF.block : {I : Type} → (I → AF.Sq I) → (I → I → ℝ) → I → I → Matrix I I ℂ :=
+fun {I} W a i j => ↑(a i j) • AF.proj (Matrix.col (W i) j)
+def AF.pencilAt : {I : Type} → [Fintype I] → (I → AF.Sq I) → (I → I → ℝ) → (AF.Key I → ℂ) → Matrix I I ℂ :=
+fun {I} [Fintype I] W a z => ∑ i, ∑ j, z (Sum.inl (i, j)) • AF.block W a i j
+def AF.partner : {I : Type} → [Fintype I] → [DecidableEq I] → (AF.Key I → ℂ) → ℂ :=
+fun {I} [Fintype I] [DecidableEq I] z => ∏ i, ∑ j, ∏ l ∈ Finset.univ.erase j, z (Sum.inr (i, l))
+def AF.targetPoly : {I : Type} → [Fintype I] → [DecidableEq I] → (I → AF.Sq I) → (I → I → ℝ) → AF.Joint (I × I) :=
+fun {I} [Fintype I] [DecidableEq I] W a z => (AF.pencilAt W a z).det * AF.partner z
+def AF.transform : {I : Type} → [Fintype I] → (I → AF.Sq I) → AF.Sq I → I → AF.Sq I :=
+fun {I} [Fintype I] A M i => AF.normal (Matrix.conjTranspose M * A i * M)
+def AF.countAt : {I : Type} → [Fintype I] → [DecidableEq I] → (I → I) → I → ℕ :=
+fun {I} [Fintype I] [DecidableEq I] w i => {l | w l = i}.card
+structure AF.Blend {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] (w : I → I) (v : J → I → I) (γ : J → ℝ) : Prop
+number of parameters: 8
+fields:
+  AF.Blend.nn : ∀ (j : J), 0 ≤ γ j
+  AF.Blend.mass : ∑ j, γ j = 1
+  AF.Blend.mean : ∀ (i : I), ∑ j, γ j * ↑(AF.countAt (v j) i) = ↑(AF.countAt w i)
+constructor:
+  AF.Blend.mk {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] {w : I → I} {v : J → I → I} {γ : J → ℝ}
+    (nn : ∀ (j : J), 0 ≤ γ j) (mass : ∑ j, γ j = 1)
+    (mean : ∀ (i : I), ∑ j, γ j * ↑(AF.countAt (v j) i) = ↑(AF.countAt w i)) : AF.Blend w v γ
+def AF.D : {I : Type} → [Fintype I] → [DecidableEq I] → (I → AF.Sq I) → (I → I) → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] A w => ‖AF.mixed fun i => A (w i)‖
+def AF.defect : {I J : Type} →
+  [Fintype I] → [DecidableEq I] → [Fintype J] → (I → AF.Sq I) → (I → I) → (J → I → I) → (J → ℝ) → ℝ :=
+fun {I J} [Fintype I] [DecidableEq I] [Fintype J] A w v γ => ∑ j, γ j * Real.log (AF.D A (v j)) - Real.log (AF.D A w)
+def AF.geom : {I J : Type} → [Fintype I] → [DecidableEq I] → [Fintype J] → (I → AF.Sq I) → (J → I → I) → (J → ℝ) → ℝ :=
+fun {I J} [Fintype I] [DecidableEq I] [Fintype J] A v γ => ∏ j, AF.D A (v j) ^ γ j
+def AF.admissible : ℕ → ℝ → Prop :=
+fun n c =>
+  ∀ (m : ℕ) (A : Fin n → AF.Sq (Fin n)) (w : Fin n → Fin n) (v : Fin m → Fin n → Fin n) (γ : Fin m → ℝ),
+    AF.Blend w v γ → (∀ (i : Fin n), Matrix.PosSemidef (A i)) → AF.geom A v γ ≤ Real.exp c * AF.D A w
+def AF.constantAF : ℕ → ℝ :=
+fun n => sInf {c | AF.admissible n c}
+AF.mixed_eq.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (A : I → AF.Sq I) : AF.mixed A = AF.disc A
+AF.upper (I : Type) [Fintype I] [DecidableEq I] : AF.Upper I
+AF.lower {I : Type} [Fintype I] [DecidableEq I] [Nontrivial I] {A : I → AF.Sq I} (h : ∀ (i : I), Matrix.PosDef (A i))
+  (ht : ∀ (i : I), AF.tr (A i) = 1) (hs : ∑ i, A i = 1) : Real.exp (∑ i, (-1 + AF.purity (A i) / 4)) ≤ (AF.disc A).re
+AF.spectral_lower {I : Type} [Fintype I] [DecidableEq I] [Nontrivial I] {W : I → AF.Sq I} {a : I → I → ℝ}
+  (hW : ∀ (i : I), AF.Orth (W i)) (ha : ∀ (i j : I), 0 < a i j) (hs : ∑ i, AF.herm (W i) (a i) = 1)
+  (ht : ∀ (i : I), ∑ j, a i j = 1) :
+  Real.exp (∑ i, ∑ j, (1 - a i j) * Real.log (1 - a i j)) ≤ (AF.disc fun i => AF.herm (W i) (a i)).re
+AF.target_good {I : Type} [Fintype I] [DecidableEq I] {W : I → AF.Sq I} {a : I → I → ℝ} [Nonempty I]
+  (hW : ∀ (i : I), AF.Orth (W i)) (ha : ∀ (i j : I), 0 < a i j) : AF.Good (AF.targetPoly W a)
+AF.initial_capacity {I : Type} [Fintype I] [DecidableEq I] {W : I → AF.Sq I} {a : I → I → ℝ} [Nonempty I]
+  (hW : ∀ (i : I), AF.Orth (W i)) (ha : ∀ (i j : I), 0 < a i j) (hs : ∑ i, AF.herm (W i) (a i) = 1)
+  (ht : ∀ (i : I), ∑ j, a i j = 1) : AF.capacity (AF.weights a) Finset.univ (AF.entropy a) (AF.targetPoly W a)
+AF.capacity_bound {J : Type} [DecidableEq J] {p : J → ℝ} {K : ℝ} {f : AF.Joint J} [Fintype J] (h : AF.Good f)
+  (hp : ∀ (i : J), 0 < p i ∧ p i < 1) (hs : AF.capacity p Finset.univ K f) :
+  Real.exp (K + ∑ i, AF.cost (p i)) ≤ (AF.contract Finset.univ.toList f fun x => 1).re
+AF.extract {I : Type} [Fintype I] [DecidableEq I] (W : I → AF.Sq I) (a : I → I → ℝ) (z : AF.Key I → ℂ) :
+  AF.contract Finset.univ.toList (AF.targetPoly W a) z = AF.disc fun i => AF.herm (W i) (a i)
+AF.scaling {I : Type} [Fintype I] [DecidableEq I] {A : I → AF.Sq I} [Nonempty I] (h : ∀ (i : I), Matrix.PosDef (A i)) :
+  ∃ M, Matrix.det M ≠ 0 ∧ ∑ i, AF.transform A M i = 1
+AF.defect_invariant {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] {A : I → AF.Sq I} {w : I → I} {v : J → I → I}
+  {γ : J → ℝ} [Nonempty I] {M : AF.Sq I} (hb : AF.Blend w v γ) (h : ∀ (i : I), Matrix.PosDef (A i))
+  (hm : Matrix.det M ≠ 0) : AF.defect (AF.transform A M) w v γ = AF.defect A w v γ
+AF.pd_gap {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] {A : I → AF.Sq I} {w : I → I} {v : J → I → I} {γ : J → ℝ}
+  [Nontrivial I] (hb : AF.Blend w v γ) (h : ∀ (i : I), Matrix.PosDef (A i)) :
+  AF.defect A w v γ ≤ ↑(Fintype.card I) * (15 / 16)
+AF.geometric_bound {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] {A : I → AF.Sq I} {w : I → I} {v : J → I → I}
+  {γ : J → ℝ} [Nontrivial I] (hb : AF.Blend w v γ) (h : ∀ (i : I), Matrix.PosSemidef (A i)) :
+  AF.geom A v γ ≤ Real.exp (↑(Fintype.card I) * (15 / 16)) * AF.D A w
+AF.mixed_value {I : Type} [Fintype I] [DecidableEq I] {A : I → AF.Sq I} (h : ∀ (i : I), Matrix.PosSemidef (A i))
+  (w : I → I) : (AF.mixed fun i => A (w i)) = ↑(AF.D A w)
+AF.count_total {I : Type} [Fintype I] [DecidableEq I] (w : I → I) : ∑ i, AF.countAt w i = Fintype.card I
+AF.word_exists {I : Type} [Fintype I] [DecidableEq I] (α : I → ℕ) (ha : ∑ i, α i = Fintype.card I) :
+  ∃ w, AF.countAt w = α
+AF.weighted_log_bound {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] {A : I → AF.Sq I} {w : I → I} {v : J → I → I}
+  {γ : J → ℝ} [Nontrivial I] (hb : AF.Blend w v γ) (h : ∀ (i : I), Matrix.PosSemidef (A i))
+  (hp : ∀ (j : J), 0 < AF.D A (v j)) : 0 < AF.D A w ∧ AF.defect A w v γ ≤ ↑(Fintype.card I) * (15 / 16)
+AF.admissible_nonneg {n : ℕ} {c : ℝ} (h : AF.admissible n c) : 0 ≤ c
+AF.af_bound {n : ℕ} (hn : 2 ≤ n) : AF.constantAF n ≤ ↑n * (15 / 16)
+AF.conjecture_5_3 : ¬Filter.Tendsto (fun n => AF.constantAF n / ↑n) Filter.atTop (nhds 1)
+'AF.det_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.det_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.det_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pencil_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.mate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.target_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.Orth.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.Orth.tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.Orth.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.Orth.col_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.Orth.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.rep_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.rep_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.proj_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.slot_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.slot_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.det_herm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.slot_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.initial_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pick_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.onto_of_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.linear_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.sign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.mixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.mixed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.word_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.count_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.weighted_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.admissible_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.af_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.conjecture_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.capacity_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.cost_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.linearVar.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.linearVar.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.linearVar.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.square_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.no_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.derivative_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.slot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.slot_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.outside_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.basic_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.drop_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.select_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.log_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.mate_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.entropy_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.mate_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.mate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.aligned_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.contract_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.contraction_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.contraction_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.contraction_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.mark_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.other_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.partner_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.spectral_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pos_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pos_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.ev_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.ev_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.ev_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.ev_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.ev_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.overlap_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.overlap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.inverse_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.upper_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.penalty_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.balanced_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pd_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.geom_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.exp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.continuous_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.continuous_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.perturb_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.geometric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.unit_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.spectral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.trace_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.fee_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.congr_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.transform_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.transform_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.fee_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.linearVar.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.linearVar.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.linearVar.elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pin_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.continuous_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.continuous_elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.elim_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.am_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pair_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pencil_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.herm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pencil_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.psd_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.block_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pencil_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.omit_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.partner_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.target_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.slope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.pin_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.elim_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.elim_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.tr_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.normal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.normal_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.normal_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.remove_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.remove_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.shrink_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.shrink_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.shrink_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.compression_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.disc_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.tangent_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.close_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.inv_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.select_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.herm_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.tr_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.purity_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.herm_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.herm_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.tr_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.purity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.tr_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.purity_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.tr_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.purity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.plane_upd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.linear_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.plane_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.limit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.zeros_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.extend_to_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.stable_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.upper_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.positive_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.slope_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.stretch_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.stretch_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.blend_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.d_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.d_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.log_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AF.defect_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
