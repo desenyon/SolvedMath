@@ -1,0 +1,220 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\Ad}{\operatorname{Ad}}
+\date{26 December 2026. Research draft.}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ii}{\mathrm i}
+\title[The determinant Lefschetz map]{The determinant Lefschetz map under Nakano and dual Nakano positivity}
+\hypersetup{pdftitle={The determinant Lefschetz map under Nakano and dual Nakano positivity},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+We answer Question 6.2 of Zhangchi Chen. For a Hermitian two by two
+matrix of constant $(1,1)$-forms on $\C^4$, simultaneous Nakano and
+dual Nakano positivity force multiplication by its determinant to
+be an isomorphism from $(1,1)$-forms to $(3,3)$-forms. After normalizing
+one block, we diagonalize a possible kernel element. The two Schur
+complements then give strict negativity of an auxiliary quadratic
+form on the zero-sum hyperplane. Exchanging complementary pairs in
+a hollow symmetric matrix of size four preserves its determinant,
+which rules out the kernel.
+\end{abstract}
+\maketitle
+
+\section{The question}
+For $X\in M_4(\C)$ write
+\[
+ [X]=\frac{\ii}{2}\sum_{a,b=1}^4 X_{ab}\,dz_a\wedge d\overline z_b .
+\]
+Every constant complex $(1,1)$-form has this representation.
+Consider the matrix of forms and its determinant
+\[
+ M=\begin{pmatrix}{[A]}&[B]\\ {[B^*]}&[C]\end{pmatrix},
+ \qquad \Omega=[A]\wedge[C]-[B]\wedge[B^*],
+ \qquad A=A^*,\quad C=C^* .
+\]
+Here and below $[B^*]$ denotes the form associated with the adjoint
+matrix. In the convention of \cite[\S2.2]{Chen}, Nakano and dual
+Nakano positivity are respectively
+\begin{equation}\label{blocks}
+       \begin{pmatrix} A&B\\ B^*&C\end{pmatrix}>0,\qquad
+       \begin{pmatrix} A&B^*\\ B&C\end{pmatrix}>0.
+\end{equation}
+
+Dinh and Nguyên asked whether determinants of Griffiths positive
+matrices of forms belong to the Hodge--Riemann cone~\cite{DN,Chen}.
+Chen exhibited a singular Lefschetz map even for a Nakano positive
+matrix~\cite[Theorem A]{Chen}. Transposing the matrix gives the
+same obstruction under dual Nakano positivity. His examples in
+dimension four fail one of the two tests in \eqref{blocks}.
+He asked whether both could hold in a singular example.
+
+\begin{theorem}\label{main}
+Under \eqref{blocks}, the complex linear map on constant forms
+\[
+ L^{1,1}_{\Omega}:\Lambda^{1,1}(\C^4)\longrightarrow
+          \Lambda^{3,3}(\C^4),\qquad
+          \alpha\longmapsto\alpha\wedge\Omega
+\]
+is an isomorphism. Thus the answer to \cite[Question 6.2]{Chen}
+is negative.
+\end{theorem}
+
+For simultaneously diagonalizable entries Chen obtained the
+isomorphism and a Hodge--Riemann theorem~\cite[\S4]{Earlier}.
+A four by four matrix indexed by complementary pairs already
+appears there. In our proof the off-diagonal entries of $B$
+contribute to this matrix. The two inequalities in \eqref{blocks}
+give separate bounds for the rows and columns of $B$, and we need
+their sum.
+
+\section{Pairing and normalization}
+Use the volume form $\bigwedge_{a=1}^4
+(\frac{\ii}{2}dz_a\wedge d\overline z_a)$ in increasing order.
+For four matrices $T_1,\ldots,T_4$ the coefficient of this volume
+form in $[T_1]\wedge\cdots\wedge[T_4]$ is
+\begin{equation}\label{signed}
+ \dd(T_1,T_2,T_3,T_4)=
+ \sum_{\sigma,\tau\in S_4}\sgn(\sigma)\sgn(\tau)
+                  \prod_{a=1}^4(T_a)_{\sigma(a),\tau(a)} .
+\end{equation}
+Indeed the holomorphic and antiholomorphic indices must each run
+through all four coordinates. Reordering each list gives the two
+signs. Pairing a $(3,3)$-form with the sixteen forms $[E_{ij}]$,
+where $E_{ij}$ are matrix units, reads its sixteen complementary
+coefficients with their exterior signs. Consequently $[X]$ lies
+in the kernel exactly when
+\begin{equation}\label{kernel}
+ \mathcal L(X,Y):=\dd(X,Y,A,C)-\dd(X,Y,B,B^*)=0
+                          \quad\text{for every }Y\in M_4(\C).
+\end{equation}
+This is also the coordinate convention of the formal proof.
+The entries of its operator are $\mathcal L(X,E_{ij})$.
+
+The kernel is closed under adjoint. In fact conjugating
+\eqref{signed} exchanges the two permutations after the matrices
+are replaced by their adjoints, and the last two slots are
+symmetric. Hence $\overline{\mathcal L(X,Y)}=\mathcal L(X^*,Y^*)$.
+A nonzero kernel would contain a nonzero Hermitian element, since
+$X+X^*$ and $\ii(X-X^*)$ cannot both vanish for nonzero $X$.
+
+An invertible simultaneous congruence $T\mapsto S^*TS$ multiplies
+\eqref{signed} by $|\det S|^2$ by alternation in each list of
+indices. As the test matrix ranges over all matrices, the kernel
+therefore transforms by the same congruence. Both conditions
+\eqref{blocks} are preserved by the block change $S\oplus S$.
+Since $A>0$ we may first arrange $A=I$, then diagonalize our
+Hermitian kernel element by a unitary change. Thus it suffices to
+exclude a nonzero
+\[
+                   X=\operatorname{diag}(x_1,x_2,x_3,x_4),
+                   \qquad x\in\mathbb R^4,\qquad A=I .
+\]
+The blocks $B,C$ below are in these new coordinates.
+
+\section{The complementary matrix}
+Set $c_i=C_{ii}$, $b_i=B_{ii}$ and
+$w_{ij}=|B_{ij}|^2+|B_{ji}|^2$, including $w_{ii}=2|b_i|^2$.
+The two Schur complements in \eqref{blocks} give
+\[
+          C-B^*B>0,\qquad C-BB^*>0.
+\]
+Taking diagonal entries and adding yields the strict inequalities
+\begin{equation}\label{budget}
+                     \delta_i=2c_i-\sum_{j=1}^4 w_{ij}>0 .
+\end{equation}
+
+Define a real symmetric matrix $W$ with zero diagonal by
+\[
+            W_{ij}=c_i+c_j-2\operatorname{Re}(b_i\overline b_j)
+                               +w_{ij}\qquad(i\ne j).
+\]
+Write $\widehat W_{ii}=0$ and $\widehat W_{ij}=W_{kl}$ whenever
+$\{k,l\}$ is the complement of $\{i,j\}$. Testing \eqref{kernel}
+with $Y=E_{ii}$ gives
+\begin{equation}\label{eqn}
+                         \widehat W x=0 .
+\end{equation}
+To see the coefficient of $x_j$, fix the first two slots to
+$E_{jj},E_{ii}$. If $i=j$ alternation gives zero. Otherwise the
+last two slots of \eqref{signed}, with matrices $U,V$, contribute
+\[
+             U_{kk}V_{ll}+U_{ll}V_{kk}-U_{kl}V_{lk}-U_{lk}V_{kl}.
+\]
+For $I,C$ this is $c_k+c_l$, while for $B,B^*$ it is
+$2\operatorname{Re}(b_k\overline b_l)-w_{kl}$. This gives
+\eqref{eqn} without any assumption on the remaining entries of $C$.
+
+\newpage
+\begin{lemma}
+The matrix $W$ is nonsingular.
+\end{lemma}
+\begin{proof}
+For $y\in\mathbb R^4$ with $\sum_i y_i=0$ we have
+\begin{equation}\label{energy}
+ y^{\TT}Wy=
+ -2\left|\sum_i b_i y_i\right|^2
+ -\sum_i\delta_i y_i^2
+ -\frac12\sum_{i,j} w_{ij}(y_i-y_j)^2 .
+\end{equation}
+Indeed extending the off-diagonal formula for $W$ to the diagonal
+gives $2c_i$ there. The terms $c_i+c_j$ in the extended sum cancel
+on the zero-sum hyperplane. Subtracting the diagonal correction and
+using $2y_i y_j=y_i^2+y_j^2-(y_i-y_j)^2$ proves \eqref{energy}.
+By \eqref{budget} the right side is strictly negative for $y\ne0$.
+
+Suppose $Wz=0$ and put $s=\sum_i z_i$. For every coordinate vector
+$e_i$ the vector $y=z-se_i$ has sum zero and
+$y^{\TT}Wy=s^2W_{ii}=0$. Hence $z=se_i$ for every $i$, forcing $z=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $a=W_{12}W_{34}$, $b=W_{13}W_{24}$ and $c=W_{14}W_{23}$.
+Expanding the determinant of a hollow symmetric matrix of size four gives
+\[
+             \det W=a^2+b^2+c^2-2ab-2ac-2bc .
+\]
+Exchanging complementary pairs preserves each of $a,b,c$. Thus
+$\det\widehat W=\det W\ne0$. Equation \eqref{eqn} forces $x=0$,
+contradicting the choice of kernel element. This proves injectivity,
+and the sixteen coordinates on either side give bijectivity.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Earlier} Z. Chen, \emph{Hodge--Riemann property of Griffiths positive
+matrices with $(1,1)$-form entries}, Proc. Amer. Math. Soc. \textbf{152}
+(2024), 4115--4130. \href{https://arxiv.org/abs/2211.11578}{arXiv:2211.11578}.
+\bibitem{Chen} Z. Chen, \emph{Nakano-positive determinants outside the
+Hodge--Riemann cone}, \href{https://arxiv.org/abs/2609.07964v2}{arXiv:2609.07964v2} (2026).
+\bibitem{DN} T.-C. Dinh and V.-A. Nguyên,
+\emph{On the Lefschetz and Hodge--Riemann theorems},
+\href{https://doi.org/10.1215/ijm/1403534489}{Illinois J. Math. \textbf{57}
+(2013), 121--144}.
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

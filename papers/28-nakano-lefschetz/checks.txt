@@ -1,0 +1,2 @@
+Checked 2048 auxiliary diagonal pairings in the eight-generator exterior algebra.
+The two hollow determinants agree in 128 tests.

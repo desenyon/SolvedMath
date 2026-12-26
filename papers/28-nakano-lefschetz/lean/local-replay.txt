@@ -1,0 +1,12 @@
+replaying N.Coordinates
+replaying N.Test
+replaying N.Answer
+replaying N.Disc
+replaying N.Pairing
+replaying N.Energy
+replaying N.Distance
+replaying N.Invert
+replaying N.Diagonal
+replaying N.Positive
+replaying N.Drop
+replaying Lefschetz

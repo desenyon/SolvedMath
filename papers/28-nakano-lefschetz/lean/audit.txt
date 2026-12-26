@@ -1,0 +1,123 @@
+def Nakano.signR.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → Equiv.Perm I → ℂ :=
+fun {I} [Fintype I] [DecidableEq I] σ => ↑↑(Equiv.Perm.sign σ)
+def Nakano.disc.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → (I → Nakano.Sq I) → ℂ :=
+fun {I} [Fintype I] [DecidableEq I] A => ∑ τ, Nakano.signR τ * ∑ σ, Nakano.signR σ * ∏ i, A i (σ i) (τ i)
+def Nakano.Positive : Nakano.Form → Nakano.Form → Nakano.Form → Prop :=
+fun A B C => (Matrix.fromBlocks A B (Matrix.conjTranspose B) C).PosDef
+def Nakano.act : Nakano.Form → Nakano.Form → Matrix Nakano.I Nakano.I ℂ :=
+fun S A => Matrix.conjTranspose S * A * S
+def Nakano.top : Nakano.Form → Nakano.Form → Nakano.Form → Nakano.Form → ℂ :=
+fun X Y A C => Nakano.disc ![X, Y, A, C]
+def Nakano.wedge : Nakano.Form → Nakano.Form → Nakano.Form →ₗ[ℂ] Nakano.Form →ₗ[ℂ] ℂ :=
+fun A C =>
+  { toFun := fun X => { toFun := fun Y => Nakano.top X Y A C, map_add' := ⋯, map_smul' := ⋯ }, map_add' := ⋯,
+    map_smul' := ⋯ }
+def Nakano.lef : Nakano.Form → Nakano.Form → Nakano.Form → Nakano.Form →ₗ[ℂ] Nakano.Form →ₗ[ℂ] ℂ :=
+fun A B C => Nakano.wedge A C - Nakano.wedge B (Matrix.conjTranspose B)
+def Nakano.cut : {n : ℕ} → Fin (n + 1) → Fin n → Fin (n + 1) :=
+fun {n} b i => if i.succ = b then 0 else i.succ
+def Nakano.two : Nakano.Form → Nakano.Form → Nakano.I → Nakano.I → ℂ :=
+fun A C i j => A i i * C j j - A i j * C j i - A j i * C i j + A j j * C i i
+def Nakano.cost : Nakano.Form → Nakano.I → Nakano.I → ℝ :=
+fun B i j => Nakano.d2 (B i j) + Nakano.d2 (B j i)
+def Nakano.dist : Nakano.Form → Nakano.Form → Nakano.Mat :=
+fun B C =>
+  Matrix.of fun i j =>
+    (C i i).re + (C j j).re - 2 * ((B i i).re * (B j j).re + (B i i).im * (B j j).im) + Nakano.cost B i j -
+      if i = j then 2 * (C i i).re else 0
+def Nakano.balance : Nakano.Form → Nakano.Form → Nakano.Vec → ℝ :=
+fun B C x => ∑ i, x i ^ 2 * (2 * (C i i).re - ∑ j, Nakano.cost B i j)
+def Nakano.defect : Nakano.Form → Nakano.Vec → ℝ :=
+fun B x => ∑ i, ∑ j, (x i - x j) ^ 2 * Nakano.cost B i j
+def Nakano.reflect : Nakano.Mat → Nakano.Mat :=
+fun W => !![0, W 2 3, W 1 3, W 1 2; W 2 3, 0, W 0 3, W 0 2; W 1 3, W 0 3, 0, W 0 1; W 1 2, W 0 2, W 0 1, 0]
+def Nakano.operator : Nakano.Form → Nakano.Form → Nakano.Form → Nakano.Form →ₗ[ℂ] Nakano.Form :=
+fun A B C =>
+  { toFun := fun X => Matrix.of fun i j => ((Nakano.lef A B C) X) (Matrix.single i j 1), map_add' := ⋯, map_smul' := ⋯ }
+Nakano.transform {A B C S : Nakano.Form} (h : Nakano.Positive A B C) (hs : Matrix.det S ≠ 0) :
+  Nakano.Positive (Nakano.act S A) (Nakano.act S B) (Nakano.act S C)
+Nakano.normalize {A : Nakano.Form} (h : Matrix.PosDef A) : ∃ S, Nakano.act S A = 1
+Nakano.act_kernel {A B C S X : Nakano.Form} (hx : (Nakano.lef A B C) X = 0) (hs : Matrix.det S ≠ 0) :
+  (Nakano.lef (Nakano.act S A) (Nakano.act S B) (Nakano.act S C)) (Nakano.act S X) = 0
+Nakano.star_kernel {A B C X : Nakano.Form} (h : Nakano.Positive A B C) (hx : (Nakano.lef A B C) X = 0) :
+  (Nakano.lef A B C) (Matrix.conjTranspose X) = 0
+Nakano.diag_top (x y : Nakano.I → ℂ) (A C : Nakano.Form) :
+  Nakano.top (Matrix.diagonal x) (Matrix.diagonal y) A C =
+    ∑ b, x b * ∑ k, y (Nakano.cut b k) * Nakano.two A C (Nakano.cut b (Nakano.cut k 0)) (Nakano.cut b (Nakano.cut k 1))
+Nakano.quadratic (B C : Nakano.Form) (x : Nakano.Vec) (hs : ∑ i, x i = 0) :
+  x ⬝ᵥ Matrix.mulVec (Nakano.dist B C) x =
+    -2 * ((∑ i, x i * (B i i).re) ^ 2 + (∑ i, x i * (B i i).im) ^ 2) - Nakano.balance B C x - Nakano.defect B x / 2
+Nakano.strict {B C : Nakano.Form} (h : Nakano.Positive 1 B C) (g : Nakano.Positive 1 (Matrix.conjTranspose B) C)
+  (x : Nakano.Vec) (hs : ∑ i, x i = 0) (hx : x ≠ 0) : x ⬝ᵥ Matrix.mulVec (Nakano.dist B C) x < 0
+Nakano.nonsing {B C : Nakano.Form} (h : Nakano.Positive 1 B C) (g : Nakano.Positive 1 (Matrix.conjTranspose B) C) :
+  Matrix.det (Nakano.dist B C) ≠ 0
+Nakano.switch (B C : Nakano.Form) : Matrix.det (Nakano.reflect (Nakano.dist B C)) = Matrix.det (Nakano.dist B C)
+Nakano.test (B C : Nakano.Form) (x y : Nakano.Vec) :
+  (((Nakano.lef 1 B C) (Matrix.diagonal fun i => ↑(x i))) (Matrix.diagonal fun i => ↑(y i))).re =
+    ∑ b, x b * ∑ k, y (Nakano.cut b k) * Nakano.dist B C (Nakano.cut b (Nakano.cut k 0)) (Nakano.cut b (Nakano.cut k 1))
+Nakano.diagonal_zero {B C : Nakano.Form} (h : Nakano.Positive 1 B C) (g : Nakano.Positive 1 (Matrix.conjTranspose B) C)
+  (x : Nakano.Vec) (hx : (Nakano.lef 1 B C) (Matrix.diagonal fun i => ↑(x i)) = 0) : x = 0
+Nakano.hermitian_kernel {A B C X : Nakano.Form} (h : Nakano.Positive A B C)
+  (g : Nakano.Positive A (Matrix.conjTranspose B) C) (hx : (Nakano.lef A B C) X = 0) (her : Matrix.IsHermitian X) :
+  X = 0
+Nakano.trivial_kernel {A B C X : Nakano.Form} (h : Nakano.Positive A B C)
+  (g : Nakano.Positive A (Matrix.conjTranspose B) C) (hx : (Nakano.lef A B C) X = 0) : X = 0
+Nakano.answer {A B C : Nakano.Form} (h : Nakano.Positive A B C) (g : Nakano.Positive A (Matrix.conjTranspose B) C) :
+  Function.Bijective ⇑(Nakano.lef A B C)
+Nakano.coordinate (A B C X : Nakano.Form) (i j : Nakano.I) :
+  (Nakano.operator A B C) X i j =
+    Nakano.disc ![X, Matrix.single i j 1, A, C] - Nakano.disc ![X, Matrix.single i j 1, B, Matrix.conjTranspose B]
+Nakano.reconstruct (A B C X Y : Nakano.Form) :
+  ((Nakano.lef A B C) X) Y = ∑ i, ∑ j, Y i j * (Nakano.operator A B C) X i j
+Nakano.nonsingular {A B C : Nakano.Form} (h : Nakano.Positive A B C)
+  (g : Nakano.Positive A (Matrix.conjTranspose B) C) : Function.Bijective ⇑(Nakano.operator A B C)
+'Nakano.hermitian_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.trivial_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.diag_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.disc_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.disc_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.disc_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.disc_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.disc_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.disc_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.disc_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.slot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.slot_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.less' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.nonsing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.top_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.top_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.top_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.top_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.lef_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.lef_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.star_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.act_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.det_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.unit_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.act_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.twoDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nakano.diagonal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
