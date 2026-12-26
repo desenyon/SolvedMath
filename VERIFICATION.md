@@ -63,6 +63,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 23](papers/23-af-constant/) uses Lean 4.35.0. The [final statements](papers/23-af-constant/lean/AF/Conjecture.lean) connect multiplicity vectors, weighted logarithms and the limiting conjecture. The [product inequality](papers/23-af-constant/lean/AF/Gap.lean) includes singular inputs. See the [axiom audit](papers/23-af-constant/lean/audit.txt), [local replay](papers/23-af-constant/lean/local-replay.txt) and [external checks](papers/23-af-constant/lean/external.txt) for all 182 named theorems in 28 modules including the root.
 
+## Permanent row factor manuscript 24
+
+[Paper 24](papers/24-best-row-factor/) uses Lean 4.35.0. The [classification](papers/24-best-row-factor/lean/Best/Question.lean) quantifies over all admissible factors. The [product bound](papers/24-best-row-factor/lean/Best/Product.lean) includes zero rows. See the [axiom audit](papers/24-best-row-factor/lean/audit.txt), [local replay](papers/24-best-row-factor/lean/local-replay.txt) and [external checks](papers/24-best-row-factor/lean/external.txt) covering all 152 named theorems in 22 modules including the root.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

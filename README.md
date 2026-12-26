@@ -8,7 +8,7 @@
   <a href="#open-problems">Open problems</a>
 </p>
 
-**SolvedMath** collects 23 manuscripts in combinatorics, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
+**SolvedMath** collects 24 manuscripts in combinatorics, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
 
 > **From the cover** · How many ways can you color the nine edges of $K_{3,3}$ with two colors so that every vertex sees both colors? The diagram shows one of 102. [Paper 10](papers/10-stars/) proves why disjoint copies of this graph attain the sharp bound.
 
@@ -33,7 +33,7 @@ Naitik Gupta reviewed the original proofs and calculations in these ten preprint
 | **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
 | **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
 
-### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 and 23
+### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 and 24
 
 These AI-generated manuscripts await independent human review of the arguments and their historical priority. Paper 11 also uses a cited case and 41 externally checked refutations for its finite threshold.
 
@@ -52,6 +52,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 | **21** | [The proper hat guessing number of books](papers/21-proper-books/main.pdf)<br>[Notes](papers/21-proper-books/) · [Source](papers/21-proper-books/source.zip) | [Exact maximum and extremal cost](papers/21-proper-books/#proof-guide) |
 | **22** | [How many pages does a hat guessing strategy need?](papers/22-page-counts/main.pdf)<br>[Notes](papers/22-page-counts/) · [Source](papers/22-page-counts/source.zip) | [Least page count and finite counterexample](papers/22-page-counts/#proof-guide) |
 | **23** | [A strict upper bound for the Alexandrov–Fenchel constant of mixed discriminants](papers/23-af-constant/main.pdf)<br>[Notes](papers/23-af-constant/) · [Source](papers/23-af-constant/source.zip) | [Gurvits’s Conjecture 5.3](papers/23-af-constant/#proof-guide) |
+| **24** | [When is the random-order bound for permanents sharp at a row?](papers/24-best-row-factor/main.pdf)<br>[Notes](papers/24-best-row-factor/) · [Source](papers/24-best-row-factor/source.zip) | [Nguyen’s Question 5](papers/24-best-row-factor/#proof-guide) |
 
 <details>
 <summary><strong>Scope, assumptions and prior work</strong></summary>
@@ -70,6 +71,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **21** determines the [maximum proper hat guessing number of books](papers/21-proper-books/LITERATURE.md) for every fixed spine size, answering Problem 7.3 of Adriaensen et al.
 - **22** gives [the first winning page count up to additive o(d)](papers/22-page-counts/LITERATURE.md) for growing spines with d legal colors per page in the subexponential range, and disproves Zhai’s Conjecture 9.1.
 - **23** proves [AF(n) ≤ 15n/16 for n ≥ 2](papers/23-af-constant/LITERATURE.md), ruling out the proposed limit 1 for AF(n)/n.
+- **24** classifies [the rows where the random-order bound is pointwise best](papers/24-best-row-factor/LITERATURE.md) among all symmetric factors invariant under adding zeros.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 
@@ -103,6 +105,7 @@ Each project records partial results and a remaining gap. All three conjectures 
 | Paper 21 | 4.35.0 | [Standalone proof and replay instructions](papers/21-proper-books/#verification) |
 | Paper 22 | 4.35.0 | [Standalone proof and replay instructions](papers/22-page-counts/#verification) |
 | Paper 23 | 4.35.0 | [Standalone proof and replay instructions](papers/23-af-constant/#verification) |
+| Paper 24 | 4.35.0 | [Standalone proof and replay instructions](papers/24-best-row-factor/#verification) |
 | Paper 03, Section 4 | 4.35.0 | [Calculus proof and comparison](calculus/) |
 | Open problems | 4.34.1 | [Project-specific replay instructions](research/#reproduction) |
 
