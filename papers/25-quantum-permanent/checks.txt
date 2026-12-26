@@ -1,0 +1,6 @@
+Both weighted marginal identities hold.
+Signed totals grouped by first image, zero-based order [5120, -1536, -1536, 0, -1536, -1536]
+Raw contraction -1024
+Normalized map contraction -1/128
+Dimension 6 Phi -1/92160
+Dimension 7 Phi -1/645120

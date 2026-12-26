@@ -1,0 +1,281 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ii}{\mathrm i}
+\date{26 December 2026. Research draft.}
+\title[Negative double mixed discriminant]{A negative double mixed discriminant in dimension six}
+\hypersetup{pdftitle={A negative double mixed discriminant in dimension six},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+We construct a positive bistochastic map on complex six by six matrices
+whose normalized double mixed discriminant is $-1/92160$. The map
+combines two Breuer--Hall maps on overlapping coordinates with two
+sparse matrix congruences, one applied after transposition. Pinching
+gives the value $-(n-6)!/(128\,n!)$ in every dimension $n\geq 6$.
+This settles the signs in dimensions six and seven asked about by
+Sra. Negativity persists if every nonzero positive semidefinite input
+must have positive definite output.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The sign question}
+
+Let $M_n=M_n(\C)$. A complex-linear map $H:M_n\to M_n$ is
+\emph{positive} if it preserves positive semidefiniteness. We call a
+positive map \emph{bistochastic} if $H(I)=I$ and $\tr H(X)=\tr X$ for
+all $X$. Write $E_{ab}$ for a matrix unit. Following Sra~\cite{S}, put
+\begin{align*}
+ D(A_1,\ldots,A_n)&=\frac{1}{n!}[x_1\cdots x_n]\det\Big(\sum_a x_a A_a\Big),\\
+ \Phi_n(H)&=\sum_{\sigma\in S_n}\sgn(\sigma)
+ D\big(H(E_{1,\sigma(1)}),\ldots,H(E_{n,\sigma(n)})\big).
+\end{align*}
+The brackets extract a coefficient. The sign of this double mixed
+discriminant arises in Finski's formulation of Griffiths's question
+about characteristic forms~\cite{F}. Finski calls a map positive
+when it sends each nonzero positive semidefinite matrix to a positive
+definite matrix. We use \emph{strictly positive} for this condition.
+
+Du~\cite{D} found a negative example in dimension nine.
+Sra~\cite[\S5]{S} obtained one in dimension eight and listed the signs
+of the minima over bistochastic maps in dimensions four through seven as
+open~\cite[\S6]{S}. We give a single construction covering six and seven.
+
+\begin{theorem}\label{thm}
+For every $n\geq6$ there exists a bistochastic map $H_n:M_n\to M_n$ with
+\[
+                 \Phi_n(H_n)=-\frac{(n-6)!}{128\,n!}<0.
+\]
+There also exists a strictly positive bistochastic map $G_n$ with
+$\Phi_n(G_n)<0$.
+\end{theorem}
+
+The value displayed in Theorem~\ref{thm} is the value of our example.
+The exact minimum, the signs in dimensions four and five and the
+asymptotic order proposed in \cite[Conjecture 6.1]{S} remain open
+in this work.
+
+\section{The six-dimensional map}
+
+For $d=4,6$ let
+\[
+ J_d=\begin{pmatrix}0&-I_{d/2}\\ I_{d/2}&0\end{pmatrix},\qquad
+ B_d(X)=(\tr X)I_d-X-J_dX^{\mathsf T}J_d^* .
+\]
+The maps $B_d$ are due to Breuer and Hall~\cite{B,H}.
+To see positivity, take $X=vv^*$ and put $w=J_d\overline v$.
+Skew symmetry gives $v^*w=0$, and unitarity gives
+$\|w\|^2=\|v\|^2$. Hence for $t=\|v\|^2$ the Hermitian matrix
+$R=tI-vv^*-ww^*$ satisfies $R^*R=tR$. Thus $B_d(vv^*)=R$
+is positive semidefinite for $t>0$ and vanishes for $t=0$. The
+spectral decomposition extends the assertion to all positive
+semidefinite inputs.
+
+Our two copies of this construction share four input coordinates.
+We drop the fourth output coordinate of the larger copy and leave
+the last output position free for the two congruences below.
+Specifically, define the real coordinate maps
+\begin{align*}
+ P_6 v&=(v_1,v_2,v_3,v_5,v_6,0)^{\mathsf T},&
+ S_4 v&=(v_2,v_3,v_5,v_6)^{\mathsf T},\\
+ P_4 u&=(0,u_1,u_2,u_3,u_4,0)^{\mathsf T},&
+ S_6&=I_6 .
+\end{align*}
+Here $v\in\C^6$ and $u\in\C^4$. Set
+\begin{align*}
+ K&=2E_{61}+E_{23}-E_{32}-E_{46}+E_{55},\\
+ L&=2E_{64}+E_{26}-E_{35}+E_{43}-E_{52}.
+\end{align*}
+With $D_0=\operatorname{diag}(1+\ii,1,1,1,1,1)$, our map is
+\begin{equation}\label{map}
+\begin{aligned}
+ T(X)&=\sum_{d\in\{4,6\}}P_d B_d(S_d X S_d^*)P_d^*
+                 +KXK^*+LX^{\mathsf T}L^*,\\
+ H_6(X)&=\tfrac18 D_0 T(X)D_0^* .
+\end{aligned}
+\end{equation}
+Each summand is positive since both transposition and congruence
+preserve positive semidefiniteness. All operations are complex-linear
+in $X$.
+
+\begin{lemma}\label{balance}
+The map $H_6$ is bistochastic.
+\end{lemma}
+\begin{proof}
+Write $t_{abij}=T(E_{ab})_{ij}$. For a triple
+$(P,J,S)=(P_d,J_d,S_d)$ the corresponding contribution is
+\begin{equation}\label{entry}
+ \Big(\sum_k S_{ka}S_{kb}\Big)(PP^{\mathsf T})_{ij}
+ -(PS)_{ia}(PS)_{jb}-(PJS)_{ib}(PJS)_{ja}.
+\end{equation}
+Indeed, the transpose in $B_d$ exchanges the two indices of the
+matrix unit. Add the two instances of \eqref{entry} and
+$K_{ia}K_{jb}+L_{ib}L_{ja}$. For $q=(2,1,1,1,1,1)$, summing these
+integer entries gives
+\begin{equation}\label{weights}
+ q_i\sum_a t_{aaij}=8\delta_{ij},\qquad
+ \sum_i q_i t_{abii}=8\delta_{ab}.
+\end{equation}
+The first identity makes $T(I)$ diagonal with entries $8/q_i$.
+Since $|(D_0)_{ii}|^2=q_i$, we get $H_6(I)=I$.
+The second identity gives $\tr H_6(E_{ab})=\delta_{ab}$, which
+suffices by linearity.
+\end{proof}
+
+\section{Evaluating the signed sum}
+
+For an array $A$ with four indices of size $r$ put
+\begin{equation}\label{sum}
+ \Gamma_r(A)=\sum_{\sigma,\rho,\tau\in S_r}
+ \sgn(\sigma)\sgn(\rho)\sgn(\tau)
+ \prod_{a=1}^r A_{a,\sigma(a),\rho(a),\tau(a)} .
+\end{equation}
+We also write $\Gamma_r(H)$ for this sum with $A_{abij}=H(E_{ab})_{ij}$.
+Then $\Gamma_r(H)=r!\,\Phi_r(H)$. Indeed, in the determinant
+defining $D$, a contribution to the required coefficient chooses
+each matrix once. Let $\tau(a)$ be the column taking its entry from
+matrix $a$ and let $\rho(a)$ be the row of that entry. The
+permutation of columns to rows is $\rho\tau^{-1}$, with sign
+$\sgn(\rho)\sgn(\tau)$. Conversely each such pair gives one choice.
+The outer signed sum supplies $\sigma$.
+
+\begin{lemma}\label{raw}
+For the integer array $t$ from \eqref{map}, $\Gamma_6(t)=-1024$.
+\end{lemma}
+\begin{proof}
+We give the full recursion for the finite calculation. Let
+$\epsilon(b)=1$ for $b=1$ and $-1$ otherwise. For $s=1,\ldots,r-1$
+let $p_b(s)$ be the image of $s+1$ under the transposition exchanging
+$1$ and $b$, interpreted as the identity when $b=1$. Define
+\[
+ A^{bij}_{a u v w}=A_{a+1,p_b(u),p_i(v),p_j(w)}.
+\]
+Splitting \eqref{sum} by the three images of $1$ gives
+\begin{equation}\label{rec}
+ \Gamma_r(A)=\sum_{b,i,j=1}^r
+ \epsilon(b)\epsilon(i)\epsilon(j)\,A_{1bij}\,
+ \Gamma_{r-1}(A^{bij}),\qquad \Gamma_0=1.
+\end{equation}
+For example, any permutation sending $1$ to $b$ is uniquely the
+product of the swap $(1\,b)$ and a permutation fixing $1$. Its
+sign is $\epsilon(b)$ times the sign of the latter on the remaining
+indices. This gives the relabeling and all three signs in \eqref{rec}.
+
+For reproducibility, the following pseudocode evaluates the right
+side using integer arithmetic. The input is given by \eqref{entry}
+and the two congruence terms in Lemma~\ref{balance}.
+\begin{verbatim}
+    value(A, r):
+        if r = 0: return 1
+        z = 0
+        for (b,i,j) in {1,...,r}^3:
+            if A[1,b,i,j] = 0: continue
+            c = eps(b) * eps(i) * eps(j) * A[1,b,i,j]
+            z = z + c * value(A^(bij), r-1)
+        return z
+\end{verbatim}
+The result of $\mathrm{value}(t,6)$ is $-1024$.
+In the accompanying proof, \texttt{QP.evalT\_eq} identifies this
+recursion with \eqref{sum}. The computation stores each input entry
+plus four in a four-bit field. The theorem \texttt{QP.numbers\_eq}
+checks every decoded entry against the matrix formula.
+The Lean kernel evaluates the recursion in \texttt{QP.raw\_value}
+and checks the two sums in \eqref{weights} in
+\texttt{QP.rows} and \texttt{QP.cols}.
+\end{proof}
+
+Every product in \eqref{sum} uses each output row and each output
+column exactly once. Thus the two diagonal factors in \eqref{map}
+supply the common multiplier $\prod_i q_i=2$, and
+\[
+ \Gamma_6(H_6)=\frac{2}{8^6}(-1024)=-\frac1{128},
+ \qquad
+ \Phi_6(H_6)=-\frac1{92160}.
+\]
+
+\section{Extension and strict positivity}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Use Sra's pinched extension~\cite[(5.1)]{S}, placing the extra
+coordinates first. For $m=n-6$ set
+\[
+ H_n\begin{pmatrix}Y&Z\\ W&X\end{pmatrix}
+     =\begin{pmatrix}Y&0\\0&H_6(X)\end{pmatrix},
+ \qquad Y\in M_m,\quad X\in M_6 .
+\]
+The two principal blocks of a positive semidefinite input are
+positive semidefinite. The formula and Lemma~\ref{balance} therefore
+give positivity, unitality and trace preservation.
+
+For $m>0$, only the choices $1\leq b\leq m$, $i=1$, $j=b$
+contribute in \eqref{rec}. Each leading entry is one and the signs
+multiply to one. The second and fourth indices undergo the same
+swap inside the first block, so the remaining array is exactly the
+one for $H_{n-1}$. This proves
+$\Gamma_n(H_n)=m\Gamma_{n-1}(H_{n-1})$. Iteration and division
+by $n!$ give the claimed value.
+
+For the perturbation we first verify reality. A positive map $H$
+preserves adjoints. Indeed,
+\[
+ A+A^*=(A+I)(A+I)^*-AA^*-I
+\]
+has Hermitian image. Applying the same observation to $\ii A$ and
+using complex linearity gives $H(A^*)=H(A)^*$. Thus conjugation
+takes $H(E_{ab})_{ij}$ to $H(E_{ba})_{ji}$. Reindexing the product
+in \eqref{sum} by $\sigma(a)$ replaces the triple by
+\[
+        (\sigma^{-1},\,\tau\sigma^{-1},\,\rho\sigma^{-1}).
+\]
+This is a bijection preserving the product of signs, so
+$\Phi_n(H)$ is real.
+
+Finally, for $0<s<1$ let
+\[
+ G_{n,s}(X)=(1-s)H_n(X)+s\frac{\tr X}{n}I .
+\]
+Both terms together preserve the identity and the trace. On a
+nonzero positive semidefinite input the second term is positive
+definite, since the trace is strictly positive. The real part of
+$\Phi_n(G_{n,s})$ is continuous at $s=0$ by \eqref{sum} and is
+negative there. Reality now gives $\Phi_n(G_{n,s})<0$ for all
+sufficiently small positive $s$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{B} H.-P. Breuer, \emph{Optimal entanglement criterion for mixed
+quantum states}, \href{https://arxiv.org/abs/quant-ph/0605036v2}{arXiv:quant-ph/0605036v2} (2006).
+\bibitem{D} Y.-H. Du, \emph{Griffiths positivity does not imply positivity
+of the top Chern form}, \href{https://arxiv.org/abs/2610.05931v1}{arXiv:2610.05931v1} (2026).
+\bibitem{F} S. Finski, \emph{On characteristic forms of positive vector
+bundles, mixed discriminants and pushforward identities},
+\href{https://arxiv.org/abs/2009.13107v2}{arXiv:2009.13107v2} (2021).
+\bibitem{H} W. Hall, \emph{Constructions of indecomposable positive maps
+based on a new criterion for indecomposability},
+\href{https://arxiv.org/abs/quant-ph/0607035v1}{arXiv:quant-ph/0607035v1} (2006).
+\bibitem{S} S. Sra, \emph{Lower bounds for the quantum permanent},
+\href{https://hexagonmath.org/pdf/2610.00719v1}{Hexagon 2610.00719v1} (2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

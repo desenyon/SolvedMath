@@ -1,0 +1,147 @@
+def QP.sgn : {n : ℕ} → QP.P n → ℂ :=
+fun {n} σ => ↑↑(Equiv.Perm.sign σ)
+def QP.StrictlyPositive : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → Prop :=
+fun {n} H => ∀ (A : QP.Sq n), Matrix.PosSemidef A → A ≠ 0 → Matrix.PosDef (H A)
+def QP.gamma : {n : ℕ} → QP.Tensor ℂ n → ℂ :=
+fun {n} T => ∑ σ, ∑ ρ, ∑ τ, QP.sgn σ * QP.sgn ρ * QP.sgn τ * ∏ a, T a (σ a) (ρ a) (τ a)
+def QP.coeff : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → QP.Tensor ℂ n :=
+fun {n} H a b i j => H (Matrix.single a b 1) i j
+def QP.mixed : {n : ℕ} → (Fin n → QP.Sq n) → ℂ :=
+fun {n} A => (∑ ρ, ∑ τ, QP.sgn ρ * QP.sgn τ * ∏ a, A a (ρ a) (τ a)) / ↑n.factorial
+def QP.phi : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → ℂ :=
+fun {n} H => ∑ σ, QP.sgn σ * QP.mixed fun a => H (Matrix.single a (σ a) 1)
+def QP.bistochastic : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → Prop :=
+fun {n} H =>
+  (∀ (X : QP.Sq n), Matrix.PosSemidef X → Matrix.PosSemidef (H X)) ∧
+    H 1 = 1 ∧ ∀ (X : QP.Sq n), Matrix.trace (H X) = Matrix.trace X
+def QP.bh : {n : ℕ} → QP.Sq n → QP.Sq n →ₗ[ℂ] QP.Sq n :=
+fun {n} J =>
+  { toFun := fun A => Matrix.trace A • 1 - A - J * Matrix.transpose A * Matrix.conjTranspose J, map_add' := ⋯,
+    map_smul' := ⋯ }
+def QP.block : {m n : ℕ} → QP.Z n m → QP.Z m m → QP.Z m n → QP.Sq n →ₗ[ℂ] QP.Sq n :=
+fun {m n} P J S => QP.sand (QP.cm P) ∘ₗ QP.bh (QP.cm J) ∘ₗ QP.sand (QP.cm S)
+def QP.raw : QP.Sq 6 →ₗ[ℂ] QP.Sq 6 :=
+QP.block QP.P6 QP.J6 1 + QP.block QP.P4 QP.J4 QP.S4 + QP.sand (QP.cm QP.K) + QP.flipped (QP.cm QP.L)
+def QP.witness : QP.Sq 6 →ₗ[ℂ] QP.Sq 6 :=
+8⁻¹ • QP.sand (Matrix.diagonal QP.diagD) ∘ₗ QP.raw
+def QP.pad : (m : ℕ) → QP.Sq (m + 6) →ₗ[ℂ] QP.Sq (m + 6) :=
+fun m => QP.sand (Matrix.diagonal (QP.mask m)) + QP.sand (QP.inc m) ∘ₗ QP.witness ∘ₗ QP.cut m
+def QP.codes : Fin 6 → ℕ :=
+![32740781391539218016252883453962236455609863961152003022896220942591217174065018153597502120489525812320274669488791679142933219790991653453610904310362664129358091716493688932814359034012668247289243954384576453161213762548549803057613320604384473945439749188,
+  32800841526169655618092671792850435130579077959350194709165833342997283169475802669062420550718767141987602487107176052274838705010626864470315708797181597477187753481602312651058999997173189575417598930438084466419134352749025204404005946287192782268516287556,
+  32800841526169655618092652715526310510861831781524017585314854298200466015720955076165824149621976099949886683048816328680393125984562352075139105126071094954754912543455641488214583594681195485500430165171776784571531874040075576497433276406583993897545122884,
+  32800841526169655618092652714167857180098711463268660532910164562205548107779907349544069911896303268844662104624933411140076756381753978927839126090797037141661658726955274365707719571256395705638569439122304993485433939919551635861493718255838460492101469252,
+  32800841524379720709164577956084145542954265470379616323506418899542149503306837446588144553851891829286868694481995109147082948962097998257283327879132835093674685570905964012271217151248529801228111513659027977624804512979694986732106560756884553601613317188,
+  32800841526169655938157345493759320108484614401438459911086997614761393155957053337177823188343415429266488504013339437001594699558838511381916016633405394059961550412332147641941368277752915488606097473667602244076888816707926704422391953415466644326148490308]
+def QP.numbers : QP.Tensor ℤ 6 :=
+fun a b i j => ↑(QP.codes a >>> (4 * (36 * ↑b + 6 * ↑i + ↑j)) % 16) - 4
+def QP.literal : QP.Tensor ℤ 6 :=
+fun a b i j =>
+  QP.blockZ QP.P6 QP.J6 1 a b i j + QP.blockZ QP.P4 QP.J4 QP.S4 a b i j + QP.K i a * QP.K j b + QP.L i b * QP.L j a
+QP.all_dimensions (n : ℕ) (hn : 6 ≤ n) :
+  ∃ H, QP.bistochastic H ∧ QP.phi H = -↑(n - 6).factorial / (128 * ↑n.factorial) ∧ QP.phi H < 0
+QP.strict_negative (n : ℕ) (hn : 6 ≤ n) : ∃ G, QP.bistochastic G ∧ QP.StrictlyPositive G ∧ QP.phi G < 0
+QP.phi_real {n : ℕ} {H : QP.Sq n →ₗ[ℂ] QP.Sq n} (h : QP.bistochastic H) : (QP.phi H).im = 0
+QP.normalized_mixed {n : ℕ} (A : Fin n → QP.Sq n) :
+  QP.mixed A = (QP.pencil A).det.coeff (QP.ones (Fin n)) / ↑n.factorial
+QP.six : ∃ H, QP.bistochastic H ∧ QP.phi H = -(1 / 92160) ∧ QP.phi H < 0
+QP.pad_gamma (m : ℕ) : QP.gamma (QP.coeff (QP.pad m)) = -↑m.factorial / 128
+QP.witness_gamma : QP.gamma (QP.coeff QP.witness) = -(1 / 128)
+QP.raw_gamma : QP.gamma (QP.coeff QP.raw) = -1024
+QP.witness_bistochastic : QP.bistochastic QP.witness
+QP.raw_pos {A : QP.Sq 6} (h : Matrix.PosSemidef A) : Matrix.PosSemidef (QP.raw A)
+QP.bh_positive {n : ℕ} {J : QP.Sq n} (hj : QP.structureJ J) {A : QP.Sq n} (h : Matrix.PosSemidef A) :
+  Matrix.PosSemidef ((QP.bh J) A)
+QP.gamma_step {n : ℕ} (T : QP.Tensor ℂ (n + 1)) :
+  QP.gamma T =
+    ∑ b,
+      ∑ i,
+        ∑ j,
+          QP.eps b * QP.eps i * QP.eps j * T 0 b i j *
+            QP.gamma fun a u v w => T a.succ (QP.jump b u) (QP.jump i v) (QP.jump j w)
+QP.evalT_eq {n : ℕ} (A : QP.Tensor ℤ n) : (QP.gamma fun a b i j => ↑(A a b i j)) = ↑(QP.evalT A)
+QP.raw_value : QP.evalT QP.numbers = -1024
+QP.numbers_eq (a b i j : Fin 6) : QP.literal a b i j = QP.numbers a b i j
+QP.raw_entries (a b i j : Fin 6) : QP.coeff QP.raw a b i j = ↑(QP.numbers a b i j)
+QP.rows (i j : Fin 6) : QP.wt i * ∑ a, QP.numbers a a i j = if i = j then 8 else 0
+QP.cols (a b : Fin 6) : ∑ i, QP.wt i * QP.numbers a b i i = if a = b then 8 else 0
+'QP.total_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.evalT_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.sand_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.block_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.block_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.block_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pick_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.onto_of_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.linear_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.sign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.polynomialD_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.normalized_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.j6_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.j4_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.numbers_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.phi_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.sum_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.lift_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.gamma_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.gamma_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.apart' depends on axioms: [propext, Quot.sound]
+'QP.pad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.mask_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.mask_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.inc_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.inc_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_ll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_lr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_rl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_rr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.pad_bistochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.rank_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.bh_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.bh_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.preserves_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.preserves_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.conjugate_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.gamma_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.phi_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.witness_bistochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.scale_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.witness_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.blend_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.blend_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.blend_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.strict_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.jump_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.jump_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.jump_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.jump_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.jump_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.jump_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.tail_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.raw_value' depends on axioms: [propext]
+'QP.raw_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.raw_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.raw_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.d_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.witness_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.witness_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.witness_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.trace_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.witness_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
