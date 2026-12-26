@@ -33,6 +33,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/97d8bda2146f7b1dbd83c98009ea4dc08c55ba14) | **23** [A strict upper bound for the Alexandrov–Fenchel constant of mixed discriminants](papers/23-af-constant/main.pdf) | [Spectral estimates and disproof](papers/23-af-constant/#proof-guide) |
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/fd7efc7e1433696bdca9dddc264dbd83846dd852) | **24** [When is the random-order bound for permanents sharp at a row?](papers/24-best-row-factor/main.pdf) | [Pointwise classification](papers/24-best-row-factor/#proof-guide) |
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/95829d4e28964753fa16b7c660a73c0324f4c81c) | **25** [A negative double mixed discriminant in dimension six](papers/25-quantum-permanent/main.pdf) | [Negative invariant for every n ≥ 6](papers/25-quantum-permanent/#proof-guide) |
+| [2026-12-26](https://github.com/desenyon/SolvedMath/commit/ee8e9373cda18c1f9c9249dc0fca74c80b97eb38) | **26** [Nonconvexity of the bistochastic slice of hereditary determinant positivity](papers/26-bistochastic-slice/main.pdf) | [Nonconvexity for every n ≥ 9](papers/26-bistochastic-slice/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -65,5 +66,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **23** [A strict upper bound for the Alexandrov–Fenchel constant of mixed discriminants](papers/23-af-constant/main.pdf) | Gives a uniform improvement in the additive loss in the generalized Alexandrov–Fenchel inequality, disproving Gurvits’s proposed limit. |
 | Pending review | **24** [When is the random-order bound for permanents sharp at a row?](papers/24-best-row-factor/main.pdf) | Proves pointwise optimality exactly on rows with at most two positive entries or equal positive entries. |
 | Pending review | **25** [A negative double mixed discriminant in dimension six](papers/25-quantum-permanent/main.pdf) | Gives the exact value −1/92160 in dimension six and proves negativity is possible under strict positivity. |
+| Pending review | **26** [Nonconvexity of the bistochastic slice of hereditary determinant positivity](papers/26-bistochastic-slice/main.pdf) | Proves that a convex combination of individually bistochastic maps passing every compression test can fail one such test. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 and 25 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 and 26 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).

@@ -71,6 +71,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 25](papers/25-quantum-permanent/) uses Lean 4.35.0. The [explicit example](papers/25-quantum-permanent/lean/QP/Sign.lean) extends to [all dimensions at least six](papers/25-quantum-permanent/lean/QP/Family.lean). A [perturbation](papers/25-quantum-permanent/lean/QP/Strict.lean) handles strict positivity. See the [axiom audit](papers/25-quantum-permanent/lean/audit.txt), [local replay](papers/25-quantum-permanent/lean/local-replay.txt) and [external checks](papers/25-quantum-permanent/lean/external.txt) covering all 80 named theorems in 15 modules including the root.
 
+## Bistochastic slice manuscript 26
+
+[Paper 26](papers/26-bistochastic-slice/) uses Lean 4.35.0. The [nonconvexity theorem](papers/26-bistochastic-slice/lean/K/Question.lean) uses [classical additions](papers/26-bistochastic-slice/lean/K/Classical.lean) to [balance each map](papers/26-bistochastic-slice/lean/K/Balance.lean). See the [axiom audit](papers/26-bistochastic-slice/lean/audit.txt), [local replay](papers/26-bistochastic-slice/lean/local-replay.txt) and [external checks](papers/26-bistochastic-slice/lean/external.txt) covering all 140 named theorems in 31 modules including the root.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
