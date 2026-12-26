@@ -1,0 +1,8 @@
+Summand 1 row sums [2 2 0 2 0 0] column sums [2 1 0 2 1 0] deficit after scaling 3
+Summand 2 row sums [2 0 2 0 2 0] column sums [2 0 1 2 0 1] deficit after scaling 3
+Summand 3 row sums [0 2 2 2 2 0] column sums [0 2 2 0 2 2] deficit after scaling 2
+Summand 4 row sums [0 2 2 2 2 0] column sums [0 2 2 0 2 2] deficit after scaling 2
+Summand 5 row sums [0 1 1 1 1 1] column sums [1 1 1 0 1 1] deficit after scaling 1
+Summand 6 row sums [0 1 1 1 1 1] column sums [0 1 1 1 1 1] deficit after scaling 1
+Signed sum by inclusion-exclusion -256
+Compression of convex combination -4/15625

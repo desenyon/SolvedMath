@@ -1,0 +1,253 @@
+def QP.sgn : {n : ℕ} → QP.P n → ℂ :=
+fun {n} σ => ↑↑(Equiv.Perm.sign σ)
+def QP.gamma : {n : ℕ} → QP.Tensor ℂ n → ℂ :=
+fun {n} T => ∑ σ, ∑ ρ, ∑ τ, QP.sgn σ * QP.sgn ρ * QP.sgn τ * ∏ a, T a (σ a) (ρ a) (τ a)
+def QP.coeff : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → QP.Tensor ℂ n :=
+fun {n} H a b i j => H (Matrix.single a b 1) i j
+def QP.bistochastic : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → Prop :=
+fun {n} H =>
+  (∀ (X : QP.Sq n), Matrix.PosSemidef X → Matrix.PosSemidef (H X)) ∧
+    H 1 = 1 ∧ ∀ (X : QP.Sq n), Matrix.trace (H X) = Matrix.trace X
+def QP.bh : {n : ℕ} → QP.Sq n → QP.Sq n →ₗ[ℂ] QP.Sq n :=
+fun {n} J =>
+  { toFun := fun A => Matrix.trace A • 1 - A - J * Matrix.transpose A * Matrix.conjTranspose J, map_add' := ⋯,
+    map_smul' := ⋯ }
+def QP.block : {m n : ℕ} → QP.Z n m → QP.Z m m → QP.Z m n → QP.Sq n →ₗ[ℂ] QP.Sq n :=
+fun {m n} P J S => QP.sand (QP.cm P) ∘ₗ QP.bh (QP.cm J) ∘ₗ QP.sand (QP.cm S)
+def QP.raw : QP.Sq 6 →ₗ[ℂ] QP.Sq 6 :=
+QP.block QP.P6 QP.J6 1 + QP.block QP.P4 QP.J4 QP.S4 + QP.sand (QP.cm QP.K) + QP.flipped (QP.cm QP.L)
+def QP.numbers : QP.Tensor ℤ 6 :=
+fun a b i j => ↑(QP.codes a >>> (4 * (36 * ↑b + 6 * ↑i + ↑j)) % 16) - 4
+def QP.literal : QP.Tensor ℤ 6 :=
+fun a b i j =>
+  QP.blockZ QP.P6 QP.J6 1 a b i j + QP.blockZ QP.P4 QP.J4 QP.S4 a b i j + QP.K i a * QP.K j b + QP.L i b * QP.L j a
+QP.bh_positive {n : ℕ} {J : QP.Sq n} (hj : QP.structureJ J) {A : QP.Sq n} (h : Matrix.PosSemidef A) :
+  Matrix.PosSemidef ((QP.bh J) A)
+QP.gamma_step {n : ℕ} (T : QP.Tensor ℂ (n + 1)) :
+  QP.gamma T =
+    ∑ b,
+      ∑ i,
+        ∑ j,
+          QP.eps b * QP.eps i * QP.eps j * T 0 b i j *
+            QP.gamma fun a u v w => T a.succ (QP.jump b u) (QP.jump i v) (QP.jump j w)
+QP.evalT_eq {n : ℕ} (A : QP.Tensor ℤ n) : (QP.gamma fun a b i j => ↑(A a b i j)) = ↑(QP.evalT A)
+QP.raw_value : QP.evalT QP.numbers = -256
+QP.raw_gamma : QP.gamma (QP.coeff QP.raw) = -256
+def Slice.Positive : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → Prop :=
+fun {n} G => ∀ (X : QP.Sq n), Matrix.PosSemidef X → Matrix.PosSemidef (G X)
+def Slice.compression : {n m : ℕ} → Slice.Map n → QP.Rect n m → QP.Rect n m → Slice.Map m :=
+fun {n m} H U V => QP.sand (Matrix.conjTranspose U) ∘ₗ H ∘ₗ QP.sand V
+def Slice.Hered : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → Prop :=
+fun {n} G => ∀ (m : ℕ) (U V : QP.Rect m n), 0 ≤ QP.gamma (QP.coeff (Slice.compMap G U V))
+def Slice.admissible : (n : ℕ) → Set (Slice.Map n) :=
+fun n =>
+  {H |
+    QP.bistochastic H ∧
+      ∀ (k : ℕ),
+        1 ≤ k →
+          k ≤ n →
+            ∀ (U V : QP.Rect n k),
+              Matrix.conjTranspose U * U = 1 →
+                Matrix.conjTranspose V * V = 1 → 0 ≤ QP.gamma (QP.coeff (Slice.compression H U V))}
+def Slice.compMap : {n m : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → QP.Rect m n → QP.Rect m n → QP.Sq m →ₗ[ℂ] QP.Sq m :=
+fun {n m} H U V => QP.sand U ∘ₗ H ∘ₗ QP.sand (Matrix.conjTranspose V)
+def Slice.core : QP.Sq 4 →ₗ[ℂ] QP.Sq 4 :=
+QP.block 1 QP.J4 1
+def Slice.piece : Fin 6 → Slice.Map 6 :=
+fun k =>
+  if k = 4 then QP.sand (QP.cm QP.K)
+  else if k = 5 then QP.flipped (QP.cm QP.L) else QP.block (Slice.left k) QP.J4 (Slice.right k)
+def Slice.formula : Fin 6 → QP.Tensor ℤ 6 :=
+fun k a b i j =>
+  if k = 4 then QP.K i a * QP.K j b
+  else if k = 5 then QP.L i b * QP.L j a else QP.blockZ (Slice.left k) QP.J4 (Slice.right k) a b i j
+def Slice.item : Fin 6 → QP.Tensor ℤ 6 :=
+fun k a b i j => ↑(Slice.table k a >>> (4 * (36 * ↑b + 6 * ↑i + ↑j)) % 16) - 4
+structure Slice.Fits (H : Slice.Map 6) : Prop
+number of parameters: 1
+fields:
+  Slice.Fits.pos : Slice.Positive H
+  Slice.Fits.good : Slice.Hered H
+  Slice.Fits.rows : ∀ (i j : Fin 6), i ≠ j → ∑ a, QP.coeff H a a i j = 0
+  Slice.Fits.cols : ∀ (a b : Fin 6), a ≠ b → ∑ i, QP.coeff H a b i i = 0
+  Slice.Fits.rlo : ∀ (i : Fin 6), 0 ≤ Slice.row H i
+  Slice.Fits.budget : ∑ i, Slice.row H i ≤ 3
+  Slice.Fits.clo : ∀ (a : Fin 6), 0 ≤ Slice.col H a
+constructor:
+  Slice.Fits.mk {H : Slice.Map 6} (pos : Slice.Positive H) (good : Slice.Hered H)
+    (rows : ∀ (i j : Fin 6), i ≠ j → ∑ a, QP.coeff H a a i j = 0)
+    (cols : ∀ (a b : Fin 6), a ≠ b → ∑ i, QP.coeff H a b i i = 0) (rlo : ∀ (i : Fin 6), 0 ≤ Slice.row H i)
+    (budget : ∑ i, Slice.row H i ≤ 3) (clo : ∀ (a : Fin 6), 0 ≤ Slice.col H a) : Slice.Fits H
+def Slice.fill : (m : ℕ) → Slice.Map 6 → QP.Sq (m + 6) :=
+fun m H =>
+  Matrix.of fun i a =>
+    Fin.addCases (fun x => Fin.addCases (fun x => (1 - (∑ j, Slice.row H j) / ↑m) / ↑m) (fun b => Slice.col H b / ↑m) a)
+      (fun j => Fin.addCases (fun x => Slice.row H j / ↑m) (fun x => 0) a) i
+def Slice.scaled : Fin 6 → Slice.Map 6 :=
+fun k => (↑(Slice.bound k))⁻¹ • Slice.piece k
+def Slice.complete : (m : ℕ) → Slice.Map 6 → QP.Sq (m + 6) →ₗ[ℂ] QP.Sq (m + 6) :=
+fun m H => Slice.embed m H + Slice.send (Slice.fill m H)
+def Slice.member : (m : ℕ) → Fin 6 → QP.Sq (m + 6) →ₗ[ℂ] QP.Sq (m + 6) :=
+fun m k => Slice.complete m (Slice.scaled k)
+def Slice.weight : Fin 6 → ℝ :=
+fun i => ↑(Slice.bound i) / 10
+def Slice.avg : (m : ℕ) → QP.Sq (m + 6) →ₗ[ℂ] QP.Sq (m + 6) :=
+fun m => ∑ i, Slice.weight i • Slice.member m i
+Slice.nonconvex (n : ℕ) (hn : 9 ≤ n) : ¬Convex ℝ (Slice.admissible n)
+Slice.member_ok {m : ℕ} (hm : 3 ≤ m) (k : Fin 6) : Slice.member m k ∈ Slice.admissible (m + 6)
+Slice.negative_avg (m : ℕ) : QP.gamma (QP.coeff (Slice.compression (Slice.avg m) (Slice.E m) (Slice.E m))) < 0
+Slice.isometry (m : ℕ) : (Slice.E m).conjTranspose * Slice.E m = 1
+Slice.compressed_avg (m : ℕ) : Slice.compression (Slice.avg m) (Slice.E m) (Slice.E m) = 10⁻¹ • QP.raw
+Slice.core_good : Slice.Hered Slice.core
+Slice.gm_three (U V : QP.Rect 3 4) :
+  QP.gamma (QP.coeff (Slice.compMap Slice.core U V)) =
+    4 * QP.coeff (Slice.compMap Slice.core (Slice.dual U) (Slice.dual V)) 0 0 0 0
+Slice.two {H : QP.Sq 2 →ₗ[ℂ] QP.Sq 2} (h : Slice.Positive H) : 0 ≤ QP.gamma (QP.coeff H)
+Slice.gm_spike {n : ℕ} {H : QP.Sq n →ₗ[ℂ] QP.Sq n} (h : Slice.Hered H) (u v : Fin n → ℂ) {t : ℂ} (ht : 0 ≤ t) :
+  0 ≤ QP.gamma (QP.coeff (H + t • Slice.spike u v))
+Slice.add_spike {n : ℕ} {H : QP.Sq n →ₗ[ℂ] QP.Sq n} (h : Slice.Hered H) (u v : Fin n → ℂ) {t : ℂ} (ht : 0 ≤ t) :
+  Slice.Hered (H + t • Slice.spike u v)
+Slice.complete_bst {m : ℕ} {H : Slice.Map 6} (h : Slice.Fits H) (hm : 3 ≤ m) : QP.bistochastic (Slice.complete m H)
+Slice.recover_complete (H : Slice.Map 6) (m : ℕ) : Slice.recover (Slice.complete m H) = H
+Slice.part_sum : ∑ k, Slice.piece k = QP.raw
+Slice.fits (k : Fin 6) : Slice.Fits (Slice.scaled k)
+'QP.total_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.evalT_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.sand_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.block_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.block_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.block_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.j6_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.j4_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.numbers_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.phi_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.sum_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.lift_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.gamma_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.gamma_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.rank_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.bh_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.bh_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.raw_value' depends on axioms: [propext]
+'QP.raw_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.raw_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.raw_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.row_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.col_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.complete_bst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.add_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.send_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.send_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.send_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.coeff_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.comp_coef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.bars_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.data_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.core_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.core_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.core_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.adj_data' depends on axioms: [propext]
+'Slice.adj_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.deficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.apart' depends on axioms: [propext, Quot.sound]
+'Slice.fill_ll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.fill_lr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.fill_rl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.fill_rr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.fill_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.E_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.E_orig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.e1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.e2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.e3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.e4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.e5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.complete_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.recover_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.complete_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.complete_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.exp3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.exp4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.exp1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.exp2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.comp_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.core_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.sand_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.flipped_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.sand_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.flipped_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.part_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.part_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.part_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.part_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.scaled_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.bound_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.tab0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.tab1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.tab2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.tab3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.tab4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.tab5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.tab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.tab_sum' depends on axioms: [propext]
+'Slice.tab_min' depends on axioms: [propext]
+'Slice.tab_row' depends on axioms: [propext]
+'Slice.tab_col' depends on axioms: [propext]
+'Slice.preserves_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.preserves_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.conjugate_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.pos_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.psingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.slice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.member_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.compress_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.compressed_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.negative_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.nonconvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.spike_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.comp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.comp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.spike_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.proj_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.spike_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.add_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.scale_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.good_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.two_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.two_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.two' depends on axioms: [propext, Classical.choice, Quot.sound]

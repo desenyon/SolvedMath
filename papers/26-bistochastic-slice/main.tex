@@ -1,0 +1,361 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\Ad}{\operatorname{Ad}}
+\date{26 December 2026. Research draft.}
+\title[Hereditary determinant positivity]{Nonconvexity of the bistochastic slice of hereditary determinant positivity}
+\hypersetup{pdftitle={Nonconvexity of the bistochastic slice of hereditary determinant positivity},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Sra asked whether hereditary determinant positivity is a convex
+condition on bistochastic maps. We show that it fails to be convex
+in every dimension at least nine. We start with six maps on a common
+six-dimensional space. We balance each map separately by transferring
+diagonal entries between that space and three or more extra coordinates.
+Every summand then preserves the identity and trace and has nonnegative
+quantum permanent on every square compression. A convex combination
+fails the test on the original six coordinates.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The question}
+Write $M_n=M_n(\C)$. All maps between matrix spaces are complex-linear.
+A positive map preserves positive semidefiniteness. A positive map
+$H:M_n\to M_n$ is bistochastic if $H(I)=I$ and
+$\tr H(X)=\tr X$ for every $X$.
+
+For $A_{abij}=H(E_{ab})_{ij}$, where $E_{ab}$ are the matrix units, use
+Gurvits's unnormalized quantum permanent~\cite[(10)]{G}
+\begin{equation}\label{gamma}
+ \Gamma_n(H)=\sum_{\sigma,\rho,\tau\in S_n}
+ \sgn(\sigma)\sgn(\rho)\sgn(\tau)
+ \prod_{a=1}^n A_{a,\sigma(a),\rho(a),\tau(a)}.
+\end{equation}
+We write $\Gamma_n(A)$ for the same expression on any four-index array,
+and put $\Gamma_0=1$. For $k\times n$ matrices $U,V$ define
+\[
+ H[U,V](X)=U H(V^*XV)U^*,\qquad X\in M_k.
+\]
+In Sra's notation~\cite[(1.3), (2.1)]{S}, $\KK_n$ consists of the
+positive maps satisfying $\Gamma_k(H[U,V])\geq0$ whenever
+$1\leq k\leq n$ and $UU^*=VV^*=I_k$. The input and output
+subspaces vary independently. Write $\BB_n$ for the bistochastic
+members of $\KK_n$.
+
+Starting from Du's negative example~\cite{D}, Sra proved that
+$\KK_n$ is nonconvex for $n\geq9$, even at fixed total trace
+\cite[Theorem 4.4]{S}. His construction has bistochastic average.
+He asked what happens when each summand must be bistochastic
+\cite[\S\S1.2 and 6.3]{S}.
+
+\begin{theorem}\label{main}
+For every $n\geq9$, the set $\BB_n$ is not convex.
+\end{theorem}
+
+The proof uses the negative six-dimensional construction of
+\cite{Six} with two coefficients changed. The essential point is
+that the same compression detects failure after we balance the
+summands individually. We make no assertion about the first
+dimension in which convexity fails.
+
+\section{Stability under additions}
+For use in the construction, write $H\in\HH_n$ if
+$\Gamma_k(H[U,V])\geq0$ for all $k\geq1$ and all $k\times n$
+matrices $U,V$, without imposing any normalization. We record the
+facts from Sra's closure argument~\cite[Lemma 2.2 and Proposition 3.3]{S}
+that we will need.
+
+First, successive compressions compose by multiplying the row
+matrices on the left. Thus every compression of a member of
+$\HH_n$ belongs to the corresponding class. For square $U,V$,
+\begin{equation}\label{cov}
+ \Gamma_n(H[U,V])=|\det U|^2|\det V|^2\Gamma_n(H).
+\end{equation}
+Indeed, in \eqref{gamma}, for fixed $\sigma,\tau$ the sum over
+$\rho$ is, apart from the two fixed signs, the determinant of the
+matrix whose column $a$ has entries $A_{a,\sigma(a),i,\tau(a)}$.
+Mixing the third index by $U$ multiplies this determinant by
+$\det U$. Interchanging the last two indices gives the same
+argument for the fourth index. To interchange the input and output
+pairs, sum over a fourth permutation on the first index, include
+its sign, and divide by $n!$. This leaves \eqref{gamma} unchanged
+by reindexing the product, and makes the pair symmetry explicit.
+The four factors are therefore the determinants of $U,\overline U,V$
+and $\overline V$. The column argument also gives
+$\Gamma_k(H[U,V])=0$ if $k>n$, since all the columns lie in the
+range of $U$.
+
+\begin{lemma}\label{add}
+If $H\in\HH_n$, $c\geq0$ and $u,v\in\C^n$, the map
+\[
+       X\longmapsto H(X)+c(v^*Xv)uu^*
+\]
+belongs to $\HH_n$. Nonnegative scaling also preserves membership.
+\end{lemma}
+\begin{proof}
+A compression replaces $u,v$ by $Uu,Vv$, so it suffices to check
+the full invariant in the compressed space, say of dimension $k$.
+A zero vector gives no change. Otherwise, by independent invertible
+changes of coordinates in \eqref{cov} we may take both vectors to be
+$e_1$. Call the transformed background map $F$. It still belongs to
+$\HH_k$. The only changed entry of its array is $A_{1111}$.
+The change in \eqref{gamma} is exactly
+\[
+              c\,\Gamma_{k-1}(F[P,P]),
+\]
+where $P$ deletes the first coordinate. Indeed, the terms affected
+have all three permutations fixing $1$. This change is nonnegative,
+including at $k=1$. Scaling a map by $s\geq0$ multiplies its
+size-$k$ invariant by $s^k$.
+\end{proof}
+
+In particular, for any entrywise nonnegative matrix $W$, we may add
+\begin{equation}\label{classical}
+             C_W(X)=\operatorname{diag}\Big(\sum_a W_{ia}X_{aa}\Big)_{i=1}^n .
+\end{equation}
+This is a sum of the terms in Lemma~\ref{add} with coordinate vectors.
+
+\section{Balancing a common corner}
+
+The next lemma explains the role of the extra coordinates.
+Suppose $F:M_6\to M_6$ is positive and lies in $\HH_6$. Assume
+$F(I)$ is diagonal and $\tr F(E_{ab})=0$ for $a\ne b$. Put
+\begin{equation}\label{deficit}
+ r_i=1-F(I)_{ii},\qquad c_a=1-\tr F(E_{aa}),\qquad
+ \Delta=\sum_i r_i=\sum_a c_a .
+\end{equation}
+The equality follows by taking the trace of $F(I)$.
+
+\begin{lemma}\label{completion}
+If all $r_i,c_a$ are nonnegative and $\Delta\leq3$, then for every
+$m\geq3$ there is a map $\widehat F\in\BB_{m+6}$ whose compression
+to the last six coordinates, on both input and output, is $F$.
+\end{lemma}
+\begin{proof}
+Write $E:\C^6\to\C^{m+6}$ for the inclusion into the last six
+coordinates. Start with $X\mapsto E F(E^*XE)E^*$, which is positive
+and belongs to $\HH_{m+6}$. Add $C_W$ from \eqref{classical} with
+row and column order given by the $m$ new coordinates followed by
+the six original ones. With $\mathbf1$ the column of $m$ ones, set
+\[
+       W=\begin{pmatrix}
+        \dfrac{1-\Delta/m}{m}\,\mathbf1\mathbf1^{\TT}
+             &\dfrac{1}{m}\,\mathbf1 c^{\TT}\\[4pt]
+        \dfrac{1}{m}\,r\mathbf1^{\TT}&0_{6\times6}
+       \end{pmatrix}.
+\]
+All entries are nonnegative, so the sum is positive and still passes
+all compression tests by Lemma~\ref{add}. Each new row and each
+new column sums to $1-\Delta/m+\Delta/m=1$. The remaining row
+sums are $r_i$, and the remaining column sums are $c_a$. Hence the
+map sends the identity to the identity and preserves the trace on
+every diagonal matrix unit. Its trace vanishes on the off-diagonal
+matrix units by hypothesis and the definition of $C_W$. Finally,
+the zero block makes the added term vanish on compression by $E^*$
+on both sides.
+\end{proof}
+
+\section{The building blocks}
+
+For a square matrix $M$ put $\Ad_M(X)=MXM^*$. Both $\Ad_M$ and
+$X\mapsto MX^{\TT}M^*$ are positive and belong to $\HH_n$.
+In fact, compression gives maps of the same respective forms with
+matrices $UMV^*$ and $UMV^{\TT}$. In size $k$ the identity map has
+invariant $k!$ by \eqref{gamma}, since only $\rho=\mathrm{id}$
+and $\tau=\sigma$ contribute. Apply \eqref{cov} to obtain the
+nonnegative value $k!|\det M|^2$ for a congruence. Transposing the
+output of the congruence with matrix $\overline M$ gives the second
+form and interchanges the last two indices.
+
+For $d=4,6$ use the Breuer--Hall maps~\cite{B,H}
+\[
+ B_d(X)=(\tr X)I_d-X-J_d X^{\TT}J_d^*,\qquad
+ J_d=\begin{pmatrix}0&-I_{d/2}\\I_{d/2}&0\end{pmatrix}.
+\]
+For $X=vv^*$ the vectors $v$ and $w=J_d\overline v$ are orthogonal
+and have the same norm. Thus $R=B_d(vv^*)=\|v\|^2I-vv^*-ww^*$
+satisfies $R^*R=\|v\|^2 R$. This proves positivity for rank-one
+inputs, and spectral decomposition gives the general case.
+
+\begin{lemma}\label{core}
+$B_4\in\HH_4$.
+\end{lemma}
+\begin{proof}
+This is the four-dimensional example of
+\cite[Corollary 3.4 and Appendix B]{S}. We give a direct verification
+to make the proof independent of a general sign theorem in size three.
+
+We describe the finite arithmetic used here and in the last section.
+For an index $b$ let $\epsilon_b=1$ if $b=1$ and $-1$ otherwise.
+Let $p_b$ send $s\in\{1,\ldots,k-1\}$ to the result of swapping
+$1$ and $b$ in $s+1$, with no swap for $b=1$. Splitting the three
+permutations in \eqref{gamma} by their first images yields
+\begin{equation}\label{rec}
+ \Gamma_k(A)=\sum_{b,i,j=1}^k \epsilon_b\epsilon_i\epsilon_j A_{1bij}
+  \Gamma_{k-1}\big((A_{a+1,p_b(u),p_i(v),p_j(w)})_{auvw}\big).
+\end{equation}
+Indeed each permutation is its first swap times a permutation fixing
+$1$. This proves the recursion including its signs.
+
+Let $A_{abij}=B_4(E_{ab})_{ij}$, so that
+\[
+ A_{abij}=\delta_{ab}\delta_{ij}-\delta_{ia}\delta_{jb}
+                  -(J_4)_{ib}(J_4)_{ja}.
+\]
+With $\Gamma_0=1$, recursion \eqref{rec} gives $\Gamma_4(A)=24$
+and the following table identity for all $a,b,i,j\in\{1,2,3,4\}$,
+\begin{equation}\label{cofactor}
+ \Gamma_3\big((A_{p_a(x),p_b(y),p_i(r),p_j(s)})_{xyrs}\big)
+       =4\epsilon_a\epsilon_b\epsilon_i\epsilon_j A_{abij}.
+\end{equation}
+The kernel computations are \texttt{core\_value} and
+\texttt{adj\_data} in \texttt{K/Core.lean}. The value $24$ and
+\eqref{cov} handle size four. Larger sizes vanish by the range
+argument above.
+
+For a $3\times4$ matrix $U$ let $d(U)$ be the row of length four
+with entry $i$ equal to $\epsilon_i$ times the determinant of the
+columns $p_i(1),p_i(2),p_i(3)$ in that order. Then
+\begin{equation}\label{dual}
+           \Gamma_3(B_4[U,V])=4\,d(U)B_4(d(V)^*d(V))d(U)^* .
+\end{equation}
+To see this, expand each of the four indices as in \eqref{cov}.
+For an index acted on by $U$, the determinant of a product $UZ$
+expands into the sum over $i$ of the indicated column minor of $U$
+times the row minor of $Z$ in the same order. The permutation of
+the retained indices affects both minors by the same sign.
+Use this expansion for the four matrices $\overline V,V,U,\overline U$,
+respectively. Substituting \eqref{cofactor} absorbs the four signs
+into the rows $d(V),d(U)$ and their conjugates, giving \eqref{dual}.
+The right side is nonnegative by positivity of $B_4$.
+
+It remains to treat sizes one and two. The first follows from
+positivity. For the second, let $F:M_2\to M_2$ be any positive map.
+We may diagonalize $F(E_{11})$ by a unitary output change, using
+\eqref{cov}. Put $C_i=(F(E_{ab})_{ii})_{ab}$ and $J=J_2$ with the
+same block convention. Each $C_i$ is positive semidefinite since
+$z^*C_i z=F(\overline z z^{\TT})_{ii}\geq0$.
+Here $F(X^*)=F(X)^*$ follows by applying positivity to the terms of
+$X+X^*=(X+I)(X+I)^*-XX^*-I$ and repeating with $\mathrm iX$.
+Expanding the eight terms of \eqref{gamma} now gives
+\[
+  \Gamma_2(F)=\tr(C_1 J C_2^{\TT}J^*)
+       + |F(E_{12})_{12}|^2+|F(E_{12})_{21}|^2 .
+\]
+The trace of a product of two positive semidefinite matrices is
+nonnegative, as seen by diagonalizing the first. This completes
+the compression tests.
+\end{proof}
+
+\section{A common negative compression}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The construction below uses the localization of a Breuer--Hall map
+on symplectic pairs from \cite[Lemma 4.3]{S}. On $\C^6$ let
+\[
+       Pv=(v_1,v_2,v_3,v_5,v_6,0)^{\TT}.
+\]
+For $1\leq a<b\leq3$, let $S_{ab}v=(v_a,v_b,v_{a+3},v_{b+3})^{\TT}$.
+For real $6\times4$ and $4\times6$ matrices $R,S$ put
+\[
+        F_{R,S}(X)=R B_4(SXS^*)R^* .
+\]
+Use the three pairs $(a,b)=(1,2),(1,3),(2,3)$ in that order to
+define $T_1,T_2,T_3$ by $T_k=F_{P S_{ab}^*,S_{ab}}$.
+Take $T_4=T_3$. For the last two terms set
+\begin{align*}
+ K&=E_{61}+E_{23}-E_{32}-E_{46}+E_{55},&
+ T_5(X)&=KXK^*,\\
+ L&=E_{64}+E_{26}-E_{35}+E_{43}-E_{52},&
+ T_6(X)&=LX^{\TT}L^* .
+\end{align*}
+All six terms are positive members of $\HH_6$ by Lemma~\ref{core}
+and the congruence calculations. Compared to the map in
+\cite{Six}, we use unit coefficients at $E_{61}$ and $E_{64}$.
+This makes it possible to use $T_5$ and $T_6$ without further
+scaling in the completion lemma.
+
+For $b=(2,2,2,2,1,1)$ put $F_k=T_k/b_k$.
+For each $k$, the entries of $T_k(I)$ off the diagonal vanish,
+as do $\tr T_k(E_{ij})$ for $i\ne j$. The bounds used in
+Lemma~\ref{completion} are
+\[
+   T_k(I)_{ii}\le b_k,\qquad
+   \tr T_k(E_{aa})\le b_k,\qquad
+   \tr T_k(I)\ge 3b_k.
+\]
+Indeed, the first two inequalities give nonnegative deficits for
+$F_k$ and the last gives $\Delta(F_k)\leq3$.
+To verify these finite sums, the entry of $F_{R,S}(E_{ab})$
+at $i,j$ is
+\[
+ (S^{\TT}S)_{ab}(RR^{\TT})_{ij}
+ -(RS)_{ia}(RS)_{jb}-(RJ_4S)_{ib}(RJ_4S)_{ja}.
+\]
+For $T_5,T_6$ the entries are $K_{ia}K_{jb}$ and $L_{ib}L_{ja}$.
+Using their sum over all six terms as the input to \eqref{rec}
+gives
+\begin{equation}\label{negative}
+                  \Gamma_6\Big(\sum_{k=1}^6 T_k\Big)=-256 .
+\end{equation}
+The formal calculation checks the arrays, the marginal bounds and the sum
+in \texttt{K/Pieces.lean}. The sum agrees entry by entry with the
+array for $X\mapsto PB_6(X)P^*+T_4(X)+T_5(X)+T_6(X)$.
+The recurrence is evaluated by kernel reduction in
+\texttt{QP/Value.lean}.
+
+Take $m=n-6$. Each $F_k$ satisfies Lemma~\ref{completion}, so
+$\widehat F_k\in\BB_n$. The weights $b_k/10$ sum to one. For
+$G=\sum_k(b_k/10)\widehat F_k$, the common compression is
+\[
+   G[E^*,E^*]=\sum_k\frac{b_k}{10} F_k
+              =\frac1{10}\sum_k T_k .
+\]
+By \eqref{negative} its invariant is $-256/10^6<0$. Since
+$E^*E=I_6$, this is one of the required tests. Hence
+$G\notin\BB_n$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{B} H.-P. Breuer, \emph{Optimal entanglement criterion for mixed
+quantum states}, \href{https://arxiv.org/abs/quant-ph/0605036v2}{arXiv:quant-ph/0605036v2} (2006).
+\bibitem{D} Y.-H. Du, \emph{Griffiths positivity does not imply positivity
+of the top Chern form}, \href{https://arxiv.org/abs/2610.05931v1}{arXiv:2610.05931v1} (2026).
+\bibitem{G} L. Gurvits, \emph{Quantum matching theory},
+\href{https://arxiv.org/abs/quant-ph/0201022v2}{arXiv:quant-ph/0201022v2} (2002).
+\bibitem{H} W. Hall, \emph{Constructions of indecomposable positive maps
+based on a new criterion for indecomposability},
+\href{https://arxiv.org/abs/quant-ph/0607035v1}{arXiv:quant-ph/0607035v1} (2006).
+\bibitem{S} S. Sra, \emph{Weak positivity of Schur forms under decomposable
+curvature}, \href{https://hexagonmath.org/pdf/2610.00728v1}{Hexagon 2610.00728v1} (2026).
+\bibitem{Six} \emph{A negative double mixed discriminant in dimension six},
+\href{https://github.com/desenyon/SolvedMath/tree/012eec5ba49bafa80b7a2ed637693ff410452c59/papers/25-quantum-permanent}{SolvedMath, research draft 25} (2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
