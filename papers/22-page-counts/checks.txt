@@ -1,0 +1,12 @@
+Two blocks of four, nine legal colors
+Ordered guess-set pairs 65536
+Least number of ordered misses 20 attained by 126
+Spine capacity per ordered color pair 18
+k 1 q 6 families 64 deficient 57
+k 2 q 3 families 512 deficient 52
+k 2 q 4 families 65536 deficient 30857
+k 3 q 2 families 256 deficient 0
+k 5000 d 5000 palette subset 304 sufficient page count 3642
+k 5000 d 10000 palette subset 630 sufficient page count 14485
+k 10000 d 1000000 palette subset 53868 sufficient page count 5251583
+k 100000 d 100000000000 palette subset 2281297140 sufficient page count 1408926621476

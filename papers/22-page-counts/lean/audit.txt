@@ -1,0 +1,413 @@
+def Spine.Can : Bool → (C : Type) → [Fintype C] → [DecidableEq C] → ℕ → ℕ → Prop :=
+fun b C [Fintype C] [DecidableEq C] k n =>
+  ∃ p g,
+    (∀ (i : Fin k) (x z : Fin k → C) (y : Fin n → C), (∀ (j : Fin k), j ≠ i → x j = z j) → g i x y = g i z y) ∧
+      ∀ x ∈ Spine.states b C k,
+        ∀ (y : Fin n → C), (∀ (j : Fin n), y j ∈ Spine.pool b x) → (∃ j, p j x = y j) ∨ ∃ i, g i x y = x i
+def Spine.pageCounts : Bool → ℕ → ℕ → Set ℕ :=
+fun b k d => {n | Spine.Can b (Fin (Spine.palette b k d)) k n}
+def Spine.palette : Bool → ℕ → ℕ → ℕ :=
+fun b k d => d + if b = true then k else 0
+def Spine.pool : {C : Type} → [Fintype C] → [DecidableEq C] → {k : ℕ} → Bool → (Fin k → C) → Finset C :=
+fun {C} [Fintype C] [DecidableEq C] {k} b x =>
+  if b = true then Finset.univ \ Finset.image x Finset.univ else Finset.univ
+def Spine.states : Bool → (C : Type) → [Fintype C] → [DecidableEq C] → (k : ℕ) → Spine.Family C k :=
+fun b C [Fintype C] [DecidableEq C] k => {x | b = true → Function.Injective x}
+def Spine.miss : ℕ → ℕ → ℝ :=
+fun d n => ((↑d - 1) / ↑d) ^ n
+def Spine.quiet : {C : Type} →
+  [Fintype C] →
+    [DecidableEq C] → {n : ℕ} → (Fin n → (Fin 2 → C) → C) → (Fin n → Fin 2) → (Fin 2 → C) → (Fin 2 → C) → Prop :=
+fun {C} [Fintype C] [DecidableEq C] {n} p s x y =>
+  (∀ (i : Fin 2), y i ∈ Spine.pool true x) ∧ ∀ (j : Fin n), p j x ≠ y (s j)
+def Spine.halves : Fin 8 → Fin 2 :=
+fun j => if ↑j < 4 then 0 else 1
+def Spine.hits : {X D : Type} → [DecidableEq D] → (X → Finset D) → Finset X → (X → D) → Finset X :=
+fun {X D} [DecidableEq D] B S u => {x ∈ S | u x ∈ B x}
+def Spine.zone : {C : Type} →
+  [Inhabited C] → [DecidableEq C] → {k : ℕ} → Spine.Family C k → {m : ℕ} → (Fin m → Fin k → C) → Finset (Fin k → C) :=
+fun {C} [Inhabited C] [DecidableEq C] {k} U {m} a =>
+  Finset.univ.biUnion fun j => if a j ∈ U then Spine.starSet U (a j) else ∅
+def Spine.starSet : {C : Type} →
+  [Inhabited C] → [DecidableEq C] → {k : ℕ} → Spine.Family C k → (Fin k → C) → Finset (Fin k → C) :=
+fun {C} [Inhabited C] [DecidableEq C] {k} S x => Finset.univ.biUnion fun i => (Spine.line S x i).erase x
+def Spine.line : {C : Type} →
+  [Inhabited C] → [DecidableEq C] → {k : ℕ} → Spine.Family C k → (Fin k → C) → Fin k → Finset (Fin k → C) :=
+fun {C} [Inhabited C] [DecidableEq C] {k} S x i => {y ∈ S | Spine.hide i y = Spine.hide i x}
+def Spine.spineAt : {k q d : ℕ} → {b : Bool} → q = Spine.palette b k d → 0 < d → Spine.Draw k q → Fin k → Fin q :=
+fun {k q d} {b} hq hd a i => (a (Spine.row b i)) (Spine.site hq hd i)
+def Spine.sampleAt : {k q d r : ℕ} → {b : Bool} → q = Spine.palette b k d → r ≤ d → Spine.Draw k q → Fin r → Fin q :=
+fun {k q d r} {b} hq hr a j => (a none) (Spine.base hq (Fin.castLE hr j))
+def Spine.Wins : Type → ℕ → ℕ → Prop :=
+fun C k n =>
+  ∃ p g,
+    (∀ (i : Fin k) (x z : Fin k → C) (y : Fin n → C), (∀ (j : Fin k), j ≠ i → x j = z j) → g i x y = g i z y) ∧
+      ∀ (x : Fin k → C) (y : Fin n → C),
+        Function.Injective x → (∀ (i : Fin k) (j : Fin n), x i ≠ y j) → (∃ j, p j x = y j) ∨ ∃ i, g i x y = x i
+def Spine.target : ℕ → ℕ :=
+fun k => if k = 0 then 1 else Spine.price k
+def Spine.price : ℕ → ℕ :=
+fun k => Spine.threshold k + if k ≤ 2 then k ^ 2 + 1 else k ^ 2
+def Spine.threshold : ℕ → ℕ :=
+fun x => Nat.brecOn x Spine.threshold._f
+def Spine.expense : {I C : Type} → [Fintype I] → [DecidableEq C] → Finset (I → C) → ℕ :=
+fun {I C} [Fintype I] [DecidableEq C] S => S.card + (Spine.used S).card
+def Spine.used : {I C : Type} → [Fintype I] → [DecidableEq C] → Finset (I → C) → Finset C :=
+fun {I C} [Fintype I] [DecidableEq C] S => Finset.univ.biUnion (Spine.colors S)
+def Spine.proper : {I C : Type} → Finset (I → C) → Prop :=
+fun {I C} S => ∀ x ∈ S, Function.Injective x
+def Spine.deficient : {I C : Type} →
+  [Fintype I] → [DecidableEq I] → [DecidableEq C] → [Inhabited C] → Finset (I → C) → Prop :=
+fun {I C} [Fintype I] [DecidableEq I] [DecidableEq C] [Inhabited C] S => Spine.mass Finset.univ S < S.card
+def Spine.mass : {I C : Type} →
+  [Fintype I] → [DecidableEq I] → [DecidableEq C] → [Inhabited C] → Finset I → Finset (I → C) → ℕ :=
+fun {I C} [Fintype I] [DecidableEq I] [DecidableEq C] [Inhabited C] A S => ∑ i ∈ A, (Spine.proj S i).card
+def Spine.proj : {I C : Type} →
+  [Fintype I] → [DecidableEq I] → [DecidableEq C] → [Inhabited C] → Finset (I → C) → I → Finset (I → C) :=
+fun {I C} [Fintype I] [DecidableEq I] [DecidableEq C] [Inhabited C] S i => Finset.image (Spine.hide i) S
+def Spine.hide : {I C : Type} → [DecidableEq I] → [Inhabited C] → I → (I → C) → I → C :=
+fun {I C} [DecidableEq I] [Inhabited C] i x => Function.update x i default
+def Spine.box : ℕ → ℕ → ℕ :=
+fun d n => Spine.vol (Spine.start d n) (d - n % d) (n % d)
+def Spine.face : ℕ → ℕ → ℕ :=
+fun d n => Spine.vol (Spine.start d n) (d - 1 - n % d) (n % d)
+def Spine.prof : ℕ → ℕ → ℕ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℕ → ℕ) x Spine.prof._f x_1
+def Spine.gain : ℕ → ℕ → ℤ :=
+fun d m => ↑m - ↑(Spine.prof d m)
+def Spine.Window : ℕ → ℕ → Prop :=
+fun d A =>
+  ∀ e < d ^ 2,
+    (d + 2) * A + (Spine.threshold d + e) ≤ (d + 1) ^ d ∧
+      2 * A ≤ (d + 1) ^ (d - 1) ∧
+        2 * (A + e) ≤ Spine.threshold d ∧
+          (d + 1) ^ (d - 1) + e ≤ d ^ d ∧
+            (∀ (x : ℕ), Spine.threshold d ≤ x → x ≤ Spine.threshold d + e + A → (↑d + 1) * Spine.gain d x ≤ 2 * ↑A) ∧
+              ∀ (h : ℕ),
+                A ≤ h →
+                  h ≤ (d + 1) ^ (d - 1) →
+                    Spine.gain d (Spine.threshold d + e + h) + Spine.gain d ((d + 1) ^ d - h) ≤ ↑((d + 1) ^ (d - 1))
+def Spine.Feasible : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun d n m y => m ≤ 2 * y ∧ (d + 2) * y ≤ n - m ∧ 0 < Spine.gain d m + Spine.gain d y + Spine.gain (d + 1) (n - m - y)
+def Spine.fourCase : {I C : Type} →
+  [Fintype I] → [DecidableEq I] → [DecidableEq C] → [Inhabited C] → Finset (I → C) → Prop :=
+fun {I C} [Fintype I] [DecidableEq I] [DecidableEq C] [Inhabited C] S =>
+  Fintype.card I = 4 ∧
+    Spine.critical S ∧
+      Spine.proper S ∧
+        S.card ≤ 297 ∧
+          289 ≤ S.card ∧
+            (Spine.used S).card ≤ 10 ∧
+              ∀ (i : I), Spine.expanded S i → ∀ c ∈ Spine.colors S i, 54 ≤ (Spine.slab S i c).card
+def Spine.separate : {C : Type} → {d : ℕ} → (Fin d → Finset C) → Prop :=
+fun {C} {d} L => ∀ (i j : Fin d), ∀ c ∈ L i, c ∈ L j → i = j
+Spine.uniform_onset {ε : ℝ} (hε : 0 < ε) :
+  ∃ c,
+    0 < c ∧
+      ∃ K,
+        ∀ (k d : ℕ),
+          K ≤ k →
+            k ≤ d →
+              Real.log (2 * ↑d) ≤ c * ↑k →
+                ∀ (b : Bool), ∃ n, IsLeast (Spine.pageCounts b k d) n ∧ |↑n / ↑d - Real.log (↑d / ↑k)| < ε
+Spine.onset_bounds {k d : ℕ} {t : ℝ} (b : Bool) (hk : 16 ≤ k) (hd : k ≤ d) (ht : 0 < t) (htu : t ≤ 1 / 12)
+  (hl : 1 ≤ t ^ 2 * ↑k) (hc : Real.log (2 * ↑d) ≤ t ^ 2 * ↑k / 2) :
+  ∃ n, IsLeast (Spine.pageCounts b k d) n ∧ Real.log (↑d / ↑k) - 5 * t ≤ ↑n / ↑d ∧ ↑n / ↑d ≤ Real.log (↑d / ↑k) + 13 * t
+Spine.threshold_lower {k d n : ℕ} {b : Bool} {t : ℝ} (hk : 16 ≤ k) (hd : k ≤ d) (ht : 0 < t) (htu : t ≤ 1 / 12)
+  (hl : 1 ≤ t ^ 2 * ↑k) (hw : Spine.Can b (Fin (Spine.palette b k d)) k n) : Real.log (↑d / ↑k) - 5 * t ≤ ↑n / ↑d
+Spine.finite_necessary {k q d r n : ℕ} {b : Bool} (hq : q = Spine.palette b k d) (hr : r < d) (hr' : 1 < r)
+  (hw : Spine.Can b (Fin q) k n) : Real.exp (-(↑n * ↑r / ↑d) / (↑r - 1)) ≤ ↑k / (↑d - ↑r)
+Spine.finite_win {C : Type} [Fintype C] [Inhabited C] [DecidableEq C] {k d n : ℕ} {b : Bool}
+  (hq : Fintype.card C = Spine.palette b k d) (hd : 0 < d) (hk : 0 < k) {t : ℝ} (ht : 0 < t) (ht' : t < 1)
+  (hkt : 1 ≤ t * ↑k) (hp : Spine.miss d n * ↑d ≤ (1 - 6 * t) * ↑k) (hl : Real.log ↑(Fintype.card C) ≤ t ^ 2 * ↑k / 2)
+  (hb : (↑n + 1) * (↑k * ↑d) ≤ t * ↑k ^ k) : Spine.Can b C k n
+Spine.proper_game {C : Type} [Fintype C] [DecidableEq C] {k n : ℕ} : Spine.Can true C k n ↔ Spine.Wins C k n
+Spine.eight_pages {q : ℕ} (h : Spine.Wins (Fin q) 2 8) : q ≤ 10
+Spine.two_blocks {C : Type} [Fintype C] [DecidableEq C] {n d : ℕ} (s : Fin n → Fin 2) (hq : Fintype.card C = d + 2)
+  (hw : Spine.Wins C 2 n) : (d - {j | s j = 0}.card) * (d - {j | s j = 1}.card - 1) ≤ 2 * d
+Spine.conjecture_nine_one : ¬∀ (n : ℕ), 4 ≤ n → IsGreatest {q | 0 < q ∧ Spine.Wins (Fin q) 2 n} (min (n + 3) 11)
+Spine.necessary_log {k q d r n : ℕ} {b : Bool} (hq : q = Spine.palette b k d) (hr : r < d) (hr' : 1 < r) (hk : 0 < k)
+  (hw : Spine.Can b (Fin q) k n) : (1 - 1 / ↑r) * Real.log ((↑d - ↑r) / ↑k) ≤ ↑n / ↑d
+Spine.pack {p t : ℝ} {k d n : ℕ} {C D : Type} [Fintype C] [Inhabited C] [DecidableEq C] [Fintype D] [DecidableEq D]
+  [Nonempty D] {U : Spine.Family C k} (B : (Fin n → C) → (Fin k → C) → Finset D)
+  (hc : ∀ x ∈ U, (Spine.starSet U x).card ≤ k * d)
+  (hB : ∀ (y : Fin n → C) (x : Fin k → C), ↑(B y x).card ≤ p * ↑(Fintype.card D)) (hk : 0 < k) (ht : 0 < t)
+  (ht' : t < 1) (hkt : 1 ≤ t * ↑k) (hpos : 0 ≤ p) (hp : p * ↑d ≤ (1 - 6 * t) * ↑k)
+  (hl : Real.log ↑(Fintype.card C) ≤ t ^ 2 * ↑k / 2) (hb : (↑n + 1) * (↑k * ↑d) ≤ t * ↑k ^ k) :
+  ∃ u, ∀ (y : Fin n → C), ∀ T ⊆ Spine.hits (B y) U u, ¬Spine.deficient T
+Spine.avg_swap {A I : Type} [Fintype A] [Fintype I] [Nonempty A] [Nonempty I] (E : I → Equiv.Perm A) (P : A → Prop)
+  [DecidablePred P] (h : ∀ (a : A) (i j : I), P ((E i) a) → P ((E j) a) → i = j) :
+  (Spine.avg fun a => if P a then 1 else 0) ≤ 1 / ↑(Fintype.card I)
+Spine.zones {C : Type} [Inhabited C] [DecidableEq C] {k : ℕ} {T U : Spine.Family C k} {d m : ℕ} (hk : 0 < k)
+  (h : Spine.deficient T) (hsub : T ⊆ U) (hc : ∀ x ∈ U, (Spine.starSet U x).card ≤ k * d) {t : ℝ} (ht : 0 < t)
+  (hu : t < 1) (hkt : 1 ≤ t * ↑k) (hb : ↑m * (↑k * ↑d) ≤ t * ↑k ^ k) :
+  ∃ a, ↑m * ((1 - 3 * t) * ↑k ^ 2) ≤ ↑(T ∩ Spine.zone U a).card
+Spine.layers (d : ℕ) (hd : 0 < d) : Spine.Layers d
+Spine.mass_lower {I C : Type} [Fintype I] [DecidableEq I] [DecidableEq C] [Inhabited C] {S : Finset (I → C)}
+  {A : Finset I} (hs : Spine.fixedOff A S) : Spine.prof A.card S.card ≤ Spine.mass A S
+Spine.scalar {d e m : ℕ} (hd : 2 ≤ d) (he : e < d ^ 2) (hm : Spine.threshold d ≤ m)
+  (hu : (d + 2) * m ≤ Spine.threshold (d + 1) + e)
+  (hbad : 0 < Spine.gain d m + Spine.gain (d + 1) (Spine.threshold (d + 1) + e - m)) :
+  d = 3 ∧ 5 ≤ e ∧ 54 ≤ m ∨
+    (d + 1) ^ (d + 1) < Spine.threshold (d + 1) + e - m + (d + 1) ^ (d - 1) ∧
+      ∀ (y : ℕ), ¬Spine.Feasible d (Spine.threshold (d + 1) + e) m y
+Spine.lower_cost {I C : Type} [Fintype I] [DecidableEq I] [DecidableEq C] [Inhabited C] {S : Finset (I → C)}
+  (hk : 0 < Fintype.card I) (hs : Spine.deficient S) (hp : Spine.proper S) :
+  Spine.price (Fintype.card I) ≤ Spine.expense S
+Spine.cost_attained {C : Type} [DecidableEq C] [Inhabited C] [Fintype C] {k : ℕ} (hk : 0 < k)
+  (hq : Spine.price k < Fintype.card C) : ∃ S, Spine.deficient S ∧ Spine.proper S ∧ Spine.expense S ≤ Spine.price k
+Spine.match_spine {C : Type} [DecidableEq C] [Inhabited C] {k : ℕ} (S : Spine.Family C k)
+  (h : ∀ T ⊆ S, ¬Spine.deficient T) : ∃ g, ∀ x ∈ S, ∃ i, g ⟨i, Spine.hide i x⟩ = x i
+Spine.necessary {C : Type} {k n : ℕ} [Fintype C] [DecidableEq C] [Inhabited C] (hk : 0 < k) (h : Spine.Wins C k n) :
+  Fintype.card C ≤ Spine.price k
+Spine.solvable {C : Type} {k n : ℕ} [Fintype C] [DecidableEq C] [Inhabited C] (hk : 0 < k)
+  (hc : Fintype.card C ≤ Spine.price k) (hn : Fintype.card C ^ Fintype.card C ^ k ≤ n) : Spine.Wins C k n
+Spine.upper {k n q : ℕ} (hq : 0 < q) (h : Spine.Wins (Fin q) k n) : q ≤ Spine.target k
+Spine.achieves {k n : ℕ} (hn : Spine.target k ^ Spine.target k ^ k ≤ n) : Spine.Wins (Fin (Spine.target k)) k n
+Spine.eventual (k n : ℕ) (hn : Spine.target k ^ Spine.target k ^ k ≤ n) :
+  IsGreatest {q | 0 < q ∧ Spine.Wins (Fin q) k n} (Spine.target k)
+Spine.maximum (k : ℕ) : IsGreatest {q | 0 < q ∧ ∃ n, 0 < n ∧ Spine.Wins (Fin q) k n} (Spine.target k)
+Spine.formula {k : ℕ} (h : 3 ≤ k) : Spine.target k = 1 + ∑ i ∈ Finset.range k, (i + 1) ^ (i + 1) + k ^ 2
+Spine.small : Spine.target 0 = 1 ∧ Spine.target 1 = 4 ∧ Spine.target 2 = 11 ∧ Spine.target 3 = 42
+Spine.separated_expensive {k : ℕ} {C : Type} [DecidableEq C] [Inhabited C] {S : Spine.Family C k} (hk : 3 ≤ k)
+  (hs : Spine.deficient S) (hp : Spine.separate (Spine.colors S)) : Spine.target k < Spine.expense S
+Spine.sharp_price {k : ℕ} {C : Type} [Fintype C] [DecidableEq C] [Inhabited C] (hk : 0 < k)
+  (hq : Spine.price k < Fintype.card C) :
+  IsLeast {t | ∃ S, Spine.deficient S ∧ Spine.proper S ∧ Spine.expense S = t} (Spine.price k)
+'Spine.prev_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.packed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avg_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avg_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avg_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avg_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.duo_injective' depends on axioms: [propext, Quot.sound]
+'Spine.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.col_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.eight_pages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.conjecture_nine_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.up_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.down_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cube_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.ratio_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.ratio_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.threshold_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.small_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.far_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.vol_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.vol_s' depends on axioms: [propext]
+'Spine.vol_l' depends on axioms: [propext]
+'Spine.area_s' depends on axioms: [propext]
+'Spine.area_l' depends on axioms: [propext]
+'Spine.start_pos' does not depend on any axioms
+'Spine.box_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.face_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.idx_start' depends on axioms: [propext, Quot.sound]
+'Spine.idx_mod' depends on axioms: [propext]
+'Spine.idx_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.box_eq' depends on axioms: [propext, Quot.sound]
+'Spine.cost_eq' depends on axioms: [propext, Quot.sound]
+'Spine.face_eq' depends on axioms: [propext, Quot.sound]
+'Spine.side_eq' depends on axioms: [propext, Quot.sound]
+'Spine.box_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cost_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.box_split' depends on axioms: [propext, Quot.sound]
+'Spine.cost_split' depends on axioms: [propext, Quot.sound]
+'Spine.box_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cost_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.box_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.start_mono' depends on axioms: [propext]
+'Spine.face_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.box_zero' depends on axioms: [propext]
+'Spine.cost_zero' depends on axioms: [propext]
+'Spine.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.separate_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cap_sum' depends on axioms: [propext, Quot.sound]
+'Spine.cap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.heavy_count' depends on axioms: [propext, Quot.sound]
+'Spine.tail_le' depends on axioms: [propext, Quot.sound]
+'Spine.big_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.proper_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.used_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.col_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.used_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.col_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.support_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.single_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.large_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.rescued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.finite_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.necessary_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cut_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.sum_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cut_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.size_three' depends on axioms: [propext]
+'Spine.size_four' depends on axioms: [propext]
+'Spine.fourth_slice' depends on axioms: [propext, Quot.sound]
+'Spine.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.move_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.prof_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.front_zero' depends on axioms: [propext]
+'Spine.front_succ' depends on axioms: [propext]
+'Spine.front_inj' depends on axioms: [propext, Quot.sound]
+'Spine.front_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cube_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.hide_iff' depends on axioms: [propext, Quot.sound]
+'Spine.slab_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.slab_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.color_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.slab_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.slab_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.colors_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.proj_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.slab_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.slab_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.proj_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cut_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.color_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.five_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.four_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.no_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.sole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.four_absurd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.page_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.gain_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.gain_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.last_face' depends on axioms: [propext, Quot.sound]
+'Spine.gain_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cut_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.dense_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.drop_zero' depends on axioms: [propext, Quot.sound]
+'Spine.layers_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.views_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.match_spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.covered_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.five_table' depends on axioms: [propext]
+'Spine.five_pair' depends on axioms: [propext]
+'Spine.five_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.six_table' depends on axioms: [propext]
+'Spine.six_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.window_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avg_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.get_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.score_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.log_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.two_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.spine_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.lower_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.onset_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.uniform_onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.one_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.all_pages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.small_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.lower_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cost_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.locate_spec' depends on axioms: [propext, Quot.sound]
+'Spine.level_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.level_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.prof_zero' depends on axioms: [propext]
+'Spine.prof_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.prof_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.face_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.prof_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.prof_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.prof_dim_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.prof_box_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.fixed_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.fixed_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.mass_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.gain_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.size_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.size_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.double_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cube_box' depends on axioms: [propext, Quot.sound]
+'Spine.cube_cost' depends on axioms: [propext, Quot.sound]
+'Spine.cube_prof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.cube_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.gain_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.gain_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.gain_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.threshold_le' depends on axioms: [propext, Quot.sound]
+'Spine.gain_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.threshold_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.threshold_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.small' depends on axioms: [propext]
+'Spine.pos_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.achieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.separated_expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.sharp_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.pool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.proper_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.pool_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.legal_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.decode_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.power_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.exp_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.exponential_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.small_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.flip_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.flip_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.base_inj' depends on axioms: [propext, Quot.sound]
+'Spine.apart' depends on axioms: [propext, Quot.sound]
+'Spine.spine_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.sample_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.sample_inj' depends on axioms: [propext, Quot.sound]
+'Spine.page_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.tail_inj' depends on axioms: [propext, Quot.sound]
+'Spine.spine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.scale_area' depends on axioms: [propext]
+'Spine.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.step_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.width_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.near_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.star_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.star_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.line_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.many_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.more_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.dense_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.zone_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.zones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.avoid_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.miss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.finite_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.near_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spine.large_window' depends on axioms: [propext, Classical.choice, Quot.sound]

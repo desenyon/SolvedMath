@@ -1,0 +1,338 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\HG}{\operatorname{HGP}}
+\newcommand{\mass}{\mathcal P}
+\date{26 December 2026. Research draft.}
+\title[Winning page counts in hat guessing]{How many pages does a hat guessing strategy need?}
+\hypersetup{pdftitle={How many pages does a hat guessing strategy need?},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+A book consists of a clique of $k$ players joined to $n$ independent
+players called pages. We determine the least winning page count up to
+an additive $o(d)$, where $d$ is the number of colors available to
+each page once the clique is colored. For $d\ge k$ and $\log d=o(k)$
+the answer is $d\log(d/k)+o(d)$ in both ordinary and proper hat
+guessing. The lower bound uses a random subset of the available
+colors. For the upper bound we show that any failure of Hall's
+condition forces many losses near a short list of clique assignments.
+We also disprove Zhai's finite two-spine conjecture at eight pages.
+\end{abstract}
+\maketitle
+
+\section{Page counts}
+
+The book $B_{k,n}=K_k\vee\overline{K_n}$ has a spine of $k$ mutually
+adjacent vertices. Each of its $n$ pages is adjacent to every spine
+vertex and to no other page. A player at each vertex sees the hats of
+its neighbors and guesses the color of its own hat. The players agree
+on deterministic rules in advance and guess simultaneously. One
+correct guess suffices. In the ordinary game the adversary may use
+any assignment of colors. In the proper game adjacent hats must differ.
+
+Fix $k$ and a positive integer $d$. Give the ordinary game $q=d$
+colors and the proper game $q=d+k$ colors. After any legal assignment
+to the spine, each page has exactly $d$ possible colors in either
+game. Write $N(k,d)$ for the least $n\ge0$ for which the players can
+guarantee a win, using the convention $+\infty$ if no such $n$ exists.
+The game will always be specified or the assertion will apply to both.
+
+\begin{theorem}\label{main}
+For every $\varepsilon>0$ there are $c>0$ and $K$ such that whenever
+$K\le k\le d$ and $\log(2d)\le ck$, both least page counts exist and
+satisfy
+\[
+  \left|\frac{N(k,d)}{d}-\log\frac dk\right|<\varepsilon .
+\]
+Here and throughout, logarithms are natural.
+\end{theorem}
+
+The error is measured in units of $d$. This matters near $d=k$,
+where the logarithm tends to zero. The following finite bounds
+specify the uniformity in Theorem~\ref{main}.
+\begin{theorem}\label{finite}
+Suppose $16\le k\le d$ and
+\begin{equation}\label{t}
+  0<t\le 1/12,\qquad 1\le t^2 k,\qquad \log(2d)\le t^2 k/2 .
+\end{equation}
+Then in both games
+\[
+  \log(d/k)-5t\le N(k,d)/d\le\log(d/k)+13t.
+\]
+\end{theorem}
+
+He, Ido and Przybocki \cite{HIP} determined the eventual ordinary
+hat guessing number for a fixed spine and sufficiently many pages.
+Adriaensen et al.\ \cite[Lemma 5.1 and Theorem 5.2]{AB} bounded
+the proper hat guessing number by counting all proper assignments.
+Zhai \cite{Z} characterized the eventual proper answer by a finite
+minimum. Here we fix the desired palette and ask how soon a strategy
+exists as the spine grows. The distinction is already visible on two
+spine vertices. Write $\HG(G)$ for the largest palette admitting
+a win in the proper game on $G$.
+
+\begin{theorem}\label{eight}
+$\HG(B_{2,8})\le10$. In particular, the formula
+$\HG(B_{2,n})=\min(n+3,11)$ for all $n\ge4$ in
+\cite[Conjecture 9.1]{Z} is false.
+\end{theorem}
+
+\section{Restricting the page colors}
+
+The adversary can reveal very little about the spine by using only
+a small part of the palette on the pages. The restriction has a cost.
+A page whose guess falls in that part now has a better chance to win.
+
+\begin{lemma}\label{necessary}
+If a strategy wins and $1<r<d$ is an integer, then
+\[
+  \frac nd\ \ge\ \left(1-\frac1r\right)\log\frac{d-r}{k}
+  \qquad(k\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Draw the spine uniformly from its legal assignments. Choose a uniform
+$r$-subset $P$ of the $d$ available colors, then draw the pages
+independently and uniformly from $P$. Given the spine and $P$, let
+$L$ count page guesses in $P$. The expected value of $L$ is at most
+$nr/d$, since the guesses depend only on the spine. The chance that
+all pages miss is
+\[
+  \E(1-1/r)^L \ \ge\ \E\exp(-L/(r-1))
+  \ \ge\ \exp\bigl(-nr/(d(r-1))\bigr).
+\]
+The first inequality uses $\log(1+1/(r-1))\le1/(r-1)$.
+The second follows by convexity.
+
+Even given $P$, all page colors and the other spine hats, a spine
+player sees at least $d-r$ equiprobable possibilities for its own
+color. In the proper game all colors outside $P$ and the other
+$k-1$ spine colors have equal conditional weight. In the ordinary
+game the player's color stays uniform on the whole palette. Thus the
+chance of any correct spine guess is at most $k/(d-r)$. A win requires
+this event whenever all pages miss. Taking logarithms proves the bound.
+\end{proof}
+
+Under \eqref{t} take $r=\lceil dt\rceil$. We have $dt>1$ and
+$dt\le r\le2dt<d$. The two error terms satisfy
+\begin{align*}
+  \log\frac{d}{d-r}&\le \frac{r}{d-r}\le4t,\\
+  \frac1r\log\frac{d-r}{k}&\le \frac{d}{kr}\le\frac1{kt}\le t .
+\end{align*}
+Adding these inequalities to Lemma~\ref{necessary} in the form
+$\log(d/k)-n/d\le\log(d/(d-r))+r^{-1}\log((d-r)/k)$
+gives the lower bound in Theorem~\ref{finite}.
+
+\section{The shape of a failed matching}
+
+Let $U$ consist of the legal spine assignments. Write $\pi_i x$
+for $x$ with coordinate $i$ deleted. For $S\subseteq U$ write
+$\mass(S)=\sum_{i=1}^k|\pi_i S|$. Call $T$ deficient if
+$\mass(T)<|T|$.
+
+Fix the page rules and a vector $y$ of page colors. Let $S_y$ be the
+set of $x\in U$ for which $(x,y)$ is legal and all pages miss.
+Join each $x\in S_y$ to its $k$ views $(i,\pi_i x)$. A matching
+of $S_y$ into the views tells the matched spine player which missing
+color to guess. Unmatched views may receive arbitrary guesses.
+Since every spine player sees $y$, we may choose a separate matching
+for each $y$. Hall's theorem gives a matching exactly when $S_y$
+contains no deficient subset \cite[Lemma 2.3]{HIP}.
+
+We use the projection bound of \cite[Lemma 2.4]{HIP},
+\begin{equation}\label{large}
+  T\text{ deficient}\quad\Longrightarrow\quad |T|>k^k .
+\end{equation}
+A direct union bound over all such $T$ is expensive. We will record
+a list of centers whose neighborhoods contain many points of $T$.
+
+For $x\in S$ let $\deg_S(x)$ count the points of $S$ differing from
+$x$ in exactly one coordinate. Put $\Gamma(x)$ equal to the set of
+these neighbors in $U$. We have $|\Gamma(x)|\le kd$. In the proper
+game each changed coordinate can take any color outside the current
+spine, and in the ordinary game it has $d-1$ choices.
+
+\begin{lemma}\label{degree}
+For $S\subseteq U$,
+\[
+  \sum_{x\in S}\deg_S(x)\ \ge\
+       (2k^2-k)|S|-k^2\mass(S).
+\]
+\end{lemma}
+\begin{proof}
+In direction $i$, partition $S$ into the nonempty fibers of $\pi_i$.
+A fiber of length $\ell$ contributes $\ell(\ell-1)$ to the sum of
+degrees. Use $\ell^2\ge2k\ell-k^2$ and sum over all fibers and
+directions.
+\end{proof}
+
+\begin{lemma}\label{centers}
+Let $k\ge1$, $0<t<1$, $tk\ge1$ and $mkd\le tk^k$.
+If $T$ is deficient, some list of $m$ centers in $T$ has a union
+$Z$ of neighborhoods with
+\[
+  |Z|\le mkd,\qquad |Z\cap T|\ge m(1-3t)k^2 .
+\]
+\end{lemma}
+\begin{proof}
+After choosing fewer than $m$ centers, remove their neighborhoods
+from $T$, leaving $S$. By \eqref{large} we have
+$|S|\ge(1-t)|T|>0$, and $\mass(S)\le\mass(T)<|T|$.
+Lemma~\ref{degree} gives
+\[
+ \sum_{x\in S}\deg_S(x)
+ \ \ge\ 2k^2(1-t)|T|-k|T|-k^2|T|
+ \ \ge\ (1-3t)k^2|T|.
+\]
+If $1-3t\ge0$, averaging gives a center with at least $(1-3t)k^2$
+neighbors in $S$. Otherwise any center in $S$ suffices. These
+neighbors are new at this step. Repeat until the list is complete.
+\end{proof}
+
+\section{Simultaneous control of all page assignments}
+
+\begin{lemma}\label{win}
+Let $k,d\ge1$, $0<t<1$, $tk\ge1$ and $m=n+1$. Put
+$p=(1-1/d)^n$. A winning strategy exists in either game if
+\begin{equation}\label{conditions}
+  pd\le(1-6t)k,\qquad \log q\le t^2 k/2,\qquad mkd\le tk^k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $x\in U$ independently, draw a vector of $n$ independent
+guesses, each uniform among the $d$ colors available at $x$. This
+defines all page rules. Fix $y$ and a list of $m$ centers, and form
+$Z$ as in Lemma~\ref{centers}. Membership in $S_y$ is independent
+across $x\in Z$. Its probability is $p$ when $(x,y)$ is legal,
+and zero otherwise. For $X=|Z\cap S_y|$,
+\[
+ \E e^{tX}
+ \le (1+p(e^t-1))^{|Z|}
+ \le \exp\left(mkd\,p\frac{t}{1-t}\right),
+\]
+using $1+u\le e^u$ and $e^t\le1/(1-t)$. There are at most
+$q^{n+km}$ choices of $y$ and the ordered list. To bound the sum of
+these expectations, observe that
+\begin{align*}
+ (n+km)\log q &\le m k^2 t^2,\\
+ mkd\,p\frac{t}{1-t}
+   &\le mk^2t\frac{1-6t}{1-t}
+    \le mk^2t(1-5t).
+\end{align*}
+Their sum is strictly below $tm(1-3t)k^2$. Hence some realization
+has the sum of all $e^{tX}$ strictly below
+$\exp(tm(1-3t)k^2)$. In that realization $X<m(1-3t)k^2$ for
+every $y$ and every list. A deficient $T\subseteq S_y$ would violate
+this inequality by Lemma~\ref{centers}. The matchings therefore give
+spine rules completing the strategy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+It remains to exhibit a winning page count. Put $a=\log(d/k)$ and
+$n=\lceil d(a+12t)\rceil$. Since $12t\le1$,
+\[
+ dp\le d e^{-n/d}\le k e^{-12t}
+      \le \frac{k}{1+12t}\le (1-6t)k .
+\]
+Also $q\le2d$. To check the size condition in \eqref{conditions},
+note that $a\le\log d\le k/2$, so $m=n+1\le dk$. We have
+$d^2\le e^k\le4^k$ and $4^k\le k^{k-4}$ for $k\ge16$,
+since $4^2\le k$ and $2(k-4)\ge k$. Consequently
+\[
+   mkd \le d^2 k^2\le 4^k t k^4\le t k^k .
+\]
+Lemma~\ref{win} applies. The least winning count is at most $n$,
+and $n/d\le a+12t+1/d\le a+13t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $t=\min(\varepsilon/14,1/12)$, $c=t^2/2$ and
+$K=\max(16,\lceil1/t^2\rceil)$. Apply Theorem~\ref{finite}.
+\end{proof}
+
+\section{Eight pages}
+
+\begin{proof}[Proof of Theorem~\ref{eight}]
+Zhai's two-block test \cite[Theorem 5.6]{Z} uses distinct legal
+guesses forced by equality in an earlier count. We allow repetitions
+and count only the pairs guaranteed to survive them.
+
+Suppose eleven colors suffice. Divide the eight pages into two
+blocks of four. Give the blocks distinct constant colors $a,b$.
+For any ordered pair of distinct spine colors $x_1,x_2$ there are
+nine legal page colors. The first block makes at most four distinct
+legal guesses, leaving at least five choices of $a$ on which it fails.
+The second block also leaves at least five choices. Even after
+excluding $a$ there are at least four choices for $b$.
+Thus at least $11\cdot10\cdot20$ ordered quadruples
+$(x_1,x_2,a,b)$ are legal and have all pages wrong.
+
+Conversely fix $a,b$. Each spine player sees the two blocks and
+one of nine possible colors on the other spine vertex. Its guess can
+be correct on at most nine ordered spine pairs. The two players can
+therefore cover at most $11\cdot10\cdot18$ of the quadruples.
+This is a contradiction. The general two-spine upper bound is $11$
+by \cite[Corollary 4.3]{Z}, so $\HG(B_{2,8})\le10$.
+\end{proof}
+
+\section*{Formal verification}
+
+The accompanying Lean library defines both games in
+\texttt{Spine.Can} and the set of winning counts in
+\texttt{Spine.pageCounts}. Theorems \texttt{uniform\_onset} and
+\texttt{onset\_bounds} give Theorems~\ref{main} and~\ref{finite}.
+The random subset in Lemma~\ref{necessary} is sampled by permutations.
+The formal proof uses swaps and finite averages in
+\texttt{spine\_bound}, \texttt{page\_bound} and
+\texttt{necessary\_log}. The construction uses
+\texttt{many\_neighbors}, \texttt{zones}, \texttt{moment\_bound},
+\texttt{pack} and \texttt{finite\_win}. The included projection
+library proves \eqref{large} using the projection profile of
+Lev and Rudnev \cite{LR}. It also proves the two-spine upper bound.
+The finite argument is formalized in \texttt{two\_blocks},
+\texttt{eight\_pages} and \texttt{conjecture\_nine\_one}.
+\begin{thebibliography}{9}
+\bibitem{AB}
+S. Adriaensen, P. Bentley, A. Bishnoi, W. Cames van Batenburg,
+M. Kreiger, L. van der Kuil, S. Mandal, A. Ramachandran and J. Tuite,
+\href{https://arxiv.org/abs/2603.04909v4}{Hat guessing with proper colorings},
+arXiv:2603.04909v4 (2026).
+
+\bibitem{HIP}
+X. He, Y. Ido and B. Przybocki,
+\href{https://arxiv.org/abs/2010.13249}{Hat guessing on books and windmills},
+\emph{Electron. J. Combin.} \textbf{29} (2022), P1.12.
+
+\bibitem{LR}
+V. F. Lev and M. Rudnev,
+\href{https://arxiv.org/abs/1610.02504}{Minimizing the sum of projections of a finite set},
+arXiv:1610.02504v2 (2016).
+
+\bibitem{Z}
+Y. Zhai,
+\href{https://arxiv.org/abs/2607.25274v3}{Proper hat-guessing on two-spine book graphs},
+arXiv:2607.25274v3 (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
