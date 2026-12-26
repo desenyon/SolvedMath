@@ -32,6 +32,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/c463b6439be5e0150d491c4c408c09a353fede8c) | **22** [How many pages does a hat guessing strategy need?](papers/22-page-counts/main.pdf) | [Least page count in both games and counterexample](papers/22-page-counts/) |
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/97d8bda2146f7b1dbd83c98009ea4dc08c55ba14) | **23** [A strict upper bound for the Alexandrov–Fenchel constant of mixed discriminants](papers/23-af-constant/main.pdf) | [Spectral estimates and disproof](papers/23-af-constant/#proof-guide) |
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/fd7efc7e1433696bdca9dddc264dbd83846dd852) | **24** [When is the random-order bound for permanents sharp at a row?](papers/24-best-row-factor/main.pdf) | [Pointwise classification](papers/24-best-row-factor/#proof-guide) |
+| [2026-12-26](https://github.com/desenyon/SolvedMath/commit/95829d4e28964753fa16b7c660a73c0324f4c81c) | **25** [A negative double mixed discriminant in dimension six](papers/25-quantum-permanent/main.pdf) | [Negative invariant for every n ≥ 6](papers/25-quantum-permanent/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -63,5 +64,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **22** [How many pages does a hat guessing strategy need?](papers/22-page-counts/main.pdf) | Determines the least winning page count up to additive o(d) for d ≥ k and log d = o(k) and disproves the two-spine formula at eight pages. |
 | Pending review | **23** [A strict upper bound for the Alexandrov–Fenchel constant of mixed discriminants](papers/23-af-constant/main.pdf) | Gives a uniform improvement in the additive loss in the generalized Alexandrov–Fenchel inequality, disproving Gurvits’s proposed limit. |
 | Pending review | **24** [When is the random-order bound for permanents sharp at a row?](papers/24-best-row-factor/main.pdf) | Proves pointwise optimality exactly on rows with at most two positive entries or equal positive entries. |
+| Pending review | **25** [A negative double mixed discriminant in dimension six](papers/25-quantum-permanent/main.pdf) | Gives the exact value −1/92160 in dimension six and proves negativity is possible under strict positivity. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 and 24 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 and 25 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).

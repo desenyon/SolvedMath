@@ -67,6 +67,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 24](papers/24-best-row-factor/) uses Lean 4.35.0. The [classification](papers/24-best-row-factor/lean/Best/Question.lean) quantifies over all admissible factors. The [product bound](papers/24-best-row-factor/lean/Best/Product.lean) includes zero rows. See the [axiom audit](papers/24-best-row-factor/lean/audit.txt), [local replay](papers/24-best-row-factor/lean/local-replay.txt) and [external checks](papers/24-best-row-factor/lean/external.txt) covering all 152 named theorems in 22 modules including the root.
 
+## Double mixed discriminant manuscript 25
+
+[Paper 25](papers/25-quantum-permanent/) uses Lean 4.35.0. The [explicit example](papers/25-quantum-permanent/lean/QP/Sign.lean) extends to [all dimensions at least six](papers/25-quantum-permanent/lean/QP/Family.lean). A [perturbation](papers/25-quantum-permanent/lean/QP/Strict.lean) handles strict positivity. See the [axiom audit](papers/25-quantum-permanent/lean/audit.txt), [local replay](papers/25-quantum-permanent/lean/local-replay.txt) and [external checks](papers/25-quantum-permanent/lean/external.txt) covering all 80 named theorems in 15 modules including the root.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
