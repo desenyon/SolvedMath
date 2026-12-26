@@ -1,0 +1,314 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\Ad}{\operatorname{Ad}}
+\date{26 December 2026. Research draft.}
+\title[Completely positive additions]{Completely positive additions can destroy hereditary determinant positivity}
+\hypersetup{pdftitle={Completely positive additions can destroy hereditary determinant positivity},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+A positive map can have nonnegative quantum permanent on every square
+compression and acquire a negative quantum permanent on the full space
+upon addition of a single completely positive term $X\mapsto BXB^*$.
+We construct such sums in every dimension $n\geq16$. The sums are
+bistochastic and their normalized double mixed discriminants are
+asymptotic to $-16/(81n^4)$. The construction starts with a
+four-dimensional map whose signed cofactors form another positive
+map. A rank-two projection gives a negative noncentral value, which
+we transfer to the full space by a polynomial recurrence.
+\end{abstract}
+\maketitle
+\section{The perturbation question}
+Let $M_n$ denote the complex $n\times n$ matrices. We call a complex
+linear map $H:M_n\to M_n$ positive if it preserves positive
+semidefiniteness, and bistochastic if it is positive, unital and
+trace preserving. Write $\Ad_B(X)=BXB^*$. With matrix units $E_{ab}$
+and $T_{abij}=H(E_{ab})_{ij}$, set
+\begin{equation}\label{gamma}
+ \Gamma_n(H)=\sum_{\sigma,\rho,\tau\in S_n}
+ \sgn(\sigma)\sgn(\rho)\sgn(\tau)
+ \prod_{a=1}^n T_{a,\sigma(a),\rho(a),\tau(a)},\qquad
+ \Phi_n(H)=\frac{\Gamma_n(H)}{n!}.
+\end{equation}
+These are the quantum permanent and normalized double mixed
+discriminant in the conventions of \cite{G,F,L}. We also apply
+$\Gamma_n$ directly to arrays and put $\Gamma_0=1$.
+
+For $k\times n$ matrices $U,V$ put $H[U,V](X)=U H(V^*XV)U^*$.
+Hereditary determinant positivity requires positivity of $H$ and
+$\Gamma_k(H[U,V])\geq0$ for every pair of row isometries $U,V$
+of the same size~\cite[(1.3)]{S}. Write $\HH_n$ for the positive maps
+passing the tests for \emph{all} $k\geq1$ and all $U,V$ of that size.
+We will verify this stronger formulation directly.
+
+Sra asks which positive perturbations preserve determinant positivity
+\cite[p.~3]{S}. His stability theorem covers sums of maps
+$X\mapsto(v^*Xv)uu^*$, precisely the additions built from rank-one
+Kraus matrices. What if we allow a general Kraus matrix?
+\begin{theorem}\label{main}
+For every $n\geq16$ there exist $H\in\HH_n$ and a matrix $B\in M_n$
+such that $\Ad_B$ is completely positive, $\Ad_B\in\HH_n$, and
+$T_n=H+\Ad_B$ is bistochastic with
+\[
+ \Phi_n(T_n)\leq-\frac1{512n^4}.
+\]
+In particular the sum fails hereditary determinant positivity.
+The maps can be chosen so that $n^4\Phi_n(T_n)\to-16/81$.
+\end{theorem}
+
+The negative examples of Du~\cite{D} and Sra~\cite{L} concern the
+sign of the invariant. Sra also exhibits failure of convexity under
+addition of several hereditary maps~\cite[Theorem 4.4]{S}.
+Here one summand is a congruence and the other passes every
+compression test. Bistochasticity is imposed on the sum.
+The conclusion concerns the algebraic perturbation question.
+The curvature application in \cite[\S6.3]{S} has extra geometric
+structure.
+
+\section{A positive cofactor map}
+We recall two consequences of alternation. For square $U,V$,
+\begin{equation}\label{cov}
+ \Gamma_n(H[U,V])=|\det U|^2|\det V|^2\Gamma_n(H).
+\end{equation}
+Indeed, fixing $\sigma,\tau$ in \eqref{gamma} leaves a determinant
+in the third index, with column $a$ given by
+$(T_{a,\sigma(a),i,\tau(a)})_i$. Left multiplication by $U$
+contributes $\det U$. The same argument applies to each index,
+since we may sum over an extra signed permutation on the first
+index and divide by $n!$ by reindexing the product. The four
+matrices acting on the indices are $\overline V,V,U,\overline U$.
+For $k>n$ the third-index determinant vanishes since its columns
+lie in the range of $U$. Successive compressions compose, so
+$\HH_n$ is preserved by arbitrary rectangular changes of coordinates.
+
+Every $\Ad_B$ is completely positive since its amplification of
+order $d$ is congruence by $I_d\otimes B$. Compression gives
+$\Ad_{UBV^*}$, whose invariant is $k!|\det(UBV^*)|^2$ by
+\eqref{cov} and \eqref{gamma} for the identity map. This proves
+the hereditary assertion for the second summand.
+
+Define
+\[
+ J=\begin{pmatrix}0&-I_2\\I_2&0\end{pmatrix},\qquad
+ R=\operatorname{diag}(1,-1,1,-1)J,\qquad P=\operatorname{diag}(1,0,1,0).
+\]
+Use the Breuer--Hall map~\cite{B,H} and a conjugated transpose,
+\[
+ D(X)=(\tr X)I-X-JX^{\TT}J^*,\qquad E(X)=RX^{\TT}R^*,
+ \qquad A=D+E,\quad G=8D+20E.
+\]
+Both $A$ and $G$ are positive. Indeed $v$ and $J\overline v$
+are orthogonal with the same norm, so $D(vv^*)\geq0$. Spectral
+decomposition gives positivity of $D$, and $E$ is positive directly.
+
+\begin{lemma}\label{core}
+$A\in\HH_4$ and
+\begin{equation}\label{poly}
+             \Gamma_4(A+x\Ad_P)=184-40x+4x^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the exact arithmetic for the two finite tests. In size $k$,
+write $p_b$ for the list $2,\ldots,k$ acted on by the transposition
+of $1$ and $b$, and $\epsilon_b$ for its sign, with the identity
+when $b=1$. For an array $T$ let $T[a,b,i,j]$ denote restriction
+of its indices to $p_a,p_b,p_i,p_j$ in those orders. Factoring each
+permutation as its first swap followed by one fixing $1$ gives
+\[
+ \Gamma_k(T)=\sum_{b,i,j}\epsilon_b\epsilon_i\epsilon_j T_{1bij}
+                         \Gamma_{k-1}(T[1,b,i,j]).
+\]
+For $T$ the array of $A$ the entries are
+\[
+ T_{abij}=\delta_{ab}\delta_{ij}-\delta_{ia}\delta_{jb}
+           -J_{ib}J_{ja}+R_{ib}R_{ja}.
+\]
+The recursion yields
+\begin{equation}\label{adj}
+ \epsilon_a\epsilon_b\epsilon_i\epsilon_j
+ \Gamma_3(T[a,b,i,j])=G(E_{ab})_{ij}.
+\end{equation}
+Adding $xP_{ia}P_{jb}$ to the entries gives the following values.
+\[
+\begin{array}{c|rrrrr}
+ x&0&1&2&3&4\\\hline
+ \Gamma_4(A+x\Ad_P)&184&148&120&100&88
+\end{array}
+\]
+The product in \eqref{gamma} has degree at most four. These five
+values prove \eqref{poly}. The Lean kernel evaluates all 256
+identities in \eqref{adj} and the integer tests for interpolation
+in \texttt{K/Kernel.lean} and \texttt{K/Table.lean}.
+
+For a $3\times4$ matrix $U$ put $d(U)_i=\epsilon_i\det U_{:,p_i}$,
+viewing $d(U)$ as a row. Expanding the four determinants by
+Cauchy--Binet, one index at a time, and applying \eqref{adj} gives
+\[
+ \Gamma_3(A[U,V])=d(U)G\big(d(V)^*d(V)\big)d(U)^*\geq0.
+\]
+Indeed each retained list occurs in both minors of the corresponding
+Cauchy--Binet term, so changing their common order contributes no
+sign. The four signs in \eqref{adj} supply those of the rows $d$.
+Size four follows from \eqref{poly} at zero and \eqref{cov}, larger
+sizes vanish, and size one follows from positivity.
+
+For size two take any positive $F:M_2\to M_2$, and use a unitary
+output change to diagonalize $F(E_{11})$. Put $C_i=(F(E_{ab})_{ii})_{ab}$
+and $J_2=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+Then $z^*C_i z=F(\overline z z^{\TT})_{ii}\geq0$.
+Positivity also gives $F(X^*)=F(X)^*$ by decomposing Hermitian
+matrices into differences of positive semidefinite matrices.
+The eight terms of \eqref{gamma} give
+\[
+ \Gamma_2(F)=\tr(C_1 J_2 C_2^{\TT}J_2^*)+
+ |F(E_{12})_{12}|^2+|F(E_{12})_{21}|^2\geq0 ,
+\]
+since the trace pairs two positive semidefinite matrices.
+\end{proof}
+
+\section{From a shift to a negative invariant}
+The factorial weights in the noncentral polynomial of
+\cite[\S\S S5.2 and S5.4.2]{Sup} explain the choice of $P$.
+For a map $F$ in size four put
+\[
+ W_F(M)=\sum_{k=0}^4\frac{[z^k]\Gamma_4(F+z\Ad_M)}{k!}.
+\]
+The map $A/3$ is bistochastic since $A$ acts on diagonals by
+$X\mapsto(\tr X)I-X$ and has zero diagonal on off-diagonal
+units. It belongs to $\HH_4$ by homogeneity.
+For $M=\sqrt{10/3}\,P$, equation \eqref{poly} gives
+\[
+ \Gamma_4(A/3+z\Ad_M)=\frac{184-400z+400z^2}{81},
+ \qquad W_{A/3}(M)=-\frac{16}{81}.
+\]
+The central value is positive. This example leaves open the first
+dimension with negative central invariant and therefore does not
+decide \cite[Conjecture 6.1]{L}.
+
+Let $m\geq0$, $n=m+4$, and let $Q:\C^4\to\C^n$ include the last
+four coordinates. Set
+\[
+ A_m(X)=Q A(Q^*XQ)Q^*,\qquad P_m=I_m\oplus P,\qquad
+ F_m(x)=\Gamma_n(A_m+x\Ad_{P_m}).
+\]
+We derive the coherent extension formula needed here directly,
+in the spirit of \cite[Appendix C]{L}.
+\begin{lemma}
+For all $m\geq0$,
+\begin{equation}\label{rec}
+ F_{m+1}(x)=x\big(F_m(x)+xF'_m(x)\big),\qquad
+ F_m(x)=m!\,x^m\big(184-40(m+1)x+2(m+1)(m+2)x^2\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Call the new index $0$, and write $v$ for the diagonal of $P_m$,
+extended by $v_0=1$. Expand on first input index $0$. The entries
+there are $x\delta_{i0}\delta_{jb}v_b$. The two swaps of $0$ with
+$b$ in indices two and four have cancelling signs. The term $b=0$
+gives $xF_m(x)$.
+
+For $b=k$ an old index, the two swaps put the new coordinate into
+position $k$ in the remaining second and fourth lists. The slice
+at second index $k$ now has entries
+$xv_a\delta_{ia}\delta_{jk}$. It forces fourth index $k$, which
+therefore occurs nowhere else in a contributing product. All other
+slices can consequently be restored to the old array. Multiplying
+this special slice by the outside factor $v_k$ turns it into $x$
+times the corresponding slice of $\Ad_{P_m}$. No division by
+$v_k$ is needed. The sum over $k$ of the invariants with one
+slice replaced by that of $\Ad_{P_m}$ is exactly $F'_m(x)$,
+by multilinearity in the second-index slices. Including the
+remaining factor $x$ gives the recurrence. Each monomial $x^j$
+becomes $(j+1)x^{j+1}$ at each step, proving the formula from
+\eqref{poly}.
+\end{proof}
+
+\section{Exact normalization}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take
+\[
+ t=\frac{10}{m+1},\qquad r=\sqrt{1+t},\qquad
+ u=\frac1{\sqrt{r(2+r)}},\qquad v=ru,\qquad
+ L=\operatorname{diag}(\sqrt u,\sqrt v,\sqrt u,\sqrt v).
+\]
+Set $U=t^{-1/2}I_m\oplus L$, $V=I_m\oplus L$. Our two summands are
+\[
+ H=A_m[U,V],\qquad B=\sqrt t\,UP_mV^*,\qquad
+ T_n=H+\Ad_B=(A_m+t\Ad_{P_m})[U,V].
+\]
+By Lemma~\ref{core} and composition of rectangular changes,
+$H\in\HH_n$. On the first $m$ diagonal units the added term
+has weight one. On the last four, write $w=(u,v,u,v)$ and
+$p=(1,0,1,0)$. The coefficient sending diagonal input $a$ to
+diagonal output $i$ is
+\[
+              w_i w_a(1-\delta_{ia}+t p_i\delta_{ia}).
+\]
+This matrix is symmetric and its two types of row sums are
+\[
+             u\big((1+t)u+2v\big)=v(v+2u)=1 .
+\]
+Diagonal inputs have diagonal outputs, and off-diagonal units
+have trace zero. This proves both normalization conditions.
+
+By \eqref{cov}, scaling multiplies the invariant by
+$t^{-m}(uv)^4=t^{-m}/(2+r)^4$. Substituting $x=t$ in
+\eqref{rec} and dividing by $n!$ yields
+\[
+ \Phi_n(T_n)=
+ \frac{-16+200/(m+1)}{(2+r)^4(m+1)(m+2)(m+3)(m+4)} .
+\]
+When $m\geq12$ the numerator is at most $-1/2$ and $r\leq2$,
+so the denominator is at most $256n^4$. The bound follows.
+Finally $r\to1$ and each $(m+j)/n\to1$, giving the stated
+limit. This computes the rate for this family and leaves the
+optimal universal rate open.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{B} H.-P. Breuer, \emph{Optimal entanglement criterion for mixed
+quantum states}, \href{https://arxiv.org/abs/quant-ph/0605036v2}{arXiv:quant-ph/0605036v2} (2006).
+\bibitem{D} Y.-H. Du, \emph{Griffiths positivity does not imply positivity
+of the top Chern form}, \href{https://arxiv.org/abs/2610.05931v1}{arXiv:2610.05931v1} (2026).
+\bibitem{F} S. Finski, \emph{On characteristic forms of positive vector
+bundles, mixed discriminants and pushforward identities},
+\href{https://arxiv.org/abs/2009.13107v2}{arXiv:2009.13107v2} (2021).
+\bibitem{G} L. Gurvits, \emph{Quantum matching theory},
+\href{https://arxiv.org/abs/quant-ph/0201022v2}{arXiv:quant-ph/0201022v2} (2002).
+\bibitem{H} W. Hall, \emph{Constructions of indecomposable positive maps
+based on a new criterion for indecomposability},
+\href{https://arxiv.org/abs/quant-ph/0607035v1}{arXiv:quant-ph/0607035v1} (2006).
+\bibitem{S} S. Sra, \emph{Weak positivity of Schur forms under decomposable
+curvature}, \href{https://hexagonmath.org/pdf/2610.00728v1}{Hexagon 2610.00728v1} (2026).
+\bibitem{L} S. Sra, \emph{Lower bounds for the quantum permanent},
+\href{https://hexagonmath.org/pdf/2610.00719v1}{Hexagon 2610.00719v1} (2026).
+\bibitem{Sup} S. Sra, \emph{Lower bounds for the quantum permanent},
+\href{https://github.com/suvrit/preprints/blob/main/preprints/qperm-lower/v1/qperm-lower-v1-supplement.pdf}{supplement to version 1} (2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

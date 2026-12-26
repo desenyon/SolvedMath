@@ -1,0 +1,5 @@
+Signed three-dimensional minors matched in all 256 positions.
+Independent 5 by 5 grid matched by direct signed contractions.
+Direct five-dimensional contractions matched at -2, 1 and 3.
+Noncentral value with normalized core: -16/81
+Checked the exact numerator for dimensions 16 through 10004.

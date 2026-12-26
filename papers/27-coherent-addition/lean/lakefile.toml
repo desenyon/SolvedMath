@@ -1,0 +1,17 @@
+name = "coherentadd"
+version = "1.0.0"
+defaultTargets = ["Coherent"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "QP"
+
+[[lean_lib]]
+name = "K"
+
+[[lean_lib]]
+name = "Coherent"

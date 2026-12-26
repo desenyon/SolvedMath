@@ -1,0 +1,325 @@
+def QP.sgn : {n : ℕ} → QP.P n → ℂ :=
+fun {n} σ => ↑↑(Equiv.Perm.sign σ)
+def QP.gamma : {n : ℕ} → QP.Tensor ℂ n → ℂ :=
+fun {n} T => ∑ σ, ∑ ρ, ∑ τ, QP.sgn σ * QP.sgn ρ * QP.sgn τ * ∏ a, T a (σ a) (ρ a) (τ a)
+def QP.coeff : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → QP.Tensor ℂ n :=
+fun {n} H a b i j => H (Matrix.single a b 1) i j
+def QP.mixed : {n : ℕ} → (Fin n → QP.Sq n) → ℂ :=
+fun {n} A => (∑ ρ, ∑ τ, QP.sgn ρ * QP.sgn τ * ∏ a, A a (ρ a) (τ a)) / ↑n.factorial
+def QP.phi : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → ℂ :=
+fun {n} H => ∑ σ, QP.sgn σ * QP.mixed fun a => H (Matrix.single a (σ a) 1)
+def QP.bistochastic : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → Prop :=
+fun {n} H =>
+  (∀ (X : QP.Sq n), Matrix.PosSemidef X → Matrix.PosSemidef (H X)) ∧
+    H 1 = 1 ∧ ∀ (X : QP.Sq n), Matrix.trace (H X) = Matrix.trace X
+def QP.bh : {n : ℕ} → QP.Sq n → QP.Sq n →ₗ[ℂ] QP.Sq n :=
+fun {n} J =>
+  { toFun := fun A => Matrix.trace A • 1 - A - J * Matrix.transpose A * Matrix.conjTranspose J, map_add' := ⋯,
+    map_smul' := ⋯ }
+def QP.sand : {m n : ℕ} → QP.Rect m n → QP.Sq n →ₗ[ℂ] QP.Sq m :=
+fun {m n} A => { toFun := fun X => A * X * Matrix.conjTranspose A, map_add' := ⋯, map_smul' := ⋯ }
+def QP.flipped : {m n : ℕ} → QP.Rect m n → QP.Sq n →ₗ[ℂ] QP.Sq m :=
+fun {m n} A => { toFun := fun X => A * Matrix.transpose X * Matrix.conjTranspose A, map_add' := ⋯, map_smul' := ⋯ }
+QP.bh_positive {n : ℕ} {J : QP.Sq n} (hj : QP.structureJ J) {A : QP.Sq n} (h : Matrix.PosSemidef A) :
+  Matrix.PosSemidef ((QP.bh J) A)
+QP.gamma_step {n : ℕ} (T : QP.Tensor ℂ (n + 1)) :
+  QP.gamma T =
+    ∑ b,
+      ∑ i,
+        ∑ j,
+          QP.eps b * QP.eps i * QP.eps j * T 0 b i j *
+            QP.gamma fun a u v w => T a.succ (QP.jump b u) (QP.jump i v) (QP.jump j w)
+QP.evalT_eq {n : ℕ} (A : QP.Tensor ℤ n) : (QP.gamma fun a b i j => ↑(A a b i j)) = ↑(QP.evalT A)
+QP.phi_gamma {n : ℕ} (H : QP.Sq n →ₗ[ℂ] QP.Sq n) : QP.phi H = QP.gamma (QP.coeff H) / ↑n.factorial
+def Slice.Positive : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → Prop :=
+fun {n} G => ∀ (X : QP.Sq n), Matrix.PosSemidef X → Matrix.PosSemidef (G X)
+def Slice.Hered : {n : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → Prop :=
+fun {n} G => ∀ (m : ℕ) (U V : QP.Rect m n), 0 ≤ QP.gamma (QP.coeff (Slice.compMap G U V))
+def Slice.compMap : {n m : ℕ} → (QP.Sq n →ₗ[ℂ] QP.Sq n) → QP.Rect m n → QP.Rect m n → QP.Sq m →ₗ[ℂ] QP.Sq m :=
+fun {n m} H U V => QP.sand U ∘ₗ H ∘ₗ QP.sand (Matrix.conjTranspose V)
+def Slice.core : QP.Sq 4 →ₗ[ℂ] QP.Sq 4 :=
+QP.block 1 QP.J4 1
+Slice.hereditary {m n : ℕ} {H : QP.Sq n →ₗ[ℂ] QP.Sq n} (h : Slice.Hered H) (U V : QP.Rect m n) :
+  Slice.Hered (Slice.compMap H U V)
+Slice.gm_comp {n : ℕ} (H : QP.Sq n →ₗ[ℂ] QP.Sq n) (U V : QP.Sq n) :
+  QP.gamma (QP.coeff (Slice.compMap H U V)) =
+    Matrix.det U * star (Matrix.det U) * (star (Matrix.det V) * Matrix.det V * QP.gamma (QP.coeff H))
+Slice.gm_expand (H : QP.Sq 4 →ₗ[ℂ] QP.Sq 4) (U V : QP.Rect 3 4) :
+  QP.gamma (QP.coeff (Slice.compMap H U V)) =
+    ∑ j,
+      Slice.minor (Slice.bars U) j *
+        ∑ i,
+          Slice.minor U i *
+            ∑ b,
+              Slice.minor V b *
+                ∑ a,
+                  Slice.minor (Slice.bars V) a *
+                    QP.gamma fun x y r s => QP.coeff H (QP.drop a x) (QP.drop b y) (QP.drop i r) (QP.drop j s)
+Slice.two {H : QP.Sq 2 →ₗ[ℂ] QP.Sq 2} (h : Slice.Positive H) : 0 ≤ QP.gamma (QP.coeff H)
+Slice.gm_spike {n : ℕ} {H : QP.Sq n →ₗ[ℂ] QP.Sq n} (h : Slice.Hered H) (u v : Fin n → ℂ) {t : ℂ} (ht : 0 ≤ t) :
+  0 ≤ QP.gamma (QP.coeff (H + t • Slice.spike u v))
+def Shift.R : QP.Z 4 4 :=
+!![0, 0, -1, 0; 0, 0, 0, 1; 1, 0, 0, 0; 0, -1, 0, 0]
+def Shift.A : Shift.Hom 4 :=
+Slice.core + QP.flipped (QP.cm Shift.R)
+def Shift.G : Shift.Hom 4 :=
+8 • Slice.core + 20 • QP.flipped (QP.cm Shift.R)
+def Shift.mark : Slice.J → ℤ :=
+fun i => if i = 0 ∨ i = 2 then 1 else 0
+def Shift.Q : QP.Rect 4 4 :=
+QP.cm Shift.qz
+def Shift.base : ℂ → Shift.Hom 4 :=
+fun s => Shift.A + Slice.send (Shift.dc s)
+def Shift.raw : ℂ → (m : ℕ) → Shift.Hom (4 + m) :=
+fun s m => Shift.corner 0 m + s • Shift.op (Shift.mask m)
+def Shift.extMap : ℝ → (m : ℕ) → Shift.Hom (4 + m) :=
+fun s m => Slice.compMap (Shift.raw (↑s) m) (Matrix.diagonal (Shift.weight s m)) (Matrix.diagonal (Shift.pre s m))
+def Shift.weight : ℝ → (m : ℕ) → Fin (4 + m) → ℂ :=
+fun s x => Nat.brecOn (motive := fun x => Fin (4 + x) → ℂ) x (Shift.weight._f s)
+def Shift.pre : ℝ → (m : ℕ) → Fin (4 + m) → ℂ :=
+fun s x => Nat.brecOn (motive := fun x => Fin (4 + x) → ℂ) x (Shift.pre._f s)
+def Shift.mask : (m : ℕ) → Fin (4 + m) → ℂ :=
+fun x => Nat.brecOn (motive := fun x => Fin (4 + x) → ℂ) x Shift.mask._f
+def Shift.corner : ℂ → (m : ℕ) → Shift.Hom (4 + m) :=
+fun s x => Nat.brecOn x (Shift.corner._f s)
+def Shift.amp : {n : ℕ} → Shift.Hom n → (d : ℕ) → Shift.Big d n → Shift.Big d n :=
+fun {n} H d X => Matrix.of fun a b => H (Matrix.of fun i j => X (a.1, i) (b.1, j)) a.2 b.2
+def Shift.CP : {n : ℕ} → Shift.Hom n → Prop :=
+fun {n} H => ∀ (d : ℕ) (X : Shift.Big d n), Matrix.PosSemidef X → Matrix.PosSemidef (Shift.amp H d X)
+def Shift.background : ℝ → (m : ℕ) → QP.Sq (4 + m) →ₗ[ℂ] QP.Sq (4 + m) :=
+fun s m => Slice.compMap (Shift.corner 0 m) (Matrix.diagonal (Shift.weight s m)) (Matrix.diagonal (Shift.pre s m))
+def Shift.kraus : ℝ → (m : ℕ) → Matrix (Fin (4 + m)) (Fin (4 + m)) ℂ :=
+fun s m =>
+  ↑√s •
+    (Matrix.diagonal (Shift.weight s m) * Matrix.diagonal (Shift.mask m) *
+      (Matrix.diagonal (Shift.pre s m)).conjTranspose)
+def Shift.root : ℝ → ℝ :=
+fun s => √(1 + s)
+def Shift.u : ℝ → ℝ :=
+fun s => √(Shift.root s * (2 + Shift.root s))⁻¹
+def Shift.v : ℝ → ℝ :=
+fun s => Shift.root s * Shift.u s
+def Shift.tune : ℕ → ℝ :=
+fun m => 10 / (↑m + 1)
+def Shift.rate : ℕ → ℝ :=
+fun m => (-16 + 200 / (↑m + 1)) / Shift.denom m
+def Shift.small : Shift.Hom 4 :=
+(1 / 3) • Shift.A
+def Shift.move : QP.Sq 4 :=
+↑√(10 / 3) • Shift.Q
+def Shift.noncentral : Shift.Hom 4 → QP.Sq 4 → ℂ :=
+fun B M => ∑ k, (Shift.wedge (QP.coeff B) (QP.coeff (QP.sand M))).coeff ↑k / ↑(↑k).factorial
+Shift.instability {n : ℕ} (hn : 16 ≤ n) :
+  ∃ H B,
+    Slice.Positive H ∧
+      Slice.Hered H ∧
+        Shift.CP (QP.sand B) ∧
+          Slice.Positive (QP.sand B) ∧
+            Slice.Hered (QP.sand B) ∧
+              QP.bistochastic (H + QP.sand B) ∧
+                QP.phi (H + QP.sand B) ≤ -(1 / (512 * ↑n ^ 4)) ∧
+                  QP.gamma (QP.coeff (H + QP.sand B)) < 0 ∧ ¬Slice.Hered (H + QP.sand B)
+Shift.asymptotic :
+  Filter.Tendsto (fun m => (↑m + 4) ^ 4 * (QP.phi (Shift.extMap (Shift.tune m) m)).re) Filter.atTop (nhds (-16 / 81))
+Shift.shift_failure : ∃ B, QP.bistochastic B ∧ Slice.Hered B ∧ 0 < QP.gamma (QP.coeff B) ∧ ∃ M, Shift.noncentral B M < 0
+Shift.A_good : Slice.Hered Shift.A
+Shift.adj_A (a b i j : Slice.J) :
+  (QP.gamma fun x y r s => QP.coeff Shift.A (QP.drop a x) (QP.drop b y) (QP.drop i r) (QP.drop j s)) =
+    ↑(QP.pm a) * ↑(QP.pm b) * ↑(QP.pm i) * ↑(QP.pm j) * QP.coeff Shift.G a b i j
+Shift.grid (a b : Fin 5) :
+  QP.evalT (Shift.testZ ↑↑a ↑↑b) =
+    184 + 2 * ↑↑a ^ 2 + (-40 + 12 * ↑↑a - 2 * ↑↑a ^ 2) * ↑↑b + (4 + 2 * ↑↑a ^ 2) * ↑↑b ^ 2
+Shift.formula (s x : ℂ) :
+  QP.gamma (Shift.family (QP.coeff (Shift.base s)) (QP.coeff (QP.sand Shift.Q)) x) = Shift.value s x
+Shift.increase {n : ℕ} (H : Shift.Hom n) (v : Fin n → ℂ) (x d : ℂ)
+  (hd : HasDerivAt (fun z => QP.gamma (Shift.W H v z)) d x) :
+  QP.gamma (Shift.W (Shift.pad H) (Shift.plus v) x) = x * (QP.gamma (Shift.W H v x) + x * d)
+Shift.lift_eval (m : ℕ) (s x : ℂ) : QP.gamma (Shift.W (Shift.corner s m) (Shift.mask m) x) = Shift.closed m s x
+Shift.normalized {s : ℝ} (hs : 0 < s) (m : ℕ) : QP.bistochastic (Shift.extMap s m)
+Shift.decomposition {s : ℝ} (hs : 0 < s) (m : ℕ) : Shift.extMap s m = Shift.background s m + QP.sand (Shift.kraus s m)
+Shift.formula_phi (m : ℕ) : QP.phi (Shift.extMap (Shift.tune m) m) = ↑(Shift.rate m)
+Shift.negative_rate {m : ℕ} (hm : 12 ≤ m) : Shift.rate m ≤ -(1 / (512 * (4 + ↑m) ^ 4))
+Shift.single_cp {n : ℕ} (B : QP.Sq n) : Shift.CP (QP.sand B)
+Shift.shift_formula (z : ℂ) :
+  Polynomial.eval z (Shift.wedge (QP.coeff Shift.small) (QP.coeff (QP.sand Shift.move))) =
+    (184 - 400 * z + 400 * z ^ 2) / 81
+Shift.shift_value : Shift.noncentral Shift.small Shift.move = -16 / 81
+'QP.total_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.evalT_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.cm_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.sand_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.block_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.block_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.block_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.j4_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.phi_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.sum_heads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.lift_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.gamma_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.gamma_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.rank_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.bh_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QP.bh_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.add_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.send_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.send_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.send_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.coeff_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.comp_coef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.bars_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.data_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.core_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.core_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.core_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.adj_data' depends on axioms: [propext]
+'Slice.adj_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.lift_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.lift_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.pa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.pb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.pi0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.pj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.ps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.plus0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.pluss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.op_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.jumped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.gamma_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.uv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.cf_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.cf_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.cf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.gm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.exp3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.exp4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.exp1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.exp2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.comp_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.core_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.sand_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.flipped_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.sand_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.flipped_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.wedge_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.wedge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.co_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.A_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.G_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.A_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.G_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.A_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.adj_az' depends on axioms: [propext, Quot.sound]
+'Shift.adj_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.gm_three_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.A_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.single_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.single_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.mul_sand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.comp_sand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.preserved_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.op_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.corner_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.corner_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.closed_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.lift_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.rate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.support' depends on axioms: [propext, Quot.sound]
+'Shift.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.row_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.diagonal_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.head_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.preserves_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.preserves_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.conjugate_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.pos_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.psingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.slice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.tune_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.formula_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.limit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.negative_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.small_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.marg_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.small_bst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.shift_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.shift_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.shift_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.spike_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.comp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.comp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.spike_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.proj_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.spike_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.add_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.scale_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.dc_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.base_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.base_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.base_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.Q_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.grid' depends on axioms: [propext, Quot.sound]
+'Shift.at_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.one_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.gm_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.good_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.two_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.two_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.root_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.u_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.v_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.raw_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.raw_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.scaled_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.tail_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.diag_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.diag_input' depends on axioms: [propext, Classical.choice, Quot.sound]
