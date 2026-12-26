@@ -59,6 +59,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 22](papers/22-page-counts/) uses Lean 4.35.0. See the [uniform theorem](papers/22-page-counts/lean/Spine/Onset.lean), [finite counterexample](papers/22-page-counts/lean/Spine/Blocks.lean), [audit](papers/22-page-counts/lean/audit.txt), [local replay](papers/22-page-counts/lean/local-replay.txt) and [external checks](papers/22-page-counts/lean/external.txt). The 237 named results include all 174 results from the library of paper 21. Both random experiments are proved using exact sums.
 
+## Mixed discriminant constant manuscript 23
+
+[Paper 23](papers/23-af-constant/) uses Lean 4.35.0. The [final statements](papers/23-af-constant/lean/AF/Conjecture.lean) connect multiplicity vectors, weighted logarithms and the limiting conjecture. The [product inequality](papers/23-af-constant/lean/AF/Gap.lean) includes singular inputs. See the [axiom audit](papers/23-af-constant/lean/audit.txt), [local replay](papers/23-af-constant/lean/local-replay.txt) and [external checks](papers/23-af-constant/lean/external.txt) for all 182 named theorems in 28 modules including the root.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

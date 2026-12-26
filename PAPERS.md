@@ -30,6 +30,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-25](https://github.com/desenyon/SolvedMath/commit/31fbb70f548f01e5b4a96028af61c1c4f5f1c8f5) | **20** [The first missing permanent of a zero-one matrix](papers/20-binary-gap/main.pdf) | [Interval construction and second-order estimate](papers/20-binary-gap/) |
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/0b3a549c74ac6026f221b530cc4f9226191eff45) | **21** [The proper hat guessing number of books](papers/21-proper-books/main.pdf) | [Exact maximum and extremal cost](papers/21-proper-books/) |
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/c463b6439be5e0150d491c4c408c09a353fede8c) | **22** [How many pages does a hat guessing strategy need?](papers/22-page-counts/main.pdf) | [Least page count in both games and counterexample](papers/22-page-counts/) |
+| [2026-12-26](https://github.com/desenyon/SolvedMath/commit/97d8bda2146f7b1dbd83c98009ea4dc08c55ba14) | **23** [A strict upper bound for the Alexandrov–Fenchel constant of mixed discriminants](papers/23-af-constant/main.pdf) | [Spectral estimates and disproof](papers/23-af-constant/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -59,5 +60,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **20** [The first missing permanent of a zero-one matrix](papers/20-binary-gap/main.pdf) | Gives log g(n) = n log n − n + O((log n)²) for the first missing positive value. |
 | Pending review | **21** [The proper hat guessing number of books](papers/21-proper-books/main.pdf) | Evaluates the maximum over all page counts for every spine size and excludes box minimizers for k ≥ 3. |
 | Pending review | **22** [How many pages does a hat guessing strategy need?](papers/22-page-counts/main.pdf) | Determines the least winning page count up to additive o(d) for d ≥ k and log d = o(k) and disproves the two-spine formula at eight pages. |
+| Pending review | **23** [A strict upper bound for the Alexandrov–Fenchel constant of mixed discriminants](papers/23-af-constant/main.pdf) | Gives a uniform improvement in the additive loss in the generalized Alexandrov–Fenchel inequality, disproving Gurvits’s proposed limit. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21 and 22 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22 and 23 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
