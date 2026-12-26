@@ -79,6 +79,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 27](papers/27-coherent-addition/) uses Lean 4.35.0. The [instability theorem](papers/27-coherent-addition/lean/K/Kraus.lean), [asymptotic constant](papers/27-coherent-addition/lean/K/Limit.lean) and [four-dimensional noncentral value](papers/27-coherent-addition/lean/K/Shifted.lean) use one construction. The [axiom audit](papers/27-coherent-addition/lean/audit.txt), [local replay](papers/27-coherent-addition/lean/local-replay.txt) and [external checks](papers/27-coherent-addition/lean/external.txt) cover all 179 named theorems in 37 modules including the root.
 
+## Determinant Lefschetz manuscript 28
+
+[Paper 28](papers/28-nakano-lefschetz/) uses Lean 4.35.0. The [coordinate theorem](papers/28-nakano-lefschetz/lean/N/Coordinates.lean) proves bijectivity over the complex numbers. The [axiom audit](papers/28-nakano-lefschetz/lean/audit.txt), [local replay](papers/28-nakano-lefschetz/lean/local-replay.txt) and [external checks](papers/28-nakano-lefschetz/lean/external.txt) cover 50 named theorems in 12 modules including the root.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

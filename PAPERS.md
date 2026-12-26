@@ -35,6 +35,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/95829d4e28964753fa16b7c660a73c0324f4c81c) | **25** [A negative double mixed discriminant in dimension six](papers/25-quantum-permanent/main.pdf) | [Negative invariant for every n ≥ 6](papers/25-quantum-permanent/#proof-guide) |
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/ee8e9373cda18c1f9c9249dc0fca74c80b97eb38) | **26** [Nonconvexity of the bistochastic slice of hereditary determinant positivity](papers/26-bistochastic-slice/main.pdf) | [Nonconvexity for every n ≥ 9](papers/26-bistochastic-slice/#proof-guide) |
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/90f015ad63f9d5c7840ee60ce0121480edf1bdaa) | **27** [Completely positive additions can destroy hereditary determinant positivity](papers/27-coherent-addition/main.pdf) | [Single Kraus addition and the fourth-power rate](papers/27-coherent-addition/#proof-guide) |
+| [2026-12-26](https://github.com/desenyon/SolvedMath/commit/825357d589a73e7b39732dc38a32bd1db746fb3b) | **28** [The determinant Lefschetz map under Nakano and dual Nakano positivity](papers/28-nakano-lefschetz/main.pdf) | [Chen’s Question 6.2](papers/28-nakano-lefschetz/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -69,5 +70,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **25** [A negative double mixed discriminant in dimension six](papers/25-quantum-permanent/main.pdf) | Gives the exact value −1/92160 in dimension six and proves negativity is possible under strict positivity. |
 | Pending review | **26** [Nonconvexity of the bistochastic slice of hereditary determinant positivity](papers/26-bistochastic-slice/main.pdf) | Proves that a convex combination of individually bistochastic maps passing every compression test can fail one such test. |
 | Pending review | **27** [Completely positive additions can destroy hereditary determinant positivity](papers/27-coherent-addition/main.pdf) | A sum with one Kraus perturbation is bistochastic and has normalized invariant asymptotic to −16/(81 n⁴). |
+| Pending review | **28** [The determinant Lefschetz map under Nakano and dual Nakano positivity](papers/28-nakano-lefschetz/main.pdf) | A proof of nonsingularity without simultaneous diagonalization of the four entries. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 and 27 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27 and 28 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
