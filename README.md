@@ -8,7 +8,7 @@
   <a href="#open-problems">Open problems</a>
 </p>
 
-**SolvedMath** collects 26 manuscripts in combinatorics, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
+**SolvedMath** collects 27 manuscripts in combinatorics, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
 
 > **From the cover** · How many ways can you color the nine edges of $K_{3,3}$ with two colors so that every vertex sees both colors? The diagram shows one of 102. [Paper 10](papers/10-stars/) proves why disjoint copies of this graph attain the sharp bound.
 
@@ -33,7 +33,7 @@ Naitik Gupta reviewed the original proofs and calculations in these ten preprint
 | **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
 | **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
 
-### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 and 26
+### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 and 27
 
 These AI-generated manuscripts await independent human review of the arguments and their historical priority. Paper 11 also uses a cited case and 41 externally checked refutations for its finite threshold.
 
@@ -55,6 +55,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 | **24** | [When is the random-order bound for permanents sharp at a row?](papers/24-best-row-factor/main.pdf)<br>[Notes](papers/24-best-row-factor/) · [Source](papers/24-best-row-factor/source.zip) | [Nguyen’s Question 5](papers/24-best-row-factor/#proof-guide) |
 | **25** | [A negative double mixed discriminant in dimension six](papers/25-quantum-permanent/main.pdf)<br>[Notes](papers/25-quantum-permanent/) · [Source](papers/25-quantum-permanent/source.zip) | [Sra’s sign questions](papers/25-quantum-permanent/#proof-guide) |
 | **26** | [Nonconvexity of the bistochastic slice of hereditary determinant positivity](papers/26-bistochastic-slice/main.pdf)<br>[Notes](papers/26-bistochastic-slice/) · [Source](papers/26-bistochastic-slice/source.zip) | [Sra’s convexity question](papers/26-bistochastic-slice/#proof-guide) |
+| **27** | [Completely positive additions can destroy hereditary determinant positivity](papers/27-coherent-addition/main.pdf)<br>[Notes](papers/27-coherent-addition/) · [Source](papers/27-coherent-addition/source.zip) | [A single Kraus perturbation](papers/27-coherent-addition/#proof-guide) |
 
 <details>
 <summary><strong>Scope, assumptions and prior work</strong></summary>
@@ -76,6 +77,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **24** classifies [the rows where the random-order bound is pointwise best](papers/24-best-row-factor/LITERATURE.md) among all symmetric factors invariant under adding zeros.
 - **25** constructs [a negative double mixed discriminant](papers/25-quantum-permanent/LITERATURE.md) for positive bistochastic maps in every dimension at least six.
 - **26** proves [nonconvexity under the two bistochastic constraints](papers/26-bistochastic-slice/LITERATURE.md) for hereditary determinant positivity in every dimension at least nine.
+- **27** gives a [completely positive perturbation](papers/27-coherent-addition/LITERATURE.md) that produces a negative quantum permanent on the full space in every dimension at least sixteen.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 
@@ -112,6 +114,7 @@ Each project records partial results and a remaining gap. All three conjectures 
 | Paper 24 | 4.35.0 | [Standalone proof and replay instructions](papers/24-best-row-factor/#verification) |
 | Paper 25 | 4.35.0 | [Standalone proof and replay instructions](papers/25-quantum-permanent/#verification) |
 | Paper 26 | 4.35.0 | [Standalone proof and replay instructions](papers/26-bistochastic-slice/#verification) |
+| Paper 27 | 4.35.0 | [Standalone proof and replay instructions](papers/27-coherent-addition/#verification) |
 | Paper 03, Section 4 | 4.35.0 | [Calculus proof and comparison](calculus/) |
 | Open problems | 4.34.1 | [Project-specific replay instructions](research/#reproduction) |
 

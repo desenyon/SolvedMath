@@ -75,6 +75,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 26](papers/26-bistochastic-slice/) uses Lean 4.35.0. The [nonconvexity theorem](papers/26-bistochastic-slice/lean/K/Question.lean) uses [classical additions](papers/26-bistochastic-slice/lean/K/Classical.lean) to [balance each map](papers/26-bistochastic-slice/lean/K/Balance.lean). See the [axiom audit](papers/26-bistochastic-slice/lean/audit.txt), [local replay](papers/26-bistochastic-slice/lean/local-replay.txt) and [external checks](papers/26-bistochastic-slice/lean/external.txt) covering all 140 named theorems in 31 modules including the root.
 
+## Completely positive additions manuscript 27
+
+[Paper 27](papers/27-coherent-addition/) uses Lean 4.35.0. The [instability theorem](papers/27-coherent-addition/lean/K/Kraus.lean), [asymptotic constant](papers/27-coherent-addition/lean/K/Limit.lean) and [four-dimensional noncentral value](papers/27-coherent-addition/lean/K/Shifted.lean) use one construction. The [axiom audit](papers/27-coherent-addition/lean/audit.txt), [local replay](papers/27-coherent-addition/lean/local-replay.txt) and [external checks](papers/27-coherent-addition/lean/external.txt) cover all 179 named theorems in 37 modules including the root.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
