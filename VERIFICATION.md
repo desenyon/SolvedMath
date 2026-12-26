@@ -55,6 +55,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 21](papers/21-proper-books/) uses Lean 4.35.0. See the [statements](papers/21-proper-books/lean/Spine/Result.lean), [proof guide](papers/21-proper-books/#proof-guide), [audit](papers/21-proper-books/lean/audit.txt), [local replay](papers/21-proper-books/lean/local-replay.txt) and [six-checker export results](papers/21-proper-books/lean/external.txt). The 174 named results include the projection bounds, sharp support cost, finite cases, matching argument and both directions of the game theorem.
 
+## Winning page counts manuscript 22
+
+[Paper 22](papers/22-page-counts/) uses Lean 4.35.0. See the [uniform theorem](papers/22-page-counts/lean/Spine/Onset.lean), [finite counterexample](papers/22-page-counts/lean/Spine/Blocks.lean), [audit](papers/22-page-counts/lean/audit.txt), [local replay](papers/22-page-counts/lean/local-replay.txt) and [external checks](papers/22-page-counts/lean/external.txt). The 237 named results include all 174 results from the library of paper 21. Both random experiments are proved using exact sums.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
