@@ -51,6 +51,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 20](papers/20-binary-gap/) uses Lean 4.35.0. See the [statements](papers/20-binary-gap/lean/Range.lean), [proof guide](papers/20-binary-gap/#proof-guide), [audit](papers/20-binary-gap/lean/audit.txt), [local replay](papers/20-binary-gap/lean/local-replay.txt) and [six-checker export results](papers/20-binary-gap/lean/external.txt). The 72 named results cover the binary matrix construction, the initial interval, the least omitted positive integer and its second-order logarithmic estimate.
 
+## Proper hat guessing manuscript 21
+
+[Paper 21](papers/21-proper-books/) uses Lean 4.35.0. See the [statements](papers/21-proper-books/lean/Spine/Result.lean), [proof guide](papers/21-proper-books/#proof-guide), [audit](papers/21-proper-books/lean/audit.txt), [local replay](papers/21-proper-books/lean/local-replay.txt) and [six-checker export results](papers/21-proper-books/lean/external.txt). The 174 named results include the projection bounds, sharp support cost, finite cases, matching argument and both directions of the game theorem.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

@@ -28,6 +28,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-25](https://github.com/desenyon/SolvedMath/commit/99e3680e69dcffe01be4f60137e1e66135d3f8bc) | **18** [A Brégman–Minc Inequality for Mixed Discriminants](papers/18-mixed-discriminants/main.pdf) | [Trace and cap bounds, equality and permanent](papers/18-mixed-discriminants/) |
 | [2026-12-25](https://github.com/desenyon/SolvedMath/commit/faeceffe02e83fea88b1b5743789999761e3981e) | **19** [How many distinct permanents do sign matrices have?](papers/19-sign-permanents/main.pdf) | [Paired construction, bounds and asymptotics](papers/19-sign-permanents/) |
 | [2026-12-25](https://github.com/desenyon/SolvedMath/commit/31fbb70f548f01e5b4a96028af61c1c4f5f1c8f5) | **20** [The first missing permanent of a zero-one matrix](papers/20-binary-gap/main.pdf) | [Interval construction and second-order estimate](papers/20-binary-gap/) |
+| [2026-12-26](https://github.com/desenyon/SolvedMath/commit/0b3a549c74ac6026f221b530cc4f9226191eff45) | **21** [The proper hat guessing number of books](papers/21-proper-books/main.pdf) | [Exact maximum and extremal cost](papers/21-proper-books/) |
 
 ## Ranked by mathematical significance
 
@@ -55,5 +56,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **18** [A Brégman–Minc Inequality for Mixed Discriminants](papers/18-mixed-discriminants/main.pdf) | Gives the upper bound asked for by Barvinok, allowing singular matrices. |
 | Pending review | **19** [How many distinct permanents do sign matrices have?](papers/19-sign-permanents/main.pdf) | Proves that the logarithm of the number of values has order n log n. |
 | Pending review | **20** [The first missing permanent of a zero-one matrix](papers/20-binary-gap/main.pdf) | Gives log g(n) = n log n − n + O((log n)²) for the first missing positive value. |
+| Pending review | **21** [The proper hat guessing number of books](papers/21-proper-books/main.pdf) | Evaluates the maximum over all page counts for every spine size and excludes box minimizers for k ≥ 3. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19 and 20 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20 and 21 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
