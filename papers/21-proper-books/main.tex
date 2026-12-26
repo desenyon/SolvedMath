@@ -1,0 +1,572 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HG}{\operatorname{HGP}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mass}{\mathcal P}
+\newcommand{\cost}{\operatorname{cost}}
+\date{26 December 2026. Research draft.}
+\title[Proper hat guessing on books]{The proper hat guessing number of books}
+\hypersetup{pdftitle={The proper hat guessing number of books},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+A book consists of a clique of $k$ vertices joined to $n$ independent
+vertices. For every $k\ge3$ we prove that the maximum proper hat guessing
+number over all $n$ is $1+\sum_{i=1}^k i^i+k^2$. The maximum holds for
+all sufficiently large $n$. We compute the minimum cost of a family of
+injective tuples with fewer coordinate lines than points, charging one
+unit for each point and one for each color used. A recursive construction
+reuses a color across two coordinates. For the lower bound we delete
+a smallest slice and use the projection profile to control the number
+of colors left in each coordinate. No box is extremal for $k\ge3$.
+\end{abstract}
+\maketitle
+
+\section{The game}
+
+In the book $B_{k,n}=K_k\vee\overline{K_n}$, the $k$ vertices of the
+clique form the spine and the $n$ independent vertices are the pages.
+An adversary assigns one of $q$ colors to each vertex, with adjacent
+vertices receiving different colors. Each player sees the colors of
+all neighbors. The players agree in advance on deterministic rules and
+simultaneously guess their own colors. They win if at least one guess
+is correct. Write $\HG(G)$ for the largest $q$ for which the players
+can guarantee a win on $G$.
+
+Put $N_0=1$ and $N_k=N_{k-1}+k^k$ for $k\ge1$. He, Ido and
+Przybocki \cite{HIP} proved that $N_k$ is the eventual answer when the
+adversary can use arbitrary colorings. Adriaensen et al.\
+\cite[Problem 7.3]{AB} asked for the corresponding maximum under the
+proper coloring constraint. Their tree theorem gives $4$ for one spine
+vertex. Zhai \cite{Z} found $11$ for two and reduced the general problem
+to a finite minimum. We evaluate that minimum.
+
+\begin{theorem}\label{main}
+For $k\ge1$, define
+\[
+ Q_k=\begin{cases}
+ 4 & k=1,\\
+ 11 & k=2,\\
+ 1+\displaystyle\sum_{i=1}^k i^i+k^2 & k\ge3.
+ \end{cases}
+\]
+Then $\HG(B_{k,n})\le Q_k$ for every $n\ge1$, with equality whenever
+$n\ge Q_k^{\,Q_k^k}$. In particular $\max_{n\ge1}\HG(B_{3,n})=42$.
+\end{theorem}
+
+The page bound simply allows every possible page rule. We make no
+claim that it is the earliest point of stabilization.
+
+For a finite family $S$ of distinct $k$-tuples let $\pi_i$ delete
+coordinate $i$. Write $L_i(S)$ for the set of colors in that coordinate,
+and put
+\[
+ \mass(S)=\sum_i|\pi_i S|,\qquad
+ \supp S=\bigcup_i L_i(S),\qquad \cost(S)=|S|+|\supp S|.
+\]
+Call $S$ \emph{proper} if each tuple is injective, and \emph{deficient}
+if $\mass(S)<|S|$. A coordinate line fixes all entries except one.
+We count lines with their directions, so $\mass(S)$ counts the lines
+that meet $S$.
+
+\begin{theorem}\label{price}
+Every deficient proper family of $k$-tuples, $k\ge1$, has cost at least
+$Q_k$, and equality is attainable on any palette of more than $Q_k$
+colors. For $k\ge3$, every deficient family with pairwise disjoint
+coordinate alphabets has cost strictly greater than $Q_k$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{price}]
+We give the matching argument of \cite{HIP,Z}. Fix the page colors.
+For each possible spine tuple $x$, its $k$ views are the pairs
+$(i,\pi_i x)$. A single view can give a correct guess on at most one
+tuple. Conversely, if every subfamily $T$ of a family has
+$\mass(T)\ge|T|$, Hall's theorem assigns a distinct view to each
+tuple. Guessing its deleted color at that view covers the family.
+
+If $q>Q_k$, take a deficient proper family $S$ of cost $Q_k$. Each
+page rule makes at most $|S|$ guesses on $S$. Choose the color of each
+page outside its guesses and outside $\supp S$. These choices are
+simultaneously legal for every tuple of $S$. All pages miss, and the
+spine cannot cover $S$.
+
+Now let $q=Q_k$ and allocate a page to each function from $[q]^k$ to
+$[q]$. Extra pages may guess arbitrarily. For each vector of page colors
+consider the proper spine tuples compatible with those colors on which
+all pages miss. If they contained a deficient $T$, then
+$q-|\supp T|\le|T|$. Some page function on $T$ would take every value
+outside $\supp T$, by assigning those values to distinct tuples and
+extending arbitrarily. Its own color lies outside $\supp T$, so it
+would be correct on a tuple of $T$. This contradiction lets the spine
+use the matching for each vector of page colors. Each player uses only
+the visible entries.
+\end{proof}
+
+A family that cannot be covered by the spine contains a deficient
+subfamily by the same matching argument. Taking a subfamily cannot
+increase cost. A proper Cartesian product has disjoint coordinate
+alphabets, as do all its subfamilies. Thus Theorem~\ref{price} also
+answers the question about boxes in \cite[\S9.2]{Z}.
+
+\section{Reusing a color}
+
+We recall the recursive construction in \cite[Lemma 2.6]{HIP} and
+specify its labels. In dimension $r$ take a product of $r$ alphabets
+of size $r$. Add a slice with a new first entry $a$ outside the first
+alphabet and tails in the product of the remaining alphabets. The
+product has $r^r$ points and projection sum $r^r$. Deleting the first
+entry produces no new projection. The other projections add at most
+the projection sum of the tails. Hence deficient tails give a deficient
+family.
+
+It follows by induction that alphabets of sizes at least
+$r+1,r,\ldots,r$ accommodate a deficient family of size $N_r$.
+Start with the singleton empty tuple in dimension zero. In positive
+dimension choose $r$ symbols per coordinate for the product and use
+one spare symbol in the first coordinate. The remaining alphabets of
+size $r$ suffice for the recursive family of $N_{r-1}$ tails.
+
+For the outermost step take disjoint alphabets $L_1,\ldots,L_k$ of
+size $k$. When $k\ge3$ take $a$ from $L_3$. In the extra slice delete
+$a$ from the available tail alphabets. The first tail alphabet $L_2$
+still has $k$ symbols and each other tail alphabet has at least $k-1$.
+The induction applies. All tuples are proper and the family uses just
+$k^2$ colors. For $k=1,2$ take $a$ outside all the alphabets instead.
+This proves attainability once the lower bound is established.
+
+\section{Projection estimates}\label{projection}
+
+We need the integer profile of Lev and Rudnev \cite{LR}, including the
+behavior between consecutive boxes. We give proofs of the inequalities
+used below to specify the recurrence and its endpoints.
+
+In dimension $r\ge1$ list the \emph{closed} volumes
+\[
+ R=a^{r-i}(a+1)^i,\qquad a=1,2,\ldots,\quad 0\le i<r,
+\]
+in increasing order. The next volume is $R+W$ where $W=R/a$.
+For $r\ge2$ the widths $W$ are nondecreasing closed volumes in
+dimension $r-1$. Put $\sigma_0(t)=0$, $\sigma_r(0)=0$ and set
+$\sigma_r(R)$ equal to the sum of the products obtained by omitting
+one side of the box. Thus $\sigma_r(1)=r$. Use
+\begin{equation}\label{rec}
+ \sigma_r(R+v)=\sigma_r(R)+\sigma_{r-1}(v),\qquad 0\le v\le W.
+\end{equation}
+At $v=W$ the two definitions agree by expanding along the side
+increased from $a$ to $a+1$. In dimension one the profile is $1$
+at every positive argument.
+
+\begin{lemma}\label{exchange}
+For a closed volume $C$ in dimension $r$ and $0\le x,y\le C$,
+\[
+ \sigma_r(x)+\sigma_r(y)\ge
+ \sigma_r(\min(x+y,C))+\sigma_r((x+y-C)_+),
+\]
+where $s_+=\max(s,0)$. Consequently $\sigma_r$ is subadditive and
+$C\sigma_r(t)\ge t\sigma_r(C)$ for $0\le t\le C$.
+\end{lemma}
+\begin{proof}
+Induct on $r$, starting with the immediate one-dimensional assertion.
+Assume $0<x\le y<C$. Write $x=R+u$ with $0<u\le W$ and
+$y=S+v$ with $0\le v<V$, using the widths at $R,S$. For $x=1$
+use $R=0$, $u=W=1$ and $\sigma_r(1)\ge\sigma_{r-1}(1)$.
+Then $W\le V$. Transfer $\min(u,V-v)$ units from $x$ to $y$.
+By the induction hypothesis at capacity $V$ applied to $u,v$, and
+\eqref{rec}, the sum of the two profiles cannot increase. The larger
+argument stays at most $C$. Repeat until the smaller argument vanishes
+or the larger reaches $C$. Taking $C\ge x+y$ gives subadditivity.
+For the last assertion pack $C$ copies of $t$ into groups of size
+$C$ by the same inequality, carrying the remainder forward each time.
+There are $t$ full groups and no remainder.
+\end{proof}
+
+\begin{lemma}\label{layer}
+For a list of nonnegative integers $t_j$ with sum $s$ and maximum $M$
+(taken as zero for the empty list),
+\begin{equation}\label{layerineq}
+ \sigma_r(s)\le M+\sum_j\sigma_{r-1}(t_j),\qquad r\ge1.
+\end{equation}
+In particular $\mass(S)\ge\sigma_r(|S|)$ for every finite family of
+$r$-tuples.
+\end{lemma}
+\begin{proof}
+Induct in lexicographic order on $(r,s,M)$. The cases $r=1$, $s=0$
+and $s=1$ are immediate. Drop zero entries. Write $s=R+w=aW+w$
+with $0\le w<W$ and put $p=\sigma_{r-1}$.
+
+First suppose $M>W$. Choose a closed volume $B$ in dimension $r-1$
+with $B<M\le B+V$ where $V$ is its width. Then $B\ge W$ and
+$V\le B/a$, since $B\ge a^{r-1}$. Set $u_j=(t_j-B)_+$ and
+$U=\sum_j u_j$. At most $a$ entries exceed $B$, since
+$s<(a+1)W$. Thus $U\le B$. Cap all entries at $B$ and append $U$.
+By \eqref{rec} the sum of the profiles loses
+$\sum_j \sigma_{r-2}(u_j)$ before appending. Induction in dimension
+$r-1$ gives
+\[
+ p(U)\le M-B+\sum_j\sigma_{r-2}(u_j).
+\]
+The right side of \eqref{layerineq} has therefore not increased, and
+the new maximum is smaller. Induction proves the claim.
+
+Suppose $M\le W$. Since $s>1$, $R$ has a preceding closed volume
+$R-P$. If some entry $t$ satisfies $t\le w$, then subadditivity gives
+$\sigma_r(s)\le\sigma_r(s-t)+p(t)$. The same inequality holds when
+$w<t\le P$, by applying Lemma~\ref{exchange} at $P$ to $P+w-t,t$.
+In either case delete that entry and use induction on $s$.
+
+All remaining entries exceed both $P$ and $w$. There are at least
+$a$ entries. If there are exactly $a$, they all equal $W$ and
+$\sigma_r(R)=W+a p(W)$ proves the result. Otherwise $P<W$.
+Inspection of consecutive volumes gives $R=(a+1)P$, with $P,W$
+consecutive in dimension $r-1$, and
+$\sigma_r(R)=P+(a+1)p(P)$. There are exactly $a+1$ entries,
+since deleting any one leaves sum less than $R$. Their excesses
+$t_j-P$ sum to $w$. By induction in dimension $r-1$,
+\[
+ p(w)\le M-P+\sum_j\sigma_{r-2}(t_j-P).
+\]
+Adding $\sigma_r(R)$ and using \eqref{rec} proves \eqref{layerineq}.
+
+Finally slice a family by one coordinate. The projection deleting that
+coordinate contains a copy of every slice. Each other projection
+separates the slices. Induction on the number of coordinates and
+\eqref{layerineq} give the projection bound, starting with zero
+projections in dimension zero.
+\end{proof}
+
+Write $f_r(t)=t-\sigma_r(t)$. Lemma~\ref{exchange} at $C=a^r$
+gives $a\sigma_r(t)\ge rt$ for $t\le a^r$. In particular
+$f_r(t)\le0$ for $t\le r^r$. We will use
+\begin{equation}\label{size}
+ f_r(t)>0\quad\Longrightarrow\quad t\ge N_r .
+\end{equation}
+Indeed $N_j\le(j+1)^j$ by induction, since
+$j^j+j^{j-1}\le(j+1)^j$ for $j\ge1$. If $r^r<t<N_r$, write
+$t=r^r+v$, where $v<N_{r-1}\le r^{r-1}$. Equation \eqref{rec}
+gives $f_r(t)=f_{r-1}(v)$ and induction applies, starting with
+$f_0(t)=t$.
+
+We can now prove strictness for disjoint alphabets. Set $s=|S|$,
+$a_i=|L_i(S)|$ and $b_i=|\pi_i S|$. Since $s\le a_i b_i$ and
+$(2k-a_i)a_i\le k^2$, we have $2ks\le a_i s+k^2b_i$.
+Summing and using $\sum_i b_i<s$ gives $\sum_i a_i>k^2$.
+Disjointness makes this sum the support size, and \eqref{size}
+gives $s\ge N_k$. This proves the strict inequality for $k\ge3$.
+
+\section{Deleting slices}\label{delete}
+
+Take an inclusion-minimal deficient subfamily $S$ of a proper family.
+It suffices to bound its cost. Let $s=|S|$. Some line has at least
+$k+1$ points, since otherwise $|\pi_i S|\ge s/k$ for every $i$.
+That line uses at least $k+1$ colors in addition to its $k-1$ fixed
+colors. Thus $|\supp S|\ge2k$.
+
+Every line meeting $S$ contains at least two points. A singleton
+could be removed at a loss of at least one projection, leaving a
+deficient family. Also each nonempty slice obtained by fixing one
+entry is deficient as a family on the other $k-1$ coordinates. Indeed
+the complement is not deficient by minimality and all the projections
+retaining the fixed coordinate separate the slice from its complement.
+This argument also gives, for a slice of size $m$ and its remainder $R$,
+\begin{equation}\label{cut}
+ \mass(S)\ge\sigma_{k-1}(m)+\mass(R).
+\end{equation}
+The inequality itself does not require minimality.
+
+For $k=1$, the two lower bounds on size and support suffice. For
+$k=2$, they suffice unless $s=6$. Then one coordinate uses at least
+three symbols and the other at least two since all its parallel lines
+have at least two points. The sum of alphabet sizes is at most five
+by deficiency. Hence $S$ fills a $3$ by $2$ rectangle and properness
+forces five colors.
+
+Let $k=d+1\ge3$. Suppose for a contradiction that
+$s+|\supp S|<N_k+k^2$. By \eqref{size} and the support bound,
+\[
+ s=N_k+e,\qquad 0\le e<d^2 .
+\]
+Call a coordinate \emph{expanded} if it has more than $k$ symbols.
+One exists because $s>k^k$. Choose a smallest nonempty slice among
+all expanded coordinates and let $m$ be its size. Put
+\[
+ D=k^d,\quad F=k^{d-1},\quad B=d^d,\quad b=N_d,\quad c=b+e,
+ \qquad s=kD+c .
+\]
+The slice is deficient and \eqref{cut} gives
+\begin{equation}\label{first}
+ b\le m,\qquad (k+1)m\le s,\qquad f_d(m)+f_k(s-m)>0 .
+\end{equation}
+If a coordinate is still expanded in the remainder, choose its
+smallest nonempty slice of size $y$. Before deletion this slice had
+at least $m$ points. If its direction differs from the first, each
+line parallel to the first coordinate in that slice lost at most one
+point out of at least two. In the same direction the slice lost
+nothing. Hence, by a second use of \eqref{cut},
+\begin{equation}\label{second}
+ m\le2y,\qquad (k+1)y\le s-m,\qquad
+ f_d(m)+f_d(y)+f_k(s-m-y)>0 .
+\end{equation}
+
+\begin{lemma}\label{scalar}
+Under \eqref{first}, either $k=4$, $e\ge5$ and $m\ge54$, or both
+of the following hold. We have $s-m>kD-F$, and there is no
+nonnegative integer $y$ satisfying \eqref{second}.
+\end{lemma}
+
+We prove this numerical lemma in the next two sections. In its
+second alternative every coordinate of the remainder uses at most
+$k$ colors. If one uses fewer, the product has at most $kD-D$
+points. If all use $k$ and two share a color, assigning that color
+to both forbids $F$ points. Thus the strict size bound forces $k$
+disjoint alphabets of size $k$, contradicting our cost assumption.
+
+\subsection*{The exceptional case}
+Here $294\le s\le297$ and $|\supp S|\le10$. Every expanded coordinate
+has exactly five symbols since all its slices have at least $54$ points.
+Each such slice has size $t\le297-4\cdot54=81$. On this interval,
+\begin{equation}\label{four}
+ 3f_3(t)\le2t-80\qquad(54\le t\le81).
+\end{equation}
+This follows by substituting the 28 integers in \eqref{rec}. For an
+expanded coordinate $i$, the other projections have total size at
+least $(s+400)/3$ by summing \eqref{four}. Consequently
+$|\pi_i S|<(2s-400)/3$, so $|\pi_i S|\le64$.
+
+A color used in $i$ cannot occur at least $54$ times in another
+coordinate $j$. Indeed, deleting $i$ from the slice with that color
+in $i$ gives at least $54$ projections. Deleting $i$ from the slice
+with that color in $j$ gives at least $\lceil54/5\rceil=11$ further
+ones, disjoint by properness. Two expanded coordinates would therefore
+use ten different colors. A third coordinate would use one of those
+colors at least $54$ times by averaging, a contradiction.
+
+There is just one expanded coordinate. If a color in it appeared in
+another coordinate, the slice fixing that color in the expanded
+coordinate would have size at most $3\cdot4\cdot4=48$. Thus the
+three remaining coordinates together use at most five other colors.
+In any slice of the expanded coordinate, the first of the three has
+at most four choices and the last two have at most four and three
+choices by properness. Again the bound is $48$. This contradiction
+finishes the proof of Theorem~\ref{price} subject to Lemma~\ref{scalar}.
+
+\section{The two numerical tests}
+
+We retain the notation of Section~\ref{delete}. From \eqref{rec} at
+the last step before a cube we obtain
+\begin{align}
+ f_k(kD-h)&=f_d(D-h)-F &&(0\le h\le D),\label{last}\\
+ k f_d(D-h)&\le D-2h &&(0\le h\le F).\label{near}
+\end{align}
+Indeed the difference from the full cube in the first line is
+$f_d(D-h)-f_d(D)$, with $f_k(kD)=0$ and $f_d(D)=F$.
+Similarly $f_d(D-h)=F-f_{d-1}(F)+f_{d-1}(F-h)$.
+The cube estimate following Lemma~\ref{layer} gives
+$k f_{d-1}(F-h)\le2(F-h)$ with equality at $h=0$.
+
+For $k\ge5$ we use an integer $A\ge0$ satisfying
+\begin{align}
+ (k+1)A+c&\le D,\quad 2A\le F,\quad 2(A+e)\le b,\quad F+e\le B,
+       \label{window}\\
+ k f_d(x)&\le 2A &&\hspace{-2.2in}(b\le x\le c+A),\label{short}\\
+ f_d(c+h)+f_d(D-h)&\le F &&\hspace{-2.2in}(A\le h\le F).\label{long}
+\end{align}
+We verify these inequalities in Section~\ref{verify}.
+
+\begin{proof}[Proof of Lemma~\ref{scalar} for $k\ge5$]
+The average bound in \eqref{first} and \eqref{window} give $m\le D-A$.
+Suppose $m=c+h$ with $h\ge A$. By \eqref{first} and \eqref{last},
+\[
+ f_d(m)+f_d(D-h)>F.
+\]
+The two arguments sum to $D+c$ and both are at most $D-A$. If either
+is at least $D-F$, use its difference from $D$ in \eqref{long} to
+obtain a contradiction. Otherwise apply Lemma~\ref{exchange} at the
+closed volume $D-F$. Since $f_d$ is the argument minus the profile,
+the sum of the two gains is at most $f_d(D-F)+f_d(c+F)$, again
+impossible. Thus $m<c+A$ and $s-m>kD-F$.
+
+Now suppose \eqref{second} holds and put $z=D+c-m-y$. We have
+\[
+ y\le D-A,\qquad z\le D-A,\qquad D-A\le y+z\le D+e .
+\]
+For $y$ use the same average bound as before. For $z$ use
+$y\ge m/2\ge b/2\ge A+e$ and $m\ge b$. The sum bounds follow
+from $b\le m<c+A$. In particular $z\ge0$. We claim
+\[
+ k(f_d(y)+f_d(z))\le D-2A.
+\]
+If either argument is at least $D-F$, apply \eqref{near} to it.
+The other is at most $F+e\le B$ and has nonpositive gain. If both
+are smaller, transfer to $D-F$ as above, using $y+z\ge D-F$.
+The leftover argument is again at most $F+e$.
+Adding \eqref{short} at $m$ gives a total at most $D=kF$ after
+multiplication by $k$. But \eqref{last} gives
+$f_k(s-m-y)=f_d(z)-F$, contradicting \eqref{second}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{scalar} for $k=3,4$]
+The following finite test specifies all the substitutions into
+\eqref{rec}. The entries of the table are inclusive upper bounds.
+\[
+\begin{array}{c|rrrrr}
+ k&N_k&b&e_{\max}&m_{\max}&y_{\max}\\ \hline
+ 3&33&6&3&9&9\\
+ 4&289&33&8&59&59
+\end{array}
+\]
+The bounds on $m,y$ follow from $(k+1)m,(k+1)y\le N_k+e$.
+Here is the full test in pseudocode, with inclusive ranges.
+\begin{quote}\small\ttfamily
+for e from 0 to eMax, m from b to mMax\\
+\hspace*{1em}s = N[k] + e\\
+\hspace*{1em}skip if (k+1)m > s or f[d](m) + f[k](s-m) <= 0\\
+\hspace*{1em}skip if k = 4 and e >= 5 and m >= 54\\
+\hspace*{1em}assert s-m > kD-F\\
+\hspace*{1em}for y from 0 to yMax with m <= 2y and (k+1)y <= s-m\\
+\hspace*{2em}assert f[d](m) + f[d](y) + f[k](s-m-y) <= 0
+\end{quote}
+Both assertions hold throughout, as checked by kernel reduction in
+\texttt{size\_three} and \texttt{size\_four}.
+\end{proof}
+
+\section{Bounds for the projection profile}\label{verify}
+
+For $k=5$ take $A=53$. Here $b=289$, $D=625$, $F=125$ and
+$e\le15$. Substitution gives \eqref{window}. For
+\eqref{short} and \eqref{long} the complete finite inequalities are
+\begin{align*}
+ 5f_4(289+i)&\le106 &&(0\le i\le68),\\
+ f_4(342+j+e)+f_4(572-j)&\le125 &&(0\le j\le72,\ 0\le e\le15).
+\end{align*}
+For $k=6$ take $A=619$. Here $b=3414$, $D=7776$, $F=1296$ and
+$e\le24$. Again \eqref{window} follows directly. The finite check is
+\[
+ 6 f_5(3414+i)\le2\max(619,i-24)\qquad (0\le i\le1320).
+\]
+This gives \eqref{short}, and setting $i=e+h$ and using \eqref{near}
+gives \eqref{long}. These three finite inequalities use \eqref{rec}
+with kernel reduction in \texttt{five\_table}, \texttt{five\_pair}
+and \texttt{six\_table}.
+
+\subsection*{Uniform estimates in dimensions six and higher}
+We take $A=\lfloor F/2\rfloor$. We first establish
+\begin{equation}\label{ratios}
+ \tfrac52 B\le D\le3B,\qquad
+ 9(N_{d-1}+d^2)\le2F,\qquad 2(N_d+d^2)\le dF .
+\end{equation}
+For a rational constant $p\ge0$, $(1+p/j)^j$ increases weakly with $j\ge1$.
+Indeed the ratio of successive bases is
+$1-p/((j+1)(j+p))$. Bernoulli's inequality applied to its $j$th
+power, followed by multiplication by $1+p/(j+1)$, gives at least
+one. Also $(1+1/j)^{j+1}$ decreases, since
+$(1+1/j)/(1+1/(j+1))=1+1/(j(j+2))$ and raising the latter
+to $j+1$ gives at least $1+1/(j+1)$. Evaluating at $j=6$ gives
+the first two bounds on $D$.
+
+For $j\ge5$ we have $8(N_j+(j+1)^2)\le9j^j$. Check $5,6$ directly.
+For $j\ge7$, expand $N_j=j^j+(j-1)^{j-1}+N_{j-2}$. Use
+\[
+ 2(j-1)^{j-1}\le j^{j-1},\quad
+ 6N_{j-2}\le6(j-1)^{j-2}\le j^{j-1},\quad
+ 8(j+1)^2\le j^4\le j^{j-1}.
+\]
+After multiplication by eight the terms beyond $j^j$ contribute
+at most $7j^{j-1}\le j^j$ in total. Taking $j=d-1$ and using
+$81j^j\le16(j+2)^j$ by monotonicity from $j=5$ gives the middle
+estimate in \eqref{ratios}. For the last one check $d=6$ directly.
+For $d\ge7$ use
+$2(N_d+d^2)\le4D/5+4F/9\le dF$.
+Now \eqref{window} follows from \eqref{ratios}, $D=(d+1)F$ and
+$b\ge B$. In particular $B\ge D/3$ and $e\le2F/9$ give
+$2(A+e)\le b$ and $F+e\le B$.
+
+\subsection*{The first four increments}
+Starting at $B$, the successive widths in dimension $d$ are
+$W_i=d^{d-1-i}k^i$ for $0\le i<d$. Each is at least
+$B/d\ge F/3$. For $0\le v\le W_i$, the rate inequality in
+Lemma~\ref{exchange} applied to $W_i$ gives
+\[
+ k f_{d-1}(v)
+ \le k\left(1-\frac{d-1-i}{d}-\frac{i}{k}\right)v
+ =\frac{k+i}{d}v\le\frac{7+i}{6}v .
+\]
+By \eqref{rec} this bounds the gain on a partial or full increment.
+When $0\le u\le11F/9$ at most four increments are needed. Starting
+with coefficient $7/6$ on all units and adding $1/6$ on the units
+remaining after each of the first three increments gives
+\begin{equation}\label{slope}
+ 18k f_d(B+u)\le21u+\sum_{i=1}^3(3u-iF)_+ .
+\end{equation}
+
+For $b\le x\le c+F$ put $H=\max(A,x-c)$ and $u=x-B$.
+Then $0\le u\le2F/9+H\le11F/9$. Substituting this upper bound
+for $u$ in \eqref{slope} gives
+\[
+ 21H+\tfrac{14}{3}F+\sum_{i=1}^3(3H-(i-\tfrac23)F)_+ .
+\]
+For fixed $H$ this expression is increasing in $F$, since the sum
+of the three possible slope losses is $4$. At $F=2H+1$ it equals
+$33H+3$ for $H\ge4$. As $F\le2H+1$ and $H\ge4$, we obtain
+$k f_d(x)\le2H$. This is \eqref{short} for $x\le c+A$. Taking
+$x=c+h$ for $A\le h\le F$ and adding \eqref{near} proves
+\eqref{long}. This completes the numerical lemma and the two theorems.
+
+\section*{Formal verification}
+
+The Lean project defines the game in \texttt{Spine.Wins}. The equality
+condition on each spine rule expresses independence of its player's
+color. A view stores a fixed dummy entry at the deleted position.
+Theorems \texttt{match\_spine} and \texttt{covered\_mass} give the two
+matching implications. The projection argument uses \texttt{transfer},
+\texttt{layers} and \texttt{mass\_lower}. Theorems \texttt{scalar} and
+\texttt{four\_absurd} handle the two deletions and the exception.
+The exact extremal statements are \texttt{sharp\_price} and
+\texttt{separated\_expensive}. Theorems \texttt{upper},
+\texttt{achieves}, \texttt{eventual}, \texttt{maximum},
+\texttt{formula} and \texttt{small} give the game result. The finite
+tests, including \eqref{four}, are proved inside Lean. The companion
+integer computations supply no hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{AB}
+S. Adriaensen, P. Bentley, A. Bishnoi, W. Cames van Batenburg,
+M. Kreiger, L. van der Kuil, S. Mandal, A. Ramachandran and J. Tuite,
+\href{https://arxiv.org/abs/2603.04909v4}{Hat guessing with proper colorings},
+arXiv:2603.04909v4 (2026).
+
+\bibitem{HIP}
+X. He, Y. Ido and B. Przybocki,
+\href{https://arxiv.org/abs/2010.13249}{Hat guessing on books and windmills},
+\emph{Electron. J. Combin.} \textbf{29} (2022), P1.12.
+
+\bibitem{LR}
+V. F. Lev and M. Rudnev,
+\href{https://arxiv.org/abs/1610.02504}{Minimizing the sum of projections of a finite set},
+arXiv:1610.02504v2 (2016).
+
+\bibitem{Z}
+Y. Zhai,
+\href{https://arxiv.org/abs/2607.25274v3}{Proper hat-guessing on two-spine book graphs},
+arXiv:2607.25274v3 (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

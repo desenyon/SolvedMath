@@ -1,0 +1,12 @@
+k=1  tuples=2  lines=1  colors=2  cost=4
+k=2  tuples=6  lines=5  colors=5  cost=11
+k=3  tuples=33  lines=32  colors=9  cost=42
+k=4  tuples=289  lines=288  colors=16  cost=305
+k=5  tuples=3414  lines=3413  colors=25  cost=3439
+k=6  tuples=50070  lines=50069  colors=36  cost=50106
+No two-coordinate obstruction with cost below 11 (support at most five, larger supports need at least six tuples).
+k=3  first cut candidates=6  requiring separate argument=0
+k=4  first cut candidates=61  requiring separate argument=14
+k=5  first cut candidates=154  requiring separate argument=0
+k=6  first cut candidates=274  requiring separate argument=0
+k=7  first cut candidates=424  requiring separate argument=0
