@@ -1,0 +1,272 @@
+def Four.simplex : Matrix (Fin 4) (Fin 4) ℝ :=
+Matrix.of fun i j => if i = j then 1 else -(1 / 3)
+def Four.ones : (k : ℕ) → Matrix (Fin k) (Fin k) ℝ :=
+fun k => Matrix.of fun x x_1 => 1
+def Four.pate : ℕ → ℝ :=
+fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Four.ones k) Four.simplex).permanent / ↑k.factorial ^ 4
+def Four.normalized : ℕ → ℝ :=
+fun k => (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Four.simplex (Four.ones k)).permanent / Four.fac k ^ 4
+def Four.laguerre : ℕ → ℝ → ℝ :=
+fun k x => ∑ j ∈ Finset.range (k + 1), Four.bin k j * (-x) ^ j / Four.fac j
+def Four.fac : ℕ → ℝ :=
+fun i => ↑i.factorial
+def Four.bin : ℕ → ℕ → ℝ :=
+fun n k => ↑(n.choose k)
+def Four.vals : ℕ → ℝ :=
+fun k => ∑ i ∈ Finset.range (k + 1), ∑ j ∈ Finset.range (k + 1), Four.splitWt k i * Four.splitWt k j * Four.link i j
+def Four.mid : ℕ → ℝ :=
+fun i => Four.bin (2 * i) i / 4 ^ i
+def Four.splitWt : ℕ → ℕ → ℝ :=
+fun k i => Four.mid i * Four.mid (k - i)
+def Four.link : ℕ → ℕ → ℝ :=
+fun i j => Four.bin (2 * (i + j)) (2 * i) / 4 ^ (i + j)
+def Four.moment : MeasureTheory.ProbabilityMeasure ↑Four.UnitSeg → ℕ → ℝ :=
+fun μ k => ∫ (t : ↑Four.UnitSeg), ↑t ^ k ∂↑μ
+def Four.transform : MeasureTheory.ProbabilityMeasure ↑Four.UnitSeg → ↑Four.U → ℝ :=
+fun μ u => ∫ (t : ↑Four.UnitSeg), Four.K t u ∂↑μ
+def Four.K : ↑Four.UnitSeg → ↑Four.U → ℝ :=
+fun t u => (1 - ↑t * ↑u)⁻¹
+def Four.H : ↑Four.UnitSeg → ↑Four.U → ℝ :=
+fun t u => (1 - ↑u) / (1 - ↑t * ↑u)
+def Four.hull : (↑Four.UnitSeg → ↑Four.U → ℝ) → Set (↑Four.U → ℝ) :=
+fun f => closure ((convexHull ℝ) (Set.range f))
+@[reducible] def Four.UnitSeg : Set ℝ :=
+Set.Icc 0 1
+@[reducible] def Four.U : Set ℝ :=
+Set.Icc 0 (1 / 100)
+def Four.small : ℝ → Prop :=
+fun u => u ∈ Set.Icc 0 (1 / 100)
+def Four.bridge : ℝ → ℝ → ℝ → ℝ :=
+fun y v u => (1 - y / 2) * √((1 - u) * (1 - v * u)) + y / 2 * (1 + v * u)
+def Four.harmonic : ℝ → ℝ → ℝ → ℝ :=
+fun y v u => (√((1 - v * u) * Four.bridge y v u))⁻¹
+Four.simplex_stieltjes :
+  ∃ μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      μ (Set.Icc 0 (256 / 81))ᶜ = 0 ∧
+        ∀ (k : ℕ),
+          MeasureTheory.Integrable (fun x => x ^ k) μ ∧
+            MeasureTheory.IntegrableOn (fun x => Real.exp (-x) * Four.laguerre k (x / 4) ^ 4) (Set.Ioi 0)
+                MeasureTheory.volume ∧
+              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Four.ones k) Four.simplex).permanent / ↑k.factorial ^ 4 =
+                  ∫ (x : ℝ), x ^ k ∂μ ∧
+                (4 / 3) ^ (4 * k) * ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-x) * Four.laguerre k (x / 4) ^ 4 =
+                  ∫ (x : ℝ), x ^ k ∂μ
+Four.simplex_four :
+  ∃ μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      μ (Set.Icc 0 ((4 / 3) ^ 4))ᶜ = 0 ∧
+        ∀ (k : ℕ),
+          MeasureTheory.Integrable (fun x => x ^ k) μ ∧
+            (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Four.ones k) Four.simplex).permanent / ↑k.factorial ^ 4 =
+              ∫ (x : ℝ), x ^ k ∂μ
+Four.laguerre_identity (k : ℕ) :
+  Four.pate k = (4 / 3) ^ (4 * k) * ∫ (x : ℝ) in Set.Ioi 0, Real.exp (-x) * Four.laguerre k (x / 4) ^ 4
+Four.moment_rep : ∃ μ, ∀ (k : ℕ), Four.vals k = Four.moment μ k
+Four.unique_series {a : ℕ → ℂ} (h : Four.vanishes a) (k : ℕ) : a k = 0
+Four.representation : ∃ μ, ∀ (u : ↑Four.U), Four.transform μ u = Four.generating ↑u
+Four.generating_mem : (fun u => Four.generating ↑u) ∈ Four.hull Four.K
+Four.harmonic_mem (y v : ↑Four.UnitSeg) : (fun u => Four.harmonic ↑y ↑v ↑u) ∈ Four.hull Four.K
+Four.bridge_mem (y v : ↑Four.UnitSeg) : (fun u => Four.bridge ↑y ↑v ↑u) ∈ Four.hull Four.H
+Four.inverse_mem {f : ↑Four.U → ℝ} (hf : f ∈ Four.hull Four.H) : (fun u => (f u)⁻¹) ∈ Four.hull Four.K
+Four.finite_inverse {ι : Type} [Fintype ι] (p : ι → ℝ) (t : ι → ↑Four.UnitSeg) (hp : ∀ (i : ι), 0 ≤ p i)
+  (hs : ∑ i, p i = 1) : (fun u => (∑ i, p i * Four.H (t i) u)⁻¹) ∈ Four.hull Four.K
+Four.arrow_bound {ι : Type} [Fintype ι] [DecidableEq ι] (p : ι → ℝ) (t : ι → ↑Four.UnitSeg) (hp : ∀ (i : ι), 0 ≤ p i)
+  (hs : ∑ i, p i = 1) (x : Option ι → ℝ) : x ⬝ᵥ (Four.arrow p t).mulVec x ∈ Set.Icc 0 (x ⬝ᵥ x)
+Four.arrow_res {ι : Type} [Fintype ι] [DecidableEq ι] (p : ι → ℝ) (t : ι → ↑Four.UnitSeg) (hp : ∀ (i : ι), 0 ≤ p i)
+  (hs : ∑ i, p i = 1) (u : ↑Four.U) :
+  Four.solution p t u - ↑u • (Four.arrow p t).mulVec (Four.solution p t u) =
+    (∑ i, p i * Four.H (t i) u) • Pi.single none 1
+Four.resolvent_mem {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ) (h : M.IsHermitian)
+  (hp : ∀ (x : ι → ℝ), x ⬝ᵥ M.mulVec x ∈ Set.Icc 0 (x ⬝ᵥ x)) (i : ι) (w : ↑Four.U → ι → ℝ)
+  (hw : ∀ (u : ↑Four.U), w u - ↑u • M.mulVec (w u) = Pi.single i 1) : (fun u => w u i) ∈ Four.hull Four.K
+Four.gf_series {u : ℝ} (hu : Four.small u) : HasSum (fun k => ↑u ^ k * ↑(Four.vals k)) ↑(Four.generating u)
+Four.harmonic_change {y u : ℝ} (hy : y ∈ Set.Icc 0 1) (hu : Four.small u) :
+  (Four.mean fun x => Four.term y (Four.high x) u) = Four.mean fun x => Four.harmonic y (Four.low x) u
+Four.term_change {p u : ℝ} (hp : p ∈ Set.Icc 0 1) (hu : Four.small u) :
+  (Four.mean fun x => Four.ker (Four.high x) p u) = Four.mean fun x => Four.term (Real.sin x ^ 2) p u
+Four.vals_triple (k : ℕ) : ↑(Four.vals k) = Four.ave fun x => Four.ave fun y => Four.ave fun t => Four.core x y t ^ k
+Four.vals_avg (k : ℕ) :
+  ↑(Four.vals k) =
+    Four.ave fun x => Four.pairPoly k (Four.circlePt x ^ 2) * Four.pairPoly k ((starRingEnd ℂ) (Four.circlePt x ^ 2))
+Four.formula (k : ℕ) : Four.normalized k = ((4 / 3) ^ 4) ^ k * Four.vals k
+Four.paired_diag {K D : Type} [Fintype K] [Fintype D] [DecidableEq K] [DecidableEq D] {J : Type} (V W : K → D → ℝ)
+  (s : Finset J) (p : J → D →₀ ℕ) (a : J → ℝ) (h : ∏ i, Four.lf (W i) = ∑ j ∈ s, (MvPolynomial.monomial (p j)) (a j))
+  (b : J → ℝ) (g : ∏ i, Four.lf (V i) = ∑ j ∈ s, (MvPolynomial.monomial (p j)) (b j)) (inj : Set.InjOn p ↑s) :
+  (Four.paired V W).permanent = ∑ j ∈ s, Four.weight (p j) * a j * b j
+'Four.term_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.full_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.laguerre_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.simplex_stieltjes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.cont_ang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.twopi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ang_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ang_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ang_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.fac_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.fac_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.beta_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.beta_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.beta_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.beta_wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.arc_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.edge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.edge_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.arrow_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.arrow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.arrow_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.arrow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.norm_ang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.geo_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.geo_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.low_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.high_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.split_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.split_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.split_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mean_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.beta_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.beta_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.beta_bal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.high_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.low_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.lin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.am_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.coeffs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.core_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mean_add_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.interp_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.interp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.interp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.bridge_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.bridge_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.blend_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.harmonic_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.diagonal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.diagonal_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.qpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.loc1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.loc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.loc0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.loc_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.loc_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.permanent_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.equiv_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.match_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.sum_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.paired_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.lf_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.lf_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.lf_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.idxs_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.idxs_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.idxs_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.gram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.lf_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.all_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.all_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ct_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.geometric_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ct_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.gf_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.prod_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.powers_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.count_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.paired_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.paired_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.paired_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.paired_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.gram_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mean_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mean_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mean_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.sin_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.bal_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.bridge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.harmonic_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.hull_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.hull_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.hull_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mean_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.h_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.extend_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.arrow_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.finite_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.inverse_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.disc_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ave_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.lag_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.exp_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.exp_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.lag_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.cpt_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.proj_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.link_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.vals_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.transform_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.finite_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.h0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mix3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.d_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.integr_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.ang_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.cpt_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.cpt_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.pair_as_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.det_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.perm_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.perm_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.vals_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.small_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.radicand_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.radicand_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.term_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mean_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.generating_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.harmonic_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.generating_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.bin_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mid_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.link_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.amp_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.item' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.transpose_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.pate_vals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.simplex_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.resolve_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.resolvent_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.zeroth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.unique_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.transformed_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.moment_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.convex_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.wd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.wx_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.warp_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.warp_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.high_warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.mean_warp' depends on axioms: [propext, Classical.choice, Quot.sound]

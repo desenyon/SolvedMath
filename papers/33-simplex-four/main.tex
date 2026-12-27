@@ -1,0 +1,520 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\av}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\date{27 December 2026. Research draft.}
+\title[Simplex moments in order four]{A Stieltjes moment representation for the regular tetrahedron}
+\hypersetup{pdftitle={A Stieltjes moment representation for the regular tetrahedron},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Let $M$ be the Gram matrix of the four unit vectors pointing to
+the vertices of a regular tetrahedron. We prove that the normalized
+permanents $\per(J_k\otimes M)/(k!)^4$ are the moments of one probability
+measure on $[0,256/81]$. Equivalently, the integrals of
+$L_k(x/4)^4$ against $\e^{-x}\dd x$ are moments on $[0,1]$.
+We pair opposite edges to obtain a product of two polynomials.
+Two changes of the angular variables then express the generating
+function as an average of reciprocals. A three-term convex decomposition
+and the spectral measures of finite symmetric matrices give positivity
+at every order.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Write $J_k$ for the all-ones matrix of order $k$ and put
+\[
+ M=\frac43 I_4-\frac13 J_4,\qquad
+ F_k=\frac{\per(J_k\otimes M)}{(k!)^4},\qquad
+ L_k(x)=\sum_{j=0}^k\binom{k}{j}\frac{(-x)^j}{j!}.
+\]
+We use the empty permanent $1$. A Stieltjes representation of $(F_k)$
+requires one positive measure for all the powers, with total mass $F_0$.
+
+\begin{theorem}\label{thm:main}
+There is a Borel probability measure $\mu$ on $[0,256/81]$ such that
+for every integer $k\geq 0$,
+\begin{equation}\label{eq:result}
+ F_k=\left(\frac43\right)^{4k}\!
+      \int_0^\infty \e^{-x} L_k(x/4)^4\dd x
+     =\int x^k\dd\mu(x).
+\end{equation}
+\end{theorem}
+
+This answers the first clause of \cite[p.~24, Open Problem~1]{Eriksson3}
+for the specified simplex. The stronger alternative there concerns
+all positive semidefinite matrices of order four. A separate question
+in \cite[Open Problem~7.3]{Eriksson} concerns two families in arbitrary
+dimension. We treat the single matrix $M$ above.
+
+The problem grew out of Pate's permanent inequality \cite{Pate}.
+Peng and Wu \cite[\S1.1]{PW} prove log-convexity of normalized Gaussian
+moments and explain the distinction between log-convexity and a
+Stieltjes representation. Eriksson \cite[Theorem~1.7]{Eriksson}
+obtains a representation from a radial multiplier for $m$ vectors of
+rank $d$ when $2d\leq m+1$. The tetrahedron has $(m,d)=(4,3)$.
+The numerical tests in \cite[p.~24]{Eriksson3} reach replication
+order ten. The classical positivity problem for Szeg\H{o}'s rational
+function concerns the signs of individual coefficients
+\cite[\S3.2]{Straub}, \cite[Example~4.3]{SZ}.
+
+Set $v_k=(3/4)^{4k}F_k$. We will compute $G(u)=\sum_{k\geq0}v_k u^k$
+near zero. The key expression in the computation is
+\begin{equation}\label{eq:key}
+ B_{y,v}(u)=(1-y/2)\sqrt{(1-u)(1-vu)}+(y/2)(1+vu),
+ \qquad 0\leq y,v\leq1.
+\end{equation}
+The positive sign of $vu$ in the last term makes direct use of
+a geometric series awkward. We show first how to combine that term
+with the square root. The rest of the proof explains why the
+tetrahedron leads to precisely this combination.
+
+\section{A criterion for a positive measure}
+
+Throughout the proof $\av_x$ denotes the average over $0\leq x\leq2\pi$
+with measure $\dd x/(2\pi)$. Write
+\[
+ h_x=(1+\cos x)/2,\qquad l_x=(1-\cos x)/2.
+\]
+We work on $U=[0,1/100]$. For $t\in[0,1]$ define
+\[
+ K_t(u)=\frac1{1-tu},\qquad H_t(u)=\frac{1-u}{1-tu}.
+\]
+Let $\KK$ and $\HH$ denote the closed convex hulls of the respective
+families in $\R^U$ with pointwise convergence. In particular
+$H_0(u)=1-u$ and $H_1(u)=1$.
+
+Every $f\in\KK$ has the form
+\begin{equation}\label{eq:law}
+ f(u)=\int_{[0,1]}K_t(u)\dd\nu(t)
+\end{equation}
+for a probability measure $\nu$. Indeed, finite mixtures arise from
+atomic measures. The space of probability measures on $[0,1]$ is
+weakly compact and the map in \eqref{eq:law} is continuous at every
+coordinate. Its image is closed.
+
+We shall use angular averages in either hull. If $f(x,u)$ is jointly
+continuous and each $f(x,\cdot)$ belongs to a closed convex set,
+then its average belongs to the same set. One can take the integral
+in $C(U)$, where the inverse image of the set under the inclusion
+into $\R^U$ is closed and convex. Evaluation at $u$ commutes with
+the integral.
+
+\begin{lemma}\label{lem:inverse}
+If $C\in\HH$, then $1/C\in\KK$.
+\end{lemma}
+\begin{proof}
+Every $H_t$ is bounded below by $1/2$ on $U$, so reciprocation is
+continuous on $\HH$. It suffices to take
+$C=\sum_i p_iH_{t_i}$ with finitely many $p_i\geq0$ of sum one.
+Use one extra coordinate, indexed by $0$, and define
+\[
+ T=\begin{pmatrix}
+  \sum_i p_i(1-t_i)&c^{\mathsf T}\\
+  c&\diag(t_i)
+ \end{pmatrix},
+ \qquad c_i=\sqrt{p_i(1-t_i)t_i}.
+\]
+For $w=(a,b)$ the quadratic forms of $T$ and $I-T$ are, respectively,
+\[
+ \sum_i\big(\sqrt{p_i(1-t_i)}\,a+\sqrt{t_i}\,b_i\big)^2,
+ \qquad
+ \sum_i\big(\sqrt{p_it_i}\,a-\sqrt{1-t_i}\,b_i\big)^2 .
+\]
+Thus the eigenvalues lie in $[0,1]$. Set $a=1$ and
+$b_i=uc_i/(1-ut_i)$. All but coordinate $0$ of $(I-uT)w$ vanish,
+and the remaining coordinate is
+\[
+ 1-\sum_i\left(up_i(1-t_i)+\frac{u^2 c_i^2}{1-ut_i}\right)
+ =\sum_i p_i\frac{1-u}{1-ut_i}=C(u).
+\]
+Expanding $w/C(u)$ in an orthonormal eigenbasis $q_j$ with eigenvalues
+$\lambda_j$ gives
+\[
+ \frac1{C(u)}=\sum_j q_j(0)^2 K_{\lambda_j}(u).
+\]
+The weights sum to one. This proves the assertion.
+\end{proof}
+
+The lemma is a normalized instance of the classical reciprocity
+between complete Bernstein functions and Stieltjes functions
+\cite[Theorem~7.3]{SSV}. The matrix proof keeps the support interval
+explicit.
+
+\subsection{Changing the circle parameter}
+For $a>0$ put
+\[
+ W=l_x+a^2h_x,\qquad
+ \phi_a(x)=x-2\arctan\frac{(a-1)\sin x}{a+1+(a-1)\cos x}.
+\]
+The denominator in the arctangent is $2(l_x+ah_x)>0$.
+The sum of its square and the square of the numerator is $4W$.
+Differentiation and the cosine subtraction formula give
+\begin{equation}\label{eq:warp}
+ \phi_a'(x)=\frac aW,\qquad h_{\phi_a(x)}=\frac{a^2 h_x}W .
+\end{equation}
+Since $\phi_a$ fixes both endpoints, for every continuous $g$ on
+the circle we may average $g(\phi_a(x))a/W$ in place of $g(x)$.
+Taking $a^2=A/B$ gives, for $A,B>0$,
+\begin{equation}\label{eq:bal}
+ \av_x\frac1{l_x A+h_x B}=\frac1{\sqrt{AB}} .
+\end{equation}
+
+\begin{lemma}\label{lem:positive}
+For every $y,v\in[0,1]$ the function
+\[
+ u\longmapsto\frac1{\sqrt{(1-vu)B_{y,v}(u)}}
+\]
+belongs to $\KK$.
+\end{lemma}
+\begin{proof}
+Write $D=1-vu$, $b=y/2$ and $A=1-b$. For $t=h_x+v l_x$,
+equation \eqref{eq:bal} gives
+\[
+ B_{y,v}(u)=\av_x
+ \left(A\frac{(1-u)D}{1-tu}+b(1+vu)\right).
+\]
+There is a simple convex decomposition of the integrand. Put $q=v/t$
+if $t>0$, and $q=0$ if $t=0$. In both cases $qt=v$ and
+$v\leq q\leq1$. The integrand is
+\begin{equation}\label{eq:combo}
+ (Aq-bv)H_0(u)+b(1+v)H_1(u)+A(1-q)H_t(u).
+\end{equation}
+Indeed $D=q(1-tu)+1-q$. The weights in \eqref{eq:combo} sum to one,
+and $Aq\geq bv$ since $A\geq b$. We average the original continuous
+integrand, so no continuity of $q$ at $t=0$ is needed. It follows that
+$B_{y,v}\in\HH$. Also $D=vH_0+(1-v)H_1$.
+Now \eqref{eq:bal} expresses the function in the lemma as the
+average of $1/(l_xD+h_xB_{y,v})$. Each reciprocal belongs to $\KK$
+by Lemma~\ref{lem:inverse}.
+\end{proof}
+
+\section{Two expansions of the permanent}
+
+We use a coefficient identity for two families of real vectors
+$V_i,W_i$ indexed by the same finite set. With $X$ a tuple of
+indeterminates, let
+\[
+ P_V(X)=\prod_i (V_i\cdot X),\qquad
+ P_W(X)=\prod_i (W_i\cdot X).
+\]
+Then
+\begin{equation}\label{eq:pairing}
+ \per\big((V_i\cdot W_j)_{ij}\big)
+ =\sum_\alpha \alpha!\,[X^\alpha]P_V\,[X^\alpha]P_W,
+ \qquad \alpha!=\prod_d\alpha_d!.
+\end{equation}
+Indeed, expanding each product assigns a coordinate to each index.
+Two such assignments can be matched by a permutation exactly when the
+multiplicities of each coordinate agree. The number of matches is the
+product of the factorials of these multiplicities. This argument also
+applies to two empty families. In the applications we repeat each
+vector $k$ times. Exchanging the two Kronecker factors permutes both
+index sets by the same swap, preserving the permanent.
+
+\subsection{The integral}
+For the matrix $(3/4)M$ take $V_i=e_i-e_0/4$ and $W_i=e_i+e_0$
+for $1\leq i\leq4$. Thus the two products after repetition are
+$\prod_i(X_i-X_0/4)^k$ and $\prod_i(X_i+X_0)^k$.
+If $j_i$ copies of $X_0$ are chosen from group $i$, the multiplicities
+are $j=\sum_i j_i$ and $k-j_i$ for $1\leq i\leq4$. The latter
+determine every $j_i$. Dividing \eqref{eq:pairing} by $(k!)^4$ gives
+\[
+ v_k=\sum_{0\leq j_1,\ldots,j_4\leq k}
+ j!\prod_{i=1}^4\binom{k}{j_i}\frac{(-1/4)^{j_i}}{j_i!}.
+\]
+Using $\int_0^\infty \e^{-x}x^j\dd x=j!$ in this finite sum gives the
+Laguerre identity in \eqref{eq:result}, also obtained in
+\cite[\S3]{Eriksson}. This derivation proves integrability term by term.
+
+\subsection{Pairing the four forms}
+For $3M$ take identical left and right families with four linear
+forms
+\[
+ X_0+\sqrt2 X_1,\quad X_0-\sqrt2 X_1,\quad
+ X_0+\sqrt2 X_2,\quad X_0-\sqrt2 X_2 .
+\]
+Their product after repetition is
+$(X_0^2-2X_1^2)^k(X_0^2-2X_2^2)^k$.
+The exponent triple for choices $i,j$ of the first terms is
+$(2i+2j,2k-2i,2k-2j)$, with coefficient
+$\binom{k}{i}\binom{k}{j}(-2)^{2k-i-j}$.
+Squaring the coefficient in \eqref{eq:pairing} and dividing by
+$4^{4k}(k!)^4$ gives
+\begin{align}
+ m_i&=4^{-i}\binom{2i}{i},\qquad w_{ki}=m_i m_{k-i},\notag\\
+ v_k&=\sum_{i,j=0}^k
+ w_{ki} w_{kj}\,4^{-i-j}\binom{2i+2j}{2i}.\label{eq:double}
+\end{align}
+This second formula has only two free indices.
+
+\section{The angular generating function}
+
+Write $\xi_x=\e^{\mathrm i x}$, $z=(1+\xi_x)/2$ and
+$P_k(w)=\sum_{i=0}^k w_{ki}w^i$. Since $\bar z=z\bar\xi_x$, taking
+the constant Fourier coefficient of $z^{2i}\bar z^{2j}$ gives
+$4^{-i-j}\binom{2i+2j}{2i}$. Consequently
+\begin{equation}\label{eq:angular}
+ v_k=\av_x P_k(z^2)P_k(\bar z^2).
+\end{equation}
+We will obtain a generating function in two real angles. The method
+is related to the Legendre addition and generating formulas
+\cite[\S\S14.18, 18.12]{DLMF}. We give the coefficient argument to
+include complex inputs and singular matrices in the same calculation.
+
+\subsection{The product of two coefficients}
+For a two-by-two complex matrix $A$ with rows $(a,b),(c,d)$ set
+\[
+ T_k(A)=\av_s\big((a+b\xi_s)(d+c\bar\xi_s)\big)^k .
+\]
+Fourier orthogonality gives
+\[
+ T_k(A)=\sum_{i=0}^k\binom{k}{i}^2 (ad)^{k-i}(bc)^i .
+\]
+Thus multiplying the columns of $A$ by $L,R$ scales $T_k(A)$
+by $(LR)^k$. We claim
+\begin{equation}\label{eq:composition}
+ T_k(A)T_k(B)=
+ \av_\theta\bar\xi_\theta^{\,k}\,
+ T_k\big(A\diag(1,\xi_\theta)B\big).
+\end{equation}
+To see this, expand the right side by the definition of $T_k$,
+with $s$ its inner angle. Write
+$(L,R)^{\mathsf T}=B(1,\xi_s)^{\mathsf T}$.
+The integrand becomes
+\[
+ \bar\xi_s^{\,k}\big((aL+bR\xi_\theta)(dR+cL\bar\xi_\theta)\big)^k .
+\]
+Averaging first in $\theta$ gives
+$\bar\xi_s^{\,k}(LR)^k T_k(A)$. The remaining average gives
+\eqref{eq:composition}.
+
+For a complex number $z$ put
+\[
+ A_z=\frac12\begin{pmatrix}1+z&1-z\\1-z&1+z\end{pmatrix}.
+\]
+The expression inside the $k$th power for $T_k(A_z)$ is $h_s+z^2l_s$.
+Here the mixed integrals $\beta_{ij}=\av_s l_s^i h_s^j$ satisfy
+\[
+ \beta_{i+1,j}+\beta_{i,j+1}=\beta_{ij},\qquad
+ (2i+1)\beta_{i,j+1}=(2j+1)\beta_{i+1,j}.
+\]
+The second identity follows by integrating the derivative of
+$\sin s\, l_s^i h_s^j$. Starting with $\beta_{00}=1$, these
+relations and $2(i+1)m_{i+1}=(2i+1)m_i$ yield
+$(i+j)!\beta_{ij}=i!j!m_i m_j$. It follows that
+$T_k(A_z)=P_k(z^2)$.
+
+\subsection{Summing the remaining angle}
+Return to $z=(1+\xi_x)/2$ and set
+\[
+ r=h_x,\quad p=h_\theta,\quad N=A_z\diag(1,\xi_\theta)A_{\bar z}.
+\]
+Denote the entries of $N$ in row order by $a,b,c,d$.
+Using $z+\bar z=2r$ and $z\bar z=r$, multiplication gives
+\begin{align*}
+ \bar\xi_\theta(ad-bc)&=r,\\
+ \bar\xi_\theta(ad+bc)
+ &=\frac{z^2+\bar z^2}2+\frac{(1-z^2)(1-\bar z^2)}2p\\
+ &=2r^2-r+\tfrac12(1+2r-3r^2)p=:X.
+\end{align*}
+Put $U_+=bd\bar\xi_\theta$, $U_-=ac\bar\xi_\theta$.
+Then $4U_+U_-=X^2-r^2$. Equations \eqref{eq:angular}
+and \eqref{eq:composition} now give
+\[
+ v_k=\av_x\av_\theta\av_s (X+U_+\xi_s+U_-\bar\xi_s)^k .
+\]
+For $0\leq r,p\leq1$ we have $\abs X\leq1$ by checking the
+two endpoints in $p$. The entries of $A_z$ and $A_{\bar z}$ have
+modulus at most one, so $\abs{U_\pm}\leq4$. For $u\in U$,
+the series after multiplication by $u^k$ is therefore dominated
+by the summable sequence $2^{-k}$.
+
+Let $A=1-uX$, $S=\sqrt{1-2uX+u^2r^2}$, and $L=(A+S)/2$.
+Both $A$ and $S$ are positive, $L>1/4$, and
+$L^2-AL+u^2U_+U_-=0$. The denominator of the geometric sum factors as
+\[
+ A-uU_+\xi_s-uU_-\bar\xi_s
+ =L\big(1-uU_+\xi_s/L\big)\big(1-uU_-\bar\xi_s/L\big).
+\]
+Each ratio has modulus less than one. Expanding both reciprocals
+and matching equal exponents in the circle average gives
+$[L(1-u^2U_+U_-/L^2)]^{-1}=1/S$. We obtain
+\begin{equation}\label{eq:G}
+ G(u)=\av_\theta\av_x
+ \frac{1}{\sqrt{1-2uX+u^2r^2}} .
+\end{equation}
+
+\clearpage
+\section{Two substitutions and the measure}
+
+We apply \eqref{eq:warp} twice to \eqref{eq:G}. The first substitution
+makes the two outside coefficients of a quadratic equal. The second
+puts the result in the form of Lemma~\ref{lem:positive}.
+
+\subsection{The first angle}
+Keep $p=h_\theta$ fixed. In terms of $r=h_x$ the radicand in
+\eqref{eq:G} is
+\[
+ A(1-r)^2+2B(1-r)r+Cr^2,\qquad
+ A=1-pu,\quad B=1+(1-2p)u,\quad C=(1-u)^2 .
+\]
+Choose $a>0$ with $(1-u)a^2=\sqrt A$. Replace the old angle
+by $\phi_a(x)$, so $r=a^2h_x/W$ and $1-r=l_x/W$.
+After multiplication by $W^2/a^2$, which incorporates the
+Jacobian in the reciprocal square root, the radicand is
+\[
+ (1-u)\sqrt A\,(l_x^2+h_x^2)+2B l_x h_x .
+\]
+Set $y=\sin^2x=4l_x h_x$. This gives
+\[
+ G(u)=\av_x\av_\theta R(y,p,u)^{-1/2},\qquad
+ R(y,p,u)=(1-y/2)(1-u)\sqrt{1-pu}+(y/2)(1+(1-2p)u).
+\]
+The radicand is strictly positive on $U$, so continuity permits
+the exchange of the two averages.
+
+\subsection{The second angle}
+Now fix $y$ and replace $\theta$ by $\phi_a(s)$ with
+$a=1/\sqrt{1-u}$. Write $v=l_s$ and $D=1-vu$.
+This time \eqref{eq:warp} gives
+\[
+ p=\frac{1-v}D,\qquad \frac aW=\frac{\sqrt{1-u}}D .
+\]
+The identities
+\[
+ 1-pu=\frac{1-u}D,\qquad
+ 1+(1-2p)u=\frac{1-u}D(1+vu)
+\]
+yield $R(y,p,u)=(1-u)B_{y,v}(u)/D$. Including the Jacobian gives
+\begin{equation}\label{eq:final}
+ G(u)=\av_x\av_s\frac1{\sqrt{(1-vu)B_{y,v}(u)}},
+ \qquad y=\sin^2x,\quad v=l_s .
+\end{equation}
+There is no limiting substitution at the endpoints of either
+angular interval.
+
+\subsection{Recovery of the moments}
+For each $x,s$ the function of $u$ in \eqref{eq:final} belongs to
+$\KK$ by Lemma~\ref{lem:positive}. It is jointly continuous in
+$x,s,u$, so the two successive averages belong to $\KK$ as well.
+By \eqref{eq:law} there is a probability measure $\nu$ on $[0,1]$
+independent of $u$ with
+\[
+ \sum_{k\geq0}v_k u^k
+ =\int_{[0,1]}\frac{\dd\nu(t)}{1-tu}
+ =\sum_{k\geq0}u^k\int_{[0,1]}t^k\dd\nu(t).
+\]
+The last expansion is uniformly convergent for $u\in U$.
+The coefficients agree. Indeed, the difference series vanishes
+for $0<u\leq1/100$, and absolute convergence at $1/100$ gives
+continuity at zero. Its constant term vanishes. Dividing by $u$
+and repeating gives equality in every degree.
+
+Finally, push $\nu$ forward under $t\mapsto (4/3)^4t$. This multiplies
+the $k$th moment by $(4/3)^{4k}$, giving $F_k$ and the support bound
+in Theorem~\ref{thm:main}.\qed
+
+\clearpage
+\section*{Formal verification}
+The accompanying Lean 4.35.0 project proves Theorem~\ref{thm:main}
+as \texttt{Four.simplex\_stieltjes} in \texttt{SimplexFour.lean}.
+The measure quantifier precedes the quantifier over $k$.
+The theorem includes both integrability assertions.
+The project proves the angular formulas, the finite matrix
+representation, the closed convex hull arguments and coefficient
+uniqueness. The archive contains the axiom report for all 176 named
+theorems, replay instructions and the dependency export digest.
+The only axioms in the export are propositional extensionality,
+classical choice and quotient soundness.
+
+The following declarations locate the main steps in the proof.
+Each name lies in the namespace \texttt{Four}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Declaration\\
+\midrule
+Spectral representation & \texttt{resolvent\_mem}\\
+Lemma~\ref{lem:inverse} & \texttt{inverse\_mem}\\
+Identity \eqref{eq:combo} and Lemma~\ref{lem:positive}
+ & \texttt{integr\_mem}, \texttt{harmonic\_mem}\\
+Laguerre formula & \texttt{laguerre\_identity}\\
+Sum \eqref{eq:double} & \texttt{formula}\\
+Angular product \eqref{eq:composition} & \texttt{composition}\\
+Generating function \eqref{eq:G} & \texttt{gf\_series}\\
+Two substitutions \eqref{eq:final} & \texttt{generating\_rep}\\
+Measure and coefficients & \texttt{representation}, \texttt{moment\_rep}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two builds gave byte-identical exports. Each passed the six
+kernel checks in the supplied replay instructions. The separate
+exact calculations in \texttt{check.py} are sample checks only.
+
+\begin{thebibliography}{9}
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/14.18}{\S14.18} and
+\href{https://dlmf.nist.gov/18.12}{\S18.12}.
+\bibitem{Eriksson} L. Eriksson,
+\emph{The Pate--Stieltjes moment phenomenon: exact elliptic and
+hypergeometric Stieltjes measures for real-stable diagonals and
+positive semidefinite permanents},
+\href{https://airr.science/papers/ARR-2026-4N7VC6EKE2977V5H/versions/v1/}{AIRR
+ARR-2026-4N7VC6EKE2977V5H}, v1 (2026).
+\bibitem{Eriksson3} L. Eriksson,
+\emph{Universal elliptic Stieltjes positivity for all $3\times 3$
+complex positive semidefinite matrices, refutation of real-stable
+Hamburger positivity in three variables, and all-order magic-square
+double-coset structure},
+\href{https://airr.science/papers/ARR-2026-7JPD9BK0CY91298T/versions/v1/}{AIRR
+ARR-2026-7JPD9BK0CY91298T}, v1 (2026).
+\bibitem{Pate} T. H. Pate, \emph{An inequality involving permanents
+of certain direct products}, Linear Algebra Appl. \textbf{57} (1984),
+147--155.
+\bibitem{PW} Q. Peng and P. Wu, \emph{Log-convexity of normalized
+complex Gaussian moments and the permanent conjectures of Pate and
+Yuan--Parrilo}, \href{https://hexagonmath.org/2612.03587v1}{Hexagon
+2612.03587v1} (2026).
+\bibitem{SSV} R. L. Schilling, R. Song and Z. Vondra\v{c}ek,
+\emph{Bernstein Functions: Theory and Applications}, second edition,
+De Gruyter Studies in Mathematics \textbf{37}, 2012.
+\bibitem{Straub} A. Straub, \emph{Positivity of Szeg\"o's rational
+function}, Adv. Appl. Math. \textbf{41} (2008),
+\href{https://arminstraub.com/downloads/pub/positivity.pdf}{255--264}.
+\bibitem{SZ} A. Straub and W. Zudilin, \emph{Positivity of rational
+functions and their diagonals}, J. Approx. Theory \textbf{195} (2015),
+\href{https://doi.org/10.1016/j.jat.2014.05.012}{doi:10.1016/j.jat.2014.05.012}.
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

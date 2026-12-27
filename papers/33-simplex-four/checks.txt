@@ -1,0 +1,10 @@
+Kronecker permanent by enumeration, orders 0 through 2, passed.
+Laguerre integral by exact polynomial expansion, orders 0 through 40, passed.
+Two transformed angular averages by formal series, orders 0 through 12, passed.
+Initial normalized permanent values
+0 1
+1 40/27
+2 2264/729
+3 438976/59049
+4 91135640/4782969
+5 19718027840/387420489
