@@ -95,6 +95,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 31](papers/31-drury-transposition/) uses Lean 4.35.0. [Transposition.real_second and Transposition.complex_second](papers/31-drury-transposition/lean/Transposition.lean) give the two asymptotic estimates. The [axiom audit](papers/31-drury-transposition/lean/audit.txt), [local replay](papers/31-drury-transposition/lean/local-replay.txt) and [external checks](papers/31-drury-transposition/lean/external.txt) cover 300 named theorems in 50 modules including the root.
 
+## Real rank-two manuscript 32
+
+[Paper 32](papers/32-real-rank-two/) uses Lean 4.35.0. [Plane.at_most_two and Plane.exactly_two](papers/32-real-rank-two/lean/TwoPlane.lean) give the two least upper bound statements. The [axiom audit](papers/32-real-rank-two/lean/audit.txt), [local replay](papers/32-real-rank-two/lean/local-replay.txt) and [external checks](papers/32-real-rank-two/lean/external.txt) cover 156 named theorems in 29 modules including the root.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
