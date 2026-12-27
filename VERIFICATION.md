@@ -87,6 +87,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 29](papers/29-marcus-modulus/) uses Lean 4.35.0. [Modulus.strong_modulus](papers/29-marcus-modulus/lean/Modulus.lean) states both permanent comparisons and their equality criteria. The [axiom audit](papers/29-marcus-modulus/lean/audit.txt), [local replay](papers/29-marcus-modulus/lean/local-replay.txt) and [external checks](papers/29-marcus-modulus/lean/external.txt) cover 477 named theorems in 86 modules including the root.
 
+## Bapat–Sunder manuscript 30
+
+[Paper 30](papers/30-bapat-sunder-remainder/) uses Lean 4.35.0. [Remainder.real_remainder](papers/30-bapat-sunder-remainder/lean/Remainder.lean) states the bounded remainder estimate. The [axiom audit](papers/30-bapat-sunder-remainder/lean/audit.txt), [local replay](papers/30-bapat-sunder-remainder/lean/local-replay.txt) and [external checks](papers/30-bapat-sunder-remainder/lean/external.txt) cover 216 named theorems in 38 modules including the root.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
