@@ -1,0 +1,5 @@
+240 exact phase-sensitive comparisons of the pair replacement
+n=2  permanent=2  absolute sum=2  row product=4
+n=4  permanent=4  absolute sum=2  row product=16
+n=6  permanent=8  absolute sum=2  row product=64
+n=8  permanent=16  absolute sum=2  row product=256

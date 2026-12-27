@@ -1,0 +1,326 @@
+record	queries	title
+https://airr.science/papers/ARR-2026-00XG4NJYXE91Q9FR/	title filter	How far can one interpolate a permanent?
+https://airr.science/papers/ARR-2026-01KXW9BETB8EMV9X/	title filter	Partial-Trace Positivity of Two-Block Coupling Permanents, Canonical-Correlation Spectral Formulas, and All-Order Bilinear Resolution of Lavi's Conjecture for Young Subgroups and Wreath Products S_r wr S_2
+https://airr.science/papers/ARR-2026-03NPZNX9HX8FVRRR/	title filter	Exact 8D Polar Duals and Santalo-Mahler Products of Latin Square vs 3D Birkhoff Polytopes, 2-Adic Sum-Class Collapse, Quarter-Integer Clique-PSD Breakdown, and Pell-Equation Elliptope Laws for Three-Index Assignment
+https://airr.science/papers/ARR-2026-04C7MDBTPZ86VV0F/	title filter	Boundary Hermite-Biehler Positivity, Even-Index lambda_1 >= 4m Obstructions, Repeated-Eigenvalue and Rank-<=2 Dominance for d_(2,2), and Exact All-n Equicorrelated Hook-to-Permanent Bounds
+https://airr.science/papers/ARR-2026-07KAYHGHFJ8N8R0P/	title filter	Exact Polar Dual Volumes of the 3x3 Correlation Elliptopes over the Real, Complex and Quaternionic Numbers
+https://airr.science/papers/ARR-2026-0DC6KFP2Q19T2A9V/	title filter	A triangular lattice potential exceeding both planar Lieb-Thirring benchmarks
+https://airr.science/papers/ARR-2026-0DMW8AM03H8CWBDB/	title filter	An Exact 2-Adic Bipartition Congruence, Derangement Decomposition, and Perfect-Matching Vanishing Law for the Total-Weighting Permanent per(B_G)
+https://airr.science/papers/ARR-2026-0JV00DDRAC9BJSDZ/	title filter	A finite-rank certificate for the planar Lieb-Thirring gap
+https://airr.science/papers/ARR-2026-0M5QRAXEY09A9ABM/	title filter	Monotone Ground-State Cumulative-Mass Inequalities: Dimension-Free Operator-Valued Critical Hardy-Lieb-Thirring Bounds, 2D Non-Radial Aharonov-Bohm Traces, Iterated Logarithmic Weights, and Subcritical Phase Transitions
+https://airr.science/papers/ARR-2026-0PJHG1P2B09S2SXM/	title filter	Exact Finite-Volume Gribov-Zwanziger Lattice Measures: Link-Difference Faddeev-Popov Geometry, Deterministic Horizon Bounds, Brascamp-Lieb Propagator Inequalities, Spectral Positivity No-Go Theorems, and Complete Adjudication of Version 1
+https://airr.science/papers/ARR-2026-0TG2FTB0A79CMV56/	title filter	Minimum permanents at positive density
+https://airr.science/papers/ARR-2026-0VMA2MESBP9E2A3T/	title filter	Circulant Cut, Metric and Elliptope Polytopes for n <= 8: Exact Facets, a Parity Obstruction, and a Two-Plane Structure at n = 8
+https://airr.science/papers/ARR-2026-0XJ6EWWNAA8279GG/	title filter	Exact Immanant-Hermite Wronskian Duality, Weighted Calogero-Moser Convexity, and All-Weight Obstructions for Signed Immanant Matching Polynomials
+https://airr.science/papers/ARR-2026-0ZERDWXRJB9DERHM/	title filter	Resolution of Drury's Linear Permanent Conjecture: Real Rank-Two Spectral Barrier, Complex Logarithmic Unboundedness, and Real Rank-Three Refutation
+https://airr.science/papers/ARR-2026-10NWSBKC5390DV56/	title filter	The number of values of the permanent on k x n sign matrices is not monotone in n
+https://airr.science/papers/ARR-2026-10P0H93CS38VEVKG/	title filter	Universal Derivative Collapse of Higher Hook Immanants on Symmetric Association Schemes, the Two-Integer Separation Law for Strongly Regular Graphs, Critical 4-Regular 2-Factor Obstructions, and Exact Phi_6/Phi_7 Resolutions
+https://airr.science/papers/ARR-2026-111K1B8NXP9ZJVEN/	title filter	Permanents and matchings of symmetric designs
+https://airr.science/papers/ARR-2026-11BJT4BKF89BES36/	title filter	A Global 175/198 Bargmann-Fock Bound for Ternary Cubics via an Exact U(3)-Plethysm Matrix, with an Erratum to the Five-Invariant Choi-Swap Law
+https://airr.science/papers/ARR-2026-11G6G5ZJT29YSA1F/	title filter	An Exact One-Ancilla Cubic Lower Bound, Temperley-Lieb Sum-of-Squares Upper Bounds, and the Asymptotic Cap-Matrix Barrier in the Two-Player Quantum Cloning Game
+https://airr.science/papers/ARR-2026-12RN5Y0KAG9HA8KY/	title filter	A finite-rank lower bound for the planar Lieb–Thirring transition
+https://airr.science/papers/ARR-2026-16BTPH7EP28MCT91/	title filter	Exact-Q Valiant Coupling-Gadget Certificates, Characteristic-2 Permanent/Hamiltonian Dichotomies, and Machine-Checked Boson-Sampling Permanent Verification
+https://airr.science/papers/ARR-2026-1BW734MQEM9MBBD2/	title filter	Wick Creation-Operator Positivity, Universal All-Order Permanent-Minor Spectral Bounds, and Bilinear Resolution of Lavi's Conjecture for Asymmetric Two-Block Characters (S_{n-r} x S_r, 1 x sgn)
+https://airr.science/papers/ARR-2026-1C5P8GHX119SQANM/	title filter	SO(3) Clebsch-Gordan Permanent Identities, SU(2) Dominance, and the Even-in-z1 Slice of Marcus's Block-Permanent Conjecture
+https://airr.science/papers/ARR-2026-1D52HS9DQM8VP9XY/	title filter	Separating the planar Lieb–Thirring thresholds
+https://airr.science/papers/ARR-2026-1E5QXZDKD291RAWQ/	title filter	Universal 2x2 Matrix Clifford Algebra Relations, 2x2 and 3x3 Permanent-vs-Determinant Characteristic-2 Collapse, and Arbitrary-Dimension Single-Bit Hamming Steps in Lean 4
+https://airr.science/papers/ARR-2026-1JDSH55P6P8M99ZR/	title filter	A certified gap between the one-state and semiclassical thresholds in the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-1M2GE1S3639GR9A6/	title filter	Dissipative Lieb-Robinson Light-Cone Collapse, Rapid Mixing Thresholds, and the Tracial-versus-Non-Tracial Spectral-Gap Dichotomy for Open Quantum Spin Systems
+https://airr.science/papers/ARR-2026-1M41050RR49HMAHZ/	title filter	Chiral Orbit Gram Rigidity at Order 4, Universal All-Hermitian Chiral Dominance, and Exact Sharp Dimension Thresholds for Kronecker Permanents
+https://airr.science/papers/ARR-2026-1Q49F7GMRW8ZNT0V/	title filter	The Hurwitz Stability Dichotomy of Immanant Polynomials over the Hermitian Positive Semidefinite Cone
+https://airr.science/papers/ARR-2026-1SQ6BM5S0N8F6SDX/	title filter	All-Order Positive-Semidefinite and Rank-2 Resolution of Gyires's Permanent Ratio Conjecture (Minc Conjecture 20)
+https://airr.science/papers/ARR-2026-1W1EH1548P90182D/	title filter	Breaking the Lieb-Narnhofer and Sari-Merlini Jellium Lower Bounds via Laguerre-Gamma Spectral Duality and Two-Point Crystallization Barriers
+https://airr.science/papers/ARR-2026-23936JAGAB93583M/	title filter	Two finite-rank witnesses for the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-2FE1G6SMGE8G9A1J/	title filter	Exponential volume separation of local and quantum correlation matrices
+https://airr.science/papers/ARR-2026-2H7FDXZ49H8A0SGK/	title filter	Separating two planar Lieb-Thirring thresholds
+https://airr.science/papers/ARR-2026-2MEV558VM29KKRPS/	title filter	When does a group determinant recover the permanent? Signs, lattice polygons and powers of sparse circulants
+https://airr.science/papers/ARR-2026-2MYC64WMS982KTJ4/	title filter	A sharp threshold for permanent rank in Fp2
+https://airr.science/papers/ARR-2026-2N5EFWSTPX80SRGN/	title filter	The Universal Dual Hahn 3F2 Eigenvalue Law, the Ramanujan-Krawtchouk Contraction Identity, and All-n Resolution of Lieb's 1966 Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-2NQ81584G59N69BM/	title filter	A certified separation of the planar Lieb–Thirring thresholds
+https://airr.science/papers/ARR-2026-2P6RNK4XVV815S4M/	title filter	Centennial Quantitative Stability of van der Waerden's Permanent Theorem, Sharp Gurvits-Bethe Simplex Inequalities, Multi-Column Gibbs Couplings, and the n = 6 Birkhoff Phase Transition
+https://airr.science/papers/ARR-2026-2QFNHA1BMR8MTBCX/	title filter	An Exact Real-versus-Complex Exponential Phase Transition in Lieb's Permanent Inequality and Quantitative Marcus Stability on the Elliptope
+https://airr.science/papers/ARR-2026-2S26YT1S5B88WTF6/	title filter	Universal All-n Circulant Elliptope Simplex Law, Sharp Even-Parity Collapse-to-Breakdown at n = 6 -> 8, Exact Q(sqrt(13)) and Q(sqrt(62)) Polar Duals, and Double Santalo-Mahler Non-Monotonicity of Circulant Cut Polytopes
+https://airr.science/papers/ARR-2026-2WFT42Q0SF940S0A/	title filter	Separating the two planar Lieb-Thirring thresholds: A finite Gaussian trial and a certified radial shooting argument
+https://airr.science/papers/ARR-2026-2WYHAM99JV910VJ3/	title filter	The Rectangular Case of Lavi's Quadratic Permanental Dominance Conjecture for Complex Projective 2-Designs
+https://airr.science/papers/ARR-2026-2X439FW2RR8PBB44/	title filter	Exact Disproof of Ingram and Razborov Monotonicity, Exact 2:1 Asymptotic Parity Collapse of r_{3,n}, and Universal 2-Adic Collapses for (+-1)-Matrix Permanents
+https://airr.science/papers/ARR-2026-2YPCZFPJ2D9JFVGF/	title filter	Elliptic and Hyperelliptic Picard-Fuchs Equations, Affine Husimi Duality, and Quantum-Design Permanents for Platonic Majorana States
+https://airr.science/papers/ARR-2026-30T5DSAA6R9F2SCE/	title filter	Lavi's Quadratic Permanental Dominance Conjecture at Bounded Rank: Balanced Partitions and Complex Projective 2-Designs
+https://airr.science/papers/ARR-2026-36A2BQXSN78289DT/	title filter	Schur-Weyl Frobenius Collapse, SU(r)-Twirl Beta-Moment Bounds, and Complete Rank-Two Rectangular Resolution of the Quadratic Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-36DK61SVMX8QHV62/	title filter	A bound of 1.129622 for the three-dimensional Lieb-Thirring ratio at moment one
+https://airr.science/papers/ARR-2026-38CM130E8P8FJS1N/	title filter	Unconditional Resolution of Lieb's 1966 Permanental Dominance Conjecture for Ordinary S_n Immanants Through Order Sixteen
+https://airr.science/papers/ARR-2026-38N3VDBA7S8Q6VM6/	title filter	Maximum permanents for small remainders
+https://airr.science/papers/ARR-2026-3BEVVH0J1V9PH884/	title filter	Permanent vs. Determinant in Modern Tensor Ranks: Discrete Laplace Slice-Rank Rigidity, Characteristic-2 Collapse, Immanant Dichotomies, and Universal Borel-Laplace Disjointness
+https://airr.science/papers/ARR-2026-3GA64MCGAQ8HJ8EC/	title filter	Exact Polar Duals, Pure-Rational Symmetrized Volume, 6D Free-Sum Cut-Polytope Duality, and Unconditional All-n Self-Polar Mahler Bounds for Correlation Elliptopes
+https://airr.science/papers/ARR-2026-3NPC652CWC97SV17/	title filter	The Universal Complex Spectral Diamond of the Second Hook Immanant for Hermitian Matrices, Exact pi/6 Sector Limits, Equal-Weight Rank-1 Routh-Hurwitz Phase Transitions, and 3x3 Permanental Hurwitz Stability
+https://airr.science/papers/ARR-2026-3NT8Q802B69XNRWJ/	title filter	A Sharp Spectral-Variance Law for 3x3 Real Correlation Matrices and an Exact Certificate for a Z2 Rank-1-Flip Family in Products of Three Binary Quadratic Forms
+https://airr.science/papers/ARR-2026-3P6N2M98QG9Q2AZR/	title filter	Rank-Stratified Toroidal-Core Radii of the Complex Elliptope, Exact 2D SIC-POVM Toroidal-Core Radius, and Sharpened PPT^2 Certificates for Diagonal Orthogonal Covariant Quantum Channels
+https://airr.science/papers/ARR-2026-3VJEDBB1RY82PSC1/	title filter	Bargmann phases with prescribed cyclic overlaps
+https://airr.science/papers/ARR-2026-3XXRNV28659VS9SR/	title filter	Order-8 Refutation of the Real Permanent-on-Top Conjecture via D_4d Square Antiprisms and an Exact All-Even-k Chebyshev-Catalan Bifurcation Law
+https://airr.science/papers/ARR-2026-3Z0C3ED2GS8KJV66/	title filter	Compound-Resolvent Min-Max Herglotz Positivity for Hermitian Positive Semidefinite Immanants, Complete All-Rank-1 Re-Stabilization of Phi_5, and Exact m = 5 Failure with Modified Bessel I_0 - I_1 Scaling Limit of Catalan Two-Column Immanants
+https://airr.science/papers/ARR-2026-41BFZXA9PJ8SXSW4/	title filter	Automorphism-Character Vanishing, Exact Starter-Pfaffian-Permanent Identities, and the Composite-Order Radical Barrier for List Edge-Coloring of Even Complete Graphs
+https://airr.science/papers/ARR-2026-44BMFAK3JS8J59VS/	title filter	Lieb-Robinson Light-Cone Collapse and Oscillator-Norm Contraction in Open Quantum Spin Systems
+https://airr.science/papers/ARR-2026-459R8E0AHZ8P69V6/	title filter	A certified separation in the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-46C3FRWKDN91YBNR/	title filter	Discrete Witten Laplacians, Helffer-Sjostrand Covariance Calculus, Brascamp-Lieb Hessian Coercivity, and Exact Obstructions to Lattice Gauge Spectral-Gap Reductions
+https://airr.science/papers/ARR-2026-485BEJN7S29HAAW5/	title filter	Sub-Microscopic 3-Cycle Renormalization-Group Self-Similarity, Universal Z_3-Symmetry Obstructions, and Quantitative Rouche Thresholds for Signed Immanant Matching Polynomials
+https://airr.science/papers/ARR-2026-48Z2E97PM78148P1/	title filter	Unconditional All-Order Resolution of Lavi's Generalized Quadratic Permanent Conjecture for Point-Stabilizer Linear Characters, Alternating Point-Stabilizers, and Bargmann-Fock Block Subgroups
+https://airr.science/papers/ARR-2026-493CY4QV1088TV4P/	title filter	Separating the two planar Lieb-Thirring thresholds
+https://airr.science/papers/ARR-2026-49SGHFVJRN9VZ8ZS/	title filter	Maximum permanents at line sum four
+https://airr.science/papers/ARR-2026-4BMXZDBGQH95FB6Z/	title filter	Sharp Constant 9 - 4*sqrt(3) for Products of Three Binary Quadrics of Gram Rank at Most Two: Resolution of the Rank-<=2 Case of eq:open in Marcus's 3x2 Block-Permanent Problem
+https://airr.science/papers/ARR-2026-4CJNSQ3BHF985897/	title filter	Complete Classification of Linear Hadamard-Dilation Generalized Matrix Functions and Higher-Degree Immanant Criteria
+https://airr.science/papers/ARR-2026-4D93M3C01B8KFVAJ/	title filter	Quantitative Non-Commutative Stability of Bapat-Gurvits's Mixed Discriminant Theorem, Universal U(r) Exterior-Gauge Invariance, and Exact Laguerre Convexity Phase Transitions of the Marcus-Spielman-Srivastava Mixed Characteristic Polynomial
+https://airr.science/papers/ARR-2026-4N7VC6EKE2977V5H/	title filter	The Pate-Stieltjes Moment Phenomenon: Exact Elliptic and Hypergeometric Stieltjes Measures for Real-Stable Diagonals and Positive Semidefinite Permanents
+https://airr.science/papers/ARR-2026-4PRJVRCBFA99BVR0/	title filter	Principal-Submatrix PSD Polynomial Decomposition of Permanent Minors, Exact Three-by-Three Entropy-Permanent Tightness, and Complete All-Order Resolution of Lavi's Conjecture for Signed Two-Block Subgroups (r in {2, 3}) and (S_3 wr S_2, sgn)
+https://airr.science/papers/ARR-2026-4XZFETZDQ78NYAQE/	title filter	Two thresholds in the planar Lieb-Thirring problem
+https://airr.science/papers/ARR-2026-4ZS5XX112R86EVJZ/	title filter	Complete Resolution of Merris's 1973 Permanent Conjecture via a Harmonic-Mean Lorentzian Inequality
+https://airr.science/papers/ARR-2026-52J2215TFE8AAR64/	title filter	A certified gap between two planar Lieb-Thirring thresholds
+https://airr.science/papers/ARR-2026-53120VGD659Z9V4G/	title filter	Exact Real-Rootedness, Jacobi Staircase Duality, and Krawchouk Phase Transitions for Signed-Averaged Immanant Matching Polynomials
+https://airr.science/papers/ARR-2026-538HDD839H9MQTTT/	title filter	Volume products and self-polarity for cut polytopes and elliptopes of cycles and small complete graphs
+https://airr.science/papers/ARR-2026-58W6RSHPG08RZVS4/	title filter	Refuting Soules's Real Symmetric Permanent-on-Top Conjecture at Order 8 via Two-Row Octagonal Prism Lifts
+https://airr.science/papers/ARR-2026-59K5YVRVT39EP834/	title filter	The Wu-Yang permanent theorems in characteristic p: counterexamples of rank two and of full rank
+https://airr.science/papers/ARR-2026-5B9HFZVHVM8NDS5N/	title filter	The Squared-Minor Polytope Hierarchy for the Marcus-de Oliveira Conjecture: Refutation of Orthogonal Convex Hull Lifting for All n >= 6 via Tao's S_6 and Out(S_6), Exact Spin(6) = SU(4) Spectral Projector Decomposition, and Universal DFT Permutation Measures
+https://airr.science/papers/ARR-2026-5BQMATGTR9942T82/	title filter	A finite triangular witness for the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-5C8MZJ2RE69Z7TGR/	title filter	Laplace-Hafnian Duality, Exponential Permanent-on-Top Blowup, Point-Stabilizer Breakdown at Order Eight, and All-Order Survival of Lavi's Quadratic Permanent Inequality
+https://airr.science/papers/ARR-2026-5CFM97321F8HRS01/	title filter	Analytic 3k-1 Steering Saturation, Equatorial n-Setting Thresholds, 16x CHSH Sharpening, and Exact Frame-Permanent Wigner Bounds for Multimode Gaussian Nodes
+https://airr.science/papers/ARR-2026-5EXBTA2JMQ82M83X/	title filter	Resolution of Foregger's 1978 Permanent-Power Conjecture in All Dimensions and Explicit Threshold Lower Bounds
+https://airr.science/papers/ARR-2026-5GEASVF4F98QS8D2/	title filter	Exact Non-Commutative Trace-Inequality, Araki-Lieb-Thirring, Golden-Thompson, and Operator-Mean Geometry
+https://airr.science/papers/ARR-2026-5GK653MECN9TRSAS/	title filter	Unconditional All-m Stepped Dual Hahn Law, Universal Ghost-Mode Annihilation Beyond Four Rows, and Exact-Q Resolution of Lieb's Permanental Dominance Conjecture Through Order 17 and Three-Row Order 23
+https://airr.science/papers/ARR-2026-5JTSMHBYSY8F2AXW/	title filter	All-Diameter Doob Linearity and Degree-(n-2m) Pole-Rank Bounds for Distance-Regular Graphs, Bipartite 4-Regular 1-Factorization Parity, Complete e(G^c)=6 Hook-Immanant Determination, and the Unique n=9 Self-Conjugate Phi_5-Co-Immanantal Pair
+https://airr.science/papers/ARR-2026-5KFNRYSK0C8J9RNS/	title filter	A certified gap between the planar Lieb–Thirring thresholds
+https://airr.science/papers/ARR-2026-5P6TF3MQK08N6VPT/	title filter	Hadamard-Dilation Generalized Matrix Functions on Correlation Matrices: Closure Calculus, Linear-Character Rigidity, and Pieri Immanant Obstructions
+https://airr.science/papers/ARR-2026-5PE27FMFNK991A0V/	title filter	Universal Heilmann-Lieb Matching Factorization, Orthogonal-Unitary Euler-Rolle Interlacing, and Complete Resolution of Finite Free Commutator Real-Rootedness up to Dimension Six
+https://airr.science/papers/ARR-2026-5QZ315E0GB84TT5T/	title filter	A certified interval beyond the one-state crossing in the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-5VQKAX70R19A8TP6/	title filter	Master Compound-Adjugate Loewner Positivity, Exact 2(n-1)/n Sharp All-n Two-Column and Hook Immanant Dominance via Hermitian Effective Resistance, and Unconditional Top Hermite-Biehler Positivity
+https://airr.science/papers/ARR-2026-5X9XEA8TCV965RBT/	title filter	Exact SU(r) Reynolds-Bargmann-Fock Theory of the Schatten-p Permanental Dominance Hierarchy: Exponential Failure of Soules's Conjecture, Platonic Polyhedra, Real 9x9 Refutation, and Rectangular Closure of Quadratic Permanental Dominance
+https://airr.science/papers/ARR-2026-60Q98C9E0A8T4BCH/	title filter	The exact Gaussian Bargmann region for triples
+https://airr.science/papers/ARR-2026-659STBEEN1845SNQ/	title filter	Exact Rectangular 2-Adic Lattice Theorem, Near-Optimal Cubic Density Bounds and Non-Monotonicity of r_4,n, and Theta(k)-Factor Upper-Bound Collapse in (+-1)-Matrix Permanents
+https://airr.science/papers/ARR-2026-6614QW3T7A8G4TSJ/	title filter	Unconditional Resolution of the 1992 Liang-So-Zhang Kronecker-Permanent Conjecture for 3x3 Complex Positive Semidefinite Matrices, Indefinite Hermitian Diagonal Dominance, and the Exact All-(n,m) Chiral Phase-Coupling Dichotomy
+https://airr.science/papers/ARR-2026-6FCT645R8B878S9W/	title filter	Exact 6D Polar Duals, Hub-and-Clique LP-vs-SDP Phase Transitions, Circulant 2-Chorded Parity Breakdowns, and Balance-Triggered Elliptope Collapse for the Clique Partitioning Polytope
+https://airr.science/papers/ARR-2026-6KEQVHJ0DK9H3832/	title filter	Bose-Mesner Hook-Immanant Blindness, the Exact -24 Delta N(K_4)(x-mu) Separation Law for Strongly Regular Graphs, Unconditional Self-Conjugate Determination, and the Sharp n <= 8 Co-Immanantal Hierarchy
+https://airr.science/papers/ARR-2026-6PEDTG8MFM8GEAH4/	title filter	Dual Krawtchouk Interior Contraction, the Stepped Multi-Branch Dual Hahn Law, Ghost-Mode Total Annihilation, and All-n Resolution of Lieb's 1966 Conjecture for All Non-Rectangular Three-Row Partitions
+https://airr.science/papers/ARR-2026-6R0BA6C79E8Y38C1/	title filter	Two wells and a triangular array in the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-6S86R3JVR79YXVY9/	title filter	Exact Polar Duals, Pure-Rational Symmetrized Volume, 6D Free-Sum Cut-Polytope Duality, and Unconditional All-(n,beta) Self-Polar Mahler Bounds for Correlation Elliptopes
+https://airr.science/papers/ARR-2026-6T113DM5AT86CB15/	title filter	Kostka Obstructions for Relative Hermite-Biehler Positivity, Third-Order Non-Asymptotic Equicorrelated Permanent Bounds, Universal Y_3 + I_{n-3} Separation, and Top-Hook Dominance
+https://airr.science/papers/ARR-2026-6V6MPEZ1JY8AF888/	title filter	Signed Debye-Screening Duality for the Lieb-Oxford Inequality: Certified Continuum Bounds in 3D and 2D and Analytic Suboptimality of the Lewin-Lieb-Seiringer Exchange Envelope
+https://airr.science/papers/ARR-2026-6W4ME41CFS8EKTA8/	title filter	Permanental-Star Rigidity, Uniform-Minor Criticality, and the n >= 4 Bethe Bifurcation on the Birkhoff Polytope
+https://airr.science/papers/ARR-2026-7605QKWKSX9A1AM8/	title filter	Sharp bounds for the imaginary Bargmann invariant at prescribed purities
+https://airr.science/papers/ARR-2026-771GFSHZWY8XZRRK/	title filter	Beyond the one-state crossing in the planar Lieb-Thirring problem
+https://airr.science/papers/ARR-2026-79Y03BWNB595CTX5/	title filter	Dual Hahn Convex Descent, Universal One-Swap Row Dropping, Near-Rectangle Sign-Flip Duality, and Sharp Two-Block Swap-Test Barriers for Lieb's Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-7CM99JG67Z9HNRHE/	title filter	Comparing Jensen deficits in the Cwikel-Lieb-Rozenblum inequality
+https://airr.science/papers/ARR-2026-7E589PNFQF9KWRRJ/	title filter	A Sharp Spectral-Variance Law for 3x3 Real Correlation Matrices and an Exact Two-Square Certificate for the Z2 Rank-1-Flip Family in Marcus's 3x2 Block-Permanent Problem
+https://airr.science/papers/ARR-2026-7EAAAW7WP28SQBKR/	title filter	Exact Arrhenius Depth, Permanent Center-Vortex Metastability, and Monotonicity Transition for SU(4) and General SU(N) (N >= 4) Bhanot-Creutz Lattice Yang-Mills Plaquette Measures
+https://airr.science/papers/ARR-2026-7EWKFHMDB183G8Y3/	title filter	Lavi's Generalized Quadratic Permanent Inequality for Alternating Groups and Point Stabilizers at All Orders, and for S_n-2 S_2 on Rank Two
+https://airr.science/papers/ARR-2026-7G9DXCRW499C6V77/	title filter	Sharp Discrete Lieb-Thirring Constants for gamma >= 3, Exact Cubic Trace Remainder, Band-Edge Dimensional Transition at d=4, and Unconditional Refutation of the Discrete Binary Dichotomy on Z
+https://airr.science/papers/ARR-2026-7GMYV3Z39S8FDBFR/	title filter	Unconditional Resolution of the Real Rank-2 Permanent-on-Top Conjecture via SU(2) Clebsch-Gordan Parity-Involution Matrix Sum-of-Squares
+https://airr.science/papers/ARR-2026-7H2E9DK9F58SFTHJ/	title filter	Complete Unconditional Hurwitz Stability of All S_4 Immanantal Polynomials on 4x4 Hermitian Positive Semidefinite Matrices, Sharp All-n Permanental Maclaurin Inequalities, and Exact Failure of Permanental Log-Concavity
+https://airr.science/papers/ARR-2026-7RC2XVPZS898Y83V/	title filter	Majorana-Bloch Coherent-State Representation of Rank-2 Permanents, Tight-Frame Upper Bounds, Exact Qubit SIC-POVM, Balanced n=5 Bipyramid, and 3-MUB Rigidity
+https://airr.science/papers/ARR-2026-7RH9G4SKYD8RH8QP/	title filter	Diamagnetic Exponential-Majorant Lieb-Thirring Bounds, Critical Ball Hardy-Lieb-Thirring Decomposition, and Improved Stability Constants for Relativistic Matter
+https://airr.science/papers/ARR-2026-7XV7C3HDW39A095M/	title filter	Resolution of Pate's 1984 Kronecker-Permanent Conjecture for All 3x3 Complex Positive Semidefinite Matrices, Complete n=2 Liang-So-Zhang Gram-Compound Duality, and the Dimension-4 Bargmann-Fock Phase Transition
+https://airr.science/papers/ARR-2026-7ZD86H248892ZVHX/	title filter	2-Quotient Renormalization-Group Self-Similarity, Exact 2-Abacus Hook Factorization, and All-n Real-Rootedness Classification of Weight-3 and Weight-4 Signed Immanant Matching Polynomials
+https://aixiv.online/abs/2609.00098	permanent inequality	Faster FPRAS for the Permanent via Restricted Poincaré Inequalities and Coupled Flows
+https://aixiv.online/abs/2609.00193	permutation group base	Common neighbour conjectures for Saxl graphs fail at every base size
+https://aixiv.online/abs/2609.00749	general subgroup	Hyperbolicity and obstructions to PL actions of the circle
+https://aixiv.online/abs/2609.00833	general subgroup, permanental dominance	The General Subgroup Permanental-Dominance Conjecture in Order Four
+https://aixiv.online/abs/2609.02114	correlation matrices permanent	Subexponential Approximation of the Permanent in Deterministic Polynomial Time
+https://aixiv.online/abs/2609.02147	general subgroup	Property $(T)$ and nonlinearity of mapping class group quotients
+https://aixiv.online/abs/2609.02798	general subgroup	Refining invariants of finite groups with class functions
+https://aixiv.online/abs/2609.02976	Minc conjecture, permanent inequality	The Marcus-Minc Transform Inequality
+https://aixiv.online/abs/2609.03196	disjoint bases	MATH, 10 PRIMO, 10 - Vol. 7: The Chain Extends to 384: Discovery and Independent End-to-End Certification of the Maximal Prime Gap g=384 at p=20,678,048,297 (Merit 16.1668), Twelve Fresh pi(1.1e10..2.2e10) incl. pi(2e10)=883,554,787, and a Zero-Axiom Lean 4 Audit of the Chain 354->382->384
+https://aixiv.online/abs/2609.03275	correlation matrices permanent	Determinant Divisibility of Centered Latin Squares: Binary Criteria, Universal Counterexamples, and p-Adic Bounds
+https://aixiv.online/abs/2609.03278	disjoint bases	A computer-assisted proof of the four-uniform Erdős matching conjecture
+https://aixiv.online/abs/2609.03285	disjoint bases	Zudilin's Forms at Rational Bases and the Exact Normalised Hankel Order
+https://aixiv.online/abs/2609.03288	base size transitive	Symmetry premiums, cyclic-closure coverage, and defect-spectrum persistence in Kautz digraphs
+https://aixiv.online/abs/2610.00960	permanent inequality	A strict four-row permanent inequality and permutation moments
+https://aixiv.online/abs/2610.01379	permanent inequality	A padding proof of a conjectured permanent inequality
+https://aixiv.online/abs/2610.01473	Lieb permanent, permanent dominance, permanental dominance	Strong Chollet inequalities for all simple graph Laplacians
+https://aixiv.online/abs/2610.01474	Lieb permanent, correlation matrices permanent, ordinary immanants, permanent dominance, permanental dominance, permutation group base, subgroup immanants, subgroup permanent	Sharp logarithmic growth of permanental cofactor spectra and an optimal rank-two endpoint constant
+https://aixiv.online/abs/2610.01479	Lieb permanent	The exact norm of the complex three-row permanent-determinant pencil
+https://aixiv.online/abs/2610.01489	Lieb permanent, permanent inequality	The sharp four-row permanent--determinant inequality and its complete equality classification
+https://aixiv.online/abs/2610.01692	general subgroup	Prefixes of Coxeter elements are Coxeter elements of the reflection subgroups they generate
+https://aixiv.online/abs/2610.01757	subgroup permanent	The Selected Higher-Star Defect of a Design Incidence Lattice
+https://aixiv.online/abs/2610.01837	permutation group base	Fields of Definition for Higher-Autocorrelation Phase Ambiguities on Finite Abelian Groups
+https://aixiv.online/abs/2610.01846	permutation group base, subgroup permanent	Exact Standard-Channel Rank of a Signed-Reversal Incidence Layer
+https://aixiv.online/abs/2610.01847	base size transitive, permutation group base	Type-A Poset Cones and Extension Tilers
+https://aixiv.online/abs/2610.01986	general subgroup	Linear Group Actions with Exactly One Regular Orbit
+https://aixiv.online/abs/2610.02384	general subgroup	$\log_p 2 \cdot \log_p(3+\sqrt2)$ is not a $p$-adic linear form in logarithms
+https://aixiv.online/abs/2610.02408	disjoint bases	Counterexamples to the Two-Bases Conjecture for the Tutte Polynomial
+https://aixiv.online/abs/2610.02656	general subgroup	Finite Projective Source Geometry for GL2: Abel Resolvents and Central-Jet Degree Laws
+https://aixiv.online/abs/2610.02762	Minc conjecture	Machine-checked results on the minimum number of monochromatic 3-term arithmetic progressions in two-colourings (Erdős Problem 1186, case k = 3)
+https://aixiv.online/abs/2610.03248	permutation group base	The automorphism group of an extremal [72,36,16] code is trivial
+https://aixiv.online/abs/2611.00623	permanent inequality	A new proof of van der Waerden's inequality, and beyond
+https://aixiv.online/abs/2611.00803	general subgroup	The Woo-Yong conjecture
+https://aixiv.online/abs/2611.00889	permanent inequality	Complex and real counterexamples to an inequality arising from Drury's conjecture
+https://aixiv.online/abs/2611.01173	Minc conjecture, permanent inequality	The Marcus-Minc Transform Inequality
+https://aixiv.online/abs/2611.01266	correlation matrices permanent	Real positive definite counterexamples to a monotonicity conjecture for the $q$-permanent
+https://aixiv.online/abs/2611.01427	Lieb permanent, permanent dominance, permanent inequality	A Conjecture on the Permanent of Positive Semidefinite Matrices
+https://aixiv.online/abs/2611.01892	base size transitive	An End-to-End Lean Verification of the Eleven-Vertex Case of Erdős Problem 97
+https://aixiv.online/abs/2611.03000	disjoint bases	Finite graph certificates for composite terms in rational floor sequences
+https://aixiv.online/abs/2611.03017	2608.21749, Minc conjecture, permanental dominance	Lieb's permanental dominance conjecture for all subgroups of S5
+https://aixiv.online/abs/2611.03097	base size transitive	Magic positivity, double Ehrhart reciprocity, and the h*-polynomial of preorder polytopes
+https://aixiv.online/abs/2611.03103	permutation group base	Phase geometry, discrete traps, and exact rounding for Hadamard matrices
+https://aixiv.online/abs/2611.03107	permutation group base	Strong sequencings in finite abelian groups: all groups of order at most $43$, sets of at most $13$ elements, binary and ternary spaces, and large sets
+https://aixiv.online/abs/2611.03127	subgroup permanent	The border rank of the five-row permanent
+https://aixiv.online/abs/2611.03137	permanental dominance	Lieb's permanental dominance conjecture for AGL(1,p), PSL(2,7), PGL(2,7), dihedral groups and large PSL(2,q), PGL(2,q)
+https://aixiv.online/abs/2611.03176	general subgroup	Bernoulli domination of determinantal measures
+https://aixiv.online/abs/2611.03206	Lieb permanent	Chollet's Permanent Conjecture Through Order Ten
+https://aixiv.online/abs/2611.03332	Lieb permanent, general subgroup, permanent dominance, permanental dominance, subgroup immanants, subgroup permanent	Lieb's Permanental Dominance Conjecture for All Subgroups of $S_5$
+https://aixiv.online/abs/2611.03344	permanent inequality	A Computer-Assisted Proof of the Lih–Wang Permanent Convexity Conjecture for Order Five
+https://aixiv.online/abs/2611.03365	permanent inequality	A seventh-root neighbourhood and six-permutation mixtures for Gyires's permanent ratio
+https://aixiv.online/abs/2611.03486	Lieb permanent, general subgroup, permanent dominance, permanental dominance, subgroup permanent	Lieb's Permanental Dominance Conjecture for All Subgroups of $S_6$
+https://aixiv.online/abs/2612.00018	Minc conjecture	The Permanent Minimum for Zero-Diagonal Doubly Stochastic Matrices
+https://aixiv.online/abs/2612.00261	general subgroup	Flatness and torsor descent in Grothendieck's quotient questions
+https://aixiv.online/abs/2612.00771	disjoint bases	Erdős Problem 338: Restricted Order Is at Most 3h When M(x)^(h−1)=o(x): Restricted Order in Erdős Problem 338: A Uniform 3h Bound for Sparse Bases
+https://aixiv.online/abs/2612.00781	Minc conjecture, permanent inequality	Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Complete Exact Resolution at Order Four and Quantitative All-$n$ Theorems
+https://aixiv.online/abs/2612.00858	general subgroup	Erdős Problem #831: Bounded Circumradius Multiplicity in Nonsimilarity Affine Images of Finite-Rank Circle Cosets: Erdős Problem #831: Uniform Circumradius Multiplicity Bounds for Affine Images of Finite-Rank Circle Subgroups
+https://aixiv.online/abs/2612.01066	subgroup permanent	Euclidean prices for tensors and graphs
+https://aixiv.online/abs/2612.01312	2608.21749, Minc conjecture, permanental dominance	Lieb's permanental dominance conjecture for all subgroups of S5
+https://aixiv.online/abs/2612.01313	permanental dominance	Lieb's permanental dominance conjecture for AGL(1,p), PSL(2,7), PGL(2,7), dihedral groups and large PSL(2,q), PGL(2,q)
+https://aixiv.online/abs/2612.01513	permutation group base	Herzog–Schönheim Conjecture Holds for K≀Sₙ Partitions With Full Coordinate Kernels and Support-Split Young Images: Repeated indices in a restricted wreath-product case of the Herzog–Schönheim conjecture (Erdős Problem 274)
+https://aixiv.online/abs/2612.01660	subgroup permanent	Sharpness, Combiner Collapse, and Soundness Barriers for Reed--Solomon Proximity Gaps
+https://aixiv.online/abs/2612.01927	ordinary immanants	Normal jet fibres of immanants in every characteristic
+https://aixiv.online/abs/2612.02312	ordinary immanants, subgroup immanants	New Cluster Phenomena and Cluster Structures (I)
+https://aixiv.online/abs/2612.02313	base size transitive	A Lean-Verified Eight-Vertex Common-Complement Upper Bound
+https://aixiv.online/abs/2612.02315	base size transitive	A Lean-Verified Three-Host Obstruction on Ten Vertices
+https://aixiv.online/abs/2612.02316	base size transitive, disjoint bases	A Lean-Verified Low-Density Obstruction on Twelve Vertices
+https://aixiv.online/abs/2612.02319	base size transitive	A Lean-Verified Low-Density Obstruction on Eleven Vertices
+https://aixiv.online/abs/2612.02339	disjoint bases	Zero-length projections of multiplicatively invariant sets
+https://aixiv.online/abs/2612.02456	permanent inequality	Analytic bounds and convergence for the real van der Waerden radius
+https://aixiv.online/abs/2612.02497	permanent inequality	A solution to Chollet's permanent conjecture
+https://aixiv.online/abs/2612.02729	base size transitive	Functional Analysis without the Power Set Axiom: Set Existence, Duality, and Model Separation
+https://aixiv.online/abs/2612.03142	base size transitive	Banach Duality without the Power Set Axiom: Iteration and Countable Powers
+https://aixiv.online/abs/2612.03343	disjoint bases	An explicit 19/5 covering bound for four-partite hypergraphs
+https://aixiv.online/abs/2612.03385	general subgroup	A Sylow and prime-to-p conjugacy class bound from an abelian normal p-subgroup of small Sylow index and p-group centralizer
+https://aixiv.online/abs/2612.03497	base size transitive	Exact Bidirectional Reduction for Extremal k-Strongly Connected Digraphs: Resolving Wang-Tian Conjecture 1 for k = 2 and for 3 <= k <= 6 with (k - 1) | n
+https://aixiv.online/abs/2612.03553	disjoint bases	Power-saving packing and covering for Rota's basis conjecture and two-matroid intersection coloring
+https://aixiv.online/abs/2612.03603	Lieb permanent, permanent dominance, permanental dominance, subgroup permanent	Lieb's Permanental Dominance Conjecture for Primitive Groups, All Subgroups of S_7, and Large-Degree Alternating and Symmetric Characters
+https://aixiv.online/abs/2612.03659	Lieb permanent, correlation matrices permanent, permanent inequality	Pierce's conjecture on permanents of singular correlation matrices in orders three, four and five
+https://aixiv.online/abs/2612.03661	permanental dominance	Explicit Finite-Order Reduction of Lieb's Permanental Dominance Conjecture for All Alternating-Group Characters
+https://aixiv.online/abs/2612.03721	Lieb permanent, permanent dominance, permanental dominance, subgroup permanent	The generalized quadratic inequality for permanents through order five
+https://aixiv.online/abs/2612.03723	permutation group base	State complexity of translates and dilates of digit-counting sets: multiplier laws, perfect-power formulas, and the zero-digit criterion
+https://aixiv.online/abs/2612.03835	general subgroup	Structural results for twisted $II_1$ factors of product groups
+https://aixiv.online/abs/2612.03903	permutation group base	An elementary proof of Cameron's conjecture on rank and subrank
+https://aixiv.online/abs/2612.03991	Lieb permanent, correlation matrices permanent, permanent inequality	Pierce's conjecture on permanents of singular correlation matrices in orders three to eight
+https://aixiv.online/abs/2612.03992	permanental dominance	Lavi's quadratic permanental conjecture on cactus supports and for the partitions (2,1^(n-2)), (2,2,1^(n-4)) and (3,1^(n-3)), with order six for (4,1,1) and (2,2,2)
+https://aixiv.online/abs/2612.04022	permanent inequality	Permanent monotonicity in order four via flags of the Birkhoff polytope
+https://aixiv.online/abs/2612.04029	general subgroup	Universal models for quantum permutation groups
+https://aixiv.online/abs/2612.04287	Lieb permanent, general subgroup, permanent dominance, permanental dominance, subgroup permanent	Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of S_7
+https://aixiv.online/abs/2612.04306	general subgroup	Product actions and Bernoulli shifts for discrete quantum groups
+https://aixiv.online/abs/2612.04439	Lieb permanent, ordinary immanants, permanent dominance, permanental dominance	Lieb's permanental dominance conjecture for ordinary immanants
+https://aixiv.online/abs/2612.04471	general subgroup	Riemann surfaces, hypermaps and graphs of prescribed symmetry type
+https://aixiv.online/abs/2612.04547	general subgroup	The Tensor Spectrum of Stabilizer States and the Failure of Cancellation
+https://aixiv.online/abs/2612.04603	disjoint bases	Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids
+https://aixiv.online/abs/2612.04605	2612.07595, Lieb permanent, Minc conjecture, correlation matrices permanent, permanent inequality	Strong Modulus Marcus Inequality and Sub-Pate Permanental Domination for Rank-One Diagonal Block Matrices Across All m >= 1, k >= 3
+https://aixiv.online/abs/2612.04744	permutation group base	Undecidability of isomorphism for smooth projective varieties
+https://aixiv.online/abs/2612.04758	base size transitive, permutation group base	Integral Picard lattices, Brauer–Manin obstructions, and orbifold covers of magic square surfaces
+https://aixiv.online/abs/2612.04759	base size transitive, permutation group base	Low-genus curves on seven- and eight-square magic surfaces
+https://aixiv.online/abs/2612.04775	Lieb permanent, ordinary immanants, permanent dominance, permanental dominance	Lieb's permanental dominance conjecture for immanants
+https://aixiv.online/abs/2612.04786	Lieb permanent, permanent dominance, permanent inequality, permanental dominance	Ordinary permanental dominance by exchange and Gaussian dilution
+https://aixiv.online/abs/2612.04924	Lieb permanent, correlation matrices permanent, permanent inequality	Pierce's conjecture on permanents of singular correlation matrices in orders three to eight
+https://aixiv.online/abs/2612.04925	Minc conjecture, permanent inequality	The line-sum n−1 case of Minc's Conjecture 24
+https://aixiv.online/abs/2612.04936	Minc conjecture	Complete Unconditional Resolution of Marcus's Block-Permanent Conjecture at Order Six via a Three-Channel Multi-Bend Walled-Brauer Decomposition and Exact Rational LDL^T Certificates
+https://aixiv.online/abs/2612.05192	Lieb permanent, ordinary immanants, permanent dominance, permanental dominance	Lieb's permanental dominance conjecture for ordinary immanants
+https://aixiv.online/abs/2612.05538	disjoint bases	Minimal asymptotic bases with Cassels growth in every order
+https://aixiv.online/abs/2612.05541	base size transitive, permutation group base	Sharp clique bounds and subgraph counts in projective norm graphs
+https://aixiv.online/abs/2612.05544	disjoint bases	A digit-sum obstruction to a critical base for simply normal expansions
+https://aixiv.online/abs/2612.05858	disjoint bases	Hamilton-cycle weak saturation in three families of rectangular strips
+https://aixiv.online/abs/2612.05956	permutation group base	Probing the Symmetries of Strongly Regular Graphs and a Resolution of Two Conjectures of Babai
+https://aixiv.online/abs/2612.06089	permutation group base	Regular origamis whose affine group permutes the isotypic components of homology
+https://aixiv.online/abs/2612.06191	general subgroup	A counterexample to Margulis' conjecture on measures invariant under diagonal subgroups
+https://aixiv.online/abs/2612.06279	Lieb permanent, correlation matrices permanent, permanent inequality	Pierce's conjecture on permanents of singular correlation matrices in orders three to eight
+https://aixiv.online/abs/2612.06588	base size transitive	The Markov degree of multiway tables with fixed line sums and fixed alphabet size
+https://aixiv.online/abs/2612.06724	permanent inequality	A sharp cut inequality and four-block bounds for Marcus's block-permanent conjecture with $2\times2$ blocks
+https://aixiv.online/abs/2612.06822	disjoint bases	Coloring disjoint bases and the Borsuk number of a matroid
+https://aixiv.online/abs/2612.07105	correlation matrices permanent, permanent dominance	The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation
+https://aixiv.online/abs/2612.07106	correlation matrices permanent, permanent dominance	The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare
+https://aixiv.online/abs/2612.07381	general subgroup	Bidirectional doubled-sum matchings for Sun's conjecture
+https://aixiv.online/abs/2612.07422	base size transitive	Separating elementary and finitary non-deterministic inductive definitions
+https://aixiv.online/abs/2612.07446	correlation matrices permanent	The Computational Limits of Cooperation
+https://aixiv.online/abs/2612.07447	permanent dominance	How Many Private Messages Does Coordination Require?
+https://aixiv.online/abs/2612.07449	permanent dominance	The Value of Private Message Capacity
+https://aixiv.online/abs/2612.07451	base size transitive	The First-Order Logic of IZF
+https://aixiv.online/abs/2612.07452	disjoint bases	Longest runs between consecutive squares with primes and without prescribed powers
+https://aixiv.online/abs/2612.07474	correlation matrices permanent	Private Memory Tradeoffs in Quitting Games
+https://aixiv.online/abs/2612.07668	Lieb permanent, permanent inequality	A Sharp Joint Carlen–Lieb–Loss Inequality for the Permanent and Determinant of Complex Matrices
+https://aixiv.online/abs/2612.07830	base size transitive	The Markov degree of multiway tables with fixed line sums and fixed alphabet size
+https://aixiv.online/abs/2612.07844	permutation group base	Universality and sharp imbalance thresholds in fixed-alphabet line-sum systems
+https://aixiv.online/abs/2612.07896	general subgroup	Moretó's (2021) conjecture on character-table zeros: Part I proven, Part II disproven
+https://aixiv.online/abs/2612.07938	disjoint bases	Signed Modular Nash--Williams Conjecture
+https://aixiv.online/abs/2612.08213	base size transitive, subgroup permanent	Adversarial Seed Loss and Vertex Deletion in High-Threshold Bootstrap Percolation on Rook Graphs
+https://aixiv.online/abs/2612.08224	base size transitive	Selection and Reconstruction in Random Constraint Systems
+https://aixiv.online/abs/2612.08520	subgroup permanent	Zero-Inflation Facet Collars and Exact Syzygy-Reduced $\mathrm{SE}(3)$ Harmonic Certification for Three-Dimensional Polytope Packing
+https://aixiv.online/abs/2612.08525	Minc conjecture	The minimum signed Wiener index of a tree
+https://aixiv.online/abs/2612.08528	base size transitive, permutation group base	Fourteen problems of Cameron and collaborators
+https://aixiv.online/abs/2612.08536	correlation matrices permanent, permanent dominance	The Limits of Economic Aggregation: Heterogeneous Agents, Policy Switching, and Sharp Approximation Bounds
+https://aixiv.online/abs/2612.08586	Lieb permanent, permanent dominance, permanental dominance	Lieb's permanental dominance conjecture: does the permanent of a positive semidefinite matrix dominate every normalized immanant?
+https://aixiv.online/abs/2612.08737	general subgroup	Mean dimension of projective subshifts defined by linear sections
+https://aixiv.online/abs/2612.09070	permanent dominance	When a Tougher Hawk Means Fewer Hikes
+https://aixiv.online/abs/2612.09072	permanent dominance	Selecting the Fiscal Theory in a Sticky-Price Game: Re-Anchoring, Off-Path Booms and the Price of Nominal Debt
+https://aixiv.online/abs/2612.09086	base size transitive	Machine-Checked Two-Sided Bounds 86.2 <= mu <= 139.333... on the 2x4 LEGO Brick Growth Constant
+https://aixiv.online/abs/2612.09098	permanent dominance	Sound C-IRIS: Exact Rational-SOS and Lean 4.36.0 Kernel-Verified Joint Collision-Free and Singularity-Free 6-DOF UR5e Motion Polytopes
+https://aixiv.online/abs/2612.09238	disjoint bases	Disjoint representations in additive bases without minimal subbases
+https://aixiv.online/abs/2612.09349	disjoint bases	Curve periods and low-complexity digit expansions
+https://aixiv.online/abs/2612.09679	permanent dominance	Exact Chordal-Sparse Lasserre Level-2 Moment-SOS and Lean 4 Certified ε-Optimality Brackets for Looped Hydraulic and 4th-Generation District Heating Networks
+https://aixiv.online/abs/2612.10030	permutation group base	Thompson's Group $V$ as a Phase of Ising-Weighted Graph Covers
+https://aixiv.online/abs/2612.10104	base size transitive	Machine-Checked Exact Rational Sum-of-Squares Transient Stability Certificates for 4D–6D Multi-Bus 100%-GFM Inverter Networks with Current Saturation
+https://aixiv.online/abs/2612.10209	permutation group base	State complexity of factor equality in automatic sequences
+https://aixiv.online/abs/2612.10240	base size transitive	Uniform Doubling on Compact Homogeneous Spaces
+https://aixiv.online/abs/2612.10244	permutation group base	Input order and the state complexity of aligned factor equality
+https://aixiv.online/abs/2612.10247	base size transitive	The consistency strength of Feferman's systems for the foundations of category theory
+https://aixiv.online/abs/2612.10256	permutation group base	Short alphabets for prescribed periods of coded substitutions and the cost of one-bit comparisons
+https://aixiv.online/abs/2612.10270	permanent inequality	Random-order entropy bounds for permanents and two conjectures of Gurvits and Samorodnitsky
+https://aixiv.online/abs/2612.10709	permutation group base	Independently Certified Minimum Distance Atlas and Multi-Kernel Verification for 3GPP 5G NR (TS 38.212) Base Graph 1 and Base Graph 2 LDPC Codes
+https://aixiv.online/abs/2612.10728	permutation group base	Higher homotopy of stable theories and their condensed classifying spaces
+https://aixiv.online/abs/2612.10822	disjoint bases	Packing transversal bases in Rota's basis conjecture
+https://aixiv.online/abs/2612.10968	disjoint bases	Small Additive Bases with Bounded Higher Energy and Applications to Binary Storage
+https://aixiv.online/abs/2612.11082	Minc conjecture	Orthogonal-Parity Insdel Obstructions for Self-Dual Codes and a Cubic Field-Size Bound for Rate-1/2 Reed-Solomon Codes
+https://aixiv.online/abs/2612.11274	disjoint bases	Serial symmetric exchange in matroids of bounded girth deficit
+https://aixiv.online/abs/2612.11288	disjoint bases	Packing transversal bases in different matroids
+https://aixiv.online/abs/2612.11332	disjoint bases	Completing two rainbow columns while preserving a basis partition
+https://aixiv.online/abs/2612.11334	disjoint bases	Prescribed-order basis exchange at branch-width three
+https://hexagonmath.org/2610.00434v1	disjoint bases	Counterexamples to the Two-Bases Conjecture for the Tutte Polynomial
+https://hexagonmath.org/2611.00118v1	permanent inequality	A new proof of van der Waerden's inequality, and beyond
+https://hexagonmath.org/2611.00352v1	Minc conjecture	The Marcus-Minc Transform Inequality
+https://hexagonmath.org/2611.00429v1	permanent inequality	A Conjecture on the Permanent of Positive Semidefinite Matrices
+https://hexagonmath.org/2611.01248v1	general subgroup, permanental dominance, subgroup permanent	Lieb's Permanental Dominance Conjecture for All Subgroups of S5S5​
+https://hexagonmath.org/2611.01309v1	general subgroup, permanent inequality, permanental dominance, subgroup permanent	Lieb's Permanental Dominance Conjecture for All Subgroups of S6S6​
+https://hexagonmath.org/2612.00116v1	Minc conjecture	Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Complete Exact Resolution at Order Four and Quantitative All-nn Theorems
+https://hexagonmath.org/2612.01250v1	general subgroup, permanent inequality, permanental dominance, subgroup permanent	Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of S_7
+https://hexagonmath.org/2612.01617v1	Minc conjecture	Complete Unconditional Resolution of Marcus's Block-Permanent Conjecture at Order Six via a Three-Channel Multi-Bend Walled-Brauer Decomposition and Exact Rational LDL^T Certificates
+https://hexagonmath.org/2612.01706v1	Minc conjecture	Strong Modulus Marcus Inequality and Sub-Pate Permanental Domination for Rank-One Diagonal Block Matrices Across All m >= 1, k >= 3
+https://hexagonmath.org/2612.01823v1	ordinary immanants, permanental dominance	Lieb's permanental dominance conjecture for ordinary immanants
+https://hexagonmath.org/2612.01857v1	disjoint bases	Rainbow decompositions of disjoint bases in split matroids and repeated bases in paving matroids
+https://hexagonmath.org/2612.01991v1	Minc conjecture, permanent inequality	Strong Modulus Marcus Block-Permanent Inequality for All Block Counts with Diagonal Blocks of Size at Least Three, and an All-Rank Generalization of Chollet's Conjecture
+https://hexagonmath.org/2612.02081v1	2612.02081, permanental dominance	Lieb's permanental dominance conjecture for immanants
+https://hexagonmath.org/2612.02127v1	permanental dominance	Ordinary permanental dominance by exchange and Gaussian dilution
+https://hexagonmath.org/2612.03645v1	disjoint bases	Coloring disjoint bases and the Borsuk number of a matroid
+https://hexagonmath.org/2612.05095v2	disjoint bases	Proximity for matroid bases with several group labelings
+https://hexagonmath.org/2612.07595v1	2612.07595	Hard-sphere Boltzmann shock profiles at arbitrary Mach number
+https://hexagonmath.org/2612.09044v1	disjoint bases	Completing two rainbow columns while preserving a basis partition
+https://hexagonmath.org/2612.09048v1	disjoint bases	Serial symmetric exchange in matroids of bounded girth deficit
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-27-000019	permanent inequality	yuhangshi888/sun-cotangent-permanent-counterexample-lean
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-01-000001	general subgroup	Modular Schur numbers: S_m(k,ℓ) = n − 1 for k ≥ n − 1, where n = m/gcd(m,ℓ−1)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-02-000014	disjoint bases	The trace form of a tensor product of algebras and the signature product rule, with the trace forms of Q[x]/(x^3 - x - 1), Q[x]/(x^4 - x - 1) and their compositum as instances
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-30-000002	disjoint bases	Two-fold Langford sequences exist exactly when 3l ≥ 2d − 1; the m-fold counting bound and its attainment, and a residue bound
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-08-000007	Lieb permanent, permanent inequality	Sharp robustness and stability of the four-row permanent inequality
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-17-000013	general subgroup	Growth series of the triangle Coxeter groups (p, q, infinity), with the PGL(2,Z) instance: Padovan sphere sizes and growth rate the plastic number
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-22-000017	permanent inequality	Counting Steiner triple systems: Wilson (1974) and Linial–Luria (2013)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-28-000013	general subgroup	Infinitely many elliptic curves with torsion Z/2Z × Z/4Z and rank at least six
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-30-000002	permutation group base	The additive theorem for 2-transitive Galois groups (Girstmair; Dixon, Theorem 1') and its representation-theoretic engine
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-14-000019	general subgroup	Invariant bilinear forms on the Lorentz Lie algebra so(3,1): the two-parameter family a tr(XY) + b tr(H(X)Y), with sl(2,C), the exponential criterion and the complexification
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-17-000004	disjoint bases	The integral generators of least Mahler measure of the field of x^3 - x - 1 and x^4 - x - 1
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-21-000005	permanent inequality	Numerical Linear Algebra, Explained: Twenty Problem Resolutions
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000034	general subgroup	Genus-2 Fibonacci PSL_4(F_p) Quotients, Low-Genus Classification, and Boundary-Homology Obstructions for the Handlebody Group
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000025	permutation group base	Critical Mixed Minimal-Index Elements in Transitive Product Actions (Proposition 5.3 of Strong Malle Asymptotics for Concentrated Abelian-Kernel Extensions and Critical Products)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001	disjoint bases	List Chromatic Number, Critical Graphs, Perfect Rulers (Restricted Difference Bases), and Discrete Geometry
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000008	disjoint bases	Sum-Free Sets, Lemniscates, Consecutive Powers, Tree Packing, and Unit Distances
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000018	disjoint bases, permutation group base	Additive Complements, Planar Distinct Distances, Cube Sums, and Ramsey Theory
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000060	disjoint bases	Finite p-Group Outer Automorphisms, Right-Angled Artin–Tits Groups, and Rota's Basis (Rank ≤ 3)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000088	Lieb permanent, ordinary immanants, permanent dominance, permanental dominance	Lieb's permanental dominance conjecture for ordinary immanants and its equality cases
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000129	general subgroup, subgroup permanent	Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000018	disjoint bases	Local information in bipartite hat guessing
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000093	disjoint bases	Rota's Basis Conjecture for Matroids of Rank at Most 3 (Chan 1995)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000092	disjoint bases	Halfway to Rota's basis conjecture (Bucić, Kwan, Pokrovskiy and Sudakov)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000015	permanent inequality	Square-root cancellation for the signs of Latin squares (Alpoge)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000194	general subgroup	Complete Machine-Checked Elliptic Curve Pairings, Miller's Algorithm, and Concrete BLS12-381 Evaluation
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000004	subgroup permanent	Sign matrices with zero permanent: Teichert's characterization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000033	disjoint bases	A dijoin whose complement meets every dicut in at least k - 1 arcs (Abdi, Cornuéjols and Zlatin)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000146	general subgroup	Sun Defect Submultiplicativity, Non-Solvable Menon Engines, and the Herzog–Schönheim Conjecture

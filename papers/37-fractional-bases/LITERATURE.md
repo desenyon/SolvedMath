@@ -1,0 +1,28 @@
+# Literature and scope
+
+Search date 27 December 2026.
+
+## The sharp question
+
+Let a finite family of permutations admit a probability distribution on determining sets. Write $a$ for the largest probability that a point is included. Can the sum of absolute diagonal products on this family be bounded by $\operatorname{per}(A)^{Ca}$ for correlation matrices, with absolute constants $C$ and $a_0>0$ whenever $a\le a_0$? What is the least possible $C$? A second question asks how small the exponent on the permanent can be in a bound on the product of row sums of entrywise absolute powers, with one sufficiently high power fixed independently of the matrix order.
+
+These are quantitative questions formulated here. The optimal uniform coefficient in the first question and the optimal exponent in the second are both 2. The sufficient cutoff in the proofs is very conservative. Neither the largest admissible probability nor the smallest sufficient entrywise power is determined here.
+
+## Relation to the two historical problems
+
+[Marcus and Minc (1965)](https://doi.org/10.1080/00029890.1965.11970575) ask about dominance for degree-one characters. [Lieb (1966)](https://www.jstor.org/stable/24901474) asks about arbitrary characters. See [Wanless](https://arxiv.org/abs/2202.01867) for a survey and the current [Problem 2](https://yair-lavi.com/mincs-list/problem-2/) and [Conjecture 42](https://yair-lavi.com/mincs-list/conjecture-42/) entries maintained by Yair Lavi. The generalized matrix function uses the row $i$, column $g(i)$ convention, without dividing by the dimension. We bound its modulus, with the character degree on the right. On PSD matrices reversing the indices preserves entry magnitudes. The formal statements include this step.
+
+The application to transitive groups requires an explicit size condition on a base. It imposes no primitivity, rank, phase or representation restriction. The unrestricted subgroup questions remain outside the result. In particular no implication from the ordinary immanant case to arbitrary subgroup characters is assumed.
+
+## Closest comparisons
+
+- [Cinna Davis and GPT-6.2 Astra, 20 November 2026](https://github.com/1337isnot1337/solved-conjectures/blob/research/research/minc/abelian-dominance.md) give the semiregular case in all orders, and extend the comparison to groups acting regularly on each orbit after taking the appropriate quotient. Their equation (4) uses a singleton restriction, an arithmetic mean over points, and the [Grone–Pierce Frobenius bound](https://doi.org/10.1137/0609016). The note establishes qualitative dominance for the entire regular family used for sharpness here. The power comparison needs a product estimate with a different dependence on the order.
+- [Peng and Wu](https://aixiv.online/abs/2612.03603), [Zenodo record](https://doi.org/10.5281/zenodo.25069537), report absolute-monomial dominance for primitive groups excluding those containing the alternating group from degree 532 onward, among other results. This is a substantial overlap with the qualitative application. Only the indexed abstract and summary were available for this comparison. The publisher denied access to the full PDF from the research environment. We make no priority claim for the primitive case or for particular methods in that work.
+- [Zeng](https://arxiv.org/abs/2608.21749) treats order four. McBee treats [five](https://hexagonmath.org/2611.01248v1), [six](https://hexagonmath.org/2611.01309v1) and [seven](https://hexagonmath.org/2612.01250v1). The order-seven paper separates the transitive classes and uses exact certificates. [Yu](https://aixiv.online/abs/2612.01313) reports results on affine, dihedral and projective groups. Lavi's Problem 2 entry also reports wreath product results. No new finite-order classification is asserted.
+- [Sra, Theorem 1.1](https://arxiv.org/pdf/2612.21528v1#page=2), [Kunisky](https://hexagonmath.org/2612.02081v1) and [Huang](https://hexagonmath.org/2612.02127v1) treat ordinary immanants. Sra explicitly distinguishes the arbitrary-subgroup question immediately after Theorem 1.1. The searches included a check for the companion paper mentioned there.
+- [Zhang, Lemma 1.4](https://arxiv.org/pdf/2612.07595v1#page=3) gives the balanced Gaussian lower estimate in the study of Chollet's problem. The proof here uses that estimate, with a self-contained formal derivation. The upper estimate in Zhang concerns a permanent of squared moduli. Our left side is a product of row sums of higher powers. In the latter expansion the same column can be chosen repeatedly. A new argument is needed to handle nearly coincident pairs without losing the constant.
+- The analytic and symmetrization foundations in the namespace Modulus draw on [manuscript 29](https://github.com/desenyon/SolvedMath/tree/4b29afd112847f855e70a1ec1d008f1727e8156f/papers/29-marcus-modulus/lean/M). Its target concerns permanents of a matrix of block permanents with diagonal principal blocks of size two. All dependencies used from that development are included as source and checked again.
+
+## Search record
+
+The [title screen](citation-screen.tsv) records 325 distinct URLs, including overlapping versions and irrelevant hits, from aiXiv, Hexagon, Palomar and an AIRR catalogue. The search also used alphaXiv, author pages, web and GitHub results. Search terms covered permanental dominance, subgroup immanants, regular actions, transitive groups, bases, absolute-monomial estimates, row norms, entrywise powers of correlation matrices, Gaussian products and related preprint identifiers. No source inspected stated the two sharp power comparisons above. This screen cannot establish priority against unpublished work, an unavailable text or a recent unindexed version.

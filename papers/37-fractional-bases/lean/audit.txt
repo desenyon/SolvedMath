@@ -1,0 +1,483 @@
+def Bases.threshold : ℕ :=
+2 * 10 ^ 22
+def Bases.Good : ℕ → Prop :=
+fun p => 8 ≤ p ∧ Bases.level ^ (p - 8) ≤ Bases.tiny
+def Bases.Determines : {I H : Type} → (H → I → I) → Finset I → Prop :=
+fun {I H} c s => ∀ (g h : H), (∀ i ∈ s, c g i = c h i) → g = h
+structure Bases.Packing {I H T : Type} [DecidableEq I] [Fintype T] (c : H → I → I) (B : T → Finset I) (w : T → ℝ)
+  (α : ℝ) : Prop
+number of parameters: 9
+fields:
+  Bases.Packing.det : ∀ (t : T), Bases.Determines c (B t)
+  Bases.Packing.nonneg : ∀ (t : T), 0 ≤ w t
+  Bases.Packing.total : ∑ t, w t = 1
+  Bases.Packing.bound : ∀ (i : I), Bases.frequency w B i ≤ α
+constructor:
+  Bases.Packing.mk {I H T : Type} [DecidableEq I] [Fintype T] {c : H → I → I} {B : T → Finset I} {w : T → ℝ} {α : ℝ}
+    (det : ∀ (t : T), Bases.Determines c (B t)) (nonneg : ∀ (t : T), 0 ≤ w t) (total : ∑ t, w t = 1)
+    (bound : ∀ (i : I), Bases.frequency w B i ≤ α) : Bases.Packing c B w α
+def Bases.frequency : {I T : Type} → [DecidableEq I] → [Fintype T] → (T → ℝ) → (T → Finset I) → I → ℝ :=
+fun {I T} [DecidableEq I] [Fintype T] w B i => ∑ t, if i ∈ B t then w t else 0
+def Bases.absSum : {K H : Type} → [Fintype K] → [Fintype H] → Matrix K K ℂ → (H → Equiv.Perm K) → ℝ :=
+fun {K H} [Fintype K] [Fintype H] A c => ∑ g, ∏ i, ‖A ((c g) i) i‖
+def Bases.diagMass : {K : Type} → [Fintype K] → Matrix K K ℂ → ℝ :=
+fun {K} [Fintype K] A => ∏ i, (A i i).re
+def Bases.envelope : {K : Type} → [Fintype K] → [DecidableEq K] → Matrix K K ℂ → ℝ → ℝ :=
+fun {K} [Fintype K] [DecidableEq K] A α => Bases.diagMass A ^ (1 - 2 * α) * A.permanent.re ^ (2 * α)
+def Bases.character : {G V : Type} →
+  [inst : Group G] → [inst_1 : AddCommGroup V] → [inst_2 : Module ℂ V] → (G →* Module.End ℂ V) → G → ℂ :=
+fun {G V} [Group G] [AddCommGroup V] [Module ℂ V] ρ g => (LinearMap.trace ℂ V) (ρ g)
+def Bases.gmf : {K G : Type} → [Fintype K] → [Fintype G] → Matrix K K ℂ → (G → Equiv.Perm K) → (G → ℂ) → ℂ :=
+fun {K G} [Fintype K] [Fintype G] A c χ => ∑ g, χ g * ∏ i, A i ((c g) i)
+def Bases.Transitive : {G K : Type} → [inst : Group G] → (G →* Equiv.Perm K) → Prop :=
+fun {G K} [Group G] c => ∀ (i j : K), ∃ g, (c g) i = j
+def Bases.pairs : (I C : Type) → [DecidableEq I] → Matrix (I × C) (I × C) ℂ :=
+fun I C [DecidableEq I] => Matrix.of fun i j => if i.1 = j.1 then 1 else 0
+def Bases.shifts : (G : Type) → [inst : Group G] → G →* Equiv.Perm G :=
+fun G [Group G] => { toFun := Equiv.mulLeft, map_one' := ⋯, map_mul' := ⋯ }
+Bases.row_product {K : Type} [Fintype K] [DecidableEq K] {A : Matrix K K ℂ} {p : ℕ} (hp : Bases.threshold ≤ p)
+  (ha : A.PosSemidef) (hu : ∀ (i : K), A i i = 1) : 0 < A.permanent.re ∧ ∏ i, ∑ j, ‖A i j‖ ^ p ≤ A.permanent.re ^ 2
+Bases.fractional {K H T : Type} [Fintype K] [DecidableEq K] [Fintype H] [Fintype T] {A : Matrix K K ℂ}
+  {c : H → Equiv.Perm K} {B : T → Finset K} {w : T → ℝ} {α : ℝ} (ha : A.PosSemidef)
+  (h : Bases.Packing (fun g i => (c g) i) B w α) (hα : 0 ≤ α) (hn : ↑Bases.threshold * α ≤ 1) :
+  Bases.absSum A c ≤ Bases.diagMass A ^ (1 - 2 * α) * A.permanent.re ^ (2 * α) ∧
+    Bases.diagMass A ^ (1 - 2 * α) * A.permanent.re ^ (2 * α) ≤ A.permanent.re
+Bases.disjoint_bases {K H T : Type} [Fintype K] [DecidableEq K] [Fintype H] [Fintype T] {A : Matrix K K ℂ}
+  {c : H → Equiv.Perm K} {B : T → Finset K} [Nonempty T] (ha : A.PosSemidef) (hu : ∀ (i : K), A i i = 1)
+  (hd : ∀ (t : T), Bases.Determines (fun g i => (c g) i) (B t)) (hj : ∀ (i : K) (t u : T), i ∈ B t → i ∈ B u → t = u)
+  (ht : Bases.threshold ≤ Fintype.card T) : Bases.absSum A c ^ Fintype.card T ≤ A.permanent.re ^ 2
+Bases.subpacking {K H T : Type} [DecidableEq K] [Fintype T] {c : H → Equiv.Perm K} {B : T → Finset K} {w : T → ℝ}
+  {α : ℝ} {L : Type} (h : Bases.Packing (fun g i => (c g) i) B w α) {f : L → H} (hf : Function.Injective f) :
+  Bases.Packing (fun g i => (c (f g)) i) B w α
+Bases.transitive_bound {K G : Type} [Fintype K] [DecidableEq K] [Group G] [Fintype G] {A : Matrix K K ℂ} [Nonempty K]
+  {d : G →* Equiv.Perm K} (ht : Bases.Transitive d) {s : Finset K} (hd : Bases.Determines (fun g i => (d g) i) s)
+  (hn : Bases.threshold * s.card ≤ Fintype.card K) (ha : A.PosSemidef) :
+  Bases.absSum A ⇑d ≤ Bases.envelope A (↑s.card / ↑(Fintype.card K)) ∧
+    Bases.envelope A (↑s.card / ↑(Fintype.card K)) ≤ A.permanent.re
+Bases.character_dominance {K T G V : Type} [Fintype K] [DecidableEq K] [Fintype T] [Group G] [Fintype G]
+  [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V] {A : Matrix K K ℂ} {B : T → Finset K} {w : T → ℝ} {α : ℝ}
+  {d : G → Equiv.Perm K} (ha : A.PosSemidef) (h : Bases.Packing (fun g i => (d g) i) B w α) (hα : 0 ≤ α)
+  (hn : ↑Bases.threshold * α ≤ 1) (ρ : G →* Module.End ℂ V) :
+  ‖Bases.gmf A d (Bases.character ρ)‖ ≤ ↑(Module.finrank ℂ V) * Bases.envelope A α ∧
+    ↑(Module.finrank ℂ V) * Bases.envelope A α ≤ ↑(Module.finrank ℂ V) * A.permanent.re
+Bases.transitive_character {K G V : Type} [Fintype K] [DecidableEq K] [Group G] [Fintype G] [AddCommGroup V]
+  [Module ℂ V] [Module.Finite ℂ V] {A : Matrix K K ℂ} [Nonempty K] {d : G →* Equiv.Perm K} (ht : Bases.Transitive d)
+  {s : Finset K} (hd : Bases.Determines (fun g i => (d g) i) s) (hn : Bases.threshold * s.card ≤ Fintype.card K)
+  (ha : A.PosSemidef) (ρ : G →* Module.End ℂ V) :
+  ‖Bases.gmf A (⇑d) (Bases.character ρ)‖ ≤ ↑(Module.finrank ℂ V) * Bases.envelope A (↑s.card / ↑(Fintype.card K)) ∧
+    ↑(Module.finrank ℂ V) * Bases.envelope A (↑s.card / ↑(Fintype.card K)) ≤ ↑(Module.finrank ℂ V) * A.permanent.re
+Bases.sharp (m : ℕ) [NeZero m] :
+  ∃ A c s,
+    A.PosSemidef ∧
+      (∀ (i : Bases.site m), A i i = 1) ∧
+        Bases.Transitive c ∧
+          Bases.Determines (fun g i => (c g) i) s ∧
+            s.card = 1 ∧
+              A.permanent.re = 2 ^ m ∧
+                Bases.absSum A ⇑c = 2 ∧
+                  (∀ (p : ℕ), 0 < p → ∏ i, ∑ j, ‖A i j‖ ^ p = A.permanent.re ^ 2) ∧
+                    Bases.absSum A ⇑c = A.permanent.re ^ (2 * (↑s.card / ↑(Fintype.card (Bases.site m)))) ∧
+                      ∀ r < 2, A.permanent.re ^ (r * (↑s.card / ↑(Fintype.card (Bases.site m)))) < Bases.absSum A ⇑c
+Bases.valid {p : ℕ} (hp : Bases.threshold ≤ p) : Bases.Good p
+Bases.permanent_real {K : Type} [Fintype K] [DecidableEq K] {A : Matrix K K ℂ} (ha : A.PosSemidef) :
+  A.permanent.im = 0 ∧ 0 ≤ A.permanent.re
+Bases.character_identity {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
+  (ρ : G →* Module.End ℂ V) : Bases.character ρ 1 = ↑(Module.finrank ℂ V)
+Bases.pairs_per (I C : Type) [Fintype I] [DecidableEq I] [Fintype C] [DecidableEq C] (hc : Fintype.card C = 2) :
+  (Bases.pairs I C).permanent = 2 ^ Fintype.card I
+Bases.pairs_row (I C : Type) [Fintype I] [DecidableEq I] [Fintype C] [DecidableEq C] (hc : Fintype.card C = 2) {p : ℕ}
+  (hp : 0 < p) : ∏ x, ∑ y, ‖Bases.pairs I C x y‖ ^ p = (Bases.pairs I C).permanent.re ^ 2
+Bases.solve_all {D I : Type} [Fintype D] [Nonempty D] [Fintype I] [DecidableEq I] {V : I → D → ℂ} {p : ℕ}
+  [DecidableEq D] (hp : Bases.Good p) (hV : ∀ (i : I), Modulus.normalized (V i)) (b : I → Bool) : Bases.Solved p V b
+Bases.merge {D J : Type} [Fintype D] [Nonempty D] [DecidableEq J] [Fintype J] {x y z : D → ℂ} (h : Bases.Middle x y z)
+  (hx : Modulus.normalized x) (hy : Modulus.normalized y) (lo : 99 / 100 ≤ Bases.overlap x y) (W : J → D → ℂ) :
+  (1 + Bases.overlap x y ^ 2) * (Modulus.gram (Sum.elim (Bases.one z) W)).permanent.re ≤
+    (Modulus.gram (Sum.elim (Bases.two x y) W)).permanent.re
+Modulus.gaussian_floor (D : Type) [Fintype D] [DecidableEq D] : Modulus.GaussianFloor D
+Modulus.wick {K D : Type} [Fintype K] [DecidableEq K] [Fintype D] [DecidableEq D] (V : K → D → ℂ) :
+  ∫ (z : D → ℂ), ∏ i, ‖Modulus.observe (V i) z‖ ^ 2 ∂Modulus.cloud D = (Modulus.gram V).permanent.re
+Modulus.transport {D K : Type} [Fintype D] [Fintype K] (V : K → D → ℂ) (x : K → ℝ)
+  (hv : ∀ (i : K), Modulus.normalized (V i)) (hx : ∀ (i : K), 0 < x i) :
+  ∫ (z : D → ℂ), Modulus.warpedProduct V x z ∂Modulus.cloud D ≤
+    ∫ (z : D → ℂ), ∏ i, ‖Modulus.observe (V i) z‖ ^ 2 ∂Modulus.cloud D
+Modulus.lieb {I J K D : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Fintype K] [DecidableEq K]
+  [Fintype D] [Nonempty D] (V : K → D → ℂ) (e : I ⊕ J ≃ K) :
+  (Modulus.gram (V ∘ ⇑e ∘ Sum.inl)).permanent.re * (Modulus.gram (V ∘ ⇑e ∘ Sum.inr)).permanent.re ≤
+    (Modulus.gram V).permanent.re
+'Bases.row_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.subpacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.disjoint_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.character_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.transitive_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.transitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.transitive_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.solve_lone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.solve_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.solve_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.solve_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.row_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.scale_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.permanent_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.packed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.words_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.factorial_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.bunch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.price_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.change_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.replace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.bell_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.bell_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.density_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.bell_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.fog_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.fog_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cloud_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.closed_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.close_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.route_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.step_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.route_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.single_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.mass_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.part_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.first_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.single_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cross_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.pairing' depends on axioms: [propext, Quot.sound]
+'Modulus.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.card_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.solve_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.solve_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.solve_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.dilate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.dilate_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.dilate_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.dilate_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cloud_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tilt_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.drop_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.drop_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.price_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.pairs_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.fiber_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.pairs_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.pairs_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.shifts_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.shifts_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.shifts_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.pairs_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.lin_exp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.expMean_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.endExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warp_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.id_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.equiv_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.match_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.sum_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gaussian_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.damp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tilt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.damp_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tilt_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tilt_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tilt_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.weight_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.beta_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.damp_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tiltD_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tilt_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.weight_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cost_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.phi_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.uniform_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.translate_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.equal_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.group_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.disjoint_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.phi_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.lower_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.lower_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.lower_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.kernel_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.kernel_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.kernel_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tail_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tail_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tail_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tail_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.preserve_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.preserve_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.joint_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.block_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.separated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.lieb_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.lieb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.dot_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.dot_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.inner_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.inner_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.inner_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.inner_scale_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.phase_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.load_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.weight_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.balance_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.estimate_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.scaleC_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.adjLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.adjRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.adjNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.logEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.adjMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.logMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.factor_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.norm_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.corr_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.unit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_mul'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.cuts_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.join_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.pair_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.inverse_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.middle_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.warped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Cert.horner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Cert.exp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Cert.exp_enclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Cert.log_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Supported.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circle_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Supported.orbit_submean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.restricted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.bounded_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.split_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.block_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.blocks_inj' depends on axioms: [propext, Quot.sound]
+'Modulus.unit_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.phase_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.radial_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circle_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mean_norm_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Supported.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.splice_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.reflect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.relabel_solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.combine_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.cross_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.unit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.remove_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warpSlope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warp_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.crossing_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.cutoff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.cutoff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.edge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.tiny_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.edge_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.edge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.reserve_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.reserve_huge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.weak_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.eventually_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.multi_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.wgt_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.wgt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.weak_est' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.bump_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.weak_est'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.wgt_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.load_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.weak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.gram_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.diagonal_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.zero_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.permanent_zero_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.permanent_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.stretched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.abs_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.scale_to_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.unit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.light_of_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.packet_of_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.select_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.erase_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.score_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.load_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.splitLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.splitL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.splitR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.cost_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.combine_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.valley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tilt_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.weight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.per_unit_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.log_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.per_unit_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.slope_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.cyclic_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.site_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.sharp_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.middle_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.part_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.swap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.part_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.two_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.one_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cost_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.phi_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.small_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.put_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.project_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.project_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.project_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.realDiag_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.diag_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.spectral_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.spectral_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.barrier_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.supported_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.supported_warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.supported_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.observe_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.observe_shuttle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.vector_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.symmSum_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.project_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.rate_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.rate_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.has_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.rate_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.scale_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.logSpeed_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.logRate_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.ordinate_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.partialExp_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.partialEin_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.partialExp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.factor_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.split_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.factor_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.ratio_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.row_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warped_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tilted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.character_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.eigen_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bases.gmf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.frac_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.frac_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.qcost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.trace_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Suitable.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Suitable.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Suitable.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Suitable.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Suitable.warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.single_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.product_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.expect_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.average_logWarp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.normalize_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.rise_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warpSlope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warp_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warp_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warp_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.rise_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warpSlope_le_warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.rise_le_warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.warp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.by_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.monom_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.monom_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.monom_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.wick' depends on axioms: [propext, Classical.choice, Quot.sound]

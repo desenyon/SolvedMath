@@ -1,0 +1,68 @@
+Claim or proof step	Source	Declarations
+Main results on matrices, groups, restrictions and representations	lean/Bases.lean	Bases.row_product Bases.fractional Bases.subpacking Bases.disjoint_bases Bases.character_dominance Bases.transitive_packing Bases.transitive_bound Bases.transitive_character
+Sharp coefficient at every even order and all positive integer row powers	lean/M/Sharp.lean	Bases.cyclic_card Bases.site_card Bases.sharp_scalar Bases.sharp
+Gram matrices of pairs, factor count, transitive regular actions	lean/M/Example.lean	Bases.pairs_psd Bases.fiber_range Bases.pairs_per Bases.pairs_row Bases.shifts_apply Bases.shifts_trans Bases.shifts_base Bases.pairs_abs
+Explicit sufficient numerical threshold	lean/M/Threshold.lean	Bases.valid
+Character values and norm estimate for the generalized matrix function	lean/M/Trace.lean	Bases.character_identity Bases.eigen_unit Bases.trace_bound Bases.gmf_bound
+Disjoint sets and uniform translates of a base	lean/M/Groups.lean	Bases.uniform_sum Bases.translate_base Bases.equal_frequency Bases.group_packing Bases.disjoint_packing
+Homogeneous inequality including a zero diagonal entry	lean/M/Bound.lean	Bases.permanent_real Bases.packed_bound
+Congruence scaling and unit lower bound	lean/M/Scale.lean	Bases.gram_diag Bases.diagonal_real Bases.zero_column Bases.permanent_zero_col Bases.permanent_scale Bases.stretched Bases.abs_scale Bases.scale_to_unit Bases.unit_lower
+PSD factorization and passage from the row inequality to a packing	lean/M/Matrix.lean	Bases.factor_psd Bases.norm_reverse Bases.corr_power Bases.unit_bound
+Restriction, product normalization and weighted arithmetic-geometric means	lean/M/Pack.lean	Bases.restricted_sum Bases.inclusion Bases.entropy Bases.bounded_sum
+Induction on the number of vectors and return to ordinary rows	lean/M/AllRows.lean	Bases.solve_lone Bases.solve_step Bases.solve_prior Bases.solve_all Bases.row_power
+Relabeling and induction steps for a selected component	lean/M/Decompose.lean	Bases.card_parts Bases.solve_packet Bases.solve_many Bases.solve_two
+Comparison of the entire score after replacing a pair	lean/M/Change.lean	Bases.price_right Bases.change_bound Bases.replace_pair
+Entry estimates for the two rows and their external edges	lean/M/Drop.lean	Bases.drop_edge Bases.drop_internal Bases.price_left
+Deletion of larger sets or isolated rows	lean/M/Remove.lean	Bases.relabel_solved Bases.combine_ok Bases.cross_light Bases.unit_cost Bases.remove Bases.remove_single
+Cost of dropping cross terms	lean/M/Separate.lean	Bases.erase_congr Bases.score_congr Bases.load_congr Bases.splitLoad Bases.splitL Bases.splitR Bases.cost_diff Bases.boundary Bases.combine_price
+Comparison of the two permanents under pair replacement	lean/M/Merge.lean	Bases.cuts_compare Bases.join_word Bases.merge
+Contractions for one exchanged position	lean/M/Single.lean	Bases.middle_id Bases.part_two Bases.swap_bound Bases.part_none Bases.two_perm Bases.one_perm
+Partial symmetrization for two rows	lean/M/Spare.lean	Bases.put_swap Bases.project_two Bases.project_put Bases.project_single
+Phase alignment and the positive decomposition for two vectors	lean/M/Middle.lean	Bases.pair_expand Bases.trace_pair Bases.inverse_eq Bases.middle_exists
+Lower bound from the identity and the single exchanges	lean/M/Cosets.lean	Bases.route_side Bases.step_inj Bases.route_inj Bases.single_full Bases.mass_scale Bases.routed Bases.part_pos Bases.first_cuts Bases.single_cuts
+Projection onto a pure tensor and the factorial bound	lean/M/Bunch.lean	Bases.words_dot Bases.projection Bases.factorial_budget Bases.bunch
+Extraction of an isolated set with bounded loads	lean/M/Select.lean	Bases.light_of_total Bases.packet_of_deficit Bases.select_packet
+Localizing positive deficits and growth along strong edges	lean/M/Cluster.lean	Bases.closed_sub Bases.localize Bases.close_load Bases.grow
+Fourth powers controlled by the balance rates	lean/M/Loads.lean	Bases.load_balance Bases.weight_floor Bases.balance_load Bases.estimate_rates
+Weighted score, weak edges and rowwise comparison	lean/M/Rows.lean	Bases.eventually_good Bases.multi_bounds Bases.wgt_comm Bases.wgt_nonneg Bases.weak_est Bases.bump_bound Bases.weak_est' Bases.wgt_cap Bases.load_nn Bases.mass_nn Bases.mass_le Bases.price_bound Bases.weak_bound
+Unit vectors, phases and overlap estimates	lean/M/Lines.lean	Bases.dot_rev Bases.rev Bases.nn Bases.dot_norm Bases.cs Bases.cap Bases.inner_sub Bases.inner_add Bases.inner_scale Bases.inner_scale_right Bases.rotate Bases.phase_exists Bases.triangle Bases.link
+Scalar inequalities in the four size ranges	lean/M/Reserve.lean	Bases.cutoff_one Bases.cutoff_pos Bases.edge_pos Bases.tiny_pos Bases.edge_scaled Bases.edge_le Bases.reserve Bases.reserve_large Bases.reserve_huge Bases.weak_cost
+Growth and monotonicity of the scalar lower bound	lean/M/Growth.lean	Bases.phi_log Bases.growth Bases.lower_mono Bases.lower_nn Bases.lower_plateau
+Gaussian lower bound for a balanced Gram matrix	lean/M/Floor.lean	Modulus.gaussian_floor
+Positive solution of the balance equations	lean/M/Balance.lean	Modulus.scale_weight Modulus.balance
+Scalar lower bound near zero	lean/M/Small.lean	Modulus.cost_floor Modulus.loss_bound Modulus.phi_floor Modulus.small_lower
+Choice of the scalar parameter and the variational formula	lean/M/Tangent.lean	Modulus.rate_times Modulus.rate_strict Modulus.has_scale Modulus.scale_pos Modulus.rate_scale Modulus.scale_rate Modulus.logSpeed_pos Modulus.logRate_deriv Modulus.ordinate_deriv Modulus.tangent Modulus.optimum
+Monotonicity of the weight and related functions	lean/M/Shape.lean	Modulus.inc Modulus.valley Modulus.tilt_mono Modulus.weight_mono Modulus.per_unit_deriv Modulus.log_floor Modulus.per_unit_mono Modulus.slope_mono
+Scalar definitions and derivatives	lean/M/Functions.lean	Modulus.beta_pos Modulus.damp_pos Modulus.tilt_pos Modulus.damp_lt Modulus.tilt_small Modulus.tilt_lt Modulus.tilt_large Modulus.weight_pos Modulus.weight_lt Modulus.rate_pos Modulus.cost_pos Modulus.beta_deriv Modulus.damp_deriv Modulus.tiltD_pos Modulus.tilt_deriv Modulus.weight_deriv Modulus.cost_deriv Modulus.phi_deriv
+Exponential integral and its derivative	lean/M/Integral.lean	Modulus.kernel_meas Modulus.kernel_cont Modulus.kernel_int Modulus.tail_deriv Modulus.tail_nonneg Modulus.tail_upper Modulus.tail_correction
+Rational estimates of exponentials and logarithms	lean/M/Numeric.lean	Modulus.Cert.horner_eq Modulus.Cert.exp_upper Modulus.Cert.exp_enclose Modulus.Cert.log_box
+Exponential series estimates	lean/M/Taylor.lean	Modulus.partialExp_deriv Modulus.partialEin_deriv Modulus.partialExp_bound
+Spectral form of the covariance perturbation	lean/M/Spectral.lean	Modulus.realDiag_star Modulus.diag_eval Modulus.spectral_rotate Modulus.spectral_rows
+Concavity bound for its trace cost	lean/M/TraceCost.lean	Modulus.frac_bound Modulus.frac_int Modulus.cost_eq Modulus.qcost_bound Modulus.trace_cost
+Expected logarithm and change of covariance	lean/M/Tilted.lean	Modulus.ratio_mean Modulus.row_mean Modulus.warped_pos Modulus.tilted_mean Modulus.variation
+Normalized row after dilation	lean/M/Variation.lean	Modulus.expect_log Modulus.average_logWarp Modulus.normalize_row
+Change of Gaussian density	lean/M/Dilate.lean	Modulus.dilate_apply Modulus.dilate_det Modulus.dilate_change Modulus.dilate_ratio Modulus.cloud_integral Modulus.tilt_change
+Iteration of the single-coordinate replacement	lean/M/Transport.lean	Modulus.Suitable.one Modulus.Suitable.mul Modulus.Suitable.prod Modulus.shuttle_affine Modulus.Suitable.sq Modulus.Suitable.warp Modulus.single_change Modulus.product_change Modulus.transport
+Radial comparison for one complex Gaussian	lean/M/Replace.lean	Modulus.warpSlope_le Modulus.warp_cross Modulus.crossing_average Modulus.circular_replace
+Mean logarithm after replacement	lean/M/LogMean.lean	Modulus.scaleC_pos Modulus.adjLeft Modulus.adjRight Modulus.adjNN Modulus.logEnd Modulus.adjMean Modulus.logMean
+Mean of the replacement function	lean/M/ExpMean.lean	Modulus.lin_exp_zero Modulus.expMean_split Modulus.endExp Modulus.warp_mean Modulus.id_mean
+Positive function replacing the squared modulus	lean/M/Warp.lean	Modulus.rise_pos Modulus.warpSlope_pos Modulus.warp_pos Modulus.warp_left Modulus.warp_right Modulus.warp_cont Modulus.rise_ratio Modulus.warpSlope_le_warp Modulus.rise_le_warp Modulus.warp_ratio
+Supporting exponential functions	lean/M/Supports.lean	Modulus.barrier_norm Modulus.supported_square Modulus.supported_warp Modulus.supported_prod
+Monotonicity of the circular mean	lean/M/Radius.lean	Modulus.mean_norm_square Modulus.Supported.monotone
+Submean comparison along circles	lean/M/Orbit.lean	Modulus.Supported.mul Modulus.circle_switch Modulus.orbit Modulus.Supported.orbit_submean
+Averaging over phases	lean/M/Phases.lean	Modulus.unit_sq Modulus.turn Modulus.phase_pair Modulus.phases
+Circular integration in polar coordinates	lean/M/Radial.lean	Modulus.radial_integral Modulus.circle_nonneg Modulus.circular_nonneg
+Integrability of products under Gaussian measure	lean/M/Moments.lean	Modulus.Moments.const Modulus.Moments.eval Modulus.Moments.int Modulus.Moments.add Modulus.Moments.mul Modulus.Moments.sum Modulus.Moments.prod Modulus.Moments.observe Modulus.Moments.square Modulus.warp_bound Modulus.Moments.warped
+Invariance of the Gaussian measure	lean/M/Invariant.lean	Modulus.preserve_bell Modulus.preserve_involution Modulus.joint_density Modulus.shuttle_law Modulus.shuttle_embedding Modulus.shuttle_integral Modulus.marginal Modulus.shuttle_int
+Unitary interchange with a fresh coordinate	lean/M/Swap.lean	Modulus.observe_cont Modulus.observe_shuttle Modulus.shuttle_inv Modulus.vector_energy Modulus.shuttle_energy
+Complex Gaussian measures and scalar moments	lean/M/Circular.lean	Modulus.bell_pos Modulus.bell_cont Modulus.density_integral Modulus.circular_integral Modulus.circular_int Modulus.circular_moment Modulus.circular_even Modulus.circular_pow Modulus.bell_int Modulus.fog_cont Modulus.fog_pos Modulus.cloud_density
+Gram permanent as a complex Gaussian integral	lean/M/Wick.lean	Modulus.by_fiber Modulus.monom_pair Modulus.monom_int Modulus.monom_expand Modulus.wick
+Counting coordinate matches	lean/M/Fibers.lean	Modulus.equiv_number Modulus.match_card Modulus.sum_matches
+Principal permanent inequality and invariance under relabeling	lean/M/Lieb.lean	Modulus.block_inv Modulus.separated_sum Modulus.lieb_sum Modulus.relabel Modulus.gram_relabel Modulus.lieb
+Gram permanent as a symmetrized norm	lean/M/Tensors.lean	Modulus.gram_apply Modulus.gram_sum Modulus.full_norm Modulus.gram_real Modulus.factor_project Modulus.split_word Modulus.factor_pairing
+Block permutations and product splitting	lean/M/Partition.lean	Modulus.split_perm Modulus.block_factor Modulus.blocks_inj
+Decomposition into permutation classes	lean/M/Cut.lean	Modulus.pairing Modulus.cut
+Nonnegative contributions from exchanges	lean/M/Cross.lean	Modulus.cross_pos
+Reindexing reflected tensor contractions	lean/M/Reflect.lean	Modulus.splice_sum Modulus.reflect_sum
+Permutation operators on tensor coordinates	lean/M/Sym.lean	Modulus.symmSum_expand Modulus.full_invariant Modulus.project_twice Modulus.pull Modulus.full_scale Modulus.restricted
+Finite averaging identities	lean/M/Mean.lean	Modulus.mean_congr Modulus.mean_mono Modulus.mean_const Modulus.mean_sum Modulus.mean_comm Modulus.mean_add Modulus.mean_sub Modulus.mean_mul Modulus.mean_mul' Modulus.mean_perm Modulus.mean_order

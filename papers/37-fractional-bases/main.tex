@@ -1,0 +1,601 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\M}{\mathcal M}
+\date{27 December 2026. Research draft.}
+\title[Permanent bounds from fractional packings]{Sharp permanent bounds from\\ fractional packings of bases}
+\hypersetup{pdftitle={Sharp permanent bounds from fractional packings of bases},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+For a transitive permutation group of degree $n$ with a base of
+size $b$, we bound the sum of the absolute values of its permutation
+monomials on a complex correlation matrix $A$ by
+$(\per A)^{2b/n}$ whenever $2\cdot10^{22}b\le n$.
+The coefficient $2$ is best possible even for regular actions.
+A fractional version applies to arbitrary permutation families.
+The main estimate bounds the product of the row sums of
+$(|a_{ij}|^p)$ by $(\per A)^2$ at a fixed power independent of
+the order. The proof replaces two almost parallel Gram vectors by one.
+The single exchanges in the tensor expansion of the permanent
+control the change in all other rows.
+\end{abstract}
+\maketitle
+
+\section{The two power bounds}
+
+Let $A=(a_{ij})_{i,j\in I}$ be Hermitian positive semidefinite over
+$\C$, with $I$ finite. Write $P(A)=\per A$ and $D(A)=\prod_i a_{ii}$.
+For a family $\HH$ of permutations of $I$ set
+\[
+ Z_{\HH}(A)=\sum_{\sigma\in\HH}\prod_{i\in I}|a_{i,\sigma(i)}|.
+\]
+A set $B\subseteq I$ determines $\HH$ if distinct members have
+distinct restrictions to $B$. For a permutation group this is the
+usual definition of a base. We ask how small a power of the
+permanent suffices to bound $Z_{\HH}$ on correlation matrices
+when a random determining set rarely uses any given point.
+
+Put $N=2\cdot10^{22}$. This large constant is a sufficient cutoff.
+Our sharpness statements concern the powers of $P(A)$.
+
+\begin{theorem}\label{main}
+Suppose a probability distribution on determining sets satisfies
+$\Pr(i\in B)\le\alpha$ for every $i$, where $0\le\alpha\le 1/N$.
+Then
+\begin{equation}\label{fractional}
+ Z_{\HH}(A)\le D(A)^{1-2\alpha}P(A)^{2\alpha}\le P(A).
+\end{equation}
+For a correlation matrix, $k\ge N$ disjoint determining sets give $Z_{\HH}(A)^k\le P(A)^2$.
+\end{theorem}
+
+\begin{corollary}\label{groups}
+Let $G$ be transitive of degree $n>0$ with a base of size $b$
+and $Nb\le n$. Then \eqref{fractional} holds with $\alpha=b/n$
+for every subfamily of $G$. For every subgroup $H\le G$ and
+complex character $\chi$ of $H$,
+\begin{equation}\label{chi}
+ \abs{\sum_{\sigma\in H}\chi(\sigma)\prod_i a_{i,\sigma(i)}}
+ \le \chi(1)D(A)^{1-2b/n}P(A)^{2b/n}
+ \le \chi(1)P(A).
+\end{equation}
+More generally the same character bound holds with $\alpha$
+in place of $b/n$ for any group satisfying Theorem~\ref{main}.
+\end{corollary}
+
+Marcus and Minc \cite{MM} asked for dominance for characters of
+degree one. Lieb \cite{Lieb} asked for arbitrary characters.
+Corollary~\ref{groups} addresses these questions under a base
+condition. The unrestricted subgroup problems are beyond the scope
+of the result. See Wanless \cite{Wanless} and Lavi \cite{Lavi}
+for the historical formulations. The recent ordinary immanant
+results \cite{Kunisky,Sra} concern the full symmetric group.
+Other work treats all subgroups in small orders \cite{Zeng,McBee}.
+Peng and Wu \cite{PW} report absolute dominance for large primitive
+groups excluding those containing the alternating group. Davis
+\cite{Davis} already gives qualitative dominance for regular actions
+by combining arithmetic means with a bound of Grone and Pierce
+\cite{GP}. Regular actions will witness sharpness of the power law.
+
+A correlation matrix is a positive semidefinite Hermitian matrix
+with diagonal entries one. The analytic assertion we need involves
+no permutation family.
+\begin{theorem}\label{row}
+For every correlation matrix $A$ and every integer $p\ge N$,
+\begin{equation}\label{rowprod}
+ \prod_i\left(\sum_j|a_{ij}|^p\right)\le P(A)^2 .
+\end{equation}
+\end{theorem}
+
+The left side counts all column choices with repeats allowed.
+A comparison for the permanent of a matrix of squared moduli
+would control only choices with distinct columns. We use the
+balanced Gaussian estimate from Zhang's proof of Chollet's
+inequality \cite[Lemma 1.4]{Zhang}. The issue here is that the
+available estimate for a single row can fall short when two
+vectors are almost parallel. These pairs include the equality
+examples. Sections~\ref{tensor}--\ref{induction} give the argument
+that handles them.
+
+\subsection{From rows to determining sets}
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{row}]
+First let $A$ be a correlation matrix. Take $p=N$, put
+$R_i=\sum_j |a_{ij}|^p$ and $f_{ij}=|a_{ij}|^p/R_i$.
+For fixed $B$, injectivity of restriction gives
+\[
+ \sum_{\sigma\in\HH}\prod_{i\in B} f_{i,\sigma(i)}
+ \le\sum_{h:B\to I}\prod_{i\in B} f_{i,h(i)}=1 .
+\]
+Write $\alpha_i=\Pr(i\in B)$. For fixed $\sigma$, the weighted
+geometric mean of the products on the left over $B$ is
+$\prod_i f_{i,\sigma(i)}^{\alpha_i}$, with $0^0=1$.
+Bounding it by the arithmetic mean and summing over $\sigma$
+shows that these geometric means sum to at most one.
+Now $R_i\ge1$, $|a_{ij}|\le1$ and $p\alpha_i\le1$, so
+\[
+ |a_{ij}|\le |a_{ij}|^{p\alpha_i}
+ =f_{ij}^{\alpha_i}R_i^{\alpha_i}\le f_{ij}^{\alpha_i}R_i^\alpha .
+\]
+Multiplication and summation give $Z_{\HH}(A)\le(\prod_i R_i)^\alpha$.
+Apply \eqref{rowprod}. The Gram tensor formula below shows
+$P(A)\ge0$, hence \eqref{rowprod} also gives $P(A)\ge1$.
+
+For positive diagonal entries, divide $a_{ij}$ by
+$\sqrt{a_{ii}a_{jj}}$. Each monomial is divided by $D(A)$,
+giving \eqref{fractional}. A zero diagonal entry forces a zero
+column, and $1-2\alpha>0$. Finally put uniform weights on the $k$
+disjoint sets and take $\alpha=1/k$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{groups}]
+For a base $B$, every translate $gB$ determines the group.
+Indeed, agreement there means agreement on $B$ after right
+multiplication by $g$. A uniform group element gives each point
+the same inclusion probability by transitivity. Their sum is $b$.
+Restriction to a subfamily preserves the determining property.
+For a representation of dimension $d$, the eigenvalues of each
+group element are roots of unity since its order is finite.
+Thus the trace has modulus at most $d=\chi(1)$. Apply the triangle
+inequality and Theorem~\ref{main}.
+\end{proof}
+
+\subsection{Why the coefficient is two}
+Take $I=\ZZ/m\ZZ\times\ZZ/2\ZZ$ with $m\ge1$ and let $G$ be
+the translations. Use as Gram vectors the standard basis vectors
+indexed by the first coordinate. Only the two translations with
+zero first coordinate contribute. The full permanent counts
+independent permutations inside the $m$ pairs. Hence
+\[
+ Z_G(A)=2,\qquad P(A)=2^m,\qquad
+ \prod_i\sum_j|a_{ij}|^p=2^{2m}\quad(p\ge1).
+\]
+The action is transitive and one point determines a translation.
+For $\alpha=1/(2m)$ the right power $P(A)^{c\alpha}$ is $2^{c/2}$,
+strictly less than $Z_G(A)$ for $c<2$. This works for arbitrarily
+large $m$, and also gives equality in \eqref{rowprod}.
+
+\section{Replacing a pair of Gram vectors}\label{tensor}
+
+For a list $V$ let $P(V)$ denote the permanent of its Gram matrix.
+Use inner products conjugate linear in the first argument. If
+$F$ is the tensor product of the listed vectors and $S$ sums all
+slot permutations on $k$ slots, then
+\[
+ P(V)=\ip{F}{SF}=\|SF\|^2/k!.
+\]
+The first equality follows by expanding the permanent, and the
+second by $S^*=S$ and $S^2=k!S$. For every unit vector $z$,
+testing $SF$ against $z^{\otimes k}$ gives
+\begin{equation}\label{test}
+ P(V)\ge k!\prod_{v\in V}|\ip vz|^2 .
+\end{equation}
+
+We detail the part of Lieb's block argument \cite{Lieb} needed
+below. Split the list into $V,W$ of lengths $k,l$ and symmetrize
+separately by sums, obtaining tensors $F,G$. Put $U=F\otimes G$.
+Each of the two separate symmetrizations multiplies the full
+symmetrization by its group order. Thus
+\[
+ P(V,W)=\frac{1}{(k!l!)^2}\sum_\sigma\ip U{\sigma U}.
+\]
+Each summand is nonnegative. After within-block permutations,
+a permutation exchanges equal numbers of slots between the two
+blocks. For fixed unexchanged indices $a,b$ the contribution is
+\[
+ \sum_{s,t}\overline{F(s,a)G(t,b)}F(t,a)G(s,b)
+ =\abs{\sum_t F(t,a)\overline{G(t,b)}}^2 .
+\]
+Here $s,t$ each list the exchanged indices. The terms preserving
+the blocks give $P(V)P(W)$, proving $P(V,W)\ge P(V)P(W)$.
+For a fixed choice of the positions that cross from each side
+there are $k!l!$ terms with the same value. In particular we may
+retain every single swap as well as the identity, with common
+factor $1/(k!l!)$. When $k=1$ these terms exhaust the sum.
+
+\begin{lemma}\label{merge}
+Let $x,y$ be unit vectors with $\rho=|\ip xy|\ge99/100$.
+Choose $|a|=1$ so that $\ip{x}{ay}=\rho$, and put
+$z=(x+ay)/\sqrt{2+2\rho}$. For any list $W$,
+\begin{equation}\label{mergebound}
+ P(x,y,W)\ge (1+\rho^2) P(z,W).
+\end{equation}
+For each unit $w$ and $v=x,y$ we have
+$|\ip vw|\le |\ip zw|+\sqrt{1-\rho}$.
+\end{lemma}
+\begin{proof}
+The vector $z$ is unit. Both $x$ and $ay$ have distance
+$\sqrt{2-\sqrt{2+2\rho}}\le\sqrt{1-\rho}$ from $z$,
+giving the last assertion. For the two-slot symmetric tensor
+$F(s,d)=x_s y_d+y_s x_d$ one has
+\begin{align*}
+ \sum_d\overline{F(s,d)}F(t,d)
+ &=\rho(2+2\rho)\overline{z_s}z_t\\
+ &\quad +(1-\rho)(\overline{x_s}x_t+\overline{y_s}y_t).
+\end{align*}
+Indeed the cross terms on expanding the left have coefficients
+$\ip yx$ and $\ip xy$. In a single exchange with slot $j$ of $W$,
+summing first over the unused slot gives exactly this kernel.
+Contracting $\overline{v_s}v_t$ against the remaining tensor gives
+the single exchange for the singleton $v$ with slot $j$, which is
+nonnegative. Since $\rho(2+2\rho)\ge1+\rho^2$, each exchange
+therefore gives at least $1+\rho^2$ times the one for $z$.
+There are two choices of exchanged slot in the pair, canceling
+the extra $2!$ in the denominator. The identity contribution
+is $(1+\rho^2)P(W)$. Use the exhaustive singleton expansion to
+obtain \eqref{mergebound}.
+\end{proof}
+
+\section{A lower estimate and its scalar consequences}\label{gauss}
+
+For $x>0$ define
+\begin{align*}
+ \beta(x)&=1/(x(1+x)),&
+ a(x)&=\frac{x}{1+x}\e^{-\beta(x)},&
+ u(x)&=x(1-a(x)),\\
+ R(x)&=a(x)/(1-a(x)),&
+ D_0(x)&=x-\log(1+x),&
+ E_1(b)&=\int_b^\infty \e^{-t}\frac{\dd t}{t}.
+\end{align*}
+Set
+\[
+ \phi(x)=-\log(1+x)+x(1-\e^{-\beta(x)})+E_1(\beta(x)),
+ \qquad
+ g(r)=2\max_{y>0}\left(\phi(y)-\frac{D_0(y)}{1+r}\right).
+\]
+Indeed $\phi'=(1-a)D_0'$ and $a$ increases strictly from zero
+to one. The maximum occurs at $R(y)=r$, and $g$ is nondecreasing.
+We have $x/(1+x)\le u(x)<1$, the upper bound following from
+$\e^{-\beta}\ge1-\beta$. Also
+$u'(x)=1-\e^{-\beta(x)}(1+x/(1+x)^3)\ge0$.
+
+Let $V=(v_i)$ be a nonempty list of unit vectors and write
+$t_{ij}=|\ip{v_i}{v_j}|$, $S_i=\sum_{j\ne i}t_{ij}^4$.
+
+\begin{lemma}\label{lower}
+If every $S_i>0$, there exist $r_i>0$ with
+\[
+ S_i\le 2r_i,\qquad \sum_i g(r_i)\le2\log P(V).
+\]
+\end{lemma}
+\begin{proof}
+Write $s_i=\sum_j t_{ij}^2$ and $s=\min_i s_i>1$.
+Choose $h>0$ with $R(h)=s-1$, so $su(h)=h$. The increasing map
+$x\mapsto(\sum_j t_{ij}^2 u(x_j))_i$ preserves the box
+$[h,\max_i s_i]^I$. The fixed point theorem for an increasing
+self-map of a complete lattice gives
+\[
+ x_i=\sum_j t_{ij}^2 u_j,\qquad u_j=u(x_j),\qquad r_i=R(x_i).
+\]
+Since $t_{ij}^2u_i\le\min(1,x_j)$, we have
+$2u_j\ge2x_j/(1+x_j)\ge t_{ij}^2u_i$.
+Thus $S_i u_i\le 2\sum_{j\ne i}t_{ij}^2u_j=2r_i u_i$.
+
+The second assertion is the balanced estimate
+\cite[Lemma 1.4]{Zhang}. We give the argument to specify the
+normalizations used in the formal proof. For standard independent
+complex Gaussians $Z_d$ of density $\pi^{-1}\exp(-|z|^2)$ write
+$L_i(Z)=\sum_d v_{id} Z_d$. Then
+\[
+ P(V)=\E\prod_i |L_i(Z)|^2 .
+\]
+Expansion leaves terms with matching multiplicities of each
+coordinate and its conjugate. A multiplicity $k$ gives the radial
+moment $k!$, counting the matchings of the occurrences.
+
+For an exponential variable $T$ of mean one put
+\[
+ f_x(t)=\begin{cases}
+ (1+x)^{-1}\exp(xt/(1+x)),&0\le t\le1/x,\\
+ xt(1+x)^{-1}\exp(1/(1+x)),&t\ge1/x .
+ \end{cases}
+\]
+Direct integration gives $\E f_x(T)=1$ with contributions
+$1-\e^{-\beta(x)}$ and $\e^{-\beta(x)}$. Also
+$\E\log f_x((1+x)T)=\phi(x)$ by integration by parts, since
+the derivative in $T$ is $x$ up to $\beta(x)$ and $1/T$ afterwards.
+
+In the product expectation one can successively replace
+$|L_i|^2$ by $f_{x_i}(|L_i|^2)$ to get a lower bound.
+To see this, separate the unit form $L_i$ as a Gaussian coordinate
+by a unitary transformation. With the other coordinates fixed,
+the circular mean of the remaining product is nondecreasing in
+the radius. Here are details for this assertion. Each factor on
+a line has a local lower support by the modulus of a holomorphic
+function, with equality at the center. For $|L|^2$ use $L^2$,
+and for the linear branch use the same function times the slope,
+since $f_x(t)/t$ is nonincreasing. On the exponential branch at
+a point with value $L=c$, use
+\[
+ (1+x)^{-1}\exp\left(\frac{x}{1+x}(2L\bar c-|c|^2)\right).
+\]
+The real part of $2L\bar c-|c|^2$ is at most $|L|^2$.
+The exponential branch extended up to $1/x+1$ lies below the
+linear branch past their join, by differentiating its ratio
+to $t$. Hence a common positive neighborhood radius works
+along the line for the finitely many affine forms. Multiply
+the supports and use the submean inequality. Averaging over
+rotations gives the same inequality for the radial mean.
+Adding $\epsilon |z|^2$ makes it strict, so a maximum on a
+closed disc occurs on the boundary. Let $\epsilon\downarrow0$.
+
+If this circular mean at radius $\sqrt t$ is $M(t)$, the function
+$t-f_x(t)$ changes sign from negative to positive with mean zero
+under the exponential law. Subtracting $M$ at the crossing shows
+$\E[(T-f_x(T))M(T)]\ge0$. This proves the replacement. The
+factors have at most polynomial growth.
+
+Diagonalize $\sum_i u_i v_i v_i^*$, writing the eigenvalues as
+$\lambda_d$ and $p_{id}=|v_{id}|^2$ in the resulting basis.
+Then $\sum_i u_i p_{id}=\lambda_d$ and
+$\sum_d p_{id}\lambda_d=x_i$. In the replaced expectation set
+$Z_d=\sqrt{1+\lambda_d}\,Y_d$. Relative to the standard Gaussian
+in $Y$, the factor is
+$\prod_d(1+\lambda_d)\exp(-\lambda_d|Y_d|^2)$.
+The squared modulus of each new form has law $(1+x_i)T$.
+Taking logarithms and using Jensen gives
+\[
+ \log P(V)\ge \sum_i\phi(x_i)-\sum_d D_0(\lambda_d).
+\]
+The logarithms are integrable by the displayed scalar means and
+the Gaussian moments. Finally $Q(s)=\int_0^1 ts/(1+ts)\,\dd t$
+is concave on $s\ge0$ and $sQ(s)=D_0(s)$. Thus
+\[
+ \sum_d D_0(\lambda_d)=\sum_i u_i\sum_d p_{id}Q(\lambda_d)
+ \le\sum_i u_i Q(x_i)=\sum_i\frac{D_0(x_i)}{1+r_i}.
+\]
+The maximizing property of $x_i$ gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{scalar}
+For $r>0$ we have $g(r)\ge2\log(1+r)-4$.
+For $r\le1/10$ we also have $g(r)>r^2/2$.
+\end{lemma}
+\begin{proof}
+The difference $\phi(x)-\log(1+x)+x/(1+x)$ tends to zero
+as $x\downarrow0$ and has derivative
+$\frac{x}{1+x}(\frac{x}{1+x}-a(x))\ge0$.
+Use $y=r$ in the maximum and $D_0(r)\le r$.
+
+For the second estimate, $\beta\e^{-\beta}\le1/\e<3/8$ gives
+$D_0'(x)-\phi'(x)=(x/(1+x))^2\e^{-\beta(x)}\le3x^3/8$.
+Consequently $\phi(x)\ge D_0(x)-3x^4/32$.
+Also $D_0(x)\ge x^2/(2(1+x))$ by differentiation.
+Take $y=\sqrt r$. Since $(1+y)(1+r)<16/11$,
+\[
+ g(r)/2\ge\frac{r}{1+r}D_0(y)-3r^2/32
+ > (11-3)r^2/32 .
+\]
+\end{proof}
+
+\section{The weighted row inequality}\label{induction}
+
+Fix $p\ge N$. Mark some of the vectors in $V$.
+A marked vector represents a previously merged pair.
+It occupies one slot in the permanent and has multiplicity two
+in the following sum of logarithms. Set
+\[
+ L=\e^{10^6},\qquad \eta=10^{-20}/L,\qquad
+ \epsilon=10^{-12}/L,\qquad \tau=1-10^{-16}.
+\]
+Put $(m_i,b_i)=(1,1)$ on ordinary vectors and $(2,512)$ on
+marked vectors. For distinct $i,j$ define
+\[
+ w_{ij}=\begin{cases}
+ t_{ij}^p,&i,j\text{ both ordinary},\\
+ b_i b_j\eta\, t_{ij}^8,&\text{otherwise},
+ \end{cases}
+ \qquad
+ M_i=\sum_{j\ne i} w_{ij},\qquad
+ F(V)=\sum_i m_i\log(1+M_i).
+\]
+Marks are understood in $F$. Call an edge strong if both endpoints
+are ordinary and $t_{ij}>\tau$. All other edges are weak. Since
+$\tau^{p-8}\le\exp(-(p-8)10^{-16})\le\eta$, every weak edge
+satisfies
+\begin{equation}\label{weak}
+ w_{ij}\le b_i b_j\eta\,t_{ij}^8\le\epsilon t_{ij}^8 .
+\end{equation}
+Here $10^{20}\le\exp(180)$ suffices. In particular $M_i\le S_i$.
+
+\begin{lemma}\label{select}
+Suppose all $S_i>0$ and $F(V)>2\log P(V)$. There is a set $B$
+of $2\le k<10000$ ordinary vectors such that all edges leaving
+$B$ are weak, every $S_i$ for $i\in B$ is at most $L$, and one
+member has overlap at least $99/100$ with every member.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lower} and put $d_i=m_i\log(1+M_i)-g(r_i)$.
+The sum is positive. A vertex incident only to weak edges has
+$d_i\le0$. Indeed with $S=S_i$ and $r=r_i$,
+$M_i\le\epsilon\min(S,S^2)$ and $S\le2r$.
+For $r\le1/10$ use $2M_i\le8\epsilon r^2$.
+For $1/10\le r\le100$ use $2M_i\le400\epsilon$ and
+$g(r)\ge g(1/10)>1/200$. For $r\ge100$ use
+$1+M_i\le(1+r)/9$ and $\log9>2$ in Lemma~\ref{scalar}.
+
+For ordinary vertices the row contribution is at most
+$\log(1+2S)$. Lemma~\ref{scalar} gives
+\[
+ d_i\le8,\qquad d_i\le0\ (S\ge1000),\qquad
+ d_i\le-100000\ (S\ge L).
+\]
+For the first and third use $1+2S\le4(1+r)$ and for the third
+also $1+r\ge L/2$. For the middle bound,
+$\e^4(1+2S)\le81(1+2S)\le(1+S/2)^2$ in the indicated range.
+
+Choose a connected component of the strong edges with positive
+total deficit and in it a point $i$ of positive deficit.
+It has a neighbor and $S_i<1000$. Aligning phases along a strong
+edge gives distance at most $\sqrt{2(1-\tau)}<10^{-7}$, so the
+overlap with $v_i$ changes by at most $10^{-7}$ at each step.
+Grow a connected set from $i$, one vertex at a time. Up to size
+$10000$, every included vector has overlap at least $99/100$
+with $v_i$. Reaching that size would give
+$S_i\ge9999(99/100)^4>1000$. The entire component thus has fewer
+than $10000$ members. A vertex $j$ with $S_j>L$
+would force its total deficit to be negative. This component
+has the asserted properties.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{row}]
+We prove
+\begin{equation}\label{goal}
+ P(V)>0,\qquad F(V)\le2\log P(V)
+\end{equation}
+for every marking, by induction on the number of vectors.
+The empty case has permanent one. Positivity also follows by
+splitting off singletons in Lieb's inequality.
+If some $S_i=0$, delete that vector. Its incident weights
+vanish and the permanent cannot increase. Otherwise a violation
+of \eqref{goal} supplies $B$ as in Lemma~\ref{select}. Let $W$
+denote the remaining list, with its marks unchanged.
+
+\subsection*{Three or more vectors}
+Suppose $k=|B|\ge3$. From \eqref{test} with the center of $B$,
+\[
+ 2\log P(B)\ge2\log(k!)+4k\log(99/100)
+ \ge k(\log k+1/50).
+\]
+Indeed $2\log(k!)-k\log k\ge 2k/25$ starting at $k=3$,
+where $\log(4/3)\ge1/4$. Its increments are
+$\log(k+1)-k\log(1+1/k)\ge\log4-1$, and
+$\log(99/100)\ge-1/90$.
+
+The internal contribution of $B$ is at most $k\log k$.
+By \eqref{weak} the sum of weights leaving each member is at
+most $\epsilon L=10^{-12}$. Adding such weights increases
+the logarithm of a quantity at least one by at most the sum
+added. Counting both ends, with multiplicities at most two, gives
+\[
+ F(V)\le F(W)+k\log k+4k\cdot10^{-12}
+ \le F(W)+2\log P(B).
+\]
+The induction hypothesis and $P(V)\ge P(B)P(W)$ give a contradiction.
+
+\subsection*{Two vectors}
+Label the vectors in $B$ by $x,y$ and take $\rho,z$ from Lemma~\ref{merge}.
+Set $\delta=1-\rho$ and replace the pair by the single marked
+vector $z$ to obtain $V'$. Use primes for new weights.
+For $v=x,y$ and $j$ in $W$ write $t=|\ip v{v_j}|$ and
+$s=|\ip z{v_j}|$. Then
+\begin{equation}\label{changed}
+ w_{vj}\le \tfrac12 w'_{zj}+E_{vj},\qquad
+ E_{vj}=\epsilon\delta t^4,\qquad
+ \sum_{j\in W}E_{vj}\le10^{-12}\delta .
+\end{equation}
+In fact $w_{vj}\le b_j\eta t^8$ by weakness. If $t\le2s$,
+then $t^8\le256s^8$, explaining the factor $512$ for the
+marked vector. Otherwise $t\le s+\sqrt\delta$ gives
+$t^4\le16\delta^2\le16\delta$. Use $16b_j\eta\le\epsilon$.
+The bound on the sum follows from $S_v\le L$.
+
+For the two internal terms we have
+\[
+ \log(1+\rho^p)+\delta/4\le\log(1+\rho^2).
+\]
+Indeed $\rho^p\le\rho^3$ and $\rho^2/(1+\rho^2)\ge1/4$,
+so the ratio of the arguments is at most $1-\delta/4$.
+Consequently each old row $v$ contributes at most
+\[
+ \log(1+\rho^2)-\delta/4+\log(1+M'_z)
+       +\sum_{j\in W} E_{vj}.
+\]
+This uses $1+a+b\le(1+a)(1+b)$ for $a,b\ge0$.
+For row $j$ in $W$, adding the two inequalities
+\eqref{changed} bounds its old contribution by its new
+contribution plus $2(E_{xj}+E_{yj})$. The total errors are
+at most $6\cdot10^{-12}\delta$. Since $z$ has multiplicity two,
+\[
+ F(V)\le 2\log(1+\rho^2)+F(V')
+ \le 2\log\big((1+\rho^2)P(V')\big)\le 2\log P(V)
+\]
+by induction and \eqref{mergebound}. This completes the induction.
+For a Gram factorization of $A$ all vectors have norm one.
+Leave them all unmarked and exponentiate \eqref{goal}.
+\end{proof}
+
+\section{Verification}
+
+The accompanying Lean 4 development proves the statements on
+arbitrary finite index types. The file \texttt{Bases.lean} gives
+the row, packing and character bounds. The file
+\texttt{M/Sharp.lean} checks the examples and strict failure
+for every smaller coefficient. The Gaussian and tensor foundations
+reuse parts of \cite{Code29}, included here in source form.
+The proof map lists all 377 named theorems in 67 modules.
+Two builds with Lean 4.35.0 and pinned Mathlib dependencies
+gave identical exports of the dependency closure. Six kernel
+checks accepted each export. The axiom audit reported only
+propositional extensionality, classical choice and quotient soundness.
+
+\begin{thebibliography}{99}
+\bibitem{Davis} C. Davis and GPT-6.2 Astra,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/research/research/minc/abelian-dominance.md}{\emph{Permanent
+dominance for degree-one characters}}, research note, 20 November 2026.
+\bibitem{GP} R. Grone and S. Pierce,
+\href{https://doi.org/10.1137/0609016}{\emph{Permanental inequalities
+for correlation matrices}}, SIAM J. Matrix Anal. Appl. \textbf{9}
+(1988), 194--201.
+\bibitem{Kunisky} D. Kunisky, contributor,
+\href{https://hexagonmath.org/2612.02081v1}{\emph{Lieb's permanental
+dominance conjecture for immanants}}, Hexagon 2612.02081v1 (2026).
+\bibitem{Lavi} Y. Lavi, \emph{Minc's list},
+\href{https://yair-lavi.com/mincs-list/problem-2/}{Problem 2} and
+\href{https://yair-lavi.com/mincs-list/conjecture-42/}{Conjecture 42},
+accessed 27 December 2026.
+\bibitem{Lieb} E. H. Lieb, \emph{Proofs of some conjectures on
+permanents}, J. Math. Mech. \textbf{16} (1966), 127--134.
+\bibitem{MM} M. Marcus and H. Minc, \emph{Permanents},
+Amer. Math. Monthly \textbf{72} (1965), 577--591.
+\bibitem{McBee} J. McBee,
+\href{https://hexagonmath.org/2612.01250v1}{\emph{Lieb's general
+subgroup permanental dominance conjecture for all subgroups of $S_7$}},
+Hexagon 2612.01250v1 (2026).
+\bibitem{PW} Q. Peng and P. Wu,
+\href{https://aixiv.online/abs/2612.03603}{\emph{Lieb's permanental
+dominance conjecture for primitive groups, all subgroups of $S_7$,
+and large-degree alternating and symmetric characters}},
+Zenodo 25069537 (2026), indexed abstract.
+\bibitem{Code29} SolvedMath,
+\href{https://github.com/desenyon/SolvedMath/tree/4b29afd112847f855e70a1ec1d008f1727e8156f/papers/29-marcus-modulus/lean/M}{\emph{Lean
+sources for manuscript 29}}, revision \texttt{4b29afd} (2026).
+\bibitem{Sra} S. Sra, \emph{Lieb's permanental dominance conjecture
+for ordinary immanants}, \href{https://arxiv.org/abs/2612.21528}{arXiv:2612.21528} (2026).
+\bibitem{Wanless} I. M. Wanless, \emph{Lieb's permanental dominance
+conjecture}, \href{https://arxiv.org/abs/2202.01867}{arXiv:2202.01867} (2022).
+\bibitem{Zeng} S. Zeng, \emph{The general subgroup permanental-dominance
+conjecture in order four}, \href{https://arxiv.org/abs/2608.21749}{arXiv:2608.21749} (2026).
+\bibitem{Zhang} T. Zhang, \emph{A solution to Chollet's permanent
+conjecture}, \href{https://arxiv.org/abs/2612.07595}{arXiv:2612.07595} (2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

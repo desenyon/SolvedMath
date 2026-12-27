@@ -1,0 +1,6 @@
+377 requested 43730 theorems in closure 0 missing [] {'propext', 'Classical.choice', 'Quot.sound'}
+377 audited
+67 modules
+external.txt six external acceptances
+clean/check.log six external acceptances
+5e64c497c390b4d9f42579a3aed7de9a370752479b0517d88f9995806a7a6ce2 matching exports
