@@ -1,0 +1,468 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sg}{\sigma}
+\newcommand{\ent}{H}
+\date{27 December 2026. Research draft.}
+\newcommand{\Gram}{\operatorname{Gram}}
+\title[Drury's inequality in real rank two]{The sharp constant in Drury's transposition inequality for real rank two}
+\hypersetup{pdftitle={The sharp constant in Drury's transposition inequality for real rank two},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+For a real positive semidefinite matrix of rank at most two, the
+permanent terms in which a given index belongs to a transposition
+sum to at most $(1+\sqrt7)/6$ times the permanent. The constant is
+optimal over all orders. Two vectors with opposite first coordinates,
+together with repetitions of a single transverse vector, give a
+sequence approaching the bound. For the upper bound we express a sum
+of squared deletion coefficients as a quadratic form. The coefficients
+of a second polynomial give two corrections to this form. After
+separating even and odd degrees, four finite matrix certificates suffice
+for the estimate in arbitrary degree.
+\end{abstract}
+\maketitle
+
+\section{The constant}
+Let $A$ be a real positive semidefinite matrix with positive diagonal
+on $\{*\}\cup I$, where $*\notin I$ and $m=|I|\ge1$. Write $A(J)$ for
+the principal submatrix obtained by deleting $J$. The permanent of
+the empty matrix is one. Following Schubr \cite[(1)]{Growth}, set
+\[
+  S(A)=\sum_{r\in I} A_{*r}^2\,\per A(\{*,r\}),\qquad
+  \rho(A)=\frac{S(A)}{\per A}.
+\]
+The factor $A_{*r}^2$ accounts for the transposition of $*$ and $r$.
+The question concerns a sum of signed weights, so a bound by the
+total weight requires proof.
+
+\begin{theorem}\label{main}
+Over the matrices above, with the order allowed to vary,
+\[
+ \sup_{\operatorname{rank} A=2}\rho(A)
+ =\sup_{\operatorname{rank} A\le2}\rho(A)
+ = L,\qquad L=\frac{1+\sqrt7}{6}.
+\]
+\end{theorem}
+
+Zhang \cite[\S7]{Zhang} records Drury's conjecture and the associated
+transposition inequality $S(A)\le\per A$. This inequality fails in
+general \cite{Lavi,First}. Schubr \cite[Theorem~1.1]{Growth} found
+logarithmic growth in the order, already for complex rank two and
+real rank three. For real rank two, numerical experiments
+\cite[Remark~6.1]{First} gave values up to $0.6011$. The question of
+the optimal uniform constant appears at the end of
+\cite[\S7]{Question}. The bound in \cite[Theorem~1.2]{Growth} is
+$4/3$. Theorem~\ref{main} gives a constant between $0.6076252185$ and
+$0.6076252186$.
+
+We first pass to products of real affine factors. A quadratic
+polynomial in this model gives the lower bound and identifies a
+direction on which the sharp upper estimate must be exact. The main
+difficulty is to preserve this direction while controlling all higher
+coefficients. We do this by adjusting the quadratic form along its
+antidiagonals.
+
+\section{A polynomial model and the lower bound}
+Write $A$ as the Gram matrix of real vectors $(a_i,b_i)$ with
+$b_*=0$ and $a_*\ne0$. To see this directly, put
+$R_{ij}=A_{**}A_{ij}-A_{*i}A_{*j}$. The diagonal of $R$ is
+nonnegative. The order-three minors of $A$ give
+$R_{ij}R_{kk}=R_{ik}R_{jk}$. If $R_{kk}>0$, put
+$c_i=R_{ik}/\sqrt{R_{kk}}$. Otherwise, if all diagonal entries
+vanish, the same identity gives $R=0$ and we take $c_i=0$.
+Then $(a_i,b_i)=(A_{*i},c_i)/\sqrt{A_{**}}$ works.
+
+Define
+\[
+ p(z)=\prod_{r\in I}(b_r+a_rz)=\sum_{k\ge0}x_kz^k,\qquad
+ p_r(z)=\prod_{s\in I\setminus\{r\}}(b_s+a_sz).
+\]
+All coefficients beyond the degree are zero. Let
+\[
+ \delta_{ij}=\sum_{r\in I} a_r^2 [z^i]p_r(z)\,[z^j]p_r(z).
+\]
+For clarity, each coefficient operator here applies to just one copy
+of $p_r$.
+
+\begin{lemma}\label{gram}
+The permanent is positive, and
+\begin{align}
+ a_*^{-2}\per A&=\sum_{k=0}^{m}(m-k)!(k+1)!\,x_k^2,\label{den}\\
+ a_*^{-2} S(A)&=\sum_{k=1}^{m}(m-k)!(k-1)!\,\delta_{k-1,k-1}.\label{num}
+\end{align}
+\end{lemma}
+\begin{proof}
+For any list of $h$ vectors, form the polynomial $f$ by multiplying
+their affine factors. In the expansion of the permanent of their Gram
+matrix, each index on each side chooses a coordinate. If $j$ indices
+on each side choose the first coordinate, exactly $j!(h-j)!$
+permutations match the two choices. Unequal counts give no matches.
+Thus the contribution at $j$ is $j!(h-j)!([z^j]f)^2$. This is the
+two-coordinate form of the permanent inner product \cite{MN}.
+
+Use $f=a_*zp$ for the full list. Each factor is nonzero by the
+diagonal hypothesis, proving positivity and \eqref{den}. For a
+deletion use $f=p_r$, multiply by $a_*^2a_r^2$ and sum over $r$.
+Putting $j=k-1$ gives \eqref{num}.
+\end{proof}
+
+For $r\ge0$ an integer, take the distinguished vector $(1,0)$, the
+pair $(s,1),(-s,1)$, and $r$ copies of $(0,1)$, with
+$s^2=L(r+1)$. These vectors span the plane. Now
+$p(z)=1-s^2z^2$, and only the two deletions of the pair contribute
+to $S(A)$. Lemma~\ref{gram} gives
+\[
+ \per A=(r+2)!+6r!s^4,\qquad S(A)=2(r+1)!s^2+2r!s^4.
+\]
+In particular,
+\[
+ \rho(A)=\frac{2L+2L^2}{1+6L^2+1/(r+1)}
+ \longrightarrow L
+\]
+by $6L^2=2L+1$. This proves both lower bounds.
+
+\section{The one-variable estimate}
+We will prove that every such product of real affine factors satisfies
+\begin{equation}\label{line}
+ N:=\sum_{k\ge1}(k-1)!\,\delta_{k-1,k-1}
+ \ \le\ L\sum_{k\ge0}(k+1)!\,x_k^2=:L D.
+\end{equation}
+There is no restriction on the slopes or the constant terms.
+To recover the missing factorials in Lemma~\ref{gram}, replace every
+$b_r$ by $\sqrt t\,b_r$ with $t>0$. In the sums for $D$ and $N$,
+both terms indexed by $k$ acquire the factor $t^{m-k}$. Integrate
+against $\e^{-t}\dd t$ on $(0,\infty)$. Since the sums are finite
+and the integral of $t^{m-k}$ with this weight is $(m-k)!$ for
+$0\le k\le m$, \eqref{line} gives the required upper bound.
+
+\subsection{Two coefficient identities}
+The product rule gives
+\[
+ (w-z)\sum_{i,j\ge0}\delta_{ij}z^i w^j
+ =p'(z)p(w)-p(z)p'(w).
+\]
+Indeed, the summand for $r$ on the right has the factor
+$a_r((b_r+a_rw)-(b_r+a_rz))$. Compare the coefficients of
+$z^i w^{2k-1-i}$ for $0\le i<k$ and sum. The left side telescopes,
+and for $k\ge1$ we obtain
+\begin{equation}\label{delete}
+ \delta_{k-1,k-1}= kx_k^2-\sum_{i=0}^{k-1}2(k-i)x_i x_{2k-i}.
+\end{equation}
+A second identity uses $p(-z)p(z)$. Put
+\[
+ y_k=[t^k]\prod_{r\in I}(b_r^2+a_r^2t),\qquad d_k=k!\,y_k.
+\]
+We have $y_k\ge0$ and
+\begin{equation}\label{alt}
+ (-1)^k y_k=\sum_{i=0}^{2k}(-1)^i x_i x_{2k-i}.
+\end{equation}
+This is where real coefficients enter the argument.
+
+\begin{lemma}\label{newton}
+For $0\le i\le j$ we have $d_i d_{j+1}\le d_{i+1}d_j$.
+\end{lemma}
+\begin{proof}
+The sequence $(1,0,\ldots)$ has the property. Adjoining a factor
+$B+Ct$ with $B,C\ge0$ replaces $d_i$ by $B d_i+C i d_{i-1}$,
+with the second term zero at $i=0$. Take $i<j$. On expansion the
+$B^2$ terms satisfy the old inequality. For the $C^2$ terms use
+$i(j+1)\le(i+1)j$ and $d_{i-1}d_j\le d_i d_{j-1}$ when $i>0$.
+For the mixed terms we need
+\[
+ (j+1)d_i d_j+i d_{i-1}d_{j+1}
+ \le(i+1)d_i d_j+j d_{i+1}d_{j-1}.
+\]
+The left side is at most $(i+j+1)d_i d_j$ and the right side at
+least that much by the old inequalities. Terms multiplied by $i=0$
+are omitted throughout. The case $i=j$ is equality.
+\end{proof}
+
+\subsection{Choosing a correction}
+For a sequence $h$ put $C(h)=\sum_{k\ge0}(-1)^k h_k y_k$.
+We use the following two choices.
+\begin{itemize}
+\item If $d_2\le4d_3$, use $h_2=-4/25$, $h_3=-2$, and set all
+other entries to zero. Call this case F.
+\item If $4d_3<d_2$, use $h_0=h_1=h_2=0$, $h_3=6-12L$ and
+\begin{equation}\label{rec}
+ Lh_{k+1}=h_k+\big((k-1)L-1\big)k!\quad (k\ge3).
+\end{equation}
+Call this case N. In particular $h_4=0$.
+\end{itemize}
+The recurrence is chosen to preserve the direction of $1-Lz^2$,
+as we will see below.
+
+\begin{lemma}\label{positive}
+In either case $\abs{h_k}\le k!$ for all $k$, and the chosen
+correction satisfies $C(h)\ge0$.
+\end{lemma}
+\begin{proof}
+In case F the bound on $h_k$ is immediate and
+$C(h)=2y_3-4y_2/25\ge0$ because $y_2\le12y_3$.
+In case N use $3/5\le L\le61/100$ for the initial values. For $k\ge3$
+we have $(k-1)L-1\ge0$. If $\abs{h_k}\le k!$, \eqref{rec} gives
+$L\abs{h_{k+1}}\le(k-1)Lk!$, which suffices.
+
+Now $d_2>0$, so Lemma~\ref{newton} with $i=2$ gives
+$4d_{j+1}\le d_j$ for all $j\ge2$. The terms from $k=5$ onward
+cost at most $2d_5\le d_3/8$ in absolute value, by summing the finite
+geometric bound. The term at $3$ contributes
+$(12L-6)y_3\ge(6/5)y_3$, more than enough to cover $d_3/8$.
+\end{proof}
+
+\section{Quadratic forms in the two parities}
+For either choice of $h$ we prove $LD-N-C(h)\ge0$.
+Fix $e\in\{0,1\}$. Throughout this section put
+\[
+ i=2u+e,\qquad j=2v+e,\qquad k=u+v+e.
+\]
+Define a symmetric matrix by
+\begin{align}
+ A^{(e)}_{uv}&=\ind_{u=v}L(i+1)!+G_{uv},\label{coeff}\\
+ G_{uv}&=-(-1)^e h_k+
+ \begin{cases}
+  0 & u=v,\ i=0,\\
+  -i! & u=v,\ i>0,\\
+  |u-v|(k-1)! & u\ne v .
+ \end{cases}\notag
+\end{align}
+We suppress the choices of $e$ and $h$ when clear.
+Using \eqref{delete} and \eqref{alt} gives
+\begin{equation}\label{split}
+ LD-N-C(h)=
+ \sum_{e=0}^1\sum_{u,v\ge0} A^{(e)}_{uv}\,x_{2u+e}x_{2v+e}.
+\end{equation}
+Indeed, for $i<j$ with $i+j=2k$, the factor $k-i$ in
+\eqref{delete} equals $v-u$. The two orders of the pair supply the
+factor two. On the diagonal, $k(k-1)!=k!$ occurs only for $k>0$.
+
+There is one null direction to account for before estimating the
+large indices. In case N with $e=0$,
+\begin{equation}\label{null}
+ A^{(0)}_{0v}=L A^{(0)}_{1v}\qquad(v\ge0).
+\end{equation}
+For $v=0,1,2$ the two rows begin with
+$(L,1,2)$ and $(1,6L-2,2-h_3)$, respectively. Use $6L^2=2L+1$.
+For $v\ge3$ the identity reads
+$v!-h_v=L((v-1)v!-h_{v+1})$, precisely \eqref{rec}.
+Thus replacing $(x_0,x_2)$ by $(0,x_2+Lx_0)$ leaves this form
+unchanged. We make this replacement only in the indicated case.
+
+\subsection{A row estimate}
+Choose any $n\ge40$ with $2n>m$ and truncate both forms to
+$0\le u,v<n$. Put
+\[
+ w_0=2^{39}39!,\qquad w_u=\frac{w_0}{2^u u!},\qquad
+ H_r=2^{r+1}r!\,w_0.
+\]
+The normalization makes $w_0,\ldots,w_{39}$ integers.
+
+\begin{lemma}\label{rows}
+For $r\ge0$ and every finite cutoff $n$,
+\[
+ \sum_{v<n}(r+v)!\,w_v\le H_r.
+\]
+For $u\ge40$ and either parity,
+$2H_{u+e}\le L(2u+e+1)!\,w_u$.
+\end{lemma}
+\begin{proof}
+Write $E(r,v)=(r+v)!\,w_v$. The row with $r=0$ is geometric
+with ratio $1/2$. For $r\ge1$,
+\[
+ E(r,v+1)=rE(r-1,v+1)+\tfrac12 E(r,v),\qquad
+ E(r,0)=rE(r-1,0).
+\]
+By induction on $r$, the row sum is at most $rH_{r-1}$ plus
+half itself. This gives the first assertion.
+For the second, the ratio
+\[
+ \frac{H_{u+e}}{(2u+e+1)!\,w_u}
+ =\frac{2^{2u+e+1}u!(u+e)!}{(2u+e+1)!}
+\]
+is at most $3/10$ at $u=40$ by integer comparison for $e=0,1$.
+Its ratio from $u$ to $u+1$ is
+$4(u+1)(u+e+1)/((2u+e+2)(2u+e+3))\le1$.
+Use $L\ge3/5$.
+\end{proof}
+
+\subsection{Reduction to order forty}
+Write $x_{2u+e}=w_u z_u$ after the possible replacement in
+\eqref{null}. For $0\le u,v<40$ put
+\begin{align}
+ P_u&=2w_u\left(H_{u+e}-\sum_{v<40}(u+v+e)!\,w_v\right),\notag\\
+ K_{uv}&=w_u w_v A^{(e)}_{uv}-\ind_{u=v}P_u.\label{core}
+\end{align}
+In case N for $e=0$, set the zeroth row and column of $K$ to zero
+after this subtraction, since $z_0=0$.
+
+\begin{lemma}\label{reduction}
+The form for parity $e$ in \eqref{split} is bounded below by
+$\sum_{u,v<40}K_{uv}z_uz_v$.
+\end{lemma}
+\begin{proof}
+Whenever $\max(u,v)\ge40$, we have $\abs{G_{uv}}\le2k!$
+by Lemma~\ref{positive} and $\abs{u-v}\le k$.
+Apply $2\abs{z_u z_v}\le z_u^2+z_v^2$ to these entries. By
+symmetry, the total cost against $z_u^2$ is at most
+\[
+ 2 w_u\sum_{\substack{v<n\\\max(u,v)\ge40}}(u+v+e)!\,w_v.
+\]
+For $u<40$ this is at most $P_u$ by Lemma~\ref{rows}. For $u\ge40$
+it is at most $2w_uH_{u+e}$, which is covered by the positive diagonal
+$L(i+1)!\,w_u^2$ by the same lemma.
+\end{proof}
+
+\section{The finite certificates}
+\begin{lemma}\label{finite}
+Each of the four matrices $K$ in \eqref{core} is positive semidefinite.
+\end{lemma}
+\begin{proof}
+We give the integer checks, including the reduction of the algebraic
+entries. In case N write $h_k=B_k+C_k L$, starting with zero pairs
+for $k<3$ and $(6,-12)$ at $k=3$. Since $1/L=6L-2$,
+\eqref{rec} gives for $k\ge3$
+\begin{align*}
+ B_{k+1}&=C_k-2(B_k-k!)+(k-1)k!,\\
+ C_{k+1}&=6(B_k-k!).
+\end{align*}
+Thus every entry of $K$ is affine in $L$ after reduction. In case F
+this is immediate.
+
+Set $q=10^{10}$ and $T=6076252185$. Squaring the bounds for
+$\sqrt7$ gives $T\le qL\le T+1$. Let $J(t)$ be $qK$ with $L$
+replaced by $t/q$ in the affine expressions. Both $J(T)$ and
+$J(T+1)$ are integer matrices, and $qK$ is their convex combination.
+The order of operations matters here. We reduce the recurrence in
+$\mathbb Q(\sqrt7)$ before substituting either endpoint.
+
+For each case and parity the certificate consists of three integer
+columns $c_1,c_2,c_3$, common to both endpoints. One column is zero
+in the even part of case N. Set
+\[
+ U(t)=J(t)-\sum_{\ell=1}^3 c_\ell c_\ell^{\mathsf T}.
+\]
+The following are the finite checks. Each row of the table covers both
+endpoints and all forty row indices.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+Case & $e$ & Row tests passed & Certificate in the Lean sources\\
+\midrule
+F & 0 & $80/80$ & \texttt{R/FarEven.lean}\\
+F & 1 & $80/80$ & \texttt{R/FarOdd.lean}\\
+N & 0 & $80/80$ & \texttt{R/NearEven.lean}\\
+N & 1 & $80/80$ & \texttt{R/NearOdd.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The test on row $u$ is
+\begin{equation}\label{integer}
+ 2U(t)_{uu}\ \ge\ \sum_{v=0}^{39}\abs{U(t)_{uv}}.
+\end{equation}
+The sum includes the diagonal. This implies a nonnegative diagonal
+that dominates the sum of the absolute off-diagonal entries. Applying
+$2\abs{z_uz_v}\le z_u^2+z_v^2$ shows that $U(t)$ is positive
+semidefinite. Adding the three squares, interpolating and dividing by
+$q$ proves the lemma.
+\end{proof}
+
+\subsection{Reproducing the columns}
+Here is a short way to obtain the certificate data. Start with
+$J(T)$ and subtract $q(2u+e+1)!\,w_u^2/10000$ from each diagonal
+entry to allow room for rounding. Call the working matrix $V$.
+Visit $s=0,1,2$ in order, skipping $0$ in the even part of case N.
+At step $s$ take
+\[
+ c_j=\begin{cases}
+  0&j<s,\\
+  \operatorname{trunc}\big(V_{sj}/\sqrt{V_{ss}}\big)&j\ge s
+ \end{cases}
+\]
+with truncation towards zero. Save the column $c$ and replace
+$V$ by $V-cc^{\mathsf T}$. Pad with a zero column if necessary.
+The accompanying script uses 130 decimal digits for this search.
+Only the stored integers enter \eqref{integer}, which is checked
+against the original endpoint matrices with no diagonal allowance.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose the correction by comparing $d_2$ with $4d_3$.
+Lemmas~\ref{reduction} and \ref{finite} make both forms in
+\eqref{split} nonnegative. Thus $LD-N\ge C(h)\ge0$ by
+Lemma~\ref{positive}. Integrating \eqref{line} as above and using
+Lemma~\ref{gram} gives $\rho(A)\le L$. The sequence in Section~2
+has rank exactly two and its ratios converge to $L$.
+\end{proof}
+
+\section*{Formal verification}
+The two least upper bound statements are
+\texttt{Plane.at\_most\_two} and \texttt{Plane.exactly\_two} in
+\texttt{TwoPlane.lean}. The index type is an arbitrary finite type
+with a distinguished element adjoined. The development uses Lean
+4.35.0. The modules \texttt{R.Rank}, \texttt{R.Words} and
+\texttt{R.Matrix} implement the reduction to coefficients.
+The lower construction is in \texttt{R.Example} and the limit is
+in the root file.
+
+The identities and the choice of correction are in \texttt{R.Delete},
+\texttt{R.Binary}, \texttt{R.Newton} and \texttt{R.Corrections}.
+The quadratic form estimates use \texttt{R.Null}, \texttt{R.Weights},
+\texttt{R.Spill} and \texttt{R.Join}. The definitions in
+\texttt{R.Exact} specify the row tests. The four certificate files
+prove them by \texttt{decide +kernel}. The conversion to real quadratic
+forms is in \texttt{R.Sound} and \texttt{R.Cells}.
+Finally, \texttt{R.Block} and \texttt{R.Line} assemble the
+one-variable bound, and \texttt{R.Scale} and \texttt{R.Gamma}
+restore the second factorial. The proof has no dependency on the
+column search or on numerical tests of individual matrices.
+
+\begin{thebibliography}{9}
+\bibitem{Lavi} Y. Lavi, \emph{Complex and real counterexamples to an
+inequality arising from Drury's conjecture},
+\href{https://hexagonmath.org/pdf/2611.00198}{Hexagon 2611.00198} (2026).
+\bibitem{MN} M. Marcus and M. Newman, \emph{The permanent function as
+an inner product}, Bull. Amer. Math. Soc. \textbf{67} (1961), 223--224.
+\bibitem{First} S. Schubr, \emph{Counterexamples to a permanental
+inequality of Drury for positive semidefinite matrices}, Luminary
+Research Archive, \href{https://doi.org/10.5281/zenodo.24565664}{LO-2026-0211,
+edition 1} (2026).
+\bibitem{Question} S. Schubr, \emph{Sharp logarithmic growth of Drury's
+transposition ratio for permanents}, Luminary Research Archive,
+\href{https://doi.org/10.5281/zenodo.25258417}{LO-2026-0623, edition 3}
+(15 December 2026).
+\bibitem{Growth} S. Schubr, \emph{Sharp logarithmic growth of Drury's
+transposition ratio for permanents}, Luminary Research Archive,
+\href{https://doi.org/10.5281/zenodo.25312123}{LO-2026-0623, edition 4}
+(16 December 2026).
+\bibitem{Zhang} F. Zhang, \emph{An update on a few permanent conjectures},
+Spec. Matrices \textbf{4} (2016), 305--316.
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

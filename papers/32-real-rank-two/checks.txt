@@ -1,0 +1,3 @@
+Four sets of columns reproduced and 320 integer row bounds checked.
+182 permutation comparisons passed at orders 2 through 8.
+Six rational two-slope examples passed through order 131.

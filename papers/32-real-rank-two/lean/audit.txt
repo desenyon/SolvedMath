@@ -1,0 +1,252 @@
+def Plane.scores : (ℕ → Prop) → Set ℝ :=
+fun P =>
+  {x |
+    ∃ I x_1 x_2 A,
+      1 ≤ Fintype.card I ∧ A.PosSemidef ∧ (∀ (i : Option I), 0 < A i i) ∧ P A.rank ∧ x = Plane.selected A / A.permanent}
+def Plane.selected : {I : Type} → [Fintype I] → [DecidableEq I] → Matrix (Option I) (Option I) ℝ → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] A => ∑ i, A none (some i) ^ 2 * (Plane.omitTwo A i).permanent
+def Plane.omitTwo : {I : Type} → Matrix (Option I) (Option I) ℝ → (i : I) → Matrix { j // j ≠ i } { j // j ≠ i } ℝ :=
+fun {I} A i => A.submatrix (fun j => some ↑j) fun j => some ↑j
+def Plane.sharp : ℝ :=
+(1 + √7) / 6
+def Plane.gram2 : {I : Type} → (I → ℝ) → (I → ℝ) → Matrix I I ℝ :=
+fun {I} a b => Matrix.of fun i j => a i * a j + b i * b j
+def Plane.exampleA : (r : ℕ) → Matrix (Option (Plane.Idx r)) (Option (Plane.Idx r)) ℝ :=
+fun r => Plane.gram2 (Plane.ax r) (Plane.byR r)
+def Plane.rates : ℕ → ℝ :=
+fun r => Plane.selected (Plane.exampleA r) / (Plane.exampleA r).permanent
+def Plane.ax : (r : ℕ) → Option (Plane.Idx r) → ℝ :=
+fun r x =>
+  match x with
+  | none => 1
+  | some (Sum.inl false) => Plane.level r
+  | some (Sum.inl true) => -Plane.level r
+  | some (Sum.inr val) => 0
+def Plane.byR : (r : ℕ) → Option (Plane.Idx r) → ℝ :=
+fun r x =>
+  match x with
+  | none => 0
+  | some val => 1
+def Plane.level : ℕ → ℝ :=
+fun r => √(Plane.sharp * (↑r + 1))
+def Plane.seqP : {I : Type} → (I → ℝ) → (I → ℝ) → Finset I → ℕ → ℝ :=
+fun {I} a b s => ⇑(Plane.prodLin a b s).coeff
+def Plane.numLine : {I : Type} → [DecidableEq I] → (I → ℝ) → (I → ℝ) → Finset I → ℕ → ℝ :=
+fun {I} [DecidableEq I] a b s k => if k = 0 then 0 else Plane.fac (k - 1) * Plane.deleted a b s (k - 1) (k - 1)
+def Plane.denLine : {I : Type} → (I → ℝ) → (I → ℝ) → Finset I → ℕ → ℝ :=
+fun {I} a b s k => Plane.fac (k + 1) * Plane.seqP a b s k ^ 2
+def Plane.deleted : {I : Type} → [DecidableEq I] → (I → ℝ) → (I → ℝ) → Finset I → ℕ → ℕ → ℝ :=
+fun {I} [DecidableEq I] a b s i j => ∑ r ∈ s, a r ^ 2 * Plane.seqP a b (s.erase r) i * Plane.seqP a b (s.erase r) j
+def Plane.corr : Bool → ℕ → ℝ :=
+fun near k => if near = true then Plane.hc k else if k = 3 then -2 else if k = 2 then -4 / 25 else 0
+def Plane.adjustment : Bool → ℕ → ℝ :=
+fun near k => (-1) ^ k * Plane.corr near k
+def Plane.hc : ℕ → ℝ :=
+fun n => ↑(Plane.hh n).1 + ↑(Plane.hh n).2 * Plane.sharp
+def Plane.coeff : Bool → ℕ → Plane.K :=
+fun near e u v => Plane.defect near e u v + if u = v then Plane.diag e u else 0
+def Plane.weight : ℕ → ℕ → ℝ :=
+fun m k => Plane.fac (m - k) * Plane.fac k
+def Plane.cell : Bool → ℕ → ℕ → ℕ → ℤ → ℤ :=
+fun near e u v t =>
+  if (near && e == 0 && (u == 0 || v == 0)) = true then 0
+  else
+    have i := 2 * u + e;
+    have k := u + v + e;
+    have b := if u = v then if i = 0 then 0 else -↑(Plane.sf i) else ↑((u - v + (v - u)) * Plane.sf (k - 1));
+    (b * Plane.d - (-1) ^ e * Plane.hval near k t) * Plane.w u * Plane.w v +
+      if u = v then ↑(Plane.sf (i + 1)) * t * Plane.w u * Plane.w u - Plane.penalty e u else 0
+def Plane.hh : ℕ → ℤ × ℤ :=
+fun t =>
+  Nat.rec (0, 0)
+    (fun i z =>
+      if i < 2 then (0, 0)
+      else
+        if i = 2 then (6, -12)
+        else (z.2 - 2 * (z.1 - ↑(Plane.sf i)) + ↑(i - 1) * ↑(Plane.sf i), 6 * (z.1 - ↑(Plane.sf i))))
+    t
+def Plane.valid : Bool → ℕ → Plane.Cert → Bool :=
+fun near e P =>
+  Plane.batch (Plane.residual near e P Plane.lo) 40 && Plane.batch (Plane.residual near e P (Plane.lo + 1)) 40
+Plane.sharp_constant : sSup (Plane.scores fun k => k ≤ 2) = (1 + √7) / 6
+Plane.at_most_two : IsLUB (Plane.scores fun k => k ≤ 2) ((1 + √7) / 6)
+Plane.exactly_two : IsLUB (Plane.scores fun k => k = 2) ((1 + √7) / 6)
+Plane.optimal (P : ℕ → Prop) (h : P 2) (hp : ∀ (k : ℕ), P k → k ≤ 2) : IsLUB (Plane.scores P) Plane.sharp
+Plane.limiting : Filter.Tendsto Plane.rates Filter.atTop (nhds Plane.sharp)
+Plane.ratio_formula (r : ℕ) :
+  Plane.rates r = (2 * Plane.sharp + 2 * Plane.sharp ^ 2) / (1 + 6 * Plane.sharp ^ 2 + 1 / (↑r + 1))
+Plane.example_rank (r : ℕ) : (Plane.exampleA r).rank = 2
+Plane.example_psd (r : ℕ) : (Plane.exampleA r).PosSemidef
+Plane.example_diag (r : ℕ) (i : Option (Plane.Idx r)) : 0 < Plane.exampleA r i i
+Plane.matrix_bound {I : Type} [Fintype I] [DecidableEq I] {A : Matrix (Option I) (Option I) ℝ} (ha : A.PosSemidef)
+  (hp : ∀ (i : Option I), 0 < A i i) (hr : A.rank ≤ 2) : 0 < A.permanent ∧ Plane.selected A / A.permanent ≤ Plane.sharp
+Plane.per_pos {I : Type} [Fintype I] [DecidableEq I] (x y : I → ℝ) (hp : ∀ (i : I), 0 < Plane.gram2 x y i i) :
+  0 < (Plane.gram2 x y).permanent
+Plane.rank_factor {I : Type} [Fintype I] {A : Matrix I I ℝ} (ha : A.PosSemidef) (hr : A.rank ≤ 2) (o : I)
+  (hp : 0 < A o o) : ∃ a b, A = Plane.gram2 a b ∧ b o = 0
+Plane.permanent_coeff {I : Type} (a b : I → ℝ) [Fintype I] [DecidableEq I] {n : ℕ} (hn : Fintype.card I < n) :
+  (Plane.gram2 a b).permanent = ∑ k ∈ Finset.range n, Plane.weight (Fintype.card I) k * Plane.seqP a b Finset.univ k ^ 2
+Plane.two_var {I : Type} [DecidableEq I] (a b : I → ℝ) (s : Finset I) {n : ℕ} (hn : 40 ≤ n) (hs : s.card < 2 * n) :
+  ∑ k ∈ Finset.range (2 * n), Plane.fac (s.card - k) * Plane.numLine a b s k ≤
+    Plane.sharp * ∑ k ∈ Finset.range (2 * n), Plane.fac (s.card - k) * Plane.denLine a b s k
+Plane.line_ineq {I : Type} [DecidableEq I] (a b : I → ℝ) (s : Finset I) {n : ℕ} (hn : 40 ≤ n) (hs : s.card < 2 * n) :
+  ∑ k ∈ Finset.range (2 * n), Plane.numLine a b s k ≤ Plane.sharp * ∑ k ∈ Finset.range (2 * n), Plane.denLine a b s k
+Plane.coeff_pos (near : Bool) {e n : ℕ} (he : e ≤ 1) (hn : 40 ≤ n) (x : ℕ → ℝ) :
+  0 ≤ Plane.qform (Finset.range n) (Plane.coeff near e) x
+Plane.core_pos (near : Bool) {e : ℕ} (he : e ≤ 1) (x : ℕ → ℝ) : 0 ≤ Plane.qform (Finset.range 40) (Plane.core near e) x
+'Plane.ratio_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.limiting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.in_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sharp_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.lin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.lin_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.insert_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.insert_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.empty_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.seq_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.shape_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.neg_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.alt_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.base_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.term_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.block_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.mirrored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.base_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.penalty_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.corr_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.cell_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.blend_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.core_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.mpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.adj_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.small_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.large_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.correction_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.diff_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.cut_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.cut_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.del_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.del_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.del_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.deleted_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.level_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.size_idx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.example_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.example_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.example_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.product_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.xs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.vanish_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.example_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.gone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.vanished_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.first_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.example_sel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.verifyFarEven' depends on axioms: [propext]
+'Plane.verifyFarOdd' depends on axioms: [propext]
+'Plane.equiv_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.match_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sum_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.radial_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.mix_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.two_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.pad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.res_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.residual_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.entry_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.diag_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.correction_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.term_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.line_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.per_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.full_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.card_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.erased_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.selected_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.matrix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.verifyNearEven' depends on axioms: [propext]
+'Plane.verifyNearOdd' depends on axioms: [propext]
+'Plane.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.square_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.Shape.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.shape_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.coeff_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.hc0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.hc1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.hc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.hc4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.move_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.qadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.qscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.qsq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.pair_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sum_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.qdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.res_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.small_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.res_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.res_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.rank_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.gram_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.seq_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sq_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.den_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.num_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sharp_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sharp_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sharp_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sharp_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sharp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sf_eq' does not depend on any axioms
+'Plane.hc3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.hc_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.hc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.isum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.batch_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.batch_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.cell_symm' depends on axioms: [propext, Quot.sound]
+'Plane.outer_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.endpoint_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.has_cert' depends on axioms: [propext]
+'Plane.blend_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.spill_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.spill_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.fac_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.fac_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.w0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.wt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.wt_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.wt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.wt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.entry_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.entry_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.sum_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.tail_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.tally_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.tally_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.tally_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.lin_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.expand_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.coeff_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.gram_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.row_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.permanent_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
