@@ -103,6 +103,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 33](papers/33-simplex-four/) uses Lean 4.35.0. [Four.simplex_stieltjes](papers/33-simplex-four/lean/SimplexFour.lean) covers all replication orders in the permanent and Laguerre formulas. The [axiom audit](papers/33-simplex-four/lean/audit.txt), [local replay](papers/33-simplex-four/lean/local-replay.txt) and [external checks](papers/33-simplex-four/lean/external.txt) cover 176 named theorems in 31 modules including the root.
 
+## Kronecker permanent manuscript 34
+
+[Paper 34](papers/34-chiral-permanents/) uses Lean 4.35.0. [Orbit.dominance_failure and Orbit.coefficient_failure](papers/34-chiral-permanents/lean/Chiral.lean) address positive definite tensor squares and positive semidefinite coefficient tests. [Chir.skew_real](papers/34-chiral-permanents/lean/C/Skew.lean) certifies the example of order five. The [verification record](papers/34-chiral-permanents/#verification) covers all 815 named theorems in 69 modules, with two builds and six external checks of each proof export.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

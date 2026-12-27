@@ -8,7 +8,7 @@
   <a href="#open-problems">Open problems</a>
 </p>
 
-**SolvedMath** collects 33 manuscripts in combinatorics, complex geometry, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
+**SolvedMath** collects 34 manuscripts in combinatorics, complex geometry, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
 
 > **From the cover** · How many ways can you color the nine edges of $K_{3,3}$ with two colors so that every vertex sees both colors? The diagram shows one of 102. [Paper 10](papers/10-stars/) proves why disjoint copies of this graph attain the sharp bound.
 
@@ -33,7 +33,7 @@ Naitik Gupta reviewed the original proofs and calculations in these ten preprint
 | **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
 | **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
 
-### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 and 33
+### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33 and 34
 
 These AI-generated manuscripts await independent human review of the arguments and their historical priority. Paper 11 also uses a cited case and 41 externally checked refutations for its finite threshold.
 
@@ -62,6 +62,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 | **31** | [The second term in Drury’s transposition ratio](papers/31-drury-transposition/main.pdf)<br>[Notes](papers/31-drury-transposition/) · [Source](papers/31-drury-transposition/source.zip) | [Transposition ratio](papers/31-drury-transposition/#proof-guide) |
 | **32** | [The sharp constant in Drury’s transposition inequality for real rank two](papers/32-real-rank-two/main.pdf)<br>[Notes](papers/32-real-rank-two/) · [Source](papers/32-real-rank-two/source.zip) | [Real rank two](papers/32-real-rank-two/#proof-guide) |
 | **33** | [A Stieltjes moment representation for the regular tetrahedron](papers/33-simplex-four/main.pdf)<br>[Notes](papers/33-simplex-four/) · [Source](papers/33-simplex-four/source.zip) | [Simplex moments](papers/33-simplex-four/#proof-guide) |
+| **34** | [Counterexamples to chiral dominance for Kronecker permanents](papers/34-chiral-permanents/main.pdf)<br>[Notes](papers/34-chiral-permanents/) · [Source](papers/34-chiral-permanents/source.zip) | [Tensor permanents](papers/34-chiral-permanents/#proof-guide) |
 
 <details>
 <summary><strong>Scope, assumptions and prior work</strong></summary>
@@ -90,6 +91,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **31** answers [the first question at the end of Section 7](papers/31-drury-transposition/LITERATURE.md) in the third edition of Schubr’s paper on Drury’s transposition ratio. Over both fields the loss from log n equals log log log n up to a bounded error.
 - **32** answers [the second question at the end of Section 7](papers/32-real-rank-two/LITERATURE.md) in the third edition of Schubr’s paper on Drury’s transposition ratio. The sharp uniform constant over real matrices of rank at most two is (1 + √7)/6.
 - **33** answers [Eriksson’s tetrahedral moment question](papers/33-simplex-four/LITERATURE.md). One probability measure on [0, 256/81] represents every normalized permanent of the repeated simplex matrix.
+- **34** refutes [Eriksson’s chiral dominance conjecture](papers/34-chiral-permanents/LITERATURE.md). Even for positive definite matrices, the permanent of a tensor square can be arbitrarily small relative to that of the conjugate product.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 
@@ -133,6 +135,7 @@ Each project records partial results and a remaining gap. All three conjectures 
 | Paper 31 | 4.35.0 | [Standalone proof and replay instructions](papers/31-drury-transposition/#verification) |
 | Paper 32 | 4.35.0 | [Standalone proof and replay instructions](papers/32-real-rank-two/#verification) |
 | Paper 33 | 4.35.0 | [Standalone proof and replay instructions](papers/33-simplex-four/#verification) |
+| Paper 34 | 4.35.0 | [Standalone proofs and replay instructions](papers/34-chiral-permanents/#verification) |
 | Paper 03, Section 4 | 4.35.0 | [Calculus proof and comparison](calculus/) |
 | Open problems | 4.34.1 | [Project-specific replay instructions](research/#reproduction) |
 
