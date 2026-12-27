@@ -44,6 +44,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-27](https://github.com/desenyon/SolvedMath/commit/8eae3013f5040c48709a1af04c79f4bc5dc73366) | **34** [Counterexamples to chiral dominance for Kronecker permanents](papers/34-chiral-permanents/main.pdf) | [Tensor permanents](papers/34-chiral-permanents/#proof-guide) |
 | [2026-12-27](https://github.com/desenyon/SolvedMath/commit/64519a1227d3a8e0a9dbdf0c0da3f05cf04c835f) | **35** [Sharp powers in Lieb’s permanent inequality](papers/35-lieb-stability/main.pdf) | [Block permanents](papers/35-lieb-stability/#proof-guide) |
 | [2026-12-27](https://github.com/desenyon/SolvedMath/commit/85e6b60f7cd30d855c53c5b63b41ab936ed7d57f) | **36** [Sharp spectral Bethe bounds for mixed discriminants](papers/36-spectral-bethe/main.pdf) | [Mixed discriminants](papers/36-spectral-bethe/#proof-guide) |
+| [2026-12-27](https://github.com/desenyon/SolvedMath/commit/dd862fe80c589292fa1a32b17f78befe35565776) | **37** [Sharp permanent bounds from fractional packings of bases](papers/37-fractional-bases/main.pdf) | [Subgroup permanents](papers/37-fractional-bases/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -87,5 +88,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **34** [Counterexamples to chiral dominance for Kronecker permanents](papers/34-chiral-permanents/main.pdf) | Both clauses of the chiral conjecture and the related real-part inequality for magic-square coefficients. |
 | Pending review | **35** [Sharp powers in Lieb’s permanent inequality](papers/35-lieb-stability/main.pdf) | Optimal real and complex powers for the two-block permanent gap on correlation matrices. |
 | Pending review | **36** [Sharp spectral Bethe bounds for mixed discriminants](papers/36-spectral-bethe/main.pdf) | A sharp entropy bound on complex mixed discriminants and a variational form under congruences. |
+| Pending review | **37** [Sharp permanent bounds from fractional packings of bases](papers/37-fractional-bases/main.pdf) | A sharp bound from determining sets and a row product inequality for complex correlation matrices. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 and 36 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 and 37 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).

@@ -115,6 +115,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 36](papers/36-spectral-bethe/) uses Lean 4.35.0. The [formal statements](papers/36-spectral-bethe/lean/Bethe.lean) give both upper bounds, equality for the row factor, and examples proving sharpness. The [verification record](papers/36-spectral-bethe/#verification) covers all 248 named theorems in 36 modules. Two builds gave identical exports and six kernels checked each export.
 
+## Subgroup permanents manuscript 37
+
+[Paper 37](papers/37-fractional-bases/) uses Lean 4.35.0. The [formal statements](papers/37-fractional-bases/lean/Bases.lean) cover the row product, fractional packing, transitive action and character inequalities. [Sharpness](papers/37-fractional-bases/lean/M/Sharp.lean) holds in every positive even order. The [verification record](papers/37-fractional-bases/#verification) covers all 377 named theorems in 67 modules. Both exports matched and each passed six kernel checks.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
