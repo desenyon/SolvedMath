@@ -1,0 +1,14 @@
+C.Skew 709 requested 7599 theorems in closure 0 missing ['Classical.choice', 'Quot.sound', 'propext']
+709 audited
+101b9fe082dda66047428c195af8bd83ed0bbae72fdea54f5d694f8808f7c260 duplicate export confirmed
+. 48 modules replayed
+. six checker passes
+clean 48 modules replayed
+clean six checker passes
+Chiral 106 requested 12512 theorems in closure 0 missing ['Classical.choice', 'Quot.sound', 'propext']
+106 audited
+cf3d2d8cb7943d1e3c547ae3932a4a2e1d33e58167566c06eb109d44c1480e21 duplicate export confirmed
+. 21 modules replayed
+. six checker passes
+cleanK 21 modules replayed
+cleanK six checker passes

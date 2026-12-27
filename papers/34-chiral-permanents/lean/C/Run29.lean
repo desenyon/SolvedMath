@@ -1,0 +1,26 @@
+module
+public import C.Data
+
+@[expose] public section
+namespace Chir
+set_option maxHeartbeats 0
+set_option maxRecDepth 10000
+
+theorem calc0830 : cert 830 = 0 := by decide +kernel
+theorem calc0831 : cert 831 = 7389707412210117676187516928 := by decide +kernel
+theorem calc0836 : cert 836 = 54686610454111730535204126720 := by decide +kernel
+theorem calc0837 : cert 837 = 63723617656333724092276408320 := by decide +kernel
+theorem calc0838 : cert 838 = 1461501637330902917994609340954177668940797313024 := by decide +kernel
+theorem calc0839 : cert 839 = 1461501637330902918108218150139553286037308440576 := by decide +kernel
+theorem calc0840 : cert 840 = 1461501637330902918202873286916681610991484534784 := by decide +kernel
+theorem calc0841 : cert 841 = 37835555791154616621386956800 := by decide +kernel
+theorem calc0842 : cert 842 = 4828925178349574855967375360 := by decide +kernel
+theorem calc0843 : cert 843 = 1461501637330902918166630553124434747083882233856 := by decide +kernel
+theorem calc0844 : cert 844 = 1461501637330902918199243446159121200363467702272 := by decide +kernel
+theorem calc0845 : cert 845 = 21347548672935718328834457600 := by decide +kernel
+theorem calc0846 : cert 846 = 1063301425169725153332953088 := by decide +kernel
+theorem calc0847 : cert 847 = 1461501637330902918202632542944122903151526281216 := by decide +kernel
+theorem calc0853 : cert 853 = 1461501637330902918199567815815989272776986853376 := by decide +kernel
+theorem calc0854 : cert 854 = 1461501637330902918101072029493836813290780491776 := by decide +kernel
+
+end Chir

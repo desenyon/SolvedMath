@@ -1,0 +1,201 @@
+@[reducible] def Orbit.Sq : ℕ → Type :=
+fun n => Matrix (Fin n) (Fin n) ℂ
+def Orbit.A : Matrix (Fin 3) (Fin 3) ℂ :=
+Orbit.gm Orbit.uv
+def Orbit.B : Matrix (Fin 6) (Fin 6) ℂ :=
+Orbit.gm Orbit.bv
+def Orbit.T : Matrix (Fin 3) (Fin 3) ℂ :=
+Orbit.tensors Orbit.mv Orbit.nv
+def Orbit.gm : {m : ℕ} → Orbit.Rows m → Matrix (Fin m) (Fin m) ℂ :=
+fun {m} l => Orbit.tensors l l
+def Orbit.uv : Fin 3 → Orbit.Vec :=
+fun i => if ↑i = 0 then Orbit.u else if ↑i = 1 then Orbit.w else Orbit.x
+def Orbit.bv : Fin 6 → Orbit.Vec :=
+fun i => if ↑i < 3 then Orbit.u else if ↑i = 3 then Orbit.v else if ↑i = 4 then Orbit.w else Orbit.x
+def Orbit.mv : Fin 3 → Orbit.Vec :=
+fun i => if ↑i < 2 then Orbit.u else Orbit.v
+def Orbit.nv : Fin 3 → Orbit.Vec :=
+fun i => if ↑i = 0 then Orbit.u else if ↑i = 1 then Orbit.w else Orbit.bin Orbit.o (2, 0)
+def Orbit.pattern : {m : ℕ} → Equiv.Perm (Orbit.Idx m) → Orbit.Counts :=
+fun {m} σ a b => {i | (σ i).1 = a ∧ i.1 = b}.card
+def Orbit.stacked : {m : ℕ} → (Fin m → Equiv.Perm (Fin 3)) → Equiv.Perm (Orbit.Idx m) :=
+fun {m} s =>
+  { toFun := fun i => ((s i.2) i.1, i.2), invFun := fun i => ((Equiv.symm (s i.2)) i.1, i.2), left_inv := ⋯,
+    right_inv := ⋯ }
+def Orbit.beta : ℕ → Orbit.Counts → ℕ :=
+fun m N => {s | Orbit.pattern (Orbit.stacked s) = N}.card
+def Orbit.gamma : {m : ℕ} → Orbit.Sq m → Orbit.Counts → ℂ :=
+fun {m} Q N => ∑ σ with Orbit.pattern σ = N, ∏ i, Q (σ i).2 i.2
+def Orbit.magic : ℕ → Orbit.Counts → Prop :=
+fun m N => (∀ (a : Fin 3), ∑ b, N a b = m) ∧ ∀ (b : Fin 3), ∑ a, N a b = m
+Orbit.dominance_failure (ε : ℝ) (he : 0 < ε) :
+  ∃ d M s t,
+    0 < d ∧
+      Matrix.PosDef M ∧
+        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) M M).permanent = ↑s ∧
+          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.map M ⇑(starRingEnd ℂ)) M).permanent = ↑t ∧
+            0 < s ∧ 0 < t ∧ s < ε * t
+Orbit.coefficient_failure :
+  ∃ m Q p N,
+    0 < m ∧
+      Matrix.PosSemidef Q ∧
+        0 < p ∧
+          Matrix.permanent Q = ↑p ∧
+            Orbit.magic m N ∧ (Orbit.gamma Q N).re < 0 ∧ (Orbit.gamma Q N).re < ↑(Orbit.beta m N) * p ^ 3
+Orbit.magic_failure (L : ℝ) (hL : 0 < L) :
+  ∃ m Q p N,
+    0 < m ∧
+      Matrix.PosSemidef Q ∧
+        0 < p ∧ Matrix.permanent Q = ↑p ∧ Orbit.magic m N ∧ (Orbit.gamma Q N).re < -L * ↑(Orbit.beta m N) * p ^ 3
+Orbit.gamma_sum {m : ℕ} (Q : Orbit.Sq m) (Z : Orbit.Sq 3) (w : Matrix (Fin 3) (Fin 3) ℝ)
+  (hw : ∀ (a b : Fin 3), Z a b = ↑(w a b)) :
+  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Z Q).permanent.re =
+    ∑ N ∈ Orbit.patterns m, Orbit.mono w N * (Orbit.gamma Q N).re
+Orbit.beta_sum (m : ℕ) (w : Matrix (Fin 3) (Fin 3) ℝ) :
+  w.permanent ^ m = ∑ N ∈ Orbit.patterns m, Orbit.mono w N * ↑(Orbit.beta m N)
+Orbit.neg_mult (z : ℂ) (hz : z.im ≠ 0) {r L : ℝ} (hr : 0 < r) (hg : r < z.re) (hl : 0 < L) :
+  ∃ n, 0 < n ∧ (z ^ n).re < -L * r ^ n
+Orbit.chiral_failure (ε : ℝ) (he : 0 < ε) :
+  ∃ d M s t,
+    0 < d ∧
+      Matrix.PosDef M ∧
+        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) M M).permanent = ↑s ∧
+          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.transpose M) M).permanent = ↑t ∧ 0 < s ∧ 0 < t ∧ s < ε * t
+Orbit.aa : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Orbit.A Orbit.A).permanent = 430137600
+Orbit.ata : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Orbit.A.transpose Orbit.A).permanent = 430137600
+Orbit.ab : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Orbit.A Orbit.B).permanent = 1012180975876915200
+Orbit.atb : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Orbit.A.transpose Orbit.B).permanent = 1012181006333952000
+Orbit.bb : ∃ x, 0 < x ∧ (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Orbit.B Orbit.B).permanent = ↑x
+Orbit.btb : ∃ x, 0 < x ∧ (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Orbit.B.transpose Orbit.B).permanent = ↑x
+Orbit.tb :
+  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) Orbit.T Orbit.B).permanent = 441700598292480 - 298598400 * Complex.I
+Orbit.bval : Orbit.B.permanent = 432
+Orbit.tval : Orbit.T.permanent = 6
+Orbit.paired_diag {K D : Type} [Fintype K] [Fintype D] [DecidableEq K] [DecidableEq D] {J : Type} (V W : K → D → ℂ)
+  (s : Finset J) (p : J → D →₀ ℕ) (a : J → ℂ) (h : ∏ i, Orbit.lf (W i) = ∑ j ∈ s, (MvPolynomial.monomial (p j)) (a j))
+  (b : J → ℂ) (g : ∏ i, Orbit.lf (V i) = ∑ j ∈ s, (MvPolynomial.monomial (p j)) (b j)) (inj : Set.InjOn p ↑s) :
+  (Orbit.paired V W).permanent = ∑ j ∈ s, Orbit.weight (p j) * a j * b j
+Orbit.result_per (n : ℕ) (f : Fin n → Orbit.Form) {a : Orbit.G}
+  (h : (fun l => (Orbit.ascending 0 l, Orbit.acc l)) (Orbit.build n f) = (true, a)) :
+  (Orbit.paired (fun i => Orbit.look true (f i)) fun i => Orbit.look false (f i)).permanent = Orbit.val a
+Orbit.copies {m n : ℕ} (U : Orbit.Sq m) (V : Orbit.Sq n) (hu : Matrix.PosSemidef U) (hv : Matrix.PosSemidef V)
+  {a b c p q : ℝ} (ha : 0 < a) (aa : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U U).permanent = ↑a)
+  (ata : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.transpose U) U).permanent = ↑a)
+  (ab : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U V).permanent = ↑b)
+  (atb : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.transpose U) V).permanent = ↑c)
+  (bb : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) V V).permanent = ↑p)
+  (btb : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.transpose V) V).permanent = ↑q) (k : ℕ) :
+  ∃ d P w,
+    d = n + k * m ∧
+      Matrix.PosSemidef P ∧
+        0 < w ∧
+          (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) P P).permanent = ↑(w * p * (b ^ 2) ^ k) ∧
+            (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.transpose P) P).permanent = ↑(w * q * (c ^ 2) ^ k) ∧
+              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U P).permanent = ↑(a ^ k * b) ∧
+                (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.transpose U) P).permanent = ↑(a ^ k * c)
+'Orbit.dominance_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.coefficient_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.small_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.tval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.bval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.split_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.blocks_inj' depends on axioms: [propext, Quot.sound]
+'Orbit.ds_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.ds_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.kron_ds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.ds_kron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.dsT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.is_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.plain_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.twist_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.strict_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.chiral_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.cross_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.cross_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.cross_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.gamma_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.beta_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.unfold_at_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.equiv_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.match_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.sum_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.prod_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.powers_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.count_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.paired_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.paired_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.paired_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.paired_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.append_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.append_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.append_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.append_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.append_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.magic_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.shift_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.step_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.unit_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.build_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.map_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.build_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.small_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.small_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.magic_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.mono_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.pattern_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.real_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.neg_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.coeff_bar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.nonzero_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.self_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.val_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.val_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.val_o' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.val_zed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.val_bar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.side_both' does not depend on any axioms
+'Orbit.ex0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.ex1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.ex2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.ex3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.ex_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.ex_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.at_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.at_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.meld_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.gm_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.tensor_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.from_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.asc_lower' depends on axioms: [propext]
+'Orbit.strict_asc' depends on axioms: [propext]
+'Orbit.asc_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.fac_fac' does not depend on any axioms
+'Orbit.scale_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.acc_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.result_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.gm_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.A_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.B_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.A_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.aa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.ata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.atb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.tb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.vre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.vec_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.bar_nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.bb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.btb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.bpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.t_real' depends on axioms: [propext, Classical.choice, Quot.sound]

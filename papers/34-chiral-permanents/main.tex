@@ -1,0 +1,430 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\av}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\date{27 December 2026. Research draft.}
+\title[Chiral dominance for Kronecker permanents]{Counterexamples to chiral dominance\\ for Kronecker permanents}
+\hypersetup{pdftitle={Counterexamples to chiral dominance for Kronecker permanents},pdfauthor={Research draft}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\trp}{\mathsf T}
+\begin{document}
+\begin{abstract}
+For every $\varepsilon>0$ there is a complex positive definite
+matrix $M$ with
+$0<\per(M\otimes M)<\varepsilon\per(\overline M\otimes M)$.
+We obtain the separation by repeating one summand in a block
+diagonal matrix. We also give a real skew-symmetric matrix $S$ of
+order five for which $\per(S\otimes S)>0$. These examples disprove
+both parts of Eriksson's chiral dominance conjecture. A second
+application of direct sums gives a magic-square coefficient with
+negative real part on a positive semidefinite Gram matrix. The
+proofs, including the finite permanent computations, have been
+checked in Lean.
+\end{abstract}
+\maketitle
+
+\section{The two comparisons}
+
+For a matrix $H$ indexed by a finite set $I$, write
+\[
+ \per H=\sum_{\sigma\in\mathfrak S_I}\prod_{j\in I} H_{\sigma(j),j}.
+\]
+The bar denotes entrywise conjugation. In the Kronecker product
+the entry at row $(i,a)$ and column $(j,b)$ is $H_{ij}K_{ab}$.
+Eriksson \cite[Conjecture~5.1]{E1} asks whether every Hermitian $M$
+satisfies
+\begin{equation}\label{dom}
+ \per(M\otimes M)\ \ge\ \per(\overline M\otimes M),
+\end{equation}
+with the positive semidefinite case as a weaker version. The same
+conjecture asks whether $\per(S\otimes S)\le0$ for every real
+skew-symmetric $S$ of odd order.
+
+\begin{theorem}\label{main}
+For every $\varepsilon>0$ there exist a positive integer $d$ and
+a positive definite Hermitian $M\in\C^{d\times d}$ such that both
+permanents in \eqref{dom} are real and
+\[
+ 0<\per(M\otimes M)<\varepsilon\,\per(\overline M\otimes M).
+\]
+\end{theorem}
+
+\begin{theorem}\label{skew}
+The real skew-symmetric matrix
+\[
+ S=\begin{pmatrix}
+ 0&1&1&1&4\\
+ -1&0&-4&1&-1\\
+ -1&4&0&-2&0\\
+ -1&-1&2&0&0\\
+ -4&1&0&0&0
+ \end{pmatrix}
+ \qquad\text{satisfies}\qquad
+ \per(S\otimes S)=105856963956021657600.
+\]
+\end{theorem}
+
+Eriksson \cite[Theorem~1.6 and \S5.2]{E2} already gives a
+negative mixed difference for two distinct positive semidefinite
+matrices of orders three and six. The indefiniteness result in
+\cite[Theorem~1.3]{E1} concerns a bilinear form on a span.
+Theorem~\ref{main} uses the same matrix in both slots. We repeat
+the block on which the two permanents agree, so that interactions
+between copies cancel in the ratio.
+
+Theorem~\ref{magic} below uses one of the same factors to answer
+the coefficient question in \cite[Open Problem~2]{E4}. These
+questions concern different comparisons from the one discussed by
+Zhang \cite[\S4]{Zhang}. For positive semidefinite $H,K$ of orders
+$n,m$, respectively, the Liang--So--Zhang question asks whether
+\[
+ \per(H\otimes K)\ \ge\ (\per H)^m(\per K)^n .
+\]
+This question remains open. The test matrix in Section~\ref{sec:magic} is nonsymmetric.
+
+\section{A pair of Gram matrices}
+
+Use the row vectors
+\[
+ u=(1,0),\quad v=(0,1),\quad w=(1,1),\quad x=(1,1+\ii).
+\]
+Let $U$ have rows $u,w,x$ and let $V$ have rows $u,u,u,v,w,x$, in
+that order. Put $A=UU^*$ and $B=VV^*$. We also use
+\[
+ T=\begin{pmatrix}1&1&1\\1&1&1\\0&1&2\end{pmatrix}=L R^*,
+\]
+where $L$ has rows $u,u,v$ and $R$ has rows $u,w,(1,2)$.
+
+\begin{lemma}\label{data}
+The following values hold.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Matrix & Permanent\\
+\midrule
+$T$ & $6$\\
+$B$ & $432$\\
+$A\otimes A$ & $430137600$\\
+$A^{\trp}\otimes A$ & $430137600$\\
+$A\otimes B$ & $1012180975876915200$\\
+$A^{\trp}\otimes B$ & $1012181006333952000$\\
+$T\otimes B$ & $441700598292480-298598400\ii$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In addition $p=\per(B\otimes B)$ and $q=\per(B^{\trp}\otimes B)$
+are strictly positive real numbers.
+\end{lemma}
+
+\begin{proof}
+For an $N$ by $r$ matrix $D$, let $c_D(\alpha)$ be the coefficient
+of $z^\alpha$ in $\prod_{i=1}^N\sum_{j=1}^r D_{ij}z_j$.
+For $D,E$ of the same size,
+\begin{equation}\label{coef}
+ \per(DE^*)=\sum_{|\alpha|=N}
+  \left(\prod_j\alpha_j!\right)c_D(\alpha)\overline{c_E(\alpha)}.
+\end{equation}
+Indeed, the expansion gives two words, one letter for each row of
+each matrix. A permutation must match equal letters. Different
+multiplicities allow no match, and equal multiplicities $\alpha$
+allow $\prod_j\alpha_j!$ matches.
+
+To check the table, start each array at $c(0)=1$, with all other coefficients zero.
+For each successive row $d$ replace the array by
+\[
+ c_{\rm new}(\alpha)=\sum_{j:\,\alpha_j>0}d_j c(\alpha-e_j).
+\]
+Use the two arrays for $L,R$ in the first line and $V,V$ in the
+second. For the last five lines take, in order, the following
+pairs of row matrices in \eqref{coef}.
+\[
+\begin{gathered}
+ (U\otimes U,U\otimes U),\qquad
+ (\overline U\otimes U,\overline U\otimes U),\\
+ (U\otimes V,U\otimes V),\qquad
+ (\overline U\otimes V,\overline U\otimes V),\qquad
+ (L\otimes V,R\otimes V).
+\end{gathered}
+\]
+Multiplication by the linear form of the new row gives the
+recurrence. In the tensor cases there are four variables.
+The Lean proof uses Gaussian integers and checks that the keys of the common exponent list are strictly increasing before applying \eqref{coef}.
+
+For $p$ and $q$ the respective row matrices are $V\otimes V$ and
+$\overline V\otimes V$, paired with themselves. In each case the
+product of the linear forms is nonzero at the all-ones vector,
+since each row sum is a product of two nonzero row sums. At least
+one squared coefficient in \eqref{coef} is therefore positive.
+\end{proof}
+
+\section{Repeating a summand}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $a$ for the common value of the two order-nine permanents in
+Lemma~\ref{data}, and set
+\[
+ b=\per(A\otimes B),\qquad c=\per(A^{\trp}\otimes B).
+\]
+Thus $a>0$ and $0<b<c$. Let $P_0=B$ and $P_{k+1}=A\oplus P_k$.
+Each $P_k$ is positive semidefinite of order $6+3k$.
+
+The permanent of a direct sum is the product of the permanents,
+since every nonzero term preserves the two blocks. A tensor
+product distributes over a direct sum after a simultaneous
+reindexing of the rows and columns. Interchanging the tensor
+factors is also such a reindexing. We may transpose the whole
+matrix without changing its permanent. Consequently
+\[
+ \per(A\otimes P_k)=a^k b,\qquad
+ \per(A^{\trp}\otimes P_k)=a^k c.
+\]
+When we pass from $P_k$ to $P_{k+1}$, the ordinary square gains a
+factor $a(a^k b)^2$. The conjugated product gains $a(a^k c)^2$,
+since $\per(P_k^{\trp}\otimes A)=\per(A^{\trp}\otimes P_k)$.
+Both products remain positive, and hence
+\begin{equation}\label{ratio}
+ \frac{\per(P_k\otimes P_k)}{\per(P_k^{\trp}\otimes P_k)}
+ =\frac{p}{q}\left(\frac{b^2}{c^2}\right)^k .
+\end{equation}
+Choose $k$ so that \eqref{ratio} is less than $\varepsilon$.
+For $t>0$, $M=P_k+tI$ is positive definite. The real parts of the
+two permanents are continuous in $t$, so the three strict
+inequalities at $t=0$ persist for sufficiently small $t>0$.
+Both permanents are real, since conjugating either Hermitian
+product transposes it, and $M^{\trp}=\overline M$.
+\end{proof}
+
+\section{A coefficient with negative real part}\label{sec:magic}
+
+Let $[m]=\{1,\ldots,m\}$. A magic square here is a $3$ by $3$
+array of nonnegative integers with every row and column sum equal
+to $m$. A permutation $\sigma$ of $[3]\times[m]$ gives the array
+\[
+ N(\sigma)_{ab}=\#\{i:(\sigma i)_1=a,\ i_1=b\}.
+\]
+It is a magic square because each block contains $m$ indices.
+For a matrix $Q$ of order $m$ and a square $N$, define
+\[
+ \Gamma_N(Q)=\sum_{\sigma:\,N(\sigma)=N}
+       \prod_{i\in[3]\times[m]}Q_{(\sigma i)_2,i_2}.
+\]
+Let $\beta_N$ count the ordered $m$-tuples of permutations
+$\pi_j$ of $[3]$ for which the permutation $(b,j)\mapsto
+(\pi_j(b),j)$ has array $N$. We use the normalization in
+\cite[Eq.~(9)]{E4}. The question concerns
+$\Rea\Gamma_N(Q)\ge\beta_N(\per Q)^3$ for positive semidefinite
+$Q$. See also \cite[\S6.2, Question~1]{E3} for the earlier
+formulation.
+
+\begin{theorem}\label{magic}
+For every $H>0$ there exist a positive integer $m$, a positive
+semidefinite $Q$ of order $m$ with $\per Q>0$, and a magic
+square $N$ of sum $m$ such that
+\[
+ \Rea\Gamma_N(Q)<-H\,\beta_N(\per Q)^3.
+\]
+In particular, the real part is strictly negative.
+\end{theorem}
+
+\begin{lemma}\label{phase}
+Let $z$ be nonreal and $0<r<\Rea z$. For each $H>0$ some
+integer $k>0$ satisfies $\Rea(z^k)<-H r^k$.
+\end{lemma}
+
+\begin{proof}
+Put $\zeta=z/|z|$ and $c_j=\Rea(\zeta^j)$. If the conclusion
+fails, $c_j\ge-H(r/|z|)^j\ge-1/8$ for all sufficiently large $j$.
+Since $c_{2j}=2c_j^2-1$, the lower bound on both $c_j$ and
+$c_{2j}$ implies $c_j\ge1/2$ throughout this tail. But then
+\[
+ 1-c_{2j}=2(1+c_j)(1-c_j)\ge 2(1-c_j).
+\]
+A positive deficit would grow without bound under repeated
+doubling. Thus $c_j=1$ throughout the tail. The unit complex
+numbers $\zeta^j$ are then all $1$ there, and two consecutive
+powers give $\zeta=1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{magic}]
+Take $z=\per(T\otimes B)$ and $r=6^6\,432^3$. Lemma~\ref{data}
+gives $\Im z\ne0$ and $0<r<\Rea z$. Choose $k$ by
+Lemma~\ref{phase}, and let $Q$ be the direct sum of $k$ copies
+of $B$. Then $m=6k$, $\per Q=432^k$ and
+\begin{equation}\label{power}
+ \Rea\per(T\otimes Q)=\Rea(z^k)
+    <-H\,(\per T)^m(\per Q)^3 .
+\end{equation}
+Put $w_N=\prod_{a,b}T_{ab}^{N_{ab}}$, with zeroth powers equal
+to one. Grouping the terms in the two permutation expansions by
+their arrays gives
+\[
+ \Rea\per(T\otimes Q)=\sum_N w_N\Rea\Gamma_N(Q),
+ \qquad
+ (\per T)^m=\sum_N w_N\beta_N .
+\]
+The sums may run over the arrays arising from permutations.
+The second equality follows by choosing one permutation in each
+of the $m$ factors. Every $w_N$ is nonnegative. If every array
+failed the strict inequality of the theorem, multiplication by
+$w_N$ and summation would contradict \eqref{power}.
+\end{proof}
+
+The argument gives existence without naming the failing array.
+The direct sum gives a Gram matrix satisfying the factorability requirement left open by the tensor obstruction in \cite[Theorem~1.3(b)]{E4}.
+The conclusion concerns individual coefficients. It is compatible
+with the inequality for the all-ones factor proved by Peng and
+Wu \cite{PW}.
+
+\section{The skew-symmetric example}
+
+\begin{proof}[Proof of Theorem~\ref{skew}]
+The displayed entries give $S^{\trp}=-S$. We describe the integer
+certificate for $D=S\otimes S$, indexed by $I=[5]\times[5]$.
+For $\delta\in\{-1,1\}^I$ put
+\[
+ h(\delta)=\left(\prod_{j\in I}\delta_j\right)
+             \prod_{i\in I}\left(\sum_{j\in I} D_{ji}\delta_j\right).
+\]
+The full sign-sum version of Glynn's formula \cite{Glynn} is
+\begin{equation}\label{glynn}
+ 2^{25}\per D=\sum_{\delta}h(\delta).
+\end{equation}
+Expanding the product gives maps from columns to rows. If a row
+is missed, reversing its sign cancels that map's sum. Every
+remaining map is a permutation and every sign occurs twice.
+
+To reproduce the computation, first fix the signs at the eleven positions
+\[
+ (1,2),(1,3),(1,4),(2,3),\quad
+ (2,1),(3,1),(4,1),(3,2),\quad
+ (2,2),(3,3),(1,1).
+\]
+For each assignment there, sum over the other fourteen signs.
+Swapping both coordinates of every index preserves $D$ and
+exchanges the first two groups of four positions. Reversing all
+signs preserves $h$. Each operation pairs the completions of an assignment with those of its image, preserving their contributions.
+The certificate stores 544 evaluations. It checks a symmetry
+relating each of the $2048$ assignments to its lookup result.
+
+For a fixed assignment the code stores the $2^{14}$ products in
+digits of base $2^{180}$, reducing each product modulo $2^{160}$.
+Initially the digits represent the products of the fourteen free
+signs. A column sum has the form $2s-L$, where $L$ is the sum of
+the absolute values of its coefficients, including the fixed
+term, and $s$ sums the magnitudes of its positive contributions.
+The row bounds in the computation give $0\le s\le L\le64$.
+For each current digit $d$ the next digit consists of the low
+160 bits of
+\[
+ 64\cdot2^{160}+2ds-dL.
+\]
+The offset prevents borrowing and the digit width prevents
+carry between positions. The proof checks the masks selecting
+the signs and the resulting digit identity. Reducing the packed
+integer modulo $2^{180}-1$ recovers the sum of the digits, since
+this sum is smaller than the modulus. The eleven fixed signs
+supply the remaining sign multiplier.
+
+Adding the results gives the following representative modulo
+$2^{160}$ for the right hand side of \eqref{glynn}.
+\[
+ -35076039295941670036884884014892003692041914548224
+\]
+The triangle inequality bounds $|h(\delta)|$ by
+$\prod_i\sum_j |D_{ji}|\le 2^{128}$, where the last comparison
+uses the displayed matrix. Thus $|2^{25}\per D|\le 2^{153}$.
+The unique integer in this range in the computed residue class is
+$2^{25}\cdot105856963956021657600$. This proves the assertion.
+\end{proof}
+
+\section*{Verification}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Theorem~\ref{main} & \texttt{Orbit.dominance\_failure}\\
+Theorem~\ref{skew} & \texttt{Chir.skew\_real}\\
+Theorem~\ref{magic} & \texttt{Orbit.magic\_failure}\\
+Violation of the coefficient bound & \texttt{Orbit.coefficient\_failure}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion archive
+contains the two Lean libraries, their replay scripts, the
+axiom and dependency reports, and an independent implementation
+of Ryser's inclusion--exclusion computation. The latter is a
+cross-check only. Both Lean builds for each library produced the
+same proof export. The external checks reported only
+propositional extensionality, classical choice and quotient soundness.
+
+\begin{thebibliography}{9}
+\bibitem{E1} L. Eriksson, \emph{Chiral orbit Gram rigidity at order
+4, universal all-Hermitian chiral dominance, and exact sharp
+dimension thresholds for Kronecker permanents},
+\href{https://airr.science/papers/ARR-2026-1M41050RR49HMAHZ/versions/v1/}{AIRR
+ARR-2026-1M41050RR49HMAHZ}, v1 (2026).
+\bibitem{E2} L. Eriksson, \emph{Unconditional resolution of the
+1992 Liang--So--Zhang Kronecker-permanent conjecture for $3\times3$
+complex positive semidefinite matrices, indefinite Hermitian
+diagonal dominance, and the exact all-$(n,m)$ chiral phase-coupling
+dichotomy},
+\href{https://airr.science/papers/ARR-2026-6614QW3T7A8G4TSJ/versions/v1/}{AIRR
+ARR-2026-6614QW3T7A8G4TSJ}, v1 (2026).
+\bibitem{E3} L. Eriksson, \emph{Resolution of Pate's 1984
+Kronecker-permanent conjecture for all $3\times3$ complex positive
+semidefinite matrices, complete $n=2$ Liang--So--Zhang
+Gram--compound duality, and the dimension-4 Bargmann--Fock phase
+transition},
+\href{https://airr.science/papers/ARR-2026-7XV7C3HDW39A095M/versions/v1/}{AIRR
+ARR-2026-7XV7C3HDW39A095M}, v1 (2026).
+\bibitem{E4} L. Eriksson, \emph{Universal elliptic Stieltjes
+positivity for all $3\times3$ complex positive semidefinite
+matrices, refutation of real-stable Hamburger positivity in three
+variables, and all-order magic-square double-coset structure},
+\href{https://airr.science/papers/ARR-2026-7JPD9BK0CY91298T/versions/v1/}{AIRR
+ARR-2026-7JPD9BK0CY91298T}, v1 (2026).
+\bibitem{Glynn} D. G. Glynn, \emph{The permanent of a square
+matrix}, European J. Combin. \textbf{31} (2010),
+\href{https://doi.org/10.1016/j.ejc.2010.01.010}{1887--1891}.
+\bibitem{PW} Q. Peng and P. Wu, \emph{Log-convexity of normalized
+complex Gaussian moments and the permanent conjectures of Pate and
+Yuan--Parrilo}, \href{https://hexagonmath.org/2612.03587v1}{Hexagon
+2612.03587v1} (2026).
+\bibitem{Zhang} F. Zhang, \emph{An update on a few permanent
+conjectures}, \href{https://arxiv.org/abs/1608.02844}{arXiv:1608.02844}
+(2016).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

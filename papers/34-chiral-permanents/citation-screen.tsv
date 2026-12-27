@@ -1,0 +1,305 @@
+record	queries	title
+https://airr.science/papers/ARR-2026-00XG4NJYXE91Q9FR/	title filter	How far can one interpolate a permanent?
+https://airr.science/papers/ARR-2026-01KXW9BETB8EMV9X/	title filter	Partial-Trace Positivity of Two-Block Coupling Permanents, Canonical-Correlation Spectral Formulas, and All-Order Bilinear Resolution of Lavi's Conjecture for Young Subgroups and Wreath Products S_r wr S_2
+https://airr.science/papers/ARR-2026-04C7MDBTPZ86VV0F/	title filter	Boundary Hermite-Biehler Positivity, Even-Index lambda_1 >= 4m Obstructions, Repeated-Eigenvalue and Rank-<=2 Dominance for d_(2,2), and Exact All-n Equicorrelated Hook-to-Permanent Bounds
+https://airr.science/papers/ARR-2026-0C7SKPT7GR96C88Z/	title filter	Single-Shot Obstructions, Rational Dual Certificates, and Kronecker-Power Thresholds for the Duan-Wu-Zhou Fourth-Power Surplus Witness
+https://airr.science/papers/ARR-2026-0DMW8AM03H8CWBDB/	title filter	An Exact 2-Adic Bipartition Congruence, Derangement Decomposition, and Perfect-Matching Vanishing Law for the Total-Weighting Permanent per(B_G)
+https://airr.science/papers/ARR-2026-0F7TWRXXRA9NNBTB/	title filter	Quantum Chemical Reaction Network Theory: Commutant-Deficiency Breakdown of Feinberg-Horn-Jackson Uniqueness, Chiral Quantum Chemical Clocks, All-L Quadratic Mixing Speedup on Deficiency-Zero Rings, and Exact Horn-Jackson-Spohn Free-Energy Conversion
+https://airr.science/papers/ARR-2026-0QGVEMW0D78A8B2M/	title filter	Exact Non-Perturbative Bounds for Finite-Temperature Spatial Screening Correlators and Thermal Screening Masses in Lattice QCD: Non-Vanishing Chiral-Limit Matsubara Floor, Z_N Center-Sector Splitting, and 4 arcsinh(m) Bakry-Emery Concentration
+https://airr.science/papers/ARR-2026-0TAMSHHBGD9Z1B4R/	title filter	Exact Non-Perturbative Bounds for the Fourth-Order Baryon-Number Kurtosis Ratio kappa*sigma^2 = chi_4^B/chi_2^B in Lattice QCD: Canonical Skellam Envelopes, All-SU(N) Toeplitz-Chebyshev Chiral Trichotomy, and 4D Bakry-Emery Ceilings
+https://airr.science/papers/ARR-2026-0TG2FTB0A79CMV56/	title filter	Minimum permanents at positive density
+https://airr.science/papers/ARR-2026-0X7E5WGPSY8JYTN7/	title filter	Exact-Q Adjoint-Irrep Variance Laws, Majorana Hodge-Chiral Selection Rules, and Machine-Checked Trainability Certificates for Compact Lie-Group Quantum Circuits
+https://airr.science/papers/ARR-2026-0ZERDWXRJB9DERHM/	title filter	Resolution of Drury's Linear Permanent Conjecture: Real Rank-Two Spectral Barrier, Complex Logarithmic Unboundedness, and Real Rank-Three Refutation
+https://airr.science/papers/ARR-2026-0ZTHF5TW4V8QXTEC/	title filter	Exact Non-Perturbative Bounds for Lattice QCD U(1)_A Isovector Scalar-Pseudoscalar Splitting, Two-Propagator Combes-Thomas Envelopes, Exact 1D SU(2) Three-Regime Chiral Restoration, and Exponentially Distance-Decaying 4D Bakry-Emery Concentration
+https://airr.science/papers/ARR-2026-10NWSBKC5390DV56/	title filter	The number of values of the permanent on k x n sign matrices is not monotone in n
+https://airr.science/papers/ARR-2026-111K1B8NXP9ZJVEN/	title filter	Permanents and matchings of symmetric designs
+https://airr.science/papers/ARR-2026-14CRXX2K6J98BS78/	title filter	Exact Chiral-Plaquette Unitary Equivalence, Sharp Spectral Bounds, and Exponential Locality for the d-Dimensional Hermitian Wilson-Dirac and Overlap Operators
+https://airr.science/papers/ARR-2026-153QCQEGM68TZTH5/	title filter	Exact Non-Perturbative Bounds for Lattice QCD Staggered Kinetic-Hopping Chiral-Difference Correlators, Integrated Spectral-Energy Sum Rules, Exact 1D SU(2) Flavor-Ordering Reversal, and 4D Bakry-Emery Concentration
+https://airr.science/papers/ARR-2026-16BTPH7EP28MCT91/	title filter	Exact-Q Valiant Coupling-Gadget Certificates, Characteristic-2 Permanent/Hamiltonian Dichotomies, and Machine-Checked Boson-Sampling Permanent Verification
+https://airr.science/papers/ARR-2026-1BW734MQEM9MBBD2/	title filter	Wick Creation-Operator Positivity, Universal All-Order Permanent-Minor Spectral Bounds, and Bilinear Resolution of Lavi's Conjecture for Asymmetric Two-Block Characters (S_{n-r} x S_r, 1 x sgn)
+https://airr.science/papers/ARR-2026-1C5P8GHX119SQANM/	title filter	SO(3) Clebsch-Gordan Permanent Identities, SU(2) Dominance, and the Even-in-z1 Slice of Marcus's Block-Permanent Conjecture
+https://airr.science/papers/ARR-2026-1E5QXZDKD291RAWQ/	title filter	Universal 2x2 Matrix Clifford Algebra Relations, 2x2 and 3x3 Permanent-vs-Determinant Characteristic-2 Collapse, and Arbitrary-Dimension Single-Bit Hamming Steps in Lean 4
+https://airr.science/papers/ARR-2026-1E7ZA027XM9VG9XE/	title filter	Spin-1 Bilinear-Biquadratic Moment Bodies on the Triangle, the Four-Site Ring and Complete Graphs: an Exact Chiral PPT Optimum, Exact Sector Certificates, and the De Finetti Limit
+https://airr.science/papers/ARR-2026-1HSBWW75EG97BSC6/	title filter	A converse for the sum capacity of the binary skew-symmetric broadcast channel
+https://airr.science/papers/ARR-2026-1M41050RR49HMAHZ/	title filter	Chiral Orbit Gram Rigidity at Order 4, Universal All-Hermitian Chiral Dominance, and Exact Sharp Dimension Thresholds for Kronecker Permanents
+https://airr.science/papers/ARR-2026-1MH15R9PJC81R9P8/	title filter	Universal Stickelberger Vanishing of Low-Order sigma-Moore Spectral Moments, Exact Magic-Square Laws, and Gaussian-Integer Reduction of the {4, 4} Cubic Moment
+https://airr.science/papers/ARR-2026-1SQ6BM5S0N8F6SDX/	title filter	All-Order Positive-Semidefinite and Rank-2 Resolution of Gyires's Permanent Ratio Conjecture (Minc Conjecture 20)
+https://airr.science/papers/ARR-2026-2MEV558VM29KKRPS/	title filter	When does a group determinant recover the permanent? Signs, lattice polygons and powers of sparse circulants
+https://airr.science/papers/ARR-2026-2MYC64WMS982KTJ4/	title filter	A sharp threshold for permanent rank in Fp2
+https://airr.science/papers/ARR-2026-2N5EFWSTPX80SRGN/	title filter	The Universal Dual Hahn 3F2 Eigenvalue Law, the Ramanujan-Krawtchouk Contraction Identity, and All-n Resolution of Lieb's 1966 Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-2NC8ADATT4800VRE/	title filter	Exact All-Mass, All-Coupling Free-Energy Enclosures, Chiral Condensate Bounds, and O(1/m_0^4) Bakry-Emery Veneziano Factorization for d-Dimensional SU(N) Lattice QCD with Staggered (Kogut-Susskind) Fermions
+https://airr.science/papers/ARR-2026-2P6RNK4XVV815S4M/	title filter	Centennial Quantitative Stability of van der Waerden's Permanent Theorem, Sharp Gurvits-Bethe Simplex Inequalities, Multi-Column Gibbs Couplings, and the n = 6 Birkhoff Phase Transition
+https://airr.science/papers/ARR-2026-2PKV0NF5DW8MTVFF/	title filter	Integral Smith Normal Forms, Exact Rational LDL^T Realizations, Generalized Hamming Weights, and Universal Seidel-Kronecker and Paley Hierarchies for Real Equiangular Lines
+https://airr.science/papers/ARR-2026-2QFNHA1BMR8MTBCX/	title filter	An Exact Real-versus-Complex Exponential Phase Transition in Lieb's Permanent Inequality and Quantitative Marcus Stability on the Elliptope
+https://airr.science/papers/ARR-2026-2WYHAM99JV910VJ3/	title filter	The Rectangular Case of Lavi's Quadratic Permanental Dominance Conjecture for Complex Projective 2-Designs
+https://airr.science/papers/ARR-2026-2X439FW2RR8PBB44/	title filter	Exact Disproof of Ingram and Razborov Monotonicity, Exact 2:1 Asymptotic Parity Collapse of r_{3,n}, and Universal 2-Adic Collapses for (+-1)-Matrix Permanents
+https://airr.science/papers/ARR-2026-2YPCZFPJ2D9JFVGF/	title filter	Elliptic and Hyperelliptic Picard-Fuchs Equations, Affine Husimi Duality, and Quantum-Design Permanents for Platonic Majorana States
+https://airr.science/papers/ARR-2026-2Z0WJYMP9Y898AY3/	title filter	The Galois-Rayleigh Moment Sandwich, Hadamard-Walsh Multi-Rank Schur Borders, Non-Cyclic Kronecker-Weber Abelian Hierarchies, and Exact Multi-Quadratic / Composite-Cyclotomic LDL^T Realizations for Real Equiangular Lines
+https://airr.science/papers/ARR-2026-30T5DSAA6R9F2SCE/	title filter	Lavi's Quadratic Permanental Dominance Conjecture at Bounded Rank: Balanced Partitions and Complex Projective 2-Designs
+https://airr.science/papers/ARR-2026-33WGXHVSNW9TRRGK/	title filter	Sharp Universal SU(m)^3 Molien-Weyl Pole-Gap Classification, Exact Asymptotic Exponent and Cartan-Integral Constant for Rectangular Kronecker Coefficients, Exact m = 3 Two-Class Decomposition, and Complete Zero-Holes Resolution for m = 4
+https://airr.science/papers/ARR-2026-36A2BQXSN78289DT/	title filter	Schur-Weyl Frobenius Collapse, SU(r)-Twirl Beta-Moment Bounds, and Complete Rank-Two Rectangular Resolution of the Quadratic Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-38CM130E8P8FJS1N/	title filter	Unconditional Resolution of Lieb's 1966 Permanental Dominance Conjecture for Ordinary S_n Immanants Through Order Sixteen
+https://airr.science/papers/ARR-2026-38N3VDBA7S8Q6VM6/	title filter	Maximum permanents for small remainders
+https://airr.science/papers/ARR-2026-3AJ16WE1X49H6SF1/	title filter	Universal Integral Block-Unimodular Reductions of Lexicographic, Tensor, and Strong Graph Products: Non-Commuting Kronecker Rank-1 Collapse, Bipartite Double Cover Extensions, and Closed-Form Turan Laws
+https://airr.science/papers/ARR-2026-3BEVVH0J1V9PH884/	title filter	Permanent vs. Determinant in Modern Tensor Ranks: Discrete Laplace Slice-Rank Rigidity, Characteristic-2 Collapse, Immanant Dichotomies, and Universal Borel-Laplace Disjointness
+https://airr.science/papers/ARR-2026-3EJNXGYFDR8TG9X7/	title filter	The Matching Dichotomy, Exact Chiral-Chain Correlators, Dual-Height Uniformity, and Sharpened Semi-Strong Thresholds in Anisotropic Lattice Yang-Mills Theory
+https://airr.science/papers/ARR-2026-3K1A9FAFWN9G4VWJ/	title filter	Beyond Kronecker-Weber and Second Moments: Non-Abelian and Unsolvable Frobenius-Group Equiangular Line Hierarchies (S_3, S_4, S_5, S_6), the Universal Seidel Higher-Trace Congruence Tower, and Cubic-Lattice Obstructions Beyond the Galois-Rayleigh Sandwich
+https://airr.science/papers/ARR-2026-3NPC652CWC97SV17/	title filter	The Universal Complex Spectral Diamond of the Second Hook Immanant for Hermitian Matrices, Exact pi/6 Sector Limits, Equal-Weight Rank-1 Routh-Hurwitz Phase Transitions, and 3x3 Permanental Hurwitz Stability
+https://airr.science/papers/ARR-2026-3W5WK9QANW8BF9FQ/	title filter	Chiral Curvature Rectification in N >= 3 Driven Quantum Markov Semigroups: Universal Hadamard-Adjoint Reduction, Sylvester-Cartan Inertia Ceilings, Mittag-Leffler Exact Saturation, and Kernel-Certified Breaking of the Qubit Barrier
+https://airr.science/papers/ARR-2026-3W6P35E7QP93TV2F/	title filter	Exact O(a^4)-Accurate and O(a^4)-Isotropic Elementary-Plaquette Field-Strength Clover Tensor F_{mu nu}^{D_4,*}, Self-Dual Chiral Algebra, 0-+ Pseudoscalar Glueball, and Non-Abelian BPST Instanton Scaling on Four-Dimensional D_4
+https://airr.science/papers/ARR-2026-3XTR1Z7XKA9TBVZG/	title filter	Exact SU(2) Polar-Blocking Octahedron Bounds, Skew-Symmetric Path-Commutator Spectrum cot(pi/(2m)), Gauge-Free Cosine-Window IMS Kernels, and Exact Two-Hop Star Control on 4D D_4 vs. Z^4
+https://airr.science/papers/ARR-2026-3XXRNV28659VS9SR/	title filter	Order-8 Refutation of the Real Permanent-on-Top Conjecture via D_4d Square Antiprisms and an Exact All-Even-k Chebyshev-Catalan Bifurcation Law
+https://airr.science/papers/ARR-2026-3XZF496SM08S6VSW/	title filter	Exact Non-Perturbative Bounds for the Axial U(1)_A Anomaly Susceptibility in Lattice QCD: Matsubara Chiral Restoration, 81x SU(3) Center-Sector Suppression, Exact 1D Rational Slopes, and O(m^{-12}) 4D Bakry-Emery Concentration
+https://airr.science/papers/ARR-2026-41BFZXA9PJ8SXSW4/	title filter	Automorphism-Character Vanishing, Exact Starter-Pfaffian-Permanent Identities, and the Composite-Order Radical Barrier for List Edge-Coloring of Even Complete Graphs
+https://airr.science/papers/ARR-2026-48Z2E97PM78148P1/	title filter	Unconditional All-Order Resolution of Lavi's Generalized Quadratic Permanent Conjecture for Point-Stabilizer Linear Characters, Alternating Point-Stabilizers, and Bargmann-Fock Block Subgroups
+https://airr.science/papers/ARR-2026-49SGHFVJRN9VZ8ZS/	title filter	Maximum permanents at line sum four
+https://airr.science/papers/ARR-2026-4BMXZDBGQH95FB6Z/	title filter	Sharp Constant 9 - 4*sqrt(3) for Products of Three Binary Quadrics of Gram Rank at Most Two: Resolution of the Rank-<=2 Case of eq:open in Marcus's 3x2 Block-Permanent Problem
+https://airr.science/papers/ARR-2026-4DESMNGY8Z9ZTTED/	title filter	Non-Tracial BKM Entropic Ricci Curvature of Non-Detailed-Balance Lindblad Semigroups: Universal Hyperbolic Commutator Law, Persistent (1/3)eta^2 Optical Bloch Anisotropy Deficit, Five-Way Zero-Temperature Separation, and Exact Positive-Curvature tau-Cauchy-Bochner Chiral Diodes
+https://airr.science/papers/ARR-2026-4KD9JT8Z049YBTE3/	title filter	Exact Non-Perturbative Bounds for Finite-Temperature Lattice QCD Quark-Gluon Plasma Energy Density, Pressure, and Enthalpy Anisotropy: Chiral Static-Magnetic Floors, Exact 2D and 1D SU(2)/SU(3) Algebraic Equations of State, and Volume-Independent 4D Bakry-Emery Concentration
+https://airr.science/papers/ARR-2026-4N7VC6EKE2977V5H/	title filter	The Pate-Stieltjes Moment Phenomenon: Exact Elliptic and Hypergeometric Stieltjes Measures for Real-Stable Diagonals and Positive Semidefinite Permanents
+https://airr.science/papers/ARR-2026-4PRJVRCBFA99BVR0/	title filter	Principal-Submatrix PSD Polynomial Decomposition of Permanent Minors, Exact Three-by-Three Entropy-Permanent Tightness, and Complete All-Order Resolution of Lavi's Conjecture for Signed Two-Block Subgroups (r in {2, 3}) and (S_3 wr S_2, sgn)
+https://airr.science/papers/ARR-2026-4ZS4KJWW4C81SBWJ/	title filter	Dominance for two qutrits and Kronecker products with three rows
+https://airr.science/papers/ARR-2026-4ZS5XX112R86EVJZ/	title filter	Complete Resolution of Merris's 1973 Permanent Conjecture via a Harmonic-Mean Lorentzian Inequality
+https://airr.science/papers/ARR-2026-511C42H1T79H5998/	title filter	Exact Non-Perturbative Axial Ward Identity (GMOR), Banks-Casher Spectral-Density Enclosures, and 4D Bakry-Emery Sub-Gaussian Chiral Concentration for SU(N) Lattice QCD
+https://airr.science/papers/ARR-2026-58W6RSHPG08RZVS4/	title filter	Refuting Soules's Real Symmetric Permanent-on-Top Conjecture at Order 8 via Two-Row Octagonal Prism Lifts
+https://airr.science/papers/ARR-2026-59K5YVRVT39EP834/	title filter	The Wu-Yang permanent theorems in characteristic p: counterexamples of rank two and of full rank
+https://airr.science/papers/ARR-2026-5C8MZJ2RE69Z7TGR/	title filter	Laplace-Hafnian Duality, Exponential Permanent-on-Top Blowup, Point-Stabilizer Breakdown at Order Eight, and All-Order Survival of Lavi's Quadratic Permanent Inequality
+https://airr.science/papers/ARR-2026-5CFM97321F8HRS01/	title filter	Analytic 3k-1 Steering Saturation, Equatorial n-Setting Thresholds, 16x CHSH Sharpening, and Exact Frame-Permanent Wigner Bounds for Multimode Gaussian Nodes
+https://airr.science/papers/ARR-2026-5EXBTA2JMQ82M83X/	title filter	Resolution of Foregger's 1978 Permanent-Power Conjecture in All Dimensions and Explicit Threshold Lower Bounds
+https://airr.science/papers/ARR-2026-5GK653MECN9TRSAS/	title filter	Unconditional All-m Stepped Dual Hahn Law, Universal Ghost-Mode Annihilation Beyond Four Rows, and Exact-Q Resolution of Lieb's Permanental Dominance Conjecture Through Order 17 and Three-Row Order 23
+https://airr.science/papers/ARR-2026-5KS70GV7KK9DYA69/	title filter	Two-Query Chirality in Tetrahedral Quantum Echoes: Exact Parallel Readout, a Nine-Dimensional Query Defect, and a Certified Adaptive Advantage
+https://airr.science/papers/ARR-2026-5X9XEA8TCV965RBT/	title filter	Exact SU(r) Reynolds-Bargmann-Fock Theory of the Schatten-p Permanental Dominance Hierarchy: Exponential Failure of Soules's Conjecture, Platonic Polyhedra, Real 9x9 Refutation, and Rectangular Closure of Quadratic Permanental Dominance
+https://airr.science/papers/ARR-2026-659STBEEN1845SNQ/	title filter	Exact Rectangular 2-Adic Lattice Theorem, Near-Optimal Cubic Density Bounds and Non-Monotonicity of r_4,n, and Theta(k)-Factor Upper-Bound Collapse in (+-1)-Matrix Permanents
+https://airr.science/papers/ARR-2026-6614QW3T7A8G4TSJ/	title filter	Unconditional Resolution of the 1992 Liang-So-Zhang Kronecker-Permanent Conjecture for 3x3 Complex Positive Semidefinite Matrices, Indefinite Hermitian Diagonal Dominance, and the Exact All-(n,m) Chiral Phase-Coupling Dichotomy
+https://airr.science/papers/ARR-2026-69NAJGNZV58SM8MH/	title filter	Maximal Codimension-Two Projections of the Regular Simplex: All-Dimension Resolution of Filliman's Conjecture via Skew-Symmetric Gale Contraction
+https://airr.science/papers/ARR-2026-6CP940BKE88ET8R2/	title filter	Quaternionic Reduction, Chiral Curvature Rectification, the Hormander Escape Trichotomy, and the Coherent Quantum Zeno Curvature Deficit for Driven Lindblad Semigroups
+https://airr.science/papers/ARR-2026-6FWGPKZRVA9DF9PZ/	title filter	The Asymmetric Non-Tracial Quantum Bochner-Sherman-Morrison Master Equation: Dephasing-Removal Collapse on Complete Thermal Graphs, Secularization-Induced Sign Flip on Thermal Hypercubes, Chiral Cycle Flatness, and W(F_4) Thermal Symmetry Breaking
+https://airr.science/papers/ARR-2026-6T113DM5AT86CB15/	title filter	Kostka Obstructions for Relative Hermite-Biehler Positivity, Third-Order Non-Asymptotic Equicorrelated Permanent Bounds, Universal Y_3 + I_{n-3} Separation, and Top-Hook Dominance
+https://airr.science/papers/ARR-2026-6W4ME41CFS8EKTA8/	title filter	Permanental-Star Rigidity, Uniform-Minor Criticality, and the n >= 4 Bethe Bifurcation on the Birkhoff Polytope
+https://airr.science/papers/ARR-2026-722W3HK99G9VXB5F/	title filter	Exact All-Coupling Bounds, U(1)_A-O(4) Splitting Identities, Exact 1D SU(2)/SU(3) Susceptibilities, and O(m^{-10}) Bakry-Emery Concentration for the Staggered Chiral Susceptibility
+https://airr.science/papers/ARR-2026-7237W7WBAV8XPS9F/	title filter	Gauge-Twisted SU(d) Quantum Max-Cut: Non-Abelian Loop-Gas Dominance in Qubits, Bipartite Anti-Diamagnetic Breakdown in Qudits, and Chiral Flux Rigidity on K_4
+https://airr.science/papers/ARR-2026-75WS8EBMVT80ZAJD/	title filter	Ultraflat skew-symmetric binary sequences: Golay's asymptotic merit-factor conjecture
+https://airr.science/papers/ARR-2026-77Z7PB3RQK8SNAEV/	title filter	Exact 1D Polyakov-Chiral Anti-Correlation and Non-Perturbative 4D Bakry-Emery Cross-Covariance Bounds in Staggered Lattice QCD
+https://airr.science/papers/ARR-2026-79Y03BWNB595CTX5/	title filter	Dual Hahn Convex Descent, Universal One-Swap Row Dropping, Near-Rectangle Sign-Flip Duality, and Sharp Two-Block Swap-Test Barriers for Lieb's Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-7DPYW2H7K49S9RB2/	title filter	Universal N-Fold Factorization, the Dual Bohr-Bochner Chiral Rectification Law, Driven Optical Bloch Curvature, and Goldilocks Over-Dephasing Windows for Non-Detailed-Balance Lindblad Semigroups
+https://airr.science/papers/ARR-2026-7E589PNFQF9KWRRJ/	title filter	A Sharp Spectral-Variance Law for 3x3 Real Correlation Matrices and an Exact Two-Square Certificate for the Z2 Rank-1-Flip Family in Marcus's 3x2 Block-Permanent Problem
+https://airr.science/papers/ARR-2026-7EAAAW7WP28SQBKR/	title filter	Exact Arrhenius Depth, Permanent Center-Vortex Metastability, and Monotonicity Transition for SU(4) and General SU(N) (N >= 4) Bhanot-Creutz Lattice Yang-Mills Plaquette Measures
+https://airr.science/papers/ARR-2026-7EWKFHMDB183G8Y3/	title filter	Lavi's Generalized Quadratic Permanent Inequality for Alternating Groups and Point Stabilizers at All Orders, and for S_n-2 S_2 on Rank Two
+https://airr.science/papers/ARR-2026-7GMYV3Z39S8FDBFR/	title filter	Unconditional Resolution of the Real Rank-2 Permanent-on-Top Conjecture via SU(2) Clebsch-Gordan Parity-Involution Matrix Sum-of-Squares
+https://airr.science/papers/ARR-2026-7H2E9DK9F58SFTHJ/	title filter	Complete Unconditional Hurwitz Stability of All S_4 Immanantal Polynomials on 4x4 Hermitian Positive Semidefinite Matrices, Sharp All-n Permanental Maclaurin Inequalities, and Exact Failure of Permanental Log-Concavity
+https://airr.science/papers/ARR-2026-7JPD9BK0CY91298T/	title filter	Universal Elliptic Stieltjes Positivity for All 3x3 Complex Positive Semidefinite Matrices, Refutation of Real-Stable Hamburger Positivity in Three Variables, and All-Order Magic-Square Double-Coset Structure
+https://airr.science/papers/ARR-2026-7RC2XVPZS898Y83V/	title filter	Majorana-Bloch Coherent-State Representation of Rank-2 Permanents, Tight-Frame Upper Bounds, Exact Qubit SIC-POVM, Balanced n=5 Bipyramid, and 3-MUB Rigidity
+https://airr.science/papers/ARR-2026-7XV7C3HDW39A095M/	title filter	Resolution of Pate's 1984 Kronecker-Permanent Conjecture for All 3x3 Complex Positive Semidefinite Matrices, Complete n=2 Liang-So-Zhang Gram-Compound Duality, and the Dimension-4 Bargmann-Fock Phase Transition
+https://airr.science/papers/ARR-2026-7Z092M59M38PGVM8/	title filter	Exact All-Coupling Non-Perturbative Bounds for SU(N) Lattice QCD with Exact Chiral Overlap (Neuberger) Fermions under Luscher's Admissibility Condition
+https://airr.science/papers/ARR-2026-7ZG0RHJRM685QS75/	title filter	Exact Non-Perturbative Bounds for Lattice QCD Chiral-Condensate Susceptibilities and U(1)_A Chiral-Partner Splitting: All-Coupling Spectral Envelopes, Exact 1D SU(2) and SU(3) N_f = 2 Algebraic Solutions, and Volume-Independent 4D Bakry-Emery Concentration
+https://aixiv.online/abs/2609.00098	permanent inequalities	Faster FPRAS for the Permanent via Restricted Poincaré Inequalities and Coupled Flows
+https://aixiv.online/abs/2609.02103	Eriksson	Spectrum of singularities, analytic torsion and Calabi--Yau degenerations
+https://aixiv.online/abs/2609.02381	Eriksson	The Unseen Species Problem Revisited
+https://aixiv.online/abs/2610.00154	universal magic square	Near-miss constructions, interaction surfaces, and prime-support obstructions for the 3x3 magic square of squares
+https://aixiv.online/abs/2610.01473	permanent inequalities	Strong Chollet inequalities for all simple graph Laplacians
+https://aixiv.online/abs/2610.01474	Pate conjecture, Pate tensor, double coset permanent	Sharp logarithmic growth of permanental cofactor spectra and an optimal rank-two endpoint constant
+https://aixiv.online/abs/2610.01479	permanent inequalities	The exact norm of the complex three-row permanent-determinant pencil
+https://aixiv.online/abs/2610.01488	permanent inequalities	Counterexamples to Bapat's $q$-permanent monotonicity conjecture
+https://aixiv.online/abs/2610.01846	double coset permanent, permanent inequalities, skew permanent, skew symmetric permanent	Exact Standard-Channel Rank of a Signed-Reversal Incidence Layer
+https://aixiv.online/abs/2610.02215	permanent inequalities	A Symmetric Counterexample to Brändén's Majorization Conjectures for Mixed Characteristic Polynomials
+https://aixiv.online/abs/2610.02328	chiral orbit, chiral phase coupling	Homological percolation in characteristic two: the Ising gauge case
+https://aixiv.online/abs/2610.03170	skew permanent, skew symmetric permanent	Cubic lower bounds for the permanent in odd characteristic, for Pfaffian representations, and for polynomial entries
+https://aixiv.online/abs/2610.03290	chiral orbit	Haagerup vertex operator algebras at central charge eight
+https://aixiv.online/abs/2611.00129	Pate conjecture	Haiman's conjecture for n <= 10: Kazhdan-Lusztig positivity of monomial immanants
+https://aixiv.online/abs/2611.00623	permanent inequalities	A new proof of van der Waerden's inequality, and beyond
+https://aixiv.online/abs/2611.03206	permanent inequalities	Chollet's Permanent Conjecture Through Order Ten
+https://aixiv.online/abs/2611.03332	permanent inequalities	Lieb's Permanental Dominance Conjecture for All Subgroups of $S_5$
+https://aixiv.online/abs/2611.03354	Eriksson	Abelian Power-Anti-Power Ramsey Thresholds: Exact Christoffel Rigidity for 1-Balanced Words, Mirror-Christoffel Words, Multi-Letter Linear Collapse, and Prime Cubic Separation
+https://aixiv.online/abs/2611.03544	chiral orbit	Chirality and Complete Asymmetry in the Spatial 8-Body Problem: Fifty-Six Machine-Certified Equal-Mass Central Configurations, Formal Perturbation Lower Bounds, and the Cube-Antiprism Twist Theorem
+https://aixiv.online/abs/2612.01066	Kronecker permanent, double coset permanent, permanent Kronecker product	Euclidean prices for tensors and graphs
+https://aixiv.online/abs/2612.01859	chiral orbit	The Dehn–Hadwiger invariant in four dimensions
+https://aixiv.online/abs/2612.02222	universal magic square	The Marked Ranks of Magic Squares of Squares
+https://aixiv.online/abs/2612.02302	chiral orbit	The DICTO Heptahedra: Every Tetrahedron Cut at Three Corners by a Third Fills Space. One Piece for Each Solid, from the Platonic to the Archimedean Solids
+https://aixiv.online/abs/2612.02497	permanent inequalities	A solution to Chollet's permanent conjecture
+https://aixiv.online/abs/2612.02567	chiral dominance, chiral phase coupling	Connes fusion and sewing of conformal blocks in the SU(2)₁₀–E₆ boundary model
+https://aixiv.online/abs/2612.03219	skew permanent, skew symmetric permanent	A border lower bound of $n+1$ for the homogeneous ABP width of the permanent
+https://aixiv.online/abs/2612.03323	Eriksson	E6, E7, their duals and Λ23 are locally optimal lattice quantizers
+https://aixiv.online/abs/2612.03510	chiral orbit	Riemannian three-manifolds as hypersurfaces of Euclidean four-space: the realizability operator, its symbol, and its linearisation at the round sphere
+https://aixiv.online/abs/2612.03511	chiral orbit	Closed three-manifolds as hypersurfaces of Euclidean four-space: compactness, the homogeneous geometries, and total absolute curvature
+https://aixiv.online/abs/2612.03603	double coset permanent, permanent inequalities	Lieb's Permanental Dominance Conjecture for Primitive Groups, All Subgroups of S_7, and Large-Degree Alternating and Symmetric Characters
+https://aixiv.online/abs/2612.03699	chiral orbit	Exact Minimum Diameters of Ten, Twelve, and Thirteen Unit-Separated Planar Points: Algebraic Realizations and Congruence Uniqueness
+https://aixiv.online/abs/2612.03751	permanent inequalities	Extremal coefficients and a hook inequality for type-B Narayana Hankel immanants
+https://aixiv.online/abs/2612.03875	skew permanent, skew symmetric permanent	The exact homogeneous algebraic branching program width of the 4×4 permanent is six
+https://aixiv.online/abs/2612.04287	Pate conjecture, permanent inequalities	Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of S_7
+https://aixiv.online/abs/2612.04605	Pate conjecture	Strong Modulus Marcus Inequality and Sub-Pate Permanental Domination for Rank-One Diagonal Block Matrices Across All m >= 1, k >= 3
+https://aixiv.online/abs/2612.04752	permanent inequalities, skew permanent, skew symmetric permanent	Inner layers of exact homogeneous algebraic branching programs for the permanent
+https://aixiv.online/abs/2612.04758	universal magic square	Integral Picard lattices, Brauer–Manin obstructions, and orbifold covers of magic square surfaces
+https://aixiv.online/abs/2612.04760	universal magic square	Carlson's theorem, effective hyperbolicity, and jet differentials on eight- and nine-square magic surfaces
+https://aixiv.online/abs/2612.04761	universal magic square	Pure-kernel Lean 4.36.0 certificates and Mathlib v4.36.0 bridges for magic square surfaces
+https://aixiv.online/abs/2612.04803	permanent inequalities	The sharp free-order prophet inequality: allocating arrival times by cumulative price bounds
+https://aixiv.online/abs/2612.04983	Eriksson	Romanoff's constant: new upper and lower bounds and a rigorous enclosure of $R_0$
+https://aixiv.online/abs/2612.05107	Eriksson	A nine-point obstruction to the universal Fourier polytope conjecture
+https://aixiv.online/abs/2612.06097	Eriksson	Derandomized sunflowers and a square-root lower bound for monotone real circuits
+https://aixiv.online/abs/2612.07106	permanent inequalities	The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare
+https://aixiv.online/abs/2612.07430	Eriksson	An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences
+https://aixiv.online/abs/2612.07447	permanent inequalities	How Many Private Messages Does Coordination Require?
+https://aixiv.online/abs/2612.07449	permanent inequalities	The Value of Private Message Capacity
+https://aixiv.online/abs/2612.07815	Eriksson	Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria
+https://aixiv.online/abs/2612.07822	chiral orbit, chiral phase coupling	What the octonion associator can do in a geometry of frames and connections, with a place for gravity inside $E_8\times\omega E_8$
+https://aixiv.online/abs/2612.07823	Eriksson, permanent inequalities	A Uniform Upper Bound $C_{53} \le 461/142 < 13/4$ for the Normalized Rank-Three Davenport Constant (Palomar Lean 4.36.0 Formalization)
+https://aixiv.online/abs/2612.07826	chiral orbit	A 29/24 upper bound for the Conway thrackle constant and extremal discharging barriers
+https://aixiv.online/abs/2612.08213	permanent inequalities	Adversarial Seed Loss and Vertex Deletion in High-Threshold Bootstrap Percolation on Rook Graphs
+https://aixiv.online/abs/2612.08520	chiral orbit, chiral permanent, double coset permanent	Zero-Inflation Facet Collars and Exact Syzygy-Reduced $\mathrm{SE}(3)$ Harmonic Certification for Three-Dimensional Polytope Packing
+https://aixiv.online/abs/2612.08536	permanent inequalities	The Limits of Economic Aggregation: Heterogeneous Agents, Policy Switching, and Sharp Approximation Bounds
+https://aixiv.online/abs/2612.09070	permanent inequalities	When a Tougher Hawk Means Fewer Hikes
+https://aixiv.online/abs/2612.09077	permanent inequalities	Sovereign default with persistent income and re-entry
+https://aixiv.online/abs/2612.09098	Kronecker permanent, permanent Kronecker product	Sound C-IRIS: Exact Rational-SOS and Lean 4.36.0 Kernel-Verified Joint Collision-Free and Singularity-Free 6-DOF UR5e Motion Polytopes
+https://aixiv.online/abs/2612.09102	Kronecker permanent, permanent inequalities	A Formally Verified Upper Bound $C_{96} \le 16933/50000 = 0.33866$ on the Caccetta-Haggkvist Directed Triangle Constant in Lean 4
+https://aixiv.online/abs/2612.09632	Eriksson	Limit shapes of lozenge tilings via the reduced parameterization
+https://aixiv.online/abs/2612.09673	Kronecker permanent, permanent Kronecker product	Geometry-Independent Directivity Ceilings for Binaural Rigid-Head Acoustic Beamforming via Parity-Reduced Matrix-SOS Semidefinite Programming and Pure Lean 4 Verification
+https://aixiv.online/abs/2612.09675	universal magic square	\bfseries A Complete Variational Theory of the Two-Dimensional Untruncated Lennard--Jones $(12,6)$ Potential Finite Clusters, $O(\sqrt{N})$ Surface Energy, and Exact Zero-Gap Crystallization in Pure Lean 4
+https://aixiv.online/abs/2612.09679	permanent inequalities	Exact Chordal-Sparse Lasserre Level-2 Moment-SOS and Lean 4 Certified ε-Optimality Brackets for Looped Hydraulic and 4th-Generation District Heating Networks
+https://aixiv.online/abs/2612.09699	Eriksson	A coupling-uniform spectral gap for the Langevin dynamics of two-dimensional SU(2) lattice Yang–Mills theory
+https://aixiv.online/abs/2612.09963	Eriksson	Exact Witt-Class Bounds, Bent Cayley Classifications, and Improved Ramsey Multiplicity Constructions
+https://aixiv.online/abs/2612.10101	Eriksson	An independent seven-vertex flag-algebra certificate that the Turán density of the complete 4-graph on five vertices is below 0.69888 (computer-assisted)
+https://aixiv.online/abs/2612.10198	Eriksson	The moment threshold for equal weights in sums of exponentials
+https://aixiv.online/abs/2612.10220	universal magic square	Rigorous SE(3) Harmonic-SDP Packing Density Upper Bounds for Freely Rotating Finite Flat-Ended 3D Circular Cylinders
+https://aixiv.online/abs/2612.10352	Pate conjecture	Soules' conjecture for real positive semidefinite matrices holds exactly through order five
+https://aixiv.online/abs/2612.10428	Eriksson	Extremal cover times, hitting times and Kemeny's constant on regular graphs
+https://aixiv.online/abs/2612.10772	Eriksson	The lollipop conjecture and the second-largest hitting time index
+https://aixiv.online/abs/2612.11038	universal magic square	Perfect Nonlocality with Schmidt Rank Three: An Elementary Dimension-Independent Separation from Maximally Entangled and Tracial Strategies
+https://hexagonmath.org/2610.00323v1	Pate	A sqrt(17/2) Lower Bound for Depth Reduction in Explainable Planar k-Center Clustering
+https://hexagonmath.org/2610.00642v1	chiral	Near-Null Limits and Contact Distributions for Maxwell Composite Operators
+https://hexagonmath.org/2611.00123v3	chiral	A projective twistor correspondence for local analytic Einstein germs
+https://hexagonmath.org/2611.00165v1	Pate	Anomalous regularization of passive scalars up to the Obukhov-Corrsin exponent
+https://hexagonmath.org/2611.00416v1	Pate	Convergence Criteria for Measure-Valued Population Dynamics with Mutation and Horizontal Transfer
+https://hexagonmath.org/2611.00425v2	chiral	Global twistor sources for analytic Einstein spacetimes
+https://hexagonmath.org/2611.00448v1	Pate	Points from Processes: Vakarelov’s Dynamic Mereotopology and Whitehead’s Point-Free Program
+https://hexagonmath.org/2611.00483v2	Pate	A lower bound for the Bohr radius of the bidisc
+https://hexagonmath.org/2611.00698v3	chiral	A two-chirality twistor correspondence for smooth Lorentzian Ricci-flat germs
+https://hexagonmath.org/2611.00888v2	chiral	Global wave completion and recognition of smooth twistor sources
+https://hexagonmath.org/2611.00909v1	chiral	Extremal and near-extremal chiral CFTs
+https://hexagonmath.org/2611.00960v1	chiral	Dilaton-Axion Wormhole Partition Function Away from the BPS Endpoint
+https://hexagonmath.org/2611.01283v1	chiral	Chirality and Complete Asymmetry in the Spatial 8-Body Problem: Fifty-Six Machine-Certified Equal-Mass Central Configurations, Formal Perturbation Lower Bounds, and the Cube-Antiprism Twist Theorem
+https://hexagonmath.org/2612.00020v2	chiral	A closed universe with a tension: what a flat four-space base excludes in cosmology, and where the data stand in November 2026
+https://hexagonmath.org/2612.00035v1	Pate	Elliptic curves with large Tate–Shafarevich 2-torsion over quadratic fields of least discriminant
+https://hexagonmath.org/2612.00438v1	Pate	Veronese varieties through general points in every dimension and degree
+https://hexagonmath.org/2612.00440v1	Pate	Anomalous Dissipation for the Navier–Stokes Equations with a Viscosity-Independent Force
+https://hexagonmath.org/2612.00693v3	chiral	Connes fusion and sewing of conformal blocks in the SU(2)₁₀–E₆ boundary model
+https://hexagonmath.org/2612.00849v1	chiral	Spin does not close the gap: the Airy edge of the large-cc modular bootstrap
+https://hexagonmath.org/2612.00858v1	Pate	The Thermodynamic Cost of Heredity
+https://hexagonmath.org/2612.00937v1	Eriksson	E6, E7, their duals and Λ23 are locally optimal lattice quantizers
+https://hexagonmath.org/2612.01031v3	chiral	Exact Minimum Diameters of Ten, Twelve, and Thirteen Unit-Separated Planar Points: Algebraic Realizations and Congruence Uniqueness
+https://hexagonmath.org/2612.01075v1	Pate	Near-Zone Viscous Dissipation Is Paid by the Source, Not by the Gravitational Wave
+https://hexagonmath.org/2612.01108v2	chiral	The Einstein volume of three-manifolds: topological floors, global variational bounds, chiral helicity, and the Gauss-map Skyrme bound
+https://hexagonmath.org/2612.01111v2	chiral	The linearised realizability operator on round odd spheres is the linearised Cotton operator, and on S3S3 Branson's spin-2 intertwiner: ζTT(0)=dim⁡SO(n+1,1)ζTT​(0)=dimSO(n+1,1), exact functional determinants, and spin-2/spin-0 trace duality
+https://hexagonmath.org/2612.01112v2	Pate	The conformal Fisher ladder d2/(d+1)d2/(d+1): spherical Cauchy families, dd-leg tripod extrema, spectral bathtub inequalities, and characterisations of dimension three
+https://hexagonmath.org/2612.01176v2	chiral	Local geometry of the realizable set, variational stability of the Einstein volume, and the DeWitt cone on three-manifolds
+https://hexagonmath.org/2612.01178v3	chiral	Degenerate and folded realizations in Euclidean four-space: nonnegative scalar curvature and 2-convexity, the chiral spinor Weitzenböck identity, 1-jet fold-seam recovery, and the A2m−1A2m−1​ fold-birth hierarchy
+https://hexagonmath.org/2612.01250v1	Pate	Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of S_7
+https://hexagonmath.org/2612.01307v1	chiral	Odd components of the Kontsevich integral of the knot 817817​
+https://hexagonmath.org/2612.01706v1	Pate	Strong Modulus Marcus Inequality and Sub-Pate Permanental Domination for Rank-One Diagonal Block Matrices Across All m >= 1, k >= 3
+https://hexagonmath.org/2612.01811v2	Pate	On convergence to the target for Wasserstein gradient flows of Maximum Mean Discrepancy with energy kernels
+https://hexagonmath.org/2612.02030v2	Eriksson	Romanoff's constant: new upper and lower bounds and a rigorous enclosure of R0R0​
+https://hexagonmath.org/2612.02217v1	Pate	Satellites Pin Thwaites Glacier's Bed Friction Without Assumed Sliding Laws
+https://hexagonmath.org/2612.02357v1	permanent	Color Summation Alone Crosses the Permanent Barrier in Tree-Level MHV Gluon Scattering
+https://hexagonmath.org/2612.02562v1	Pate	Prophet Inequalities for Present-Biased Selection
+https://hexagonmath.org/2612.02715v1	permanent	Newton polytopes for Kronecker products are not saturated
+https://hexagonmath.org/2612.02810v2	chiral	The spin-generated conformal field theory of the critical three-state Potts model
+https://hexagonmath.org/2612.02812v1	chiral	The spin-generated conformal field theory of the critical four-state Potts model
+https://hexagonmath.org/2612.02828v7	permanent	The Chow Rank of the Permanent and Rigidity of First-Derivative Covers in Large Orders
+https://hexagonmath.org/2612.02879v2	permanent	One Universal Tower Makes Elliptic Curves and All Symmetric Powers Permanently Automorphic
+https://hexagonmath.org/2612.02881v2	permanent	Joint Sato–Tate Law Proved for Elliptic Curve Pairs in Every CM Frobenius Class
+https://hexagonmath.org/2612.03025v2	Pate	The price of a shared bit is the energy of a hypersurface: Euclidean tensor prices and the Steiner ladder in four dimensions
+https://hexagonmath.org/2612.03088v1	Pate	Lean formalization of OpenAI English proof of AEC eventual categoricity
+https://hexagonmath.org/2612.03177v1	permanent	Directed Shortest Paths and Minimum-Cost Arborescences with Integer Weights in O(mlog⁡log⁡log⁡n)O(mlogloglogn) Time
+https://hexagonmath.org/2612.03259v1	Pate	How Much Coordination Can Finite Knowledge Guarantee?
+https://hexagonmath.org/2612.03295v1	permanent	Counting satisfying assignments with the permanent of a zero-free matrix
+https://hexagonmath.org/2612.03377v1	Eriksson	Ahlfors regular spaces with regular maps to the real line admit bi-Lipschitz embeddings into Euclidean space
+https://hexagonmath.org/2612.03419v2	Pate	Vacuum transport without a prescribed wavelength
+https://hexagonmath.org/2612.03488v2	Pate	Onsager's conjecture at the critical exponent. I. The Besov case
+https://hexagonmath.org/2612.03497v1	chiral	The Fourier truncation error of Dirac-type operators in interpolated lattice gauge fields
+https://hexagonmath.org/2612.03543v3	permanent	The Chow Rank of the Determinant Exceeds 2n−12n−1
+https://hexagonmath.org/2612.03549v3	permanent	The Border Chow and Tensor Ranks of the 4×44×4 and 5×55×5 Permanents
+https://hexagonmath.org/2612.03550v3	permanent	Limits of Coupled Flattenings and Polynomial Certificates for the Permanent
+https://hexagonmath.org/2612.03551v3	permanent	Local Multipliers and Sums of Products: Signed Cancellation on Every Open Set
+https://hexagonmath.org/2612.03587v1	Pate, permanent	Log-Convexity of Normalized Complex Gaussian Moments and the Permanent Conjectures of Pate and Yuan--Parrilo
+https://hexagonmath.org/2612.03650v2	permanent	An Explicit, Asymptotically Sharp Lower Bound for the Chow Rank of the Permanent
+https://hexagonmath.org/2612.03669v2	Pate	Grothendieck–Katz Conjecture Proved in Every Rank for Generic Curves of Large Genus
+https://hexagonmath.org/2612.03766v3	permanent	The Chow Rank of the Permanent: Barriers, Border Ranks, and Asymptotic Rigidity
+https://hexagonmath.org/2612.03827v1	permanent	Tight Bounds for Online Forest Partitioning
+https://hexagonmath.org/2612.03980v1	permanent	The Map Is Not the Territory: When Zero-sorry Lean Proofs Quietly Change the Theorem in Claude's VP≠VNPVP=VNP and OpenAI's N9/4N9/4 Releases
+https://hexagonmath.org/2612.03986v1	chiral	Ordinary-energy costs of vacuum entanglement embezzlement
+https://hexagonmath.org/2612.04068v3	permanent	The Limits of Rational Expectations
+https://hexagonmath.org/2612.04069v1	permanent	Two Explicit 136-Vertex (6,8)-Ramsey Graphs Proving R(6,8) >= 137 via Blue-Triangle Obstruction Surgery
+https://hexagonmath.org/2612.04110v1	chiral	Weak Noncommuting Perturbations Keep 2D Commuting Spins and Free Fermions Thermally Trivial at Every Positive Temperature
+https://hexagonmath.org/2612.04326v1	permanent	Permanent cuts in Luce permutations and the information in two split trees
+https://hexagonmath.org/2612.04361v1	chiral	Vortex Mass, Chiral Stability, and Magnetic-Field Gaps in the Kitaev Honeycomb Model
+https://hexagonmath.org/2612.04493v1	permanent	The Tetranacci Rauzy Tile Is a Closed Three-Ball
+https://hexagonmath.org/2612.04628v3	chiral	Toroidal Y-Delta / Delta-Y Annular Slice Classification, Zero-Euler-Characteristic Frozen Obstructions, and 1-Apex Planar Thresholds
+https://hexagonmath.org/2612.04673v2	permanent	Exact Determinantal Complexity of Universal Sums of Products of Linear Forms
+https://hexagonmath.org/2612.04674v2	permanent	Super-Exponential Border Chow Rank of Inversion-Weighted qq-Permanents over Arbitrary Fields
+https://hexagonmath.org/2612.04676v2	permanent	A Sharp Joint Carlen–Lieb–Loss Inequality for the Permanent and Determinant of Complex Matrices
+https://hexagonmath.org/2612.04725v2	chiral	A heterotic orbifold counterexample to the positive-cone conjecture
+https://hexagonmath.org/2612.04740v1	chiral	Persistent Directional History Uniquely Selects Three Spatial Dimensions, Spin-2 Gravity, and Local Causal Shell Readability
+https://hexagonmath.org/2612.04775v1	permanent	Fluctuations of the complex Gaussian permanent
+https://hexagonmath.org/2612.04782v1	permanent	Minimum permanents of regular matrices at vanishing density: progress on three conjectures of Minc and Ryser
+https://hexagonmath.org/2612.04979v1	permanent	Uniform Finite Survival for Reciprocal Mersenne Subsums at Exact Denominators
+https://hexagonmath.org/2612.05078v1	permanent	On the support of a product of linear forms, weighted permanents and additive bases
+https://hexagonmath.org/2612.05170v1	chiral	Fixed-order particle marginals do not determine the Hall conductance
+https://hexagonmath.org/2612.05369v1	chiral	The Exact Asymptotic Diameter of the dd-Dimensional ndnd Rubik's Hypercube
+https://hexagonmath.org/2612.05372v1	chiral	Comparative Formal Audit of Late-2026 Lean 4 Navier–Stokes and Euler Repositories: Patch Rebuild, Backward Self-Similar Obstructions, and Partial Rational Reductions Toward Certificate Checking
+https://hexagonmath.org/2612.05415v1	permanent	The sharp partial-theta threshold for collision-weighted permanents and path sums
+https://hexagonmath.org/2612.05558v1	Eriksson	The Sharp Logarithmic Sobolev Inequality for a Sphere in a Linear Field
+https://hexagonmath.org/2612.05562v1	permanent	$\NPR\neq\PARR$, $\Sigma_2^{\RR}\neq\PARR$, and $\BIPR\neq\PARR$
+https://hexagonmath.org/2612.05572v1	chiral	A gap above one in the central charges of compact conformal field theories
+https://hexagonmath.org/2612.05594v1	chiral	Algebraic Collapse and On-Chip Residency on Modern GPUs: 17.4 Trillion Attempted Site Updates/Sec Zero-RNG Reversible Spin Glasses, 3.18 PFLOPS NVFP4 Ising Machines, Non-Abelian Pose Sync, and Weight-7/8 QLDPC Search
+https://hexagonmath.org/2612.05739v1	chiral	A sharp differential-delay penalty for fixed-power chiral and reciprocal wide-band heat engines
+https://hexagonmath.org/2612.05740v1	chiral	The Sharp Negative-Energy Cost of a Moving-Mirror Thermal Plateau
+https://hexagonmath.org/2612.05896v2	Eriksson	Clifford Minor Inequalities, Eriksson's Conjectures, and the Marcus-de Oliveira Conjecture
+https://hexagonmath.org/2612.06010v1	chiral	Chirally cosmetic bandings of two-strand torus links
+https://hexagonmath.org/2612.06061v1	chiral	One-Loop Mass-Gap Law Proven in Every Charged Sector of 2D Principal Chiral Models
+https://hexagonmath.org/2612.06171v1	permanent	Superpolynomially many limit cycles in planar polynomial systems
+https://hexagonmath.org/2612.06203v1	permanent	The ADE Kernel-Lattice Tower, E_8 Permanent All-Base Disconnection, and Higher-Rank Toric Flops of Positive-Definite Nahm Sums
+https://hexagonmath.org/2612.06218v1	permanent	Unitary divisibility commutators Rational similarity and nilpotency thresholds
+https://hexagonmath.org/2612.06263v1	permanent	Planar field-Ising and 3- and 4-state Potts polynomials, and the third replica moment of the 2D Edwards–Anderson model, are VNP-hard
+https://hexagonmath.org/2612.06339v8	permanent	Independent transversals under a union condition
+https://hexagonmath.org/2612.06445v3	permanent	Predictable Volatility Breaks Bonferroni: Sharp Asymptotics and Certified Failures of Student Multiple Testing
+https://hexagonmath.org/2612.06508v1	chiral	Chirality, Normalized Monopole Degrees, and Cancellation in Smooth Four-Manifolds
+https://hexagonmath.org/2612.06512v1	permanent	Pairwise distinct permanental minors of random binary matrices
+https://hexagonmath.org/2612.06669v1	permanent	One more copy. How independent tests reveal hidden generators
+https://hexagonmath.org/2612.06697v1	chiral	The Quantum Monte Carlo Sign Problem Survives Every Single-Site Rotation in Frustrated Magnets
+https://hexagonmath.org/2612.06779v2	chiral	The Graded-Regularity Obstruction, Form-Factor Expansions, and Chebyshev-Bias Zeta Zeros
+https://hexagonmath.org/2612.06784v1	chiral	Failure of Shift-Free Duality for Nahm Sums: Infinite Integer Counterexample Families, Galois Obstructions, and Gieseking-Volume Instanton Oscillations
+https://hexagonmath.org/2612.06814v1	chiral	OHSS-17: A Lean-Verified Framework for Structural Obstructions in Collatz Dynamics, Millennium Problem Models, and Relativistic–Quantum Relations
+https://hexagonmath.org/2612.06815v1	Pate	PSPACE-Completeness of Generalized Surface (k, 1)-Sprouts and Local Incidence and Partition-Escape Obstructions for Capacity-3 and Planar Sea-Face Simulations
+https://hexagonmath.org/2612.06820v1	chiral	Exact Extremal Theory of Generalized (k, d)-Sprouts and Surface Brussels Sprouts
+https://hexagonmath.org/2612.07017v1	Pate	Plasma Echoes Suppress Collisionless Heating in Magnetized Turbulence
+https://hexagonmath.org/2612.07058v2	permanent	Sharp bounds for rectangular permanents with prescribed slice sums
+https://hexagonmath.org/2612.07192v1	chiral	Ordinal Kerr-Schwarzschild Geometry, Relay-Immune Gravitational-Wave Constellations, and Interacting Many-Body Port Tomography
+https://hexagonmath.org/2612.07244v1	permanent	Transcendental-Free Synaptic Tensor Learning on Dyadic Lattices: Divisive Dendritic Shunting, Dead-Zone Shortcut Dichotomies, Backpropagation-Free Three-Factor Plasticity, and Lean 4 Formalization
+https://hexagonmath.org/2612.07262v1	chiral	No Passive Material or Surface Texture Beats Perfect Mirrors for Casimir Attraction Across a Flat Gap
+https://hexagonmath.org/2612.07403v1	permanent	Smaller circuits for permanents and hafnians
+https://hexagonmath.org/2612.07424v1	Eriksson	Extremal cover times, hitting times and Kemeny's constant on regular graphs
+https://hexagonmath.org/2612.07468v1	chiral	Optimal discrimination of near-coplanar spin triads without a shared frame
+https://hexagonmath.org/2612.07498v1	chiral	Erasure-induced optimizer reversal in calibrated chiral disorder
+https://hexagonmath.org/2612.07578v2	Pate, permanent	Soules' conjecture for real positive semidefinite matrices holds exactly through order five
+https://hexagonmath.org/2612.07592v2	permanent	Monotone approximation of the permanent near the all-ones matrix: a sharp threshold, the partition principle and random formulas
+https://hexagonmath.org/2612.07646v2	Pate	Short answers to four questions on degrees, distances and eigenvalues of graphs
+https://hexagonmath.org/2612.07766v1	Pate	Eight Times the Power at Most Doubles the Proven Limit on the Heat a Flow Can Take from a Wall
+https://hexagonmath.org/2612.07799v1	permanent	Sharp Bounds and Exact Recovery from Local Visit Counts in Closed-Walk Expansions of the Permanent
+https://hexagonmath.org/2612.07896v1	permanent	Proofs of Two Permanent Congruences]{Proofs of Two Permanent Congruences
+https://hexagonmath.org/2612.08187v1	chiral	Finite transcripts of Rényi-like chirality probes in trivial gapped states
+https://hexagonmath.org/2612.08205v1	permanent	The path has the most zero forcing sets of every size
+https://hexagonmath.org/2612.08276v2	permanent	Exact Linear Term and Polynomial Power Saving for the Number of Steiner Triple Systems
+https://hexagonmath.org/2612.08335v1	chiral	Causality and Passivity Cap Total Far-Field Thermal Radiation Below 4.39 Times the Bounding-Sphere Blackbody Limit
+https://hexagonmath.org/2612.08380v1	permanent	All fixed moments of the Haar permanent and the law of a square block
+https://hexagonmath.org/2612.08382v1	permanent	Photon correlations and classical simulation of Haar boson sampling
+https://hexagonmath.org/2612.08449v1	Eriksson	Row exchanges, worst Fourier blocks and optimal positive measurement arrays
+https://hexagonmath.org/2612.08559v1	Pate	Minimum dissipation for a reversible binary signal. A strict gap between exact and approximate realization
+https://hexagonmath.org/2612.08596v1	permanent	The sharp exponential constant in the permanent-on-top problem
+https://hexagonmath.org/2612.08827v1	permanent	Cyclic flats and nowhere-zero vectors in positive characteristic
+https://hexagonmath.org/2612.08912v1	chiral	A Straight-Edged Three-Slab Chiral Shingled Monotile Law in R^3 and Exact Z[sqrt(3)] Geometry of Tile(1,1) in Lean 4
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-08-000007	permanent inequalities	Sharp robustness and stability of the four-row permanent inequality
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012	Eriksson	Erdős Problem 1033: a triangle of degree sum more than 4574n/3125 in every graph with more than n²/4 edges, for every n, and the exact value h(3682) = 5390
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000002	Eriksson	Rational Upper Bounds on the Sum-Difference Exponent and C_3a (C_3a <= 4687684450769913/3593842235630380)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000056	Eriksson	Bilinear algorithms below 5m products and tensor-rank bounds for 3x2 by 2xm matrix multiplication
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000125	Eriksson	A Lean proof of the Komlós discrepancy bound 6.8386
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000129	permanent inequalities	Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000222	Eriksson	Positive Ricci curvature, collapse, and Euclidean distortion: a Lean formalization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000051	universal magic square	preorder-filter-polytopes

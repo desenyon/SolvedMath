@@ -1,0 +1,17 @@
+name = "orbit"
+version = "1.0.0"
+defaultTargets = ["Chiral"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "C"
+
+[[lean_lib]]
+name = "Chiral"
+
+[[lean_lib]]
+name = "K"

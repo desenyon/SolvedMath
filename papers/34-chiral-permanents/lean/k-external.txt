@@ -1,0 +1,21 @@
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.K.Nine.0.Orbit.small_two._proof_1_1: lean4lean took 1817
+[anonymous]:thmDecl _private.K.Eighteen.0.Orbit.cross_two._proof_1_1: lean4lean took 7032
+[anonymous]:thmDecl _private.K.Eighteen.0.Orbit.cross_mix._proof_1_1: lean4lean took 9786
+[anonymous]:thmDecl _private.K.Nine.0.Orbit.small_one._proof_1_1: lean4lean took 3059
+[anonymous]:thmDecl _private.K.Eighteen.0.Orbit.cross_one._proof_1_1: lean4lean took 10111
+checked 17953 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 17956 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 17956 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice
