@@ -44,7 +44,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-27](https://github.com/desenyon/SolvedMath/commit/8eae3013f5040c48709a1af04c79f4bc5dc73366) | **34** [Counterexamples to chiral dominance for Kronecker permanents](papers/34-chiral-permanents/main.pdf) | [Tensor permanents](papers/34-chiral-permanents/#proof-guide) |
 | [2026-12-27](https://github.com/desenyon/SolvedMath/commit/64519a1227d3a8e0a9dbdf0c0da3f05cf04c835f) | **35** [Sharp powers in Lieb’s permanent inequality](papers/35-lieb-stability/main.pdf) | [Block permanents](papers/35-lieb-stability/#proof-guide) |
 | [2026-12-27](https://github.com/desenyon/SolvedMath/commit/85e6b60f7cd30d855c53c5b63b41ab936ed7d57f) | **36** [Sharp spectral Bethe bounds for mixed discriminants](papers/36-spectral-bethe/main.pdf) | [Mixed discriminants](papers/36-spectral-bethe/#proof-guide) |
-| [2026-12-27](https://github.com/desenyon/SolvedMath/commit/dd862fe80c589292fa1a32b17f78befe35565776) | **37** [Sharp permanent bounds from fractional packings of bases](papers/37-fractional-bases/main.pdf) | [Subgroup permanents](papers/37-fractional-bases/#proof-guide) |
+| [2026-12-27](https://github.com/desenyon/SolvedMath/commit/3725ceead3ccf1429b0512bf061186bc1c1fd2a9) | **37** [Sharp permanent bounds from fractional packings of bases](papers/37-fractional-bases/main.pdf) | [Subgroup permanents](papers/37-fractional-bases/#proof-guide) |
 
 ## Ranked by mathematical significance
 
