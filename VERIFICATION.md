@@ -111,6 +111,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 35](papers/35-lieb-stability/) uses Lean 4.35.0. [Modulus.real_threshold and Modulus.complex_threshold](papers/35-lieb-stability/lean/LiebPower.lean) include the lower bounds and counterexamples to every smaller nonnegative exponent. The [verification record](papers/35-lieb-stability/#verification) covers all 93 named theorems in 21 modules. Two builds gave identical exports and six external kernels checked each export.
 
+## Mixed discriminant manuscript 36
+
+[Paper 36](papers/36-spectral-bethe/) uses Lean 4.35.0. The [formal statements](papers/36-spectral-bethe/lean/Bethe.lean) give both upper bounds, equality for the row factor, and examples proving sharpness. The [verification record](papers/36-spectral-bethe/#verification) covers all 248 named theorems in 36 modules. Two builds gave identical exports and six kernels checked each export.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
