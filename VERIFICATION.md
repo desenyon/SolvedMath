@@ -107,6 +107,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 34](papers/34-chiral-permanents/) uses Lean 4.35.0. [Orbit.dominance_failure and Orbit.coefficient_failure](papers/34-chiral-permanents/lean/Chiral.lean) address positive definite tensor squares and positive semidefinite coefficient tests. [Chir.skew_real](papers/34-chiral-permanents/lean/C/Skew.lean) certifies the example of order five. The [verification record](papers/34-chiral-permanents/#verification) covers all 815 named theorems in 69 modules, with two builds and six external checks of each proof export.
 
+## Lieb stability manuscript 35
+
+[Paper 35](papers/35-lieb-stability/) uses Lean 4.35.0. [Modulus.real_threshold and Modulus.complex_threshold](papers/35-lieb-stability/lean/LiebPower.lean) include the lower bounds and counterexamples to every smaller nonnegative exponent. The [verification record](papers/35-lieb-stability/#verification) covers all 93 named theorems in 21 modules. Two builds gave identical exports and six external kernels checked each export.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
