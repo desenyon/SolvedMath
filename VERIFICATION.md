@@ -119,6 +119,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 37](papers/37-fractional-bases/) uses Lean 4.35.0. The [formal statements](papers/37-fractional-bases/lean/Bases.lean) cover the row product, fractional packing, transitive action and character inequalities. [Sharpness](papers/37-fractional-bases/lean/M/Sharp.lean) holds in every positive even order. The [verification record](papers/37-fractional-bases/#verification) covers all 377 named theorems in 67 modules. Both exports matched and each passed six kernel checks.
 
+## Laguerre moments manuscript 38
+
+[Paper 38](papers/38-laguerre-moments/) uses Lean 4.35.0. The [formal statements](papers/38-laguerre-moments/lean/Laguerre.lean) cover the signed shift interval, both families in Open Problem 7.3 and the common law for Laguerre squares. An [entrywise restatement](papers/38-laguerre-moments/lean/Fidelity.lean) expands the Kronecker product and permanent. The [verification record](papers/38-laguerre-moments/#verification) covers all 2,096 named theorems in 246 modules. The two builds produced byte-identical exports. Nanoda accepted the full dependency closure.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

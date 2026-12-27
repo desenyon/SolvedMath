@@ -8,7 +8,7 @@
   <a href="#open-problems">Open problems</a>
 </p>
 
-**SolvedMath** collects 37 manuscripts in combinatorics, complex geometry, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
+**SolvedMath** collects 38 manuscripts in combinatorics, complex geometry, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
 
 > **From the cover** · How many ways can you color the nine edges of $K_{3,3}$ with two colors so that every vertex sees both colors? The diagram shows one of 102. [Paper 10](papers/10-stars/) proves why disjoint copies of this graph attain the sharp bound.
 
@@ -33,7 +33,7 @@ Naitik Gupta reviewed the original proofs and calculations in these ten preprint
 | **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
 | **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
 
-### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 and 37
+### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 and 38
 
 These AI-generated manuscripts await independent human review of the arguments and their historical priority. Paper 11 also uses a cited case and 41 externally checked refutations for its finite threshold.
 
@@ -66,6 +66,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 | **35** | [Sharp powers in Lieb’s permanent inequality](papers/35-lieb-stability/main.pdf)<br>[Notes](papers/35-lieb-stability/) · [Source](papers/35-lieb-stability/source.zip) | [Block permanents](papers/35-lieb-stability/#proof-guide) |
 | **36** | [Sharp spectral Bethe bounds for mixed discriminants](papers/36-spectral-bethe/main.pdf)<br>[Notes](papers/36-spectral-bethe/) · [Source](papers/36-spectral-bethe/source.zip) | [Mixed discriminants](papers/36-spectral-bethe/#proof-guide) |
 | **37** | [Sharp permanent bounds from fractional packings of bases](papers/37-fractional-bases/main.pdf)<br>[Notes](papers/37-fractional-bases/) · [Source](papers/37-fractional-bases/source.zip) | [Subgroup permanents](papers/37-fractional-bases/#proof-guide) |
+| **38** | [Stieltjes moments of repeated permanents for a shifted identity and a regular simplex](papers/38-laguerre-moments/main.pdf)<br>[Notes](papers/38-laguerre-moments/) · [Source](papers/38-laguerre-moments/source.zip) | [Laguerre moments](papers/38-laguerre-moments/#proof-guide) |
 
 <details>
 <summary><strong>Scope, assumptions and prior work</strong></summary>
@@ -98,6 +99,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **35** answers [Conjecture 7.4 on Lieb’s permanent inequality](papers/35-lieb-stability/LITERATURE.md). For block sizes p, q ≥ 2, the smallest uniform power of the Frobenius norm is 4 over the reals and 2 max(p, q) over the complex numbers.
 - **36** gives a [noncommutative analogue of Nguyen’s row inequality](papers/36-spectral-bethe/LITERATURE.md). A function of the second and third spectral moments bounds mixed discriminants of complex positive semidefinite matrices with unit traces. The sharp entropy factor is √2 per matrix.
 - **37** proves a [sharp power bound](papers/37-fractional-bases/LITERATURE.md) for absolute sums of permutation monomials. It applies to transitive groups of sufficiently small base density and all their subgroups. The general subgroup conjecture remains outside its scope.
+- **38** answers [Eriksson’s Open Problem 7.3](papers/38-laguerre-moments/LITERATURE.md) for both matrix families in every dimension at least four. A common probability law for Laguerre squares gives a Stieltjes representation throughout the allowed interval of shifts.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 
@@ -145,6 +147,7 @@ Each project records partial results and a remaining gap. All three conjectures 
 | Paper 35 | 4.35.0 | [Standalone proofs and replay instructions](papers/35-lieb-stability/#verification) |
 | Paper 36 | 4.35.0 | [Standalone proofs and replay instructions](papers/36-spectral-bethe/#verification) |
 | Paper 37 | 4.35.0 | [Standalone proofs and replay instructions](papers/37-fractional-bases/#verification) |
+| Paper 38 | 4.35.0 | [Standalone proofs and replay instructions](papers/38-laguerre-moments/#verification) |
 | Paper 03, Section 4 | 4.35.0 | [Calculus proof and comparison](calculus/) |
 | Open problems | 4.34.1 | [Project-specific replay instructions](research/#reproduction) |
 
