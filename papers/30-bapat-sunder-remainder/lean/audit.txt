@@ -1,0 +1,284 @@
+def Remainder.bReal : ℕ → ℝ :=
+fun n => sSup (Remainder.scores n)
+def Remainder.scores : ℕ → Set ℝ :=
+fun n => {r | ∃ A, ∃ (h : Remainder.Correlation A), r = Remainder.relative h}
+def Remainder.relative : {n : ℕ} → {A : Matrix (Fin n) (Fin n) ℝ} → Remainder.Correlation A → ℝ :=
+fun {n} {A} h => Remainder.top ⋯ / A.permanent
+def Remainder.top : {K : Type} → [Fintype K] → [DecidableEq K] → {A : Matrix K K ℝ} → A.IsHermitian → ℝ :=
+fun {K} [Fintype K] [DecidableEq K] {A} h => ⨆ i, h.eigenvalues i
+def Remainder.Correlation : {n : ℕ} → Matrix (Fin n) (Fin n) ℝ → Prop :=
+fun {n} A => A.PosSemidef ∧ ∀ (i : Fin n), A i i = 1
+def Remainder.cofactor : {K : Type} → [Fintype K] → [DecidableEq K] → Matrix K K ℝ → Matrix K K ℝ :=
+fun {K} [Fintype K] [DecidableEq K] A => Matrix.of fun i j => ∑ σ, if σ j = i then Remainder.term A σ else 0
+def Remainder.array : (n l : ℕ) → Remainder.Idx n l → Remainder.D → ℂ :=
+fun n l i => Remainder.row (Remainder.phase i) (Remainder.level i)
+def Remainder.row : ℂ → ℝ → Remainder.D → ℂ :=
+fun z h d => if d = 0 then (starRingEnd ℂ) z else if d = 1 then z else ↑h
+def Remainder.height : ℕ → ℕ → ℕ → ℝ :=
+fun n l s => √↑(n - Remainder.tri s) * Remainder.axis l s / √↑(Remainder.tri s)
+def Remainder.width : ℕ → ℕ :=
+fun n => Nat.findGreatest (fun l => 1000000 * l ^ 2 ≤ n) n
+structure Remainder.Scale (n l : ℕ) : Prop
+number of parameters: 2
+fields:
+  Remainder.Scale.pos : 1 ≤ l
+  Remainder.Scale.lo : 1000000 * l ^ 2 ≤ n
+  Remainder.Scale.hi : n < 1000000 * (l + 1) ^ 2
+constructor:
+  Remainder.Scale.mk {n l : ℕ} (pos : 1 ≤ l) (lo : 1000000 * l ^ 2 ≤ n) (hi : n < 1000000 * (l + 1) ^ 2) :
+    Remainder.Scale n l
+def Remainder.probe : (n l : ℕ) → Remainder.Idx n l → ℂ :=
+fun n l i => (starRingEnd ℂ) (Remainder.phase i) * ↑(Remainder.level i) / ↑n
+def Remainder.load : ℕ → ℕ → ℝ :=
+fun n l => ∑ s ∈ Finset.Icc 1 l, ↑s * Remainder.height n l s ^ 2 / ↑n
+def Remainder.reserve : ℝ :=
+Real.exp 1000000000
+def Remainder.tax : ℝ :=
+Real.log 1000000 + 2 * Real.log 2 + 9
+Remainder.real_remainder : (fun n => Remainder.bReal n - Real.log ↑n / 2) =O[Filter.atTop] fun x => 1
+Remainder.finite_bounds (n : ℕ) (hn : 1000000 ≤ n) (hl : Remainder.tax < Real.log ↑n) :
+  (Real.log ↑n - Remainder.tax) / 2 - Remainder.reserve ≤ Remainder.bReal n ∧
+    Remainder.bReal n ≤ Real.log ↑n / 2 + 5 / 2
+Remainder.bReal_lower {n l : ℕ} (h : Remainder.Scale n l) (hl : Remainder.tax < Real.log ↑n) :
+  Remainder.lower n ≤ Remainder.bReal n
+Remainder.bReal_upper {n : ℕ} (hn : 1 ≤ n) : Remainder.bReal n ≤ Real.log ↑n / 2 + 5 / 2
+Remainder.per_positive {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hn : 1 ≤ n) (h : Remainder.Correlation A) :
+  0 < A.permanent
+Remainder.cofactor_minor {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (i j : Fin (n + 1)) :
+  Remainder.cofactor A i j = A i j * (A.submatrix i.succAbove j.succAbove).permanent
+Remainder.array_large {n l : ℕ} (h : Remainder.Scale n l) :
+  Remainder.lower n * (Modulus.gram (Remainder.array n l)).permanent.re * Remainder.size (Remainder.probe n l) ^ 2 ≤
+    (Remainder.quad (Modulus.gram (Remainder.array n l)) (Remainder.probe n l)).re
+Remainder.load_large {n l : ℕ} (h : Remainder.Scale n l) : Real.log ↑n - Remainder.tax ≤ Remainder.load n l
+Remainder.probe_load {n l : ℕ} (h : Remainder.Scale n l) :
+  ↑n * Remainder.size (Remainder.probe n l) ^ 2 = Remainder.load n l
+Remainder.error_bound {n l : ℕ} (h : Remainder.Scale n l) :
+  Remainder.size (Modulus.project id Remainder.errorPart) ≤ Remainder.fac n * Remainder.reserve
+Remainder.branch_factor {n l : ℕ} (h : Remainder.Scale n l) :
+  Remainder.fac n * (Modulus.gram (Remainder.array n l)).permanent.re = 2 * Remainder.size (Remainder.branch n l 0) ^ 2
+Remainder.ind_bound {K B : Type} [Fintype K] [DecidableEq K] [Fintype B] [Nonempty B] (V : K → B → ℂ) (S : Finset K) :
+  (Remainder.quad (Modulus.gram V) (Remainder.ind S)).re ≤ ↑S.card * (Modulus.gram V).permanent.re
+Remainder.mark_gram {K B : Type} [Fintype K] [DecidableEq K] [Fintype B] (V : K → B → ℂ) (t : K → ℂ) :
+  Remainder.size (Remainder.mark V t) ^ 2 = Remainder.fac (Fintype.card K) * (Remainder.quad (Modulus.gram V) t).re
+Remainder.normalized_witness {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : A.PosSemidef) (hd : ∀ (i : Fin n), 0 < A i i)
+  (t : Fin n → ℂ) (ht : 0 < Remainder.size t ^ 2) (hn : 1 ≤ n) (c : ℝ)
+  (hc : c * A.permanent * Remainder.size t ^ 2 ≤ (Remainder.quad (Remainder.liftA A) t).re) :
+  ∃ x ∈ Remainder.scores n, c ≤ x
+Remainder.top_form {K : Type} [Fintype K] [DecidableEq K] {A : Matrix K K ℝ} (h : A.IsHermitian) (t : K → ℝ) :
+  t ⬝ᵥ A.mulVec t ≤ Remainder.top h * ∑ i, t i ^ 2
+'Remainder.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.real_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rings_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.card_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.phase_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.word_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rim_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.layer_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.char_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.word_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.swap_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.swap_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.branches_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.branches_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.anchor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.branch_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.chain_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.at_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.at_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.insert_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.insert_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cofactor_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cofactor_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.lieb_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.per_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.relative_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.scores_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.bReal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cross_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.pairing' depends on axioms: [propext, Quot.sound]
+'Modulus.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.exp_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.reserve_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.square_root_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.unit_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.bill_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cost_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.total_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.pick_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.pick_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.sum_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.extract_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.extract_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.extract_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.equiv_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.match_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.sum_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.term_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.per_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.lift_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cofactor_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.form_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.form_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.form_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.gap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.gap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.gap_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.quad_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cross_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cross_wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.projected_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.left_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.ind_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.full_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.kernel_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.base_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.first_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.layer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.layer_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.mark_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.real_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.real_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.prod_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.toll_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.toll_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.block_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.separated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.lieb_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.lieb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.jac_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.load_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.log_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.sqrt_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.loss_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.budget_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.width_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.load_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.gram_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.two_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.mark_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.scale_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.scale_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.scale_per' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.scale_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.normalized_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.relabel_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.any_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.split_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.block_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.blocks_inj' depends on axioms: [propext, Quot.sound]
+'Remainder.probe_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.probe_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.pick_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.pick_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.take_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.realPart_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.row_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.real_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.array_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.bReal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.splice_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.reflect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.tri_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.tri_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.tri_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.width_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.Scale.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.Scale.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.drop_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.side_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.axis_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.height_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.side_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.height_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.omit_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.first_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.sorted_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.sorted_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.split_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.split_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.root_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.half_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.root_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.unit_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.factor_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.row_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.power_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.half_power_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rotate_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.circle_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.equator_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.slice_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.slice_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.fac_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.ratio_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.sifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.survives_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rim_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rim_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.big_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.missed_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.error_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.symmSum_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.project_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.factor_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.split_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.factor_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.linear_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.loss_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.norm_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.norm_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.toll_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.top_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.top_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.top_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.real_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.weighted_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.weighted_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.weighted_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.weighted_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.fac_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.array_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.array_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.probe_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

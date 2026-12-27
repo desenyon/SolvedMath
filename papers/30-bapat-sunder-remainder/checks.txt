@@ -1,0 +1,4 @@
+order 3, equator 2, rings 1 through 1 passed
+order 4, equator 3, rings 1 through 1 passed
+order 7, equator 4, rings 1 through 2 passed
+order 8, equator 5, rings 1 through 2 passed

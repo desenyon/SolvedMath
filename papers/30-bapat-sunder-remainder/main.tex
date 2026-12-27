@@ -1,0 +1,493 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sg}{\sigma}
+\newcommand{\ent}{H}
+\date{27 December 2026. Research draft.}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\Sym}{\mathcal S}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\markop}{\mathcal M}
+\newcommand{\sgnword}{\mathcal W}
+\title[The real Bapat--Sunder ratio]{A bounded remainder for the real Bapat--Sunder eigenvalue ratio}
+\hypersetup{pdftitle={A bounded remainder for the real Bapat--Sunder eigenvalue ratio},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+For a real correlation matrix $A$ of order $n$, let $F_A$ have entries
+$a_{ij}\per A(i,j)$, where $A(i,j)$ deletes row $i$ and column $j$.
+We prove that the supremum of $\lambda_{\max}(F_A)/\per A$ is
+$\tfrac12\log n+O(1)$. This answers the first question in
+Section~10 of \emph{Sharp logarithmic growth of the Bapat--Sunder
+eigenvalue ratio}. The earlier lower estimate has an additive loss
+of order $\log\log n$. Our test retains every term from one of two
+disjoint parts of the symmetrized tensor in the numerator. We control its difference from
+a scalar multiple of the corresponding part of the denominator by
+adding the rings of vectors in order of increasing size.
+\end{abstract}
+\maketitle
+
+\section{The additive error}
+
+For a matrix $A$ indexed by a finite set $I$, write
+\[
+ p_A(\sigma)=\prod_{i\in I}a_{\sigma(i),i},\qquad
+ \per A=\sum_{\sigma\in\Sym_I}p_A(\sigma).
+\]
+Here $\Sym_I$ denotes the permutations of $I$. Grouping by the image
+of one index gives the two descriptions
+\[
+ (F_A)_{ij}=a_{ij}\per A(i,j)
+     =\sum_{\sigma(j)=i} p_A(\sigma).
+\]
+We use the empty permanent $1$. For real symmetric $A$, inversion of
+the permutation gives symmetry of $F_A$. Let
+\[
+ b_{\R}(n)=\sup_A\frac{\lambda_{\max}(F_A)}{\per A},
+\]
+where $A$ ranges over all real positive semidefinite matrices of
+order $n$ with diagonal entries $1$. The logarithm is natural.
+
+\begin{theorem}\label{thm}
+As $n\to\infty$,
+\[
+                   b_{\R}(n)=\tfrac12\log n+O(1).
+\]
+More precisely, put $C_0=\log 10^6+2\log 2+9$ and $R=\exp(10^9)$.
+For $n\ge 10^6$ and $\log n>C_0$ we have
+\begin{equation}\label{bounds}
+ \tfrac12(\log n-C_0)-R \ \le\ b_{\R}(n)\ \le\ \tfrac12\log n+\tfrac52 .
+\end{equation}
+The upper bound holds for every $n\ge1$.
+\end{theorem}
+
+The large constant $R$ comes from a uniform majorant for a product.
+It makes the explicit lower bound useful only at very large orders.
+
+Bapat and Sunder \cite[Conjecture~3]{BS} asked whether the permanent
+always gives the largest eigenvalue. Drury \cite{Drury} and Chalmers
+\cite{Chalmers} gave counterexamples over the complex and real fields,
+respectively. The quantitative problem is how far the ratio can grow.
+Theorem~1.1 of \cite{First} gives the upper bound in \eqref{bounds}
+and a lower bound of $\tfrac12\log n-O(\log\log n)$. Its Section~10,
+question~1, asks whether the error stays bounded.
+
+The comparison behind our proof is easiest to see at the level of
+norms. A pair of conjugate coordinates divides the squared norm for
+the permanent into two equal parts. Write $B$ for the norm of one
+part. The test we use has a scalar parameter $W\ge\log n-C_0$.
+We recover from the numerator a vector that differs from $W$ times
+that whole part by at most $RB$. After squaring and dividing by
+$2WB^2$, this costs at most $R$ in the ratio. In particular the
+argument needs no estimate forcing $B$ to approach the norm of its
+largest coordinate.
+
+The equatorial rows and circles of phases come from
+\cite[Lemma~4.1]{First}. There the numerator estimate keeps two pure
+monomials. A related projection appears in \cite[Lemma~6.2]{Higher}.
+See also \cite{Cof} for leading constants with Hermitian input and
+real test directions. Schubr \cite[Sections~4--5]{Schubr} uses growing
+ring populations for a different statistic, the weight of
+transpositions through a specified index. Here we take every ring
+size from $1$ to $L$. Its height depends on the total number of rows
+used through that ring. This choice will let three factorial ratios
+cancel locally.
+
+\section{Two symmetrizations}\label{symsection}
+
+Let $V_i\in\C^D$ for a finite nonempty coordinate set $D$, and let
+$A=\Gram(V)$, with $a_{ij}=\sum_d\overline{V_i(d)}V_j(d)$.
+For a word $x\in D^I$ put $f(x)=\prod_i V_i(x_i)$. We use the
+ordinary counting norm on each finite function space. Set
+\[
+ (\proj f)(x)=\sum_\sigma f(x\circ\sigma),\qquad
+ (\markop t)(i,x)=\sum_\sigma t_{\sigma^{-1}(i)}f(x\circ\sigma)
+ \quad(t\in\C^I).
+\]
+
+\begin{lemma}\label{norms}
+For $n=|I|$ we have
+\begin{align}
+ \norm{\proj f}^2&=n!\per A, &
+ \norm{\markop t}^2&=n!\,t^* F_A t.\label{normform}
+\end{align}
+If $e_x$ is the point mass at $x$ and $m_d$ counts occurrences of $d$
+in $x$, then
+\begin{equation}\label{atom}
+                \norm{\proj e_x}^2=n!\prod_d m_d! .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expansion of the Gram entries gives
+$\sum_x\overline{f(x)}f(x\circ\tau)=p_A(\tau)$.
+Pair the permutations $\sigma$ and $\sigma\tau$ in the squared norms
+and change the word variable to $x\circ\sigma$. In the second norm
+summing over the marked index also gives
+$\sum_j\overline{t_{\tau(j)}}t_j$. Summing over $\tau$ gives the
+two identities, with $n!$ choices of $\sigma$. The same expansion
+for the point mass counts the permutations fixing the word. They
+permute independently the positions occupied by each letter.
+\end{proof}
+
+For real $A$ the Rayleigh bound applies to complex tests, since the
+quadratic form splits into the forms of their real and imaginary
+parts. Also, replacing $A$ by $D_0 A D_0$ for a positive real
+diagonal matrix $D_0$ multiplies every $p_A(\sigma)$ by the same
+factor $\prod_i (D_0)_{ii}^2$. Thus a real Gram matrix with positive
+diagonal can be normalized after testing.
+
+\section{The known upper bound}\label{upper}
+
+We include the argument of \cite[Section~2]{First} to specify the
+comparison used in the formal proof. The first-compound indicator
+inequality is due to Pate \cite[Corollary~3]{Pate}. We derive the
+needed block positivity directly, following the principle of
+Lieb's theorem \cite{Lieb,Djokovic}.
+
+\begin{lemma}\label{indicator}
+For a real positive semidefinite matrix $A$ and $E\subseteq I$,
+\[
+ \per A\ge\per A[E]\per A[I\setminus E],\qquad
+ \ind_E^T F_A\ind_E\le |E|\per A .
+\]
+Here $A[E]$ denotes a principal submatrix.
+\end{lemma}
+\begin{proof}
+Write $A$ as a Gram matrix, let $H$ be the subgroup preserving $E$
+and put $g(x)=\sum_{\gamma\in H} f(x\circ\gamma)$.
+If $c(\sigma)$ is invariant under multiplication on either side by
+$H$, then
+\begin{equation}\label{average}
+ |H|^2\sum_\sigma c(\sigma)p_A(\sigma)
+ =\sum_\sigma c(\sigma)\sum_x\overline{g(x)}g(x\circ\sigma).
+\end{equation}
+Indeed each pair of subgroup elements disappears upon changing the
+word variable and reindexing the permutation.
+
+The function $g$ factors as a function on the first block times one
+on the second, each symmetric within its block. Each permutation is a
+product of an exchange of disjoint pairs across the cut and a
+permutation within the blocks. To see this, pair the
+positions that move in opposite directions across the cut and swap
+each pair before applying the permutation. The composite preserves
+the blocks. Consequently it suffices to check the inner sum in
+\eqref{average} for an exchange. Write $g=U(a,b)V(c,d)$ where $b,c$
+are the exchanged strings in matched order. The inner sum becomes
+\[
+ \sum_{a,d}\left|\sum_b\overline{U(a,b)}V(b,d)\right|^2\ge0.
+\]
+Taking $c$ to be the indicator of permutations outside $H$ proves
+the first assertion. Taking
+$c(\sigma)=|E|-|E\cap\sigma^{-1}(E)|$ proves the second.
+\end{proof}
+
+In particular, iteration gives $\per A\ge1$ for correlation matrices.
+For a nonnegative vector $y$ order its coordinates so that
+$y_1\ge\dots\ge y_n\ge y_{n+1}=0$, and write $E_j$ for the first
+$j$ coordinates in that order. Apply the triangle inequality to
+$\markop y=\sum_j(y_j-y_{j+1})\markop\ind_{E_j}$. By
+Lemmas~\ref{norms} and~\ref{indicator},
+\[
+ \frac{\norm{\markop y}}{\sqrt{n!\per A}}
+ \le \sum_{j=1}^n(y_j-y_{j+1})\sqrt j
+ = \sum_{j=1}^n y_j(\sqrt j-\sqrt{j-1})
+ \le \norm y\sqrt{d_n},
+\]
+where $d_n=\sum_{j=1}^n(\sqrt j-\sqrt{j-1})^2$. For $j\ge1$,
+\[
+ (\sqrt{j+1}-\sqrt j)^2\le\frac1{4j}
+ \le\frac14\left(\log(j+1)-\frac1{j+1}-\log j+\frac1j\right)
+\]
+by $\log u\le u-1$ at $u=j/(j+1)$. Thus $d_n\le(5+\log n)/4$.
+Splitting a real test into positive and negative parts and using
+$(a+b)^2\le2(a^2+b^2)$ gives the desired factor $2d_n$.
+
+\section{The array and its test vector}\label{construction}
+
+Take $n\ge10^6$ and choose $L\ge1$ so that
+$10^6 L^2\le n<10^6(L+1)^2$. Put
+\[
+ T_s=\frac{s(s+1)}2,\qquad M=n-T_L.
+\]
+Then $M>T_L$. For $1\le s\le L$ define
+\begin{equation}\label{parameters}
+ \delta_s=\frac14\left(\frac1{\sqrt s}+\frac{\sqrt s}{\sqrt L}\right),
+ \quad r_s=\frac{\delta_s}{4},\quad q_s=1-\delta_s,
+ \quad h_s=q_s\sqrt{\frac{n-T_s}{T_s}}.
+\end{equation}
+The quantity $\delta_s$ is at most $1/2$. We will use
+\begin{equation}\label{side}
+ T_s\le (n-T_s)r_s^4,\qquad T_s/n\le\delta_s .
+\end{equation}
+Indeed $T_s\le s^2$, $r_s\ge\sqrt{s/L}/16$ and
+$n-T_s\ge 16^4 L^2$. The second inequality follows from the first.
+
+Use letters $0,1,2$ and rows of the form
+\[
+                 V_i=(\overline{z_i},z_i,h_i).
+\]
+The $M$ equatorial rows have $z_i=\exp(\pi\mathrm i j/M)$ for
+$0\le j<M$ and height zero. Ring $s$ has $s$ rows with
+$z_i=\exp(2\pi\mathrm i j/s)$ for $0\le j<s$ and common height
+$h_s$. We use $h_i$ for the height of an individual row when the
+index is a row label. The Gram entries are real since the first
+two terms in each entry are conjugates. The real matrix is positive
+semidefinite, being the sum of the Gram matrices of the real and
+imaginary parts. The diagonal is positive.
+
+Define the test and the parameter $W$ by
+\[
+ t_i=\frac{\overline{z_i}h_i}{n},\qquad
+ W=n\norm t^2=\sum_{s=1}^L\frac{s h_s^2}{n}.
+\]
+
+\begin{lemma}\label{load}
+We have $W\ge\log n-C_0$.
+\end{lemma}
+\begin{proof}
+The $s$th summand is
+$2(1-T_s/n)(1-\delta_s)^2/(s+1)$, at least
+$(2-6\delta_s)/(s+1)$ by \eqref{side}. The two terms of
+$\delta_s$ control opposite ends of the sum. With
+$G(s)=3(1/\sqrt s-\sqrt{s/L})$, we have
+\[
+ \frac{6\delta_s}{s+1}\le G(s)-G(s+1).
+\]
+In fact, for $x=\sqrt s$ and $y=\sqrt{s+1}$ the identity
+$(y-x)(x+y)=1$ gives
+$1/(xy^2)\le2(1/x-1/y)$ and $x/y^2\le2(y-x)$.
+Now $G(1)-G(L+1)\le9$. Summing
+$1/(s+1)\ge\log(s+2)-\log(s+1)$ gives
+$W\ge2\log(L+2)-2\log2-9$. The choice of $L$ proves the claim.
+\end{proof}
+
+\section{Which words survive?}\label{survive}
+
+For a word $x$, let $u_s,v_s,w_s$ count the letters $0,1,2$ on
+ring $s$, and let $u,v,w$ be the counts in the entire word.
+Define its loss by
+\begin{equation}\label{loss}
+ \ell(x)=\sum_{s=1}^L(v_s+w_s)h_s^2/n .
+\end{equation}
+The same cancellation applies to $f$ and to $\ell f$ because
+$\ell$ is constant under rotations within the rings.
+
+\begin{lemma}\label{rotation}
+In forming $\proj f$ or $\proj(\ell f)$ one may discard all words
+except those satisfying both of the following conditions.
+\begin{enumerate}
+\item The equator is all $0$ or all $1$.
+\item On each ring $s$, the integer $2v_s+w_s$ is a multiple of $s$.
+In particular, either $v_s+w_s=0$ or $u_s\le v_s$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Factor $\overline{z_i}$ from each row to leave
+$(1,z_i^2,z_i h_i)$. The product of the removed phases is independent
+of the word. Shifting the positions of ring $s$ forward once
+multiplies the word coefficient by
+$\exp(2\pi\mathrm i(2v_s+w_s)/s)$.
+For a nonzero coefficient on the equator the letter $2$ is absent.
+If the number of $1$'s there is $b$, an equatorial shift gives
+$\exp(2\pi\mathrm i b/M)$.
+Each multiplier is unchanged under every shift. Reindexing the
+symmetrizing sum by one shift leaves the sum unchanged. On any
+class of words with fixed multipliers this forces a zero contribution
+as soon as one multiplier differs from one. Finally
+$2v_s+w_s\ge s$ is equivalent to $u_s\le v_s$.
+\end{proof}
+
+Let $P_+$ be $\proj f$ restricted to $u\ge M$ and extended by zero,
+and put $B=\norm{P_+}$. The other possible support, $v\ge M$, is
+disjoint. Interchanging $0$ and $1$ conjugates every row coefficient,
+so the two parts have equal squared norm. The all-zero word has
+coefficient of modulus $n!$ in $\proj f$. Consequently
+\begin{equation}\label{branch}
+                 n!\per A=2 B^2,\qquad B\ge n!.
+\end{equation}
+
+\section{Extracting the whole part}\label{extraction}
+
+Let $x^{(i)}$ interchange the letters $0$ and $2$ at position $i$
+only. For a function $H$ on marked words put
+\[
+ (\mathcal E H)(x)=\sum_{i:x_i=0}H(i,x^{(i)}).
+\]
+Cauchy--Schwarz at each word, followed by the bijection
+$x\mapsto x^{(i)}$ for each $i$, gives
+$\norm{\mathcal E H}^2\le n\norm H^2$.
+For our test set
+\[
+ J(x)=\sum_{i:x_i=0}t_i f(x^{(i)}).
+\]
+The index change $i=\sigma(j)$ in $\mathcal E\markop t$ gives
+$\mathcal E\markop t=\proj J$. The definition of $t_i$ makes the
+summand $h_i^2 f(x)/n$, including when the height vanishes.
+Hence
+\begin{equation}\label{extract}
+ J=(W-\ell)f,\qquad
+      \norm{\proj J}^2\le n\, n!\,t^*F_A t .
+\end{equation}
+Write $E$ for the restriction of $\proj(\ell f)$ to $u\ge M$,
+extended by zero. We have obtained
+\begin{equation}\label{retain}
+                     W B\le\norm{\proj J}+\norm E.
+\end{equation}
+In this inequality each retained coordinate of $\proj f$ occurs
+with the same multiplier $W$. Estimating only the all-zero coordinate
+would leave us needing an accurate upper estimate for $B/n!$.
+
+\section{A uniform bound on the loss}\label{estimate}
+
+\begin{lemma}\label{error}
+With the preceding notation, $\norm E\le R n!$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{rotation} it suffices to sum the terms
+$\ell(x) f(x)\proj e_x$ over words satisfying the ring conditions
+and with equator all $0$. Indeed $\proj e_x$ preserves the three
+counts, and the opposite equator contributes only to $v\ge M$.
+By \eqref{atom}, the norm of each such term divided by $n!$ equals
+\begin{equation}\label{wordcost}
+ \ell(x)\sqrt{\frac{(n-v-w)!\,v!\,w!}{n!}}
+                       \prod_{s=1}^L h_s^{w_s}.
+\end{equation}
+
+Call a ring active if $v_s+w_s>0$. For the factor following $\ell(x)$
+in \eqref{wordcost} we claim the upper bound
+\begin{equation}\label{local}
+                \prod_{s\ \mathrm{active}} r_s^{u_s+v_s}q_s^{w_s}.
+\end{equation}
+To prove it, include the rings successively. If $a,b$ are the
+previous totals of letters $1,2$, then
+$a+b+v_s+w_s\le T_s$. Increasing $a!$ to $(a+v_s)!$ costs at most
+$T_s^{v_s}$, and increasing $b!$ to $(b+w_s)!$ costs at most
+$T_s^{w_s}$. At the same step the decreasing factorial loses
+$v_s+w_s$ factors, each at least $n-T_s$. Thus the squared factor
+grows by at most
+\[
+ \left(\frac{T_s}{n-T_s}\right)^{v_s+w_s}h_s^{2w_s}
+ =\left(\frac{T_s}{n-T_s}\right)^{v_s}q_s^{2w_s}
+ \le r_s^{4v_s}q_s^{2w_s}.
+\]
+On an active ring $u_s+v_s\le 2v_s$ and $0<r_s\le1$, yielding
+\eqref{local}. On an inactive ring the factor is one.
+
+Each $h_s^2\le n$, so
+$\ell(x)\le\prod_s(1+v_s+w_s)$. The inactive assignment is unique.
+For active assignments we may now sum the positive majorant over
+\emph{all} strings on the ring, with weights $r_s,r_s,q_s$ on the
+three letters and with $1+v_s+w_s$ replaced by $1+s$. The triangle
+inequality and the product of these finite sums give
+\begin{align}
+ \frac{\norm E}{n!}
+ &\le\prod_{s=1}^L\left[1+(1+s)(2r_s+q_s)^s\right]\notag\\
+ &\le\prod_{s=1}^L\left[1+(1+s)\exp(-\sqrt s/8)\right].
+ \label{product}
+\end{align}
+Here $2r_s+q_s=1-\delta_s/2$.
+Using $\exp y\ge y^6/6!$ for $y\ge0$ and
+$(s+1)^2\le4s^2$ gives
+\[
+ (1+s)\exp(-\sqrt s/8)
+          \le 10^9\left(\frac1s-\frac1{s+1}\right).
+\]
+The inequality $1+x\le\exp x$ and telescoping in \eqref{product}
+finish the proof.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm}}
+
+Set $U=\norm{\proj J}$. Equations~\eqref{branch} and~\eqref{retain}
+and Lemma~\ref{error} give $WB\le U+RB$. Multiply by $2WB$ and
+use $2WBU\le W^2B^2+U^2$. The result is
+\[
+ (W^2-2RW)B^2\le U^2\le n\,n!\, t^*F_A t.
+\]
+This step also works when $W<R$. For $\log n>C_0$,
+Lemma~\ref{load} gives $W>0$. Since $W=n\norm t^2$ and
+$2B^2=n!\per A$, we get
+\[
+ \frac{\lambda_{\max}(F_A)}{\per A}
+ \ \ge\ \frac{t^*F_A t}{\norm t^2\per A}
+ \ \ge\ \frac W2-R
+ \ \ge\ \frac{\log n-C_0}{2}-R.
+\]
+Normalizing the diagonal preserves the test quotient and gives an
+admissible real correlation matrix. Together with Section~\ref{upper}
+this proves \eqref{bounds}. Both conditions on $n$ hold eventually,
+which proves the asserted bounded remainder.\hfill$\square$
+
+\subsection*{Formal verification}
+The two main results in Lean~4.35.0 are
+\texttt{Remainder.\allowbreak finite\_bounds} and
+\texttt{Remainder.\allowbreak real\_remainder}. The definition of
+\texttt{bReal} uses the supremum over real positive semidefinite
+matrices with unit diagonal. The lemma \texttt{cofactor\_minor}
+identifies the permutation sum with the deleted minor, and
+\texttt{per\_positive} proves positivity of the denominator.
+The modules \texttt{Probe}, \texttt{Error} and \texttt{Witness}
+give the extraction, the bound in Lemma~\ref{error} and the final
+quadratic inequality. The proof files, declaration audit and replay
+instructions accompany this draft.
+
+\begin{thebibliography}{99}
+\bibitem{First} Anonymous, \emph{Sharp logarithmic growth of the
+Bapat--Sunder eigenvalue ratio}, Evidence Press, version
+0.1.0-candidate (24 November 2026),
+\href{https://doi.org/10.5281/zenodo.24509057}{doi:10.5281/zenodo.24509057}.
+\bibitem{Higher} Anonymous, \emph{Growth of higher permanental
+compounds at fixed rank}, Evidence Press (26 November 2026),
+\href{https://doi.org/10.5281/zenodo.24551928}{doi:10.5281/zenodo.24551928}.
+\bibitem{BS} R.~B. Bapat and V.~S. Sunder, \emph{An extremal
+property of the permanent and the determinant}, Linear Algebra Appl.
+\textbf{76} (1986), 153--163.
+\bibitem{Chalmers} L.~R. Chalmers, \emph{The Bapat--Sunder eigenvalue
+conjecture fails over the reals},
+\href{https://arxiv.org/abs/2611.23269v2}{arXiv:2611.23269v2} (2026).
+\bibitem{Djokovic} D.~\v Z. \DJ okovi\'{c}, \emph{Simple proof of a
+theorem on permanents}, Glasgow Math. J. \textbf{10} (1969), 52--54.
+\bibitem{Drury} S.~W. Drury, \emph{A counterexample to a question
+of Bapat \& Sunder}, Math. Inequal. Appl. \textbf{21} (2018), 517--520.
+\bibitem{Lieb} E.~H. Lieb, \emph{Proofs of some conjectures on
+permanents}, J. Math. Mech. \textbf{16} (1966), 127--134.
+\bibitem{Pate} T.~H. Pate, \emph{On permanental compounds}, Linear
+Algebra Appl. \textbf{429} (2008), 1093--1101.
+\bibitem{Schubr} S. Schubr, \emph{Sharp logarithmic growth of
+Drury's transposition ratio for permanents}, Luminary Research
+Archive, \href{https://research.luminaryoddities.org/LO-2026-0623/v/4}{LO-2026-0623,
+edition 4} (2026).
+\bibitem{Cof} \emph{Sharp logarithmic growth of permanental cofactor
+spectra and an optimal rank-two endpoint constant},
+\href{https://aixiv.online/abs/2610.01474}{aiXiv 2610.01474}
+(8 October 2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
