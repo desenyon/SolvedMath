@@ -38,6 +38,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-26](https://github.com/desenyon/SolvedMath/commit/825357d589a73e7b39732dc38a32bd1db746fb3b) | **28** [The determinant Lefschetz map under Nakano and dual Nakano positivity](papers/28-nakano-lefschetz/main.pdf) | [Chen’s Question 6.2](papers/28-nakano-lefschetz/#proof-guide) |
 | [2026-12-27](https://github.com/desenyon/SolvedMath/commit/480224db97029f8cef3bca1b9502a2c66b7e7aa0) | **29** [A strong modulus inequality for pairs of orthogonal vectors](papers/29-marcus-modulus/main.pdf) | [Petkov’s Remark 1.4 (1)](papers/29-marcus-modulus/#proof-guide) |
 | [2026-12-27](https://github.com/desenyon/SolvedMath/commit/c9abd5b146e037718e7d4aef5cd5085a86e5cdd8) | **30** [A bounded remainder for the real Bapat–Sunder eigenvalue ratio](papers/30-bapat-sunder-remainder/main.pdf) | [Real eigenvalue ratio](papers/30-bapat-sunder-remainder/#proof-guide) |
+| [2026-12-27](https://github.com/desenyon/SolvedMath/commit/f0f9d5318b11047812289fe0aabd5dc25e8b60ac) | **31** [The second term in Drury’s transposition ratio](papers/31-drury-transposition/main.pdf) | [Transposition ratio](papers/31-drury-transposition/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -75,5 +76,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **28** [The determinant Lefschetz map under Nakano and dual Nakano positivity](papers/28-nakano-lefschetz/main.pdf) | A proof of nonsingularity without simultaneous diagonalization of the four entries. |
 | Pending review | **29** [A strong modulus inequality for pairs of orthogonal vectors](papers/29-marcus-modulus/main.pdf) | The entrywise modulus comparison with the equality criterion for positive definite diagonal blocks. |
 | Pending review | **30** [A bounded remainder for the real Bapat–Sunder eigenvalue ratio](papers/30-bapat-sunder-remainder/main.pdf) | A bounded additive error for the supremum over all real correlation matrices. |
+| Pending review | **31** [The second term in Drury’s transposition ratio](papers/31-drury-transposition/main.pdf) | A bounded-error expansion of the real and complex suprema. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 and 30 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 and 31 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).

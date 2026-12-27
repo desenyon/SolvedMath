@@ -91,6 +91,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 30](papers/30-bapat-sunder-remainder/) uses Lean 4.35.0. [Remainder.real_remainder](papers/30-bapat-sunder-remainder/lean/Remainder.lean) states the bounded remainder estimate. The [axiom audit](papers/30-bapat-sunder-remainder/lean/audit.txt), [local replay](papers/30-bapat-sunder-remainder/lean/local-replay.txt) and [external checks](papers/30-bapat-sunder-remainder/lean/external.txt) cover 216 named theorems in 38 modules including the root.
 
+## Drury manuscript 31
+
+[Paper 31](papers/31-drury-transposition/) uses Lean 4.35.0. [Transposition.real_second and Transposition.complex_second](papers/31-drury-transposition/lean/Transposition.lean) give the two asymptotic estimates. The [axiom audit](papers/31-drury-transposition/lean/audit.txt), [local replay](papers/31-drury-transposition/lean/local-replay.txt) and [external checks](papers/31-drury-transposition/lean/external.txt) cover 300 named theorems in 50 modules including the root.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

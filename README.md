@@ -8,7 +8,7 @@
   <a href="#open-problems">Open problems</a>
 </p>
 
-**SolvedMath** collects 30 manuscripts in combinatorics, complex geometry, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
+**SolvedMath** collects 31 manuscripts in combinatorics, complex geometry, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
 
 > **From the cover** · How many ways can you color the nine edges of $K_{3,3}$ with two colors so that every vertex sees both colors? The diagram shows one of 102. [Paper 10](papers/10-stars/) proves why disjoint copies of this graph attain the sharp bound.
 
@@ -33,7 +33,7 @@ Naitik Gupta reviewed the original proofs and calculations in these ten preprint
 | **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
 | **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
 
-### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 and 30
+### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 and 31
 
 These AI-generated manuscripts await independent human review of the arguments and their historical priority. Paper 11 also uses a cited case and 41 externally checked refutations for its finite threshold.
 
@@ -59,6 +59,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 | **28** | [The determinant Lefschetz map under Nakano and dual Nakano positivity](papers/28-nakano-lefschetz/main.pdf)<br>[Notes](papers/28-nakano-lefschetz/) · [Source](papers/28-nakano-lefschetz/source.zip) | [Chen’s Question 6.2](papers/28-nakano-lefschetz/#proof-guide) |
 | **29** | [A strong modulus inequality for pairs of orthogonal vectors](papers/29-marcus-modulus/main.pdf)<br>[Notes](papers/29-marcus-modulus/) · [Source](papers/29-marcus-modulus/source.zip) | [Petkov’s Remark 1.4 (1)](papers/29-marcus-modulus/#proof-guide) |
 | **30** | [A bounded remainder for the real Bapat–Sunder eigenvalue ratio](papers/30-bapat-sunder-remainder/main.pdf)<br>[Notes](papers/30-bapat-sunder-remainder/) · [Source](papers/30-bapat-sunder-remainder/source.zip) | [Real eigenvalue ratio](papers/30-bapat-sunder-remainder/#proof-guide) |
+| **31** | [The second term in Drury’s transposition ratio](papers/31-drury-transposition/main.pdf)<br>[Notes](papers/31-drury-transposition/) · [Source](papers/31-drury-transposition/source.zip) | [Transposition ratio](papers/31-drury-transposition/#proof-guide) |
 
 <details>
 <summary><strong>Scope, assumptions and prior work</strong></summary>
@@ -84,6 +85,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **28** answers [Chen’s Question 6.2](papers/28-nakano-lefschetz/LITERATURE.md) by proving that the two Nakano conditions force the determinant Lefschetz map in bidegree (1,1) to be invertible for two by two matrices on complex four-space.
 - **29** answers [Petkov’s first question in Remark 1.4](papers/29-marcus-modulus/LITERATURE.md) for any number of two by two blocks with diagonal blocks themselves diagonal. The comparison allows arbitrary phases of the block permanents.
 - **30** answers [the first question of Section 10](papers/30-bapat-sunder-remainder/LITERATURE.md) of the paper on logarithmic growth of the Bapat–Sunder eigenvalue ratio. For real correlation matrices the supremum differs from half the natural logarithm of the order by a bounded amount.
+- **31** answers [the first question at the end of Section 7](papers/31-drury-transposition/LITERATURE.md) in the third edition of Schubr’s paper on Drury’s transposition ratio. Over both fields the loss from log n equals log log log n up to a bounded error.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 
@@ -124,6 +126,7 @@ Each project records partial results and a remaining gap. All three conjectures 
 | Paper 28 | 4.35.0 | [Standalone proof and replay instructions](papers/28-nakano-lefschetz/#verification) |
 | Paper 29 | 4.35.0 | [Standalone proof and replay instructions](papers/29-marcus-modulus/#verification) |
 | Paper 30 | 4.35.0 | [Standalone proof and replay instructions](papers/30-bapat-sunder-remainder/#verification) |
+| Paper 31 | 4.35.0 | [Standalone proof and replay instructions](papers/31-drury-transposition/#verification) |
 | Paper 03, Section 4 | 4.35.0 | [Calculus proof and comparison](calculus/) |
 | Open problems | 4.34.1 | [Project-specific replay instructions](research/#reproduction) |
 
