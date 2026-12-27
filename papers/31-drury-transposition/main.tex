@@ -1,0 +1,501 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sg}{\sigma}
+\newcommand{\ent}{H}
+\date{27 December 2026. Research draft.}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\orb}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\title[The second term in Drury's transposition ratio]{The second term in Drury's transposition ratio}
+\hypersetup{pdftitle={The second term in Drury's transposition ratio},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+For a positive semidefinite matrix, take the part of its permanent in
+which a distinguished index belongs to a transposition and divide by
+the full permanent. The supremum at order $n$ is
+$\log n-\log\log\log n+O(1)$ over both the real and the complex numbers.
+The upper estimate uses the norm increase under multiplication by the
+distinguished coordinate to control zeros close to the Gaussian mass.
+For the lower estimate we start a sequence of rings at size of order
+$\log\log n$. A saving in the first ring that contributes a nonconstant
+term controls the entire error in the permanent.
+\end{abstract}
+\maketitle
+
+\section{The loss from the leading term}
+Label one of the $n$ indices by $*$ and the others by $I$. Write
+$A[U]$ for the matrix obtained by deleting the rows and columns indexed
+by $U$, with empty permanent one. For real symmetric or complex Hermitian
+positive semidefinite $A$ with positive diagonal, put
+\[
+ S(A)=\sum_{i\in I}|a_{*i}|^2\per A[\{*,i\}],
+ \qquad \rho(A)=\frac{S(A)}{\per A}.
+\]
+This selects exactly the permutations exchanging $*$ with another
+index. The permanent is positive by the block inequality of Lieb
+\cite{Lieb}, iterated down to singletons. Let $c_n^\R$ and $c_n^\C$
+denote the suprema over the respective fields. All logarithms are natural.
+
+Drury's question, recorded by Zhang \cite[Section 7, (20)--(21)]{Zhang},
+asked whether $S(A)\le\per A$. Lavi \cite{Lavi} and Schubr \cite{First}
+gave counterexamples. Schubr then proved that both suprema are
+asymptotic to $\log n$ \cite[Theorem 1.1]{Growth}. The third edition
+\cite[Section 7]{Question} asks how large the lower-order term is.
+We answer that question. The separate uniform optimization over real
+matrices of rank at most two is outside the scope of this paper.
+
+\begin{theorem}\label{thm}
+Let $b_n=\log n-\log\log\log n$. For $n\ge 10^6+1$ and
+$\log\log n\ge 10^{15}$,
+\begin{equation}\label{main}
+ b_n-(124+\log32+\log 16000000)
+ \ \le\ c_n^\R\ \le\ c_n^\C\ \le\ b_n+11+\log88.
+\end{equation}
+In particular each supremum equals $b_n+O(1)$, and the difference
+between $\log n$ and each supremum tends to infinity.
+\end{theorem}
+
+The threshold in \eqref{main} is deliberately large. Its role is to
+give a common range for two elementary choices of integer parameters.
+The two appearances of $\log\log n$ have different origins. In the
+upper bound we can omit the first $\asymp\log\log n$ squared radii from
+a harmonic sum. The cost of a zero on the omitted scales is paid out
+of the nonconstant part of a polynomial. In the lower bound we must
+control a multiplicative error to within $O(1/\log n)$. An exponential
+saving in the starting size of the rings gives this precision.
+
+\section{A line estimate}
+Use $\dd\gamma(z)=g(z)\dd A(z)$ on $\C$, where $\dd A$ is area and
+$g(z)=\pi^{-1}\exp(-|z|^2)$. Write $\|p\|_\F^2=\int |p|^2\dd\gamma$.
+The two inputs from \cite[Sections 2--3]{Growth} are a reduction to
+one variable and a circle comparison. We include the details since
+we will need the denominator before it is estimated.
+
+\subsection{Reduction to polynomials}
+Choose Gram vectors $v_i$ with $a_{ij}=\sum_d\overline{v_{id}}v_{jd}$
+and set $\ell_i(Z)=\sum_d v_{id}Z_d$ for independent standard complex
+Gaussian coordinates. The symmetric tensor identity \cite{MN} gives
+\begin{equation}\label{wick}
+ \per A=\E\Big|\prod_i\ell_i(Z)\Big|^2 .
+\end{equation}
+Indeed the one-variable monomials are orthogonal by rotation and have
+squared norms $k!$ by radial integration. On expanding the square, two
+assignments of coordinates to indices pair only when their multiplicities
+agree. The weight is then the product of the multiplicity factorials.
+This counts exactly the permutations matching the assignments in the
+expansion of the permanent.
+
+Scaling $v_*$ to unit length multiplies numerator and denominator by
+the same factor. Write $v=v_*$ after scaling. We can take
+$z=\ell_*(Z)$ as the first coordinate. Explicitly, with an independent
+Gaussian $t$, the map
+\[
+ (Z,t)\longmapsto
+ (Z+\bar v(t-\ell_*(Z)),\ell_*(Z))
+\]
+is an isometric involution, since it interchanges the component along
+$\bar v$ with $t$. Thus it preserves the joint Gaussian law. On each
+resulting line the remaining forms are $A_i z+B_i$ with
+$A_i=a_{*i}$, where $z$ now denotes the independent scalar. Put
+$p(z)=\prod_{A_i\ne0}(z-\xi_i)$ with $\xi_i=-B_i/A_i$ and let
+$d_i=|z-\xi_i|^2$ for these factors. The line contributions to $S$ and
+$\per$ are respectively
+\begin{equation}\label{lines}
+ \int_{\C} f(z)\sum_i\frac1{d_i}\dd A(z),\qquad
+ \|zp\|_\F^2,\qquad f=g|p|^2,
+\end{equation}
+both multiplied by $|\prod_{A_i\ne0}A_i\prod_{A_i=0}B_i|^2$.
+This follows by applying \eqref{wick} to the two-index deletions.
+The squared slope restores the factor removed from the leading
+coefficient. A zero multiplier makes both contributions zero. Values
+at the finitely many roots may be ignored throughout. All original
+integrands are finite sums of Gaussian-weighted polynomial products.
+
+Put $N=\|p\|_\F^2$ and $D=\|p-p(0)\|_\F^2$. For $p=\sum a_j z^j$,
+\begin{equation}\label{gap}
+ \|zp\|_\F^2=\sum_j(j+1)!|a_j|^2\ge N+D,\qquad
+ |p(y)|^2\le \e^{|y|^2}N.
+\end{equation}
+The second inequality is Cauchy--Schwarz with weights $j!$ followed by
+the exponential series. We will use it on the polynomial $p-p(0)$.
+
+\subsection{A uniform comparison on circles}
+For $t>0$ write $\orb_t f(z)$ for the circular mean of $f(z+w)$ on
+$|w|^2=t$. Define
+\[
+ B_t(d)=\log\max(1,t/d),\qquad J_t=\sum_i B_t(d_i).
+\]
+Then
+\begin{equation}\label{mirror}
+ f(z)\exp(J_t-t)\le \orb_t f(z),\qquad
+ \int f J_t\dd A\le tN .
+\end{equation}
+For the first assertion, in $p(z+w)$ replace every factor $b+w$ with
+$b=z-\xi_i$, $|b|^2\le t$, by $(t+\bar b w)/\sqrt t$.
+The modulus on the circle stays fixed and the squared modulus at the
+center gains a factor $t/|b|^2$. Multiply the resulting function by
+$\exp(-\bar z w)$. The squared modulus at zero is bounded by its mean
+on the circle by the analytic mean value property and Cauchy--Schwarz.
+Multiplication by $g(z)\e^{-t}$ gives the first inequality. Since
+$\exp x\ge1+x$, we obtain $fJ_t\le(t-1)f+\orb_t f$.
+The circle mean integrates to $N$ by translation invariance and
+Fubini's theorem. This proves the second assertion.
+
+\begin{lemma}\label{cap}
+If $p$ has at most $n$ roots counted with multiplicity and
+$1\le k\le n$ are integers, then
+\[
+ \int f\sum_i\frac{1+B_k(d_i)}{\max(k,d_i)}\dd A
+ \le (\log n-\log k+2+1/k)N.
+\]
+\end{lemma}
+\begin{proof}
+Write $C_t(d)=(1+B_t(d))/\max(t,d)$. For $0<t\le u$,
+\[
+ C_t(d)-C_u(d)\le (1/t-1/u)B_u(d).
+\]
+For $d\le t$ this follows by $\log(u/t)\ge1-t/u$ after multiplication
+by $t$. For $t<d\le u$ start at $d$ in place of $t$, and for $d>u$
+the left side vanishes. At $t=n$ we have $\sum_i C_n(d_i)\le1+J_n/n$,
+of integrated cost at most $2N$ by \eqref{mirror}. Each step back from
+$t+1$ to $t$ costs at most $(1/t-1/(t+1))(t+1)N=N/t$.
+Now $1/t\le\log((t+1)/t)+1/t-1/(t+1)$, so summing proves the claim.
+\end{proof}
+
+\begin{lemma}\label{near}
+For $k\ge1$,
+\[
+ \int f\sum_i\big(1/d_i-C_k(d_i)\big)\dd A
+ \le 8N+10\e^{22k}D .
+\]
+\end{lemma}
+\begin{proof}
+The sum is zero if all $d_i>k$. Otherwise it is bounded above by
+\[
+ \sum_{d_i\le k}1/d_i\le \prod_{d_i\le k}(1+1/d_i)
+ \le \prod_{d_i\le k}2k/d_i\le \exp J_{2k}.
+\]
+Fix a root $\xi$ with $|z-\xi|^2\le k$. For $y=z+w$, $|w|^2=2k$,
+we have $|\xi|^2\le 2|y|^2+12k$ by two applications of
+$|a+b|^2\le2|a|^2+2|b|^2$. Since $p(\xi)=0$, \eqref{gap} gives
+\[
+ |p(0)|^2\le \min\{N,\exp(2|y|^2+12k)D\}.
+\]
+For $|y|^2\ge4k$ we use the first bound and
+$g(y)\le\e^{-2k}g(y/2)$. For $|y|^2<4k$ we use the second bound and
+$g(y)\le g(y/2)$. Consequently on the whole circle $f(y)\le H(y)$,
+where the following function is independent of the chosen root,
+\[
+ H(y)=2g(y)|p(y)-p(0)|^2+
+      2g(y/2)\big(\e^{-2k}N+\e^{20k}D\big).
+\]
+By \eqref{mirror} the integrand in the lemma is at most
+$\e^{2k}\orb_{2k}H(z)$, also where no such root exists.
+The integral of this majorant is
+$2\e^{2k}D+8N+8\e^{22k}D$, as required.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm}]
+Combining the lemmas gives an upper bound for the first integral
+in \eqref{lines} of
+\[
+ R N+10\e^{22k}D,\qquad R=\log n-\log k+11 .
+\]
+Let $t=\log\log n\ge44$ and take $k=\lfloor t/44\rfloor$.
+Then $1\le k\le n$ and $k\ge t/88$. As
+$11\e^{22k}\le\e^{44k}\le\log n$ and $\log k\le\e^{22k}$,
+we have $10\e^{22k}\le R$. Thus \eqref{gap} bounds the line
+contribution by $R\|zp\|_\F^2$. Restoring the common multiplier
+and integrating proves $\rho(A)\le R\le b_n+11+\log88$.
+\end{proof}
+
+\section{Real matrices with controlled denominator}
+Write $m=n-1$. Choose the largest integer $L$ with $10^6L^2\le m$,
+and for now take an integer $J\ge2$ with $J^2\le L$.
+For $J\le s\le L$ set
+\begin{align*}
+ T_s&=\sum_{a=J}^s a, & C_s&=J+T_s, &
+ \delta_s&=\tfrac14(s^{-1/2}+\sqrt{s/L}),\\
+ q_s&=1-\delta_s, & b_s&=\delta_s/4, &
+ h_s^2&=(m-T_s)q_s^2/C_s .
+\end{align*}
+Here $h_s\ge0$, $T_{J-1}=0$ and $C_{J-1}=J$. The symbols $C_s$ and
+$b_s$ in this construction refer only to ring parameters. The offset
+$J$ in $C_s$ ensures $C_s\ge2s$ even at the first ring.
+
+Use three coordinates numbered $0,1,2$. Take $v_*=e_2$ and the other
+$m$ vectors to be the rows
+\begin{equation}\label{array}
+ (\bar\zeta,\zeta,h_s)\quad(\zeta^s=1,\ J\le s\le L),
+ \qquad
+ (\bar\zeta,\zeta,0)\quad
+ (\zeta=\e^{\pi\mathrm i j/R_0},\ 0\le j<R_0),
+\end{equation}
+where $R_0=m-T_L$ and $j$ is integral. Call the second set the rim.
+The Gram matrix $A$ is real, positive semidefinite and has positive
+diagonal, since the first two coordinates give the real inner product
+$2\operatorname{Re}(\bar\zeta\zeta')$ and every row is nonzero.
+
+The conjugate coordinates and the rim follow \cite[Sections 4--5]{Growth}
+and \cite{Eigen}. The use of consecutive ring sizes is related to
+\cite{Draft}. We need a quantitative estimate with one additional
+factor from the distinguished row. Put
+\[
+ U=\sum_{s=J}^L\frac{s h_s^2}{m},
+ \qquad \eta=\exp(10^9-J/16).
+\]
+We will prove
+\begin{equation}\label{twosides}
+ S(A)\ge 2m!\,U,\qquad \per A\le 2m!(1+\eta)^2 .
+\end{equation}
+
+\subsection{Permutation sums}
+Let $x$ range over assignments of the $m$ rows to the three
+coordinates and put $W(x)=\prod_i v_{i,x(i)}$. Denote the counts of
+coordinates $1,2$ by $V,W_2$ and define
+\[
+ F(x)=\sqrt{1+W_2}\,W(x),\qquad
+ (P F)(x)=\sum_{\sigma\in S_m} F(x\circ\sigma).
+\]
+Norms of these arrays are counting-measure Euclidean norms. Then
+\begin{equation}\label{proj}
+ \per A=\frac{\|PF\|^2}{m!},\qquad
+ \|P\ind_{\{x\}}\|^2=m!(m-V-W_2)!\,V!\,W_2! .
+\end{equation}
+Indeed $P$ is self-adjoint and $P^2=m!P$. Between assignments of the
+same counts its matrix entry is the product of count factorials, and
+it vanishes between different counts. In the full permanent the
+distinguished row forces one more occurrence of coordinate $2$,
+changing $W_2!$ to $(W_2+1)!$. The two square roots in
+$\langle F,PF\rangle$ supply exactly this factor. This proves both
+identities by the matching count in \eqref{wick}.
+
+After removing $*$ and any ring row, the two assignments constantly
+$0$ and constantly $1$ each contribute $(m-1)!$ to the smaller
+permanent. Their count classes are singletons, their coefficients
+have modulus one and all other count classes contribute nonnegative
+squares. Since the distinguished inner product is $h_s$ on ring $s$
+and zero on the rim, the first bound in \eqref{twosides} follows.
+
+\subsection{Cancellation within a ring}
+In each row of \eqref{array} factor out $\bar\zeta$. The remaining
+entries are $1,\zeta^2,h_s\zeta$, with height zero on the rim. In a
+ring of size $s$ write $v,w$ for the counts of $1,2$. A cyclic shift
+of the rows multiplies the remaining product by
+$\exp(2\pi\mathrm i(2v+w)/s)$ and leaves all counts fixed. Thus in
+$PF$ we may discard every assignment failing
+\begin{equation}\label{sieve}
+ s\mid 2v+w
+\end{equation}
+on any ring. Indeed the sum over such a shift orbit is invariant
+under reindexing and is multiplied by a scalar different from one.
+The same argument on the rim uses only $1,\zeta^2$, since its third
+entry vanishes. Hence its surviving assignments are constantly $0$
+or constantly $1$ there.
+
+The two resulting sums after application of $P$ have disjoint
+supports because $R_0>m/2$ by $T_L\le L^2$. They have equal norms
+by conjugation and interchange of $0,1$ in the original rows. We
+bound the sum with rim constantly $0$. Its all-zero assignment
+has projected norm $m!$ by \eqref{proj}.
+
+\begin{lemma}\label{charge}
+For a surviving assignment with rim constantly $0$, write $v_s,w_s$
+for its ring counts and put
+\[
+ B_s=\begin{cases}1&v_s+w_s=0,\\
+ b_s^{s-w_s}q_s^{w_s}&v_s+w_s>0.\end{cases}
+\]
+If $V+W_2>0$ then
+\begin{equation}\label{charged}
+ (m-V-W_2)!\, V!\,(W_2+1)!\,
+ \prod_s h_s^{2w_s}\ \le\ m!\,\e^{-J/8}\prod_s B_s^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Include the rings in increasing order, starting from the factorial
+product $m!\,0!\,1!$. At ring $s$ write $v=v_s,w=w_s,p=v+w$.
+The first factorial decreases by a factor at least $(m-T_s)^p$.
+Each of the $p$ new multipliers in the other two factorials is at
+most $T_s+1\le C_s$. At the first ring with $p>0$ all of these
+multipliers are at most $s+1\le 3C_s/4$. By \eqref{sieve},
+$s\le2v+w\le2p$ there, so this improvement saves a factor
+$(3/4)^p\le \exp(-p/4)\le\exp(-J/8)$.
+
+For each active ring we also have
+\[
+ \frac{C_s^p h_s^{2w}}{(m-T_s)^p}
+ =\left(\frac{C_s}{m-T_s}\right)^v q_s^{2w}
+ \le b_s^{4v}q_s^{2w}\le B_s^2 .
+\]
+In fact $T_s\le s^2$, $C_s\le2s^2$ and
+$b_s\ge\sqrt{s/L}/16$, so $(m-T_s)b_s^4\ge C_s$ by the choice of
+$L$. The last step uses $0<b_s\le1$ and $s-w\le2v$ from
+\eqref{sieve}. An inactive ring contributes one. Multiplying these
+bounds proves \eqref{charged}.
+\end{proof}
+
+\begin{proof}[Denominator bound in \eqref{twosides}]
+For each nonconstant surviving assignment, \eqref{proj} and
+Lemma~\ref{charge} bound its projected norm, including its coefficient,
+by $m!\exp(-J/16)\prod_s B_s$. We may sum these positive bounds over
+all ring assignments by extending the formula for $B_s$ to arbitrary
+counts. The sum of $B_s$ on one ring is at most
+$1+(1+s)(2b_s+q_s)^s$ by expanding the power, with weight $b_s$
+on each of $0,1$ and $q_s$ on $2$. Now
+\[
+ (1+s)(2b_s+q_s)^s
+ \le (1+s)\exp(-\sqrt{s}/8)
+ \le 10^9\left(\frac1s-\frac1{s+1}\right).
+\]
+For the last inequality use $\exp x\ge x^6/6!$ at
+$x=\sqrt{s}/8$ and $s(s+1)^2\le4s^3$. Multiplication over the
+rings and $1+x\le\e^x$ give an upper bound $\exp(10^9)$ for the
+sum of the products. The triangle inequality, including the all-zero
+term, bounds the norm on the first rim choice by $m!(1+\eta)$.
+Squaring, doubling for the two orthogonal choices and dividing by
+$m!$ proves the second bound.
+\end{proof}
+
+\section{Summing the heights}
+\begin{lemma}\label{load}
+With the preceding parameters,
+\[
+ U\ge\log m-\log J-\log 16000000-120 .
+\]
+\end{lemma}
+\begin{proof}
+Write $r=s-J+1$ and $p_s=s/C_s$. From
+$2T_s=r(s+J)$ and $C_s\ge2s$ one has
+$0<p_s\le\min(1/2,2/r)$. Consequently
+\[
+ \log C_s-\log C_{s-1}
+ \le\frac{p_s}{1-p_s}\le p_s+2p_s^2.
+\]
+Also $T_s\le m\delta_s$ by $T_s\le C_s\le(m-T_s)b_s^4$ and
+$b_s^4\le\delta_s$. Thus
+\[
+ \frac{s h_s^2}{m}=p_s(1-T_s/m)(1-\delta_s)^2
+ \ge p_s(1-3\delta_s).
+\]
+
+To sum the errors, use the formula for $\delta_r$ also for $r<J$.
+We have $\delta_s\le3\delta_r$. Indeed $1/\sqrt{s}\le1/\sqrt r$.
+For $r\ge J$ we have $s\le2r$, and for $r<J$ we have
+$sr\le 2J^2\le2L$, so that $\sqrt{s/L}\le2/\sqrt r$ in the latter
+case. Since $p_s\le 8\delta_r$ and $p_s\le4/(r+1)$,
+\[
+ 2p_s^2+3p_s\delta_s\le \frac{120\delta_r}{r+1}
+ \le 20\big(G(r)-G(r+1)\big),
+ \qquad G(r)=3\left(\frac1{\sqrt r}-\sqrt{\frac rL}\right).
+\]
+For the second inequality rationalize the differences to obtain
+\[
+ \frac{1}{\sqrt r(r+1)}\le2\left(\frac1{\sqrt r}-\frac1{\sqrt{r+1}}\right),
+ \qquad \frac{\sqrt r}{r+1}\le2(\sqrt{r+1}-\sqrt r).
+\]
+The total cost is at most $120$, since $L-J+2\le L$ and
+$G(1)-G(L-J+2)\le6$. The logarithms telescope from $\log J$
+to $\log C_L$. Finally $L\ge J^2\ge2J$ implies $L^2\le4C_L$,
+so $m<10^6(L+1)^2\le16000000 C_L$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm}]
+Let $t=\log\log n\ge10^{15}$ and $J=\lfloor32t\rfloor$. Then
+$16(10^9+t)\le J\le32t$ and
+\[
+ 10^6 J^4\le t^5/120\le \e^t=\log n\le m .
+\]
+This gives $J^2\le L$ and $\eta\log n\le1$. By Lemma~\ref{load},
+$\log m\ge\log n-1$ and $\log J\le\log32+\log t$, we have
+$U\ge X+3$, where $X$ is the left endpoint of \eqref{main}.
+Since $X\le\log n$ and $0\le\eta\le1$,
+\[
+ X(1+\eta)^2\le X+3\le U\le\rho(A)(1+\eta)^2
+\]
+by \eqref{twosides}. This proves the real lower bound. Inclusion
+of the real matrices gives the middle inequality. The asymptotic
+assertions follow as $\log\log\log n$ tends to infinity.
+\end{proof}
+
+\section*{Formal verification}
+The accompanying Lean 4.35.0 development states \eqref{main} as
+\texttt{Transposition.finite\_bounds}. The two bounded remainders
+and the divergent loss are \texttt{real\_second},
+\texttt{complex\_second} and \texttt{unbounded\_loss} in that namespace.
+The distinguished label is \texttt{none} in an arbitrary finite
+\texttt{Option} type. The definitions in \texttt{M.Ratio} use all
+positive semidefinite matrices with positive diagonal. The construction
+uses $n$ locally for the number denoted by $m$ here.
+
+The line argument is developed in \texttt{M.Mirror}, \texttt{M.Radii},
+\texttt{M.Near} and \texttt{M.Line}, with the Gaussian reduction in
+\texttt{M.Affine} through \texttt{M.Upper}. The extra factorial is
+handled in \texttt{M.Marked}. The cancellation and estimates of the
+remaining assignments are in \texttt{M.Sieve}, \texttt{M.Survive},
+\texttt{M.Charge} and \texttt{M.Discount}. The final summation and
+parameter choices are in \texttt{M.LoadStep}, \texttt{M.Total} and
+\texttt{M.Tuning}. All local proofs are included. The numerical checks
+in the accompanying files are independent of the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Lavi} Y. Lavi, \emph{Complex and real counterexamples to an
+inequality arising from Drury's conjecture},
+\href{https://hexagonmath.org/pdf/2611.00198}{Hexagon 2611.00198} (2026).
+\bibitem{Lieb} E. H. Lieb, \emph{Proofs of some conjectures on permanents},
+J. Math. Mech. \textbf{16} (1966), 127--134.
+\bibitem{MN} M. Marcus and M. Newman, \emph{The permanent function as
+an inner product}, Bull. Amer. Math. Soc. \textbf{67} (1961), 223--224.
+\bibitem{First} S. Schubr, \emph{Counterexamples to a permanental
+inequality of Drury for positive semidefinite matrices}, Luminary
+Research Archive, \href{https://doi.org/10.5281/zenodo.24565664}{LO-2026-0211,
+edition 1} (2026).
+\bibitem{Question} S. Schubr, \emph{Sharp logarithmic growth of Drury's
+transposition ratio for permanents}, Luminary Research Archive,
+\href{https://doi.org/10.5281/zenodo.25258417}{LO-2026-0623, edition 3}
+(15 December 2026).
+\bibitem{Growth} S. Schubr, \emph{Sharp logarithmic growth of Drury's
+transposition ratio for permanents}, Luminary Research Archive,
+\href{https://doi.org/10.5281/zenodo.25312123}{LO-2026-0623, edition 4}
+(16 December 2026).
+\bibitem{Zhang} F. Zhang, \emph{An update on a few permanent conjectures},
+Spec. Matrices \textbf{4} (2016), 305--316.
+\bibitem{Eigen} \emph{Sharp logarithmic growth of the Bapat--Sunder
+eigenvalue ratio}, \href{https://doi.org/10.5281/zenodo.24509057}{Evidence
+Press}, version 0.1.0-candidate (2026).
+\bibitem{Draft} \emph{A bounded remainder for the real Bapat--Sunder
+eigenvalue ratio}, \href{https://github.com/desenyon/SolvedMath/tree/7e02abcd4145e6c82d0930f13be9cbefbd870e46/papers/30-bapat-sunder-remainder}{SolvedMath,
+manuscript 30}, research draft (2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

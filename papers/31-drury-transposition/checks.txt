@@ -1,0 +1,4 @@
+192 permutation and coefficient comparisons passed at orders 2 through 7
+Real Gram matrix with conjugate coordinate pairs passed
+474838 exact ring comparisons passed
+78921 floating-point comparisons of the discrete logarithmic estimate passed

@@ -1,0 +1,417 @@
+def Transposition.cReal : ℕ → ℝ :=
+fun n => sSup (Transposition.realScores n)
+def Transposition.cComplex : ℕ → ℝ :=
+fun n => sSup (Transposition.complexScores n)
+def Transposition.realScores : ℕ → Set ℝ :=
+fun n =>
+  {x |
+    ∃ J x_1 x_2 A,
+      Fintype.card J + 1 = n ∧
+        A.PosSemidef ∧ (∀ (i : Option J), 0 < A i i) ∧ x = Transposition.realSelected A / A.permanent}
+def Transposition.complexScores : ℕ → Set ℝ :=
+fun n =>
+  {x |
+    ∃ J x_1 x_2 A,
+      Fintype.card J + 1 = n ∧
+        A.PosSemidef ∧ (∀ (i : Option J), 0 < (A i i).re) ∧ x = Transposition.selected A / A.permanent.re}
+def Transposition.selected : {I : Type} → [Fintype I] → [DecidableEq I] → Matrix (Option I) (Option I) ℂ → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] A => ∑ i, ‖A none (some i)‖ ^ 2 * (Transposition.omitTwo A i).permanent.re
+def Transposition.realSelected : {I : Type} → [Fintype I] → [DecidableEq I] → Matrix (Option I) (Option I) ℝ → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] A => ∑ i, A none (some i) ^ 2 * (Transposition.omitTwo A i).permanent
+def Transposition.omitTwo : {I R : Type} →
+  Matrix (Option I) (Option I) R → (i : I) → Matrix { j // j ≠ i } { j // j ≠ i } R :=
+fun {I R} A i => A.submatrix (fun j => some ↑j) fun j => some ↑j
+def Transposition.center : ℕ → ℝ :=
+fun n => Real.log ↑n - Real.log (Real.log (Real.log ↑n))
+def Transposition.offset : ℝ :=
+11 + Real.log 88
+def Transposition.rate : ℕ → ℕ → ℝ :=
+fun n k => Real.log ↑n - Real.log ↑k + 11
+def Transposition.deleted : {I : Type} → [Fintype I] → (I → ℂ) → (I → ℂ) → [DecidableEq I] → ℂ → ℝ :=
+fun {I} [Fintype I] A B [DecidableEq I] z => ∑ i, ‖A i‖ ^ 2 * ∏ j, Transposition.parts A B z ↑j
+def Transposition.roots : {I : Type} → [Fintype I] → (I → ℂ) → ℂ → ℂ :=
+fun {I} [Fintype I] a z => ∏ i, (z - a i)
+def Transposition.gaps : {I : Type} → (I → ℂ) → ℂ → I → ℝ :=
+fun {I} a z i => ‖z - a i‖ ^ 2
+def Transposition.cap : ℝ → ℝ → ℝ :=
+fun t d => (1 + Transposition.bump t d) / max t d
+def Transposition.bump : ℝ → ℝ → ℝ :=
+fun t d => Real.log (max 1 (t / d))
+def Remainder.threshold : ℝ :=
+1000000000000000
+def Remainder.loss : ℝ :=
+4 + Real.log 32 + Remainder.tax
+def Remainder.tax : ℝ :=
+Real.log 16000000 + 120
+class Remainder.Start : Type
+number of parameters: 0
+fields:
+  Remainder.Start.first : ℕ
+  Remainder.Start.two : 2 ≤ Remainder.first
+constructor:
+  Remainder.Start.mk (first : ℕ) (two : 2 ≤ first) : Remainder.Start
+def Remainder.array : [inst : Remainder.Start] → (n l : ℕ) → Remainder.Idx n l → Remainder.D → ℂ :=
+fun [Remainder.Start] n l i => Remainder.row (Remainder.phase i) (Remainder.level i)
+def Remainder.trial : [inst : Remainder.Start] → (n l : ℕ) → Option (Remainder.Idx n l) → Remainder.D → ℂ :=
+fun [Remainder.Start] n l => Remainder.augment (Remainder.array n l)
+def Remainder.row : ℂ → ℝ → Remainder.D → ℂ :=
+fun z h d => if d = 0 then (starRingEnd ℂ) z else if d = 1 then z else ↑h
+def Remainder.height : [Remainder.Start] → ℕ → ℕ → ℕ → ℝ :=
+fun [Remainder.Start] n l s => √↑(n - Remainder.tri s) * Remainder.axis l s / √↑(Remainder.capAt s)
+def Remainder.capAt : [Remainder.Start] → ℕ → ℕ :=
+fun [Remainder.Start] s => Remainder.tri s + Remainder.first
+def Remainder.tri : [Remainder.Start] → ℕ → ℕ :=
+fun [Remainder.Start] l => ∑ s ∈ Finset.Icc Remainder.first l, s
+def Remainder.load : [Remainder.Start] → ℕ → ℕ → ℝ :=
+fun [Remainder.Start] n l => ∑ s ∈ Finset.Icc Remainder.first l, ↑s * Remainder.height n l s ^ 2 / ↑n
+def Remainder.discount : [Remainder.Start] → ℝ :=
+fun [Remainder.Start] => Real.exp (-↑Remainder.first / 16)
+def Remainder.reserve : ℝ :=
+Real.exp 1000000000
+Transposition.real_second :
+  (fun n => Transposition.cReal n - (Real.log ↑n - Real.log (Real.log (Real.log ↑n)))) =O[Filter.atTop] fun x => 1
+Transposition.complex_second :
+  (fun n => Transposition.cComplex n - (Real.log ↑n - Real.log (Real.log (Real.log ↑n)))) =O[Filter.atTop] fun x => 1
+Transposition.unbounded_loss (f : ℕ → ℝ) (hf : f = Transposition.cReal ∨ f = Transposition.cComplex) :
+  Filter.Tendsto (fun n => Real.log ↑n - f n) Filter.atTop Filter.atTop
+Transposition.finite_bounds {n : ℕ} (hn : 1000001 ≤ n) (hl : Remainder.threshold ≤ Real.log (Real.log ↑n)) :
+  Transposition.center n - Remainder.loss ≤ Transposition.cReal n ∧
+    Transposition.cReal n ≤ Transposition.cComplex n ∧
+      Transposition.cComplex n ≤ Transposition.center n + Transposition.offset
+Transposition.matrix_bound {n k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ n) (hs : 10 * Real.exp (22 * ↑k) ≤ Transposition.rate n k)
+  {x : ℝ} (hx : x ∈ Transposition.complexScores n) : x ≤ Transposition.rate n k
+Transposition.affine_bound {I : Type} [Fintype I] (A B : I → ℂ) [DecidableEq I] {k n : ℕ} (h : Fintype.card I ≤ n)
+  (hk : 1 ≤ k) (hkn : k ≤ n) (hs : 10 * Real.exp (22 * ↑k) ≤ Transposition.rate n k) :
+  ∫ (z : ℂ), Transposition.deleted A B z ∂Modulus.circular ≤
+    Transposition.rate n k * ∫ (z : ℂ), ‖z‖ ^ 2 * ∏ i, Transposition.parts A B z i ∂Modulus.circular
+Transposition.root_bound {I : Type} [Fintype I] (a : I → ℂ) {k n : ℕ} (h : Fintype.card I ≤ n) (hk : 1 ≤ k)
+  (hkn : k ≤ n) (hs : 10 * Real.exp (22 * ↑k) ≤ Transposition.rate n k) :
+  Transposition.Bound (fun z => Transposition.mass (Transposition.roots a) z * ∑ i, 1 / Transposition.gaps a z i)
+    (Transposition.rate n k * Transposition.energy (Transposition.marked (Transposition.roots a)))
+Transposition.upper_scale {n : ℕ} (h : 44 ≤ Real.log (Real.log ↑n)) :
+  ∃ k,
+    1 ≤ k ∧
+      k ≤ n ∧
+        10 * Real.exp (22 * ↑k) ≤ Transposition.rate n k ∧
+          Transposition.rate n k ≤ Transposition.center n + Transposition.offset
+Transposition.mirror_bound {I : Type} [Fintype I] (a : I → ℂ) {z : ℂ} (hd : ∀ (i : I), 0 < Transposition.gaps a z i)
+  {t : ℝ} (ht : 0 < t) :
+  Transposition.mass (Transposition.roots a) z * Real.exp (Transposition.jumps t (Transposition.gaps a z)) ≤
+    Real.exp t * Transposition.orbit (Transposition.mass (Transposition.roots a)) (√t) z
+Transposition.per_positive {K : Type} [Fintype K] [DecidableEq K] [Nonempty K] {A : Matrix K K ℂ} (h : A.PosSemidef)
+  (hd : ∀ (i : K), 0 < (A i i).re) : 0 < A.permanent.re
+Remainder.lower {n : ℕ} (hn : 1000000 ≤ n) (hh : Remainder.threshold ≤ Real.log (Real.log (↑n + 1))) :
+  ∃ x ∈ Transposition.realScores (n + 1), Transposition.center (n + 1) - Remainder.loss ≤ x
+Remainder.witness {n l : ℕ} [Remainder.Start] (h : Remainder.Scale n l) (hl : Remainder.first ^ 2 ≤ l) :
+  ∃ x ∈ Transposition.realScores (n + 1),
+    Real.log ↑n - Real.log ↑Remainder.first - Remainder.tax ≤ x * (1 + Remainder.discount * Remainder.reserve) ^ 2
+Remainder.numerator [Remainder.Start] {n l : ℕ} (h : Remainder.Scale n l) :
+  2 * Remainder.fac n * Remainder.load n l ≤
+    Transposition.selected (Modulus.gram (Remainder.augment (Remainder.array n l)))
+Remainder.denominator [Remainder.Start] {n l : ℕ} (h : Remainder.Scale n l) :
+  (Modulus.gram (Remainder.augment (Remainder.array n l))).permanent.re ≤
+    2 * Remainder.fac n * (1 + Remainder.discount * Remainder.reserve) ^ 2
+Remainder.load_large [Remainder.Start] {n l : ℕ} (h : Remainder.Scale n l) (hl : Remainder.first ^ 2 ≤ l) :
+  Real.log ↑n - Real.log ↑Remainder.first - Remainder.tax ≤ Remainder.load n l
+Remainder.marked_permanent {I : Type} [Fintype I] [DecidableEq I] (V : I → Remainder.D → ℂ) :
+  (Modulus.gram (Remainder.augment V)).permanent = Modulus.symmSum (Remainder.weighted V)
+'Transposition.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.real_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.complex_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.unbounded_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.linear_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.parts_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.deleted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.affine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rings_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.card_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.phase_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.word_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rim_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.layer_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.char_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.word_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Bound.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Bound.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Bound.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Bound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Bound.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.gaps_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.jumps_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.weighted_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.swap_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.swap_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.branches_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.branches_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.branch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.fac_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.bump_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.bump_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.cap_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.cap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.cap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.near_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.total_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.chain_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.pairPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.pair_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.pair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.bill_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.circle_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.orbit_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.bell_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.bell_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.density_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.circular_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.bell_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.fog_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.fog_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cloud_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.affine_observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.moments_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.top_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.base_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.cloud_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.scaled_cloud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cross_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.pairing' depends on axioms: [propext, Quot.sound]
+'Modulus.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.exp_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.reserve_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.square_root_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.bill_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.bill_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.bill_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.discount_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cost_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.total_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.piece_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.realPart_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.row_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.real_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.trial_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.equiv_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.match_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.sum_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.realDiag_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.factor_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.real_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.per_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.lift_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.gram_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.lift_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.positive_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.per_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.preserve_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.preserve_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.joint_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.size_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.full_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.kernel_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.prod_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.count_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.toll_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.toll_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.block_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.separated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.lieb_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.lieb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.sqrt_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.loss_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.idx_pos' depends on axioms: [propext, Quot.sound]
+'Remainder.idx_le' depends on axioms: [propext, Quot.sound]
+'Remainder.idx_succ' depends on axioms: [propext, Quot.sound]
+'Remainder.tri_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.part_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.drop_idx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.jac_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.load_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.part_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.load_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.augment_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.extend_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.extend_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.more_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.project_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.marked_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.mirror_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.mirror_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.mirror_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.translate_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.mirror_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Moments.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.shield_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.shield_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.shield_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.shield_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.shift_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.shield_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.split_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.block_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.blocks_inj' depends on axioms: [propext, Quot.sound]
+'Modulus.unit_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.phase_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.capped_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.capped_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.cap_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.cap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.lift_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.real_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.wick_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.wick_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.matrix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.splice_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.reflect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.first_lb' does not depend on any axioms
+'Remainder.first_one' depends on axioms: [propext, Quot.sound]
+'Remainder.tri_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cap_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cap_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.width_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.Scale.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.Scale.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.drop_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.side_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.axis_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.height_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.side_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.height_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.const_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.two_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.selected_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.two_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.pair_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.series_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.poly_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Poly.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Poly.int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Poly.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.omit_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.root_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.half_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.root_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.unit_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.factor_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.row_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.power_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.half_power_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rotate_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.circle_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.equator_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Poly.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Poly.var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Poly.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.Poly.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.density_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.wide_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.wide_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.wide_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.slice_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.slice_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.fac_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.ratio_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.sifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.survives_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rim_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.rim_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.big_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.weight_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.piece_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.observe_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.observe_shuttle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.vector_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.shuttle_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.symmSum_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.project_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.factor_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.split_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.factor_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.norm_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.norm_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.toll_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.width_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cost_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.load_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cutoff_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.ratio_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.cost_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Remainder.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.upper_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transposition.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.by_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.monom_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.monom_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.monom_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.wick' depends on axioms: [propext, Classical.choice, Quot.sound]
