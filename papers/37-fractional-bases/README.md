@@ -6,6 +6,8 @@ How much of a correlation permanent can come from permutation monomials determin
 
 The applications to Marcus–Minc Problem 2 and Lieb's Conjecture 42 require the stated packing hypothesis. For transitive actions one may use a single base of size $b$ with $a=b/n$. The general subgroup problems and the optimal cutoff remain outside the result.
 
+[Peng and Wu, equation (A3)](https://github.com/zxcipo753/lieb-packet-inequalities-subgroup-reductions/blob/main/paper/sections/sec_hybrid.tex#L1161-L1170) already give the coefficient $99/25$ for uniform coverage in a much wider range. The gain here is the optimal coefficient 2 for sufficiently small densities, using an unscaled row product estimate.
+
 ## Proof guide
 
 - [Main theorems](lean/Bases.lean) give the product of row sums, the homogeneous bound for positive semidefinite inputs, disjoint bases, restriction to subfamilies, transitive actions and characters.

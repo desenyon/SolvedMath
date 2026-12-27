@@ -34,6 +34,7 @@
 \title[Permanent bounds from fractional packings]{Sharp permanent bounds from\\ fractional packings of bases}
 \hypersetup{pdftitle={Sharp permanent bounds from fractional packings of bases},pdfauthor={Research draft}}
 \begin{document}
+\raggedbottom
 \begin{abstract}
 For a transitive permutation group of degree $n$ with a base of
 size $b$, we bound the sum of the absolute values of its permutation
@@ -104,6 +105,15 @@ groups excluding those containing the alternating group. Davis
 by combining arithmetic means with a bound of Grone and Pierce
 \cite{GP}. Regular actions will witness sharpness of the power law.
 
+The closest result is Peng and Wu's estimate \cite[(A3)]{Packets}.
+On correlation matrices, for a distribution on group bases with
+common inclusion probability $0<\alpha\le25/99$, they obtain
+$Z_G(A)\le P(A)^{(99/25)\alpha}$. They already use uniform
+translates of a base, restriction to its points and H\"older's
+inequality. Their range of densities is much wider. We ask how
+small the coefficient of $\alpha$ can be if the density is allowed
+to be sufficiently small.
+
 A correlation matrix is a positive semidefinite Hermitian matrix
 with diagonal entries one. The analytic assertion we need involves
 no permutation family.
@@ -114,6 +124,10 @@ For every correlation matrix $A$ and every integer $p\ge N$,
 \end{equation}
 \end{theorem}
 
+Peng and Wu \cite[(A1)]{Packets} take the infimum of the row
+product over positive diagonal similarities of $(|a_{ij}|^p)$
+at $p=99/25$, with upper bound $P(A)^p$. At a much higher power
+we can use the original rows and obtain exponent two.
 The left side counts all column choices with repeats allowed.
 A comparison for the permanent of a matrix of squared moduli
 would control only choices with distinct columns. We use the
@@ -541,6 +555,7 @@ For a Gram factorization of $A$ all vectors have norm one.
 Leave them all unmarked and exponentiate \eqref{goal}.
 \end{proof}
 
+\clearpage
 \section{Verification}
 
 The accompanying Lean 4 development proves the statements on
@@ -579,10 +594,14 @@ Amer. Math. Monthly \textbf{72} (1965), 577--591.
 subgroup permanental dominance conjecture for all subgroups of $S_7$}},
 Hexagon 2612.01250v1 (2026).
 \bibitem{PW} Q. Peng and P. Wu,
-\href{https://aixiv.online/abs/2612.03603}{\emph{Lieb's permanental
+\href{https://github.com/zxcipo753/lieb-permanental-dominance-primitive-s7-alternating/blob/main/main.tex}{\emph{Lieb's permanental
 dominance conjecture for primitive groups, all subgroups of $S_7$,
 and large-degree alternating and symmetric characters}},
-Zenodo 25069537 (2026), indexed abstract.
+Zenodo 25069537 (2026).
+\bibitem{Packets} Q. Peng and P. Wu,
+\href{https://github.com/zxcipo753/lieb-packet-inequalities-subgroup-reductions/blob/main/paper/sections/sec_hybrid.tex}{\emph{Packet inequalities and subgroup reductions
+for Lieb's permanental dominance conjecture}},
+17 December 2026, equations (A1) and (A3).
 \bibitem{Code29} SolvedMath,
 \href{https://github.com/desenyon/SolvedMath/tree/4b29afd112847f855e70a1ec1d008f1727e8156f/papers/29-marcus-modulus/lean/M}{\emph{Lean
 sources for manuscript 29}}, revision \texttt{4b29afd} (2026).
