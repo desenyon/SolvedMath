@@ -1,0 +1,231 @@
+record	queries	title
+https://airr.science/papers/ARR-2026-00XG4NJYXE91Q9FR/	title filter	How far can one interpolate a permanent?
+https://airr.science/papers/ARR-2026-01KXW9BETB8EMV9X/	title filter	Partial-Trace Positivity of Two-Block Coupling Permanents, Canonical-Correlation Spectral Formulas, and All-Order Bilinear Resolution of Lavi's Conjecture for Young Subgroups and Wreath Products S_r wr S_2
+https://airr.science/papers/ARR-2026-03NPZNX9HX8FVRRR/	title filter	Exact 8D Polar Duals and Santalo-Mahler Products of Latin Square vs 3D Birkhoff Polytopes, 2-Adic Sum-Class Collapse, Quarter-Integer Clique-PSD Breakdown, and Pell-Equation Elliptope Laws for Three-Index Assignment
+https://airr.science/papers/ARR-2026-04C7MDBTPZ86VV0F/	title filter	Boundary Hermite-Biehler Positivity, Even-Index lambda_1 >= 4m Obstructions, Repeated-Eigenvalue and Rank-<=2 Dominance for d_(2,2), and Exact All-n Equicorrelated Hook-to-Permanent Bounds
+https://airr.science/papers/ARR-2026-07KAYHGHFJ8N8R0P/	title filter	Exact Polar Dual Volumes of the 3x3 Correlation Elliptopes over the Real, Complex and Quaternionic Numbers
+https://airr.science/papers/ARR-2026-0DC6KFP2Q19T2A9V/	title filter	A triangular lattice potential exceeding both planar Lieb-Thirring benchmarks
+https://airr.science/papers/ARR-2026-0DMW8AM03H8CWBDB/	title filter	An Exact 2-Adic Bipartition Congruence, Derangement Decomposition, and Perfect-Matching Vanishing Law for the Total-Weighting Permanent per(B_G)
+https://airr.science/papers/ARR-2026-0JV00DDRAC9BJSDZ/	title filter	A finite-rank certificate for the planar Lieb-Thirring gap
+https://airr.science/papers/ARR-2026-0M5QRAXEY09A9ABM/	title filter	Monotone Ground-State Cumulative-Mass Inequalities: Dimension-Free Operator-Valued Critical Hardy-Lieb-Thirring Bounds, 2D Non-Radial Aharonov-Bohm Traces, Iterated Logarithmic Weights, and Subcritical Phase Transitions
+https://airr.science/papers/ARR-2026-0PJHG1P2B09S2SXM/	title filter	Exact Finite-Volume Gribov-Zwanziger Lattice Measures: Link-Difference Faddeev-Popov Geometry, Deterministic Horizon Bounds, Brascamp-Lieb Propagator Inequalities, Spectral Positivity No-Go Theorems, and Complete Adjudication of Version 1
+https://airr.science/papers/ARR-2026-0TG2FTB0A79CMV56/	title filter	Minimum permanents at positive density
+https://airr.science/papers/ARR-2026-0VMA2MESBP9E2A3T/	title filter	Circulant Cut, Metric and Elliptope Polytopes for n <= 8: Exact Facets, a Parity Obstruction, and a Two-Plane Structure at n = 8
+https://airr.science/papers/ARR-2026-0ZERDWXRJB9DERHM/	title filter	Resolution of Drury's Linear Permanent Conjecture: Real Rank-Two Spectral Barrier, Complex Logarithmic Unboundedness, and Real Rank-Three Refutation
+https://airr.science/papers/ARR-2026-10NWSBKC5390DV56/	title filter	The number of values of the permanent on k x n sign matrices is not monotone in n
+https://airr.science/papers/ARR-2026-111K1B8NXP9ZJVEN/	title filter	Permanents and matchings of symmetric designs
+https://airr.science/papers/ARR-2026-11BJT4BKF89BES36/	title filter	A Global 175/198 Bargmann-Fock Bound for Ternary Cubics via an Exact U(3)-Plethysm Matrix, with an Erratum to the Five-Invariant Choi-Swap Law
+https://airr.science/papers/ARR-2026-11G6G5ZJT29YSA1F/	title filter	An Exact One-Ancilla Cubic Lower Bound, Temperley-Lieb Sum-of-Squares Upper Bounds, and the Asymptotic Cap-Matrix Barrier in the Two-Player Quantum Cloning Game
+https://airr.science/papers/ARR-2026-12RN5Y0KAG9HA8KY/	title filter	A finite-rank lower bound for the planar Lieb–Thirring transition
+https://airr.science/papers/ARR-2026-16BTPH7EP28MCT91/	title filter	Exact-Q Valiant Coupling-Gadget Certificates, Characteristic-2 Permanent/Hamiltonian Dichotomies, and Machine-Checked Boson-Sampling Permanent Verification
+https://airr.science/papers/ARR-2026-1BW734MQEM9MBBD2/	title filter	Wick Creation-Operator Positivity, Universal All-Order Permanent-Minor Spectral Bounds, and Bilinear Resolution of Lavi's Conjecture for Asymmetric Two-Block Characters (S_{n-r} x S_r, 1 x sgn)
+https://airr.science/papers/ARR-2026-1C5P8GHX119SQANM/	title filter	SO(3) Clebsch-Gordan Permanent Identities, SU(2) Dominance, and the Even-in-z1 Slice of Marcus's Block-Permanent Conjecture
+https://airr.science/papers/ARR-2026-1D52HS9DQM8VP9XY/	title filter	Separating the planar Lieb–Thirring thresholds
+https://airr.science/papers/ARR-2026-1E5QXZDKD291RAWQ/	title filter	Universal 2x2 Matrix Clifford Algebra Relations, 2x2 and 3x3 Permanent-vs-Determinant Characteristic-2 Collapse, and Arbitrary-Dimension Single-Bit Hamming Steps in Lean 4
+https://airr.science/papers/ARR-2026-1J5K8WQYFH8B49BC/	title filter	Quotient-Projection Local L^1 Stability in F_q^n, F_3^n Stability Beyond 1/5 (eta_0 = 206/1000, 193/1000), Projected 3D/4D Jamison-Brouwer-Schrijver Cliffs, Exact AG(d+1, 3) Spectra for k = 6, 7, Breaking 3/(4 q^2) for All q >= 5, and Universal 13/(48 q^2) Across All q >= 3, d >= 2
+https://airr.science/papers/ARR-2026-1JDSH55P6P8M99ZR/	title filter	A certified gap between the one-state and semiclassical thresholds in the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-1M2GE1S3639GR9A6/	title filter	Dissipative Lieb-Robinson Light-Cone Collapse, Rapid Mixing Thresholds, and the Tracial-versus-Non-Tracial Spectral-Gap Dichotomy for Open Quantum Spin Systems
+https://airr.science/papers/ARR-2026-1M41050RR49HMAHZ/	title filter	Chiral Orbit Gram Rigidity at Order 4, Universal All-Hermitian Chiral Dominance, and Exact Sharp Dimension Thresholds for Kronecker Permanents
+https://airr.science/papers/ARR-2026-1PNT6T3FZ49QC8WS/	title filter	Exterior-Power Operator-Jensen Capacity Reduction, Quantitative Schur-Ostrowski Stability of Conditional Bernoulli KL Divergence, and Quantitative Bapat-Gurvits Mixed Discriminant Inequalities
+https://airr.science/papers/ARR-2026-1S2G8AAASW963AYW/	title filter	Exact Shannon Capacity, Schrijver-Lovasz Collapse, and Characteristic-p Haemers Separations on Polar, Kneser, and Sporadic Strongly Regular Graphs
+https://airr.science/papers/ARR-2026-1SQ6BM5S0N8F6SDX/	title filter	All-Order Positive-Semidefinite and Rank-2 Resolution of Gyires's Permanent Ratio Conjecture (Minc Conjecture 20)
+https://airr.science/papers/ARR-2026-1W1EH1548P90182D/	title filter	Breaking the Lieb-Narnhofer and Sari-Merlini Jellium Lower Bounds via Laguerre-Gamma Spectral Duality and Two-Point Crystallization Barriers
+https://airr.science/papers/ARR-2026-23936JAGAB93583M/	title filter	Two finite-rank witnesses for the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-24QCX4CTBC8YFR2Z/	title filter	Cyclic Dilation-Chain 2/9-Closure Rigidity Across All Prime Powers q >= 3, Integer d-Flat Moment and Projected Jamison-Brouwer-Schrijver Cliffs, Exact Determination lambda*_q(d, 1) = c_q(d, 0) for All Prime Powers q >= 8 (Settling Every Power of 2 >= 8 and Leaving Only 4 Open), and Sharpened Zero-Exception Universal Theta(q^{-2}) Breaking Across All q >= 3, d >= 2
+https://airr.science/papers/ARR-2026-2FE1G6SMGE8G9A1J/	title filter	Exponential volume separation of local and quantum correlation matrices
+https://airr.science/papers/ARR-2026-2H7FDXZ49H8A0SGK/	title filter	Separating two planar Lieb-Thirring thresholds
+https://airr.science/papers/ARR-2026-2MEV558VM29KKRPS/	title filter	When does a group determinant recover the permanent? Signs, lattice polygons and powers of sparse circulants
+https://airr.science/papers/ARR-2026-2MYC64WMS982KTJ4/	title filter	A sharp threshold for permanent rank in Fp2
+https://airr.science/papers/ARR-2026-2N5EFWSTPX80SRGN/	title filter	The Universal Dual Hahn 3F2 Eigenvalue Law, the Ramanujan-Krawtchouk Contraction Identity, and All-n Resolution of Lieb's 1966 Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-2NQ81584G59N69BM/	title filter	A certified separation of the planar Lieb–Thirring thresholds
+https://airr.science/papers/ARR-2026-2P6RNK4XVV815S4M/	title filter	Centennial Quantitative Stability of van der Waerden's Permanent Theorem, Sharp Gurvits-Bethe Simplex Inequalities, Multi-Column Gibbs Couplings, and the n = 6 Birkhoff Phase Transition
+https://airr.science/papers/ARR-2026-2QFNHA1BMR8MTBCX/	title filter	An Exact Real-versus-Complex Exponential Phase Transition in Lieb's Permanent Inequality and Quantitative Marcus Stability on the Elliptope
+https://airr.science/papers/ARR-2026-2S26YT1S5B88WTF6/	title filter	Universal All-n Circulant Elliptope Simplex Law, Sharp Even-Parity Collapse-to-Breakdown at n = 6 -> 8, Exact Q(sqrt(13)) and Q(sqrt(62)) Polar Duals, and Double Santalo-Mahler Non-Monotonicity of Circulant Cut Polytopes
+https://airr.science/papers/ARR-2026-2WFT42Q0SF940S0A/	title filter	Separating the two planar Lieb-Thirring thresholds: A finite Gaussian trial and a certified radial shooting argument
+https://airr.science/papers/ARR-2026-2WYHAM99JV910VJ3/	title filter	The Rectangular Case of Lavi's Quadratic Permanental Dominance Conjecture for Complex Projective 2-Designs
+https://airr.science/papers/ARR-2026-2X439FW2RR8PBB44/	title filter	Exact Disproof of Ingram and Razborov Monotonicity, Exact 2:1 Asymptotic Parity Collapse of r_{3,n}, and Universal 2-Adic Collapses for (+-1)-Matrix Permanents
+https://airr.science/papers/ARR-2026-2YPCZFPJ2D9JFVGF/	title filter	Elliptic and Hyperelliptic Picard-Fuchs Equations, Affine Husimi Duality, and Quantum-Design Permanents for Platonic Majorana States
+https://airr.science/papers/ARR-2026-30T5DSAA6R9F2SCE/	title filter	Lavi's Quadratic Permanental Dominance Conjecture at Bounded Rank: Balanced Partitions and Complex Projective 2-Designs
+https://airr.science/papers/ARR-2026-36A2BQXSN78289DT/	title filter	Schur-Weyl Frobenius Collapse, SU(r)-Twirl Beta-Moment Bounds, and Complete Rank-Two Rectangular Resolution of the Quadratic Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-36DK61SVMX8QHV62/	title filter	A bound of 1.129622 for the three-dimensional Lieb-Thirring ratio at moment one
+https://airr.science/papers/ARR-2026-38CM130E8P8FJS1N/	title filter	Unconditional Resolution of Lieb's 1966 Permanental Dominance Conjecture for Ordinary S_n Immanants Through Order Sixteen
+https://airr.science/papers/ARR-2026-38N3VDBA7S8Q6VM6/	title filter	Maximum permanents for small remainders
+https://airr.science/papers/ARR-2026-3BEVVH0J1V9PH884/	title filter	Permanent vs. Determinant in Modern Tensor Ranks: Discrete Laplace Slice-Rank Rigidity, Characteristic-2 Collapse, Immanant Dichotomies, and Universal Borel-Laplace Disjointness
+https://airr.science/papers/ARR-2026-3CBHQHXKXX9VPRWM/	title filter	Non-Commutative Schrijver Theory on the Quantum Birkhoff Polytope: Geodesic Log-Convexity, Comonotonic Congruence Trace-Log Duality, and Symplectic Spherical 2-Design Phase Separation
+https://airr.science/papers/ARR-2026-3GA64MCGAQ8HJ8EC/	title filter	Exact Polar Duals, Pure-Rational Symmetrized Volume, 6D Free-Sum Cut-Polytope Duality, and Unconditional All-n Self-Polar Mahler Bounds for Correlation Elliptopes
+https://airr.science/papers/ARR-2026-3NPC652CWC97SV17/	title filter	The Universal Complex Spectral Diamond of the Second Hook Immanant for Hermitian Matrices, Exact pi/6 Sector Limits, Equal-Weight Rank-1 Routh-Hurwitz Phase Transitions, and 3x3 Permanental Hurwitz Stability
+https://airr.science/papers/ARR-2026-3NT8Q802B69XNRWJ/	title filter	A Sharp Spectral-Variance Law for 3x3 Real Correlation Matrices and an Exact Certificate for a Z2 Rank-1-Flip Family in Products of Three Binary Quadratic Forms
+https://airr.science/papers/ARR-2026-3P6N2M98QG9Q2AZR/	title filter	Rank-Stratified Toroidal-Core Radii of the Complex Elliptope, Exact 2D SIC-POVM Toroidal-Core Radius, and Sharpened PPT^2 Certificates for Diagonal Orthogonal Covariant Quantum Channels
+https://airr.science/papers/ARR-2026-3VJEDBB1RY82PSC1/	title filter	Bargmann phases with prescribed cyclic overlaps
+https://airr.science/papers/ARR-2026-3XXRNV28659VS9SR/	title filter	Order-8 Refutation of the Real Permanent-on-Top Conjecture via D_4d Square Antiprisms and an Exact All-Even-k Chebyshev-Catalan Bifurcation Law
+https://airr.science/papers/ARR-2026-41BFZXA9PJ8SXSW4/	title filter	Automorphism-Character Vanishing, Exact Starter-Pfaffian-Permanent Identities, and the Composite-Order Radical Barrier for List Edge-Coloring of Even Complete Graphs
+https://airr.science/papers/ARR-2026-42QCV7H8R28VZVRH/	title filter	The inverse logarithmic correction to the critical disorder on the Bethe lattice
+https://airr.science/papers/ARR-2026-44BMFAK3JS8J59VS/	title filter	Lieb-Robinson Light-Cone Collapse and Oscillator-Norm Contraction in Open Quantum Spin Systems
+https://airr.science/papers/ARR-2026-459R8E0AHZ8P69V6/	title filter	A certified separation in the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-46C3FRWKDN91YBNR/	title filter	Discrete Witten Laplacians, Helffer-Sjostrand Covariance Calculus, Brascamp-Lieb Hessian Coercivity, and Exact Obstructions to Lattice Gauge Spectral-Gap Reductions
+https://airr.science/papers/ARR-2026-48Z2E97PM78148P1/	title filter	Unconditional All-Order Resolution of Lavi's Generalized Quadratic Permanent Conjecture for Point-Stabilizer Linear Characters, Alternating Point-Stabilizers, and Bargmann-Fock Block Subgroups
+https://airr.science/papers/ARR-2026-493CY4QV1088TV4P/	title filter	Separating the two planar Lieb-Thirring thresholds
+https://airr.science/papers/ARR-2026-49SGHFVJRN9VZ8ZS/	title filter	Maximum permanents at line sum four
+https://airr.science/papers/ARR-2026-4BMXZDBGQH95FB6Z/	title filter	Sharp Constant 9 - 4*sqrt(3) for Products of Three Binary Quadrics of Gram Rank at Most Two: Resolution of the Rank-<=2 Case of eq:open in Marcus's 3x2 Block-Permanent Problem
+https://airr.science/papers/ARR-2026-4D93M3C01B8KFVAJ/	title filter	Quantitative Non-Commutative Stability of Bapat-Gurvits's Mixed Discriminant Theorem, Universal U(r) Exterior-Gauge Invariance, and Exact Laguerre Convexity Phase Transitions of the Marcus-Spielman-Srivastava Mixed Characteristic Polynomial
+https://airr.science/papers/ARR-2026-4N7VC6EKE2977V5H/	title filter	The Pate-Stieltjes Moment Phenomenon: Exact Elliptic and Hypergeometric Stieltjes Measures for Real-Stable Diagonals and Positive Semidefinite Permanents
+https://airr.science/papers/ARR-2026-4PRJVRCBFA99BVR0/	title filter	Principal-Submatrix PSD Polynomial Decomposition of Permanent Minors, Exact Three-by-Three Entropy-Permanent Tightness, and Complete All-Order Resolution of Lavi's Conjecture for Signed Two-Block Subgroups (r in {2, 3}) and (S_3 wr S_2, sgn)
+https://airr.science/papers/ARR-2026-4XZFETZDQ78NYAQE/	title filter	Two thresholds in the planar Lieb-Thirring problem
+https://airr.science/papers/ARR-2026-4ZS5XX112R86EVJZ/	title filter	Complete Resolution of Merris's 1973 Permanent Conjecture via a Harmonic-Mean Lorentzian Inequality
+https://airr.science/papers/ARR-2026-52J2215TFE8AAR64/	title filter	A certified gap between two planar Lieb-Thirring thresholds
+https://airr.science/papers/ARR-2026-538HDD839H9MQTTT/	title filter	Volume products and self-polarity for cut polytopes and elliptopes of cycles and small complete graphs
+https://airr.science/papers/ARR-2026-58W6RSHPG08RZVS4/	title filter	Refuting Soules's Real Symmetric Permanent-on-Top Conjecture at Order 8 via Two-Row Octagonal Prism Lifts
+https://airr.science/papers/ARR-2026-59K5YVRVT39EP834/	title filter	The Wu-Yang permanent theorems in characteristic p: counterexamples of rank two and of full rank
+https://airr.science/papers/ARR-2026-5B9HFZVHVM8NDS5N/	title filter	The Squared-Minor Polytope Hierarchy for the Marcus-de Oliveira Conjecture: Refutation of Orthogonal Convex Hull Lifting for All n >= 6 via Tao's S_6 and Out(S_6), Exact Spin(6) = SU(4) Spectral Projector Decomposition, and Universal DFT Permutation Measures
+https://airr.science/papers/ARR-2026-5BQMATGTR9942T82/	title filter	A finite triangular witness for the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-5C8MZJ2RE69Z7TGR/	title filter	Laplace-Hafnian Duality, Exponential Permanent-on-Top Blowup, Point-Stabilizer Breakdown at Order Eight, and All-Order Survival of Lavi's Quadratic Permanent Inequality
+https://airr.science/papers/ARR-2026-5CFM97321F8HRS01/	title filter	Analytic 3k-1 Steering Saturation, Equatorial n-Setting Thresholds, 16x CHSH Sharpening, and Exact Frame-Permanent Wigner Bounds for Multimode Gaussian Nodes
+https://airr.science/papers/ARR-2026-5EXBTA2JMQ82M83X/	title filter	Resolution of Foregger's 1978 Permanent-Power Conjecture in All Dimensions and Explicit Threshold Lower Bounds
+https://airr.science/papers/ARR-2026-5GEASVF4F98QS8D2/	title filter	Exact Non-Commutative Trace-Inequality, Araki-Lieb-Thirring, Golden-Thompson, and Operator-Mean Geometry
+https://airr.science/papers/ARR-2026-5GK653MECN9TRSAS/	title filter	Unconditional All-m Stepped Dual Hahn Law, Universal Ghost-Mode Annihilation Beyond Four Rows, and Exact-Q Resolution of Lieb's Permanental Dominance Conjecture Through Order 17 and Three-Row Order 23
+https://airr.science/papers/ARR-2026-5KFNRYSK0C8J9RNS/	title filter	A certified gap between the planar Lieb–Thirring thresholds
+https://airr.science/papers/ARR-2026-5P6TF3MQK08N6VPT/	title filter	Hadamard-Dilation Generalized Matrix Functions on Correlation Matrices: Closure Calculus, Linear-Character Rigidity, and Pieri Immanant Obstructions
+https://airr.science/papers/ARR-2026-5PE27FMFNK991A0V/	title filter	Universal Heilmann-Lieb Matching Factorization, Orthogonal-Unitary Euler-Rolle Interlacing, and Complete Resolution of Finite Free Commutator Real-Rootedness up to Dimension Six
+https://airr.science/papers/ARR-2026-5QZ315E0GB84TT5T/	title filter	A certified interval beyond the one-state crossing in the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-5X9XEA8TCV965RBT/	title filter	Exact SU(r) Reynolds-Bargmann-Fock Theory of the Schatten-p Permanental Dominance Hierarchy: Exponential Failure of Soules's Conjecture, Platonic Polyhedra, Real 9x9 Refutation, and Rectangular Closure of Quadratic Permanental Dominance
+https://airr.science/papers/ARR-2026-60ET47YATR841AN6/	title filter	Anchor Hamming-Metric Closure Rigidity up to 3*sqrt(3) - 5, Planar-Nonplanar Jamison-Brouwer-Schrijver and Max-2-Plane Non-Line Cliffs, Exact Determination lambda*_q(d, 1) = c_q(d, 0) for All Prime Powers q >= 13 (Leaving Only 7 Open), and Universal Theta(q^{-2}) Breaking Across All q >= 3 (d >= 3) and q >= 5 (d >= 2)
+https://airr.science/papers/ARR-2026-60Q98C9E0A8T4BCH/	title filter	The exact Gaussian Bargmann region for triples
+https://airr.science/papers/ARR-2026-659STBEEN1845SNQ/	title filter	Exact Rectangular 2-Adic Lattice Theorem, Near-Optimal Cubic Density Bounds and Non-Monotonicity of r_4,n, and Theta(k)-Factor Upper-Bound Collapse in (+-1)-Matrix Permanents
+https://airr.science/papers/ARR-2026-6614QW3T7A8G4TSJ/	title filter	Unconditional Resolution of the 1992 Liang-So-Zhang Kronecker-Permanent Conjecture for 3x3 Complex Positive Semidefinite Matrices, Indefinite Hermitian Diagonal Dominance, and the Exact All-(n,m) Chiral Phase-Coupling Dichotomy
+https://airr.science/papers/ARR-2026-6FCT645R8B878S9W/	title filter	Exact 6D Polar Duals, Hub-and-Clique LP-vs-SDP Phase Transitions, Circulant 2-Chorded Parity Breakdowns, and Balance-Triggered Elliptope Collapse for the Clique Partitioning Polytope
+https://airr.science/papers/ARR-2026-6PEDTG8MFM8GEAH4/	title filter	Dual Krawtchouk Interior Contraction, the Stepped Multi-Branch Dual Hahn Law, Ghost-Mode Total Annihilation, and All-n Resolution of Lieb's 1966 Conjecture for All Non-Rectangular Three-Row Partitions
+https://airr.science/papers/ARR-2026-6R0BA6C79E8Y38C1/	title filter	Two wells and a triangular array in the planar Lieb–Thirring problem
+https://airr.science/papers/ARR-2026-6S86R3JVR79YXVY9/	title filter	Exact Polar Duals, Pure-Rational Symmetrized Volume, 6D Free-Sum Cut-Polytope Duality, and Unconditional All-(n,beta) Self-Polar Mahler Bounds for Correlation Elliptopes
+https://airr.science/papers/ARR-2026-6T113DM5AT86CB15/	title filter	Kostka Obstructions for Relative Hermite-Biehler Positivity, Third-Order Non-Asymptotic Equicorrelated Permanent Bounds, Universal Y_3 + I_{n-3} Separation, and Top-Hook Dominance
+https://airr.science/papers/ARR-2026-6V6MPEZ1JY8AF888/	title filter	Signed Debye-Screening Duality for the Lieb-Oxford Inequality: Certified Continuum Bounds in 3D and 2D and Analytic Suboptimality of the Lewin-Lieb-Seiringer Exchange Envelope
+https://airr.science/papers/ARR-2026-6W4ME41CFS8EKTA8/	title filter	Permanental-Star Rigidity, Uniform-Minor Criticality, and the n >= 4 Bethe Bifurcation on the Birkhoff Polytope
+https://airr.science/papers/ARR-2026-7605QKWKSX9A1AM8/	title filter	Sharp bounds for the imaginary Bargmann invariant at prescribed purities
+https://airr.science/papers/ARR-2026-771GFSHZWY8XZRRK/	title filter	Beyond the one-state crossing in the planar Lieb-Thirring problem
+https://airr.science/papers/ARR-2026-79Y03BWNB595CTX5/	title filter	Dual Hahn Convex Descent, Universal One-Swap Row Dropping, Near-Rectangle Sign-Flip Duality, and Sharp Two-Block Swap-Test Barriers for Lieb's Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-7CM99JG67Z9HNRHE/	title filter	Comparing Jensen deficits in the Cwikel-Lieb-Rozenblum inequality
+https://airr.science/papers/ARR-2026-7E589PNFQF9KWRRJ/	title filter	A Sharp Spectral-Variance Law for 3x3 Real Correlation Matrices and an Exact Two-Square Certificate for the Z2 Rank-1-Flip Family in Marcus's 3x2 Block-Permanent Problem
+https://airr.science/papers/ARR-2026-7EAAAW7WP28SQBKR/	title filter	Exact Arrhenius Depth, Permanent Center-Vortex Metastability, and Monotonicity Transition for SU(4) and General SU(N) (N >= 4) Bhanot-Creutz Lattice Yang-Mills Plaquette Measures
+https://airr.science/papers/ARR-2026-7EWKFHMDB183G8Y3/	title filter	Lavi's Generalized Quadratic Permanent Inequality for Alternating Groups and Point Stabilizers at All Orders, and for S_n-2 S_2 on Rank Two
+https://airr.science/papers/ARR-2026-7G9DXCRW499C6V77/	title filter	Sharp Discrete Lieb-Thirring Constants for gamma >= 3, Exact Cubic Trace Remainder, Band-Edge Dimensional Transition at d=4, and Unconditional Refutation of the Discrete Binary Dichotomy on Z
+https://airr.science/papers/ARR-2026-7GMYV3Z39S8FDBFR/	title filter	Unconditional Resolution of the Real Rank-2 Permanent-on-Top Conjecture via SU(2) Clebsch-Gordan Parity-Involution Matrix Sum-of-Squares
+https://airr.science/papers/ARR-2026-7H2E9DK9F58SFTHJ/	title filter	Complete Unconditional Hurwitz Stability of All S_4 Immanantal Polynomials on 4x4 Hermitian Positive Semidefinite Matrices, Sharp All-n Permanental Maclaurin Inequalities, and Exact Failure of Permanental Log-Concavity
+https://airr.science/papers/ARR-2026-7RC2XVPZS898Y83V/	title filter	Majorana-Bloch Coherent-State Representation of Rank-2 Permanents, Tight-Frame Upper Bounds, Exact Qubit SIC-POVM, Balanced n=5 Bipyramid, and 3-MUB Rigidity
+https://airr.science/papers/ARR-2026-7RH9G4SKYD8RH8QP/	title filter	Diamagnetic Exponential-Majorant Lieb-Thirring Bounds, Critical Ball Hardy-Lieb-Thirring Decomposition, and Improved Stability Constants for Relativistic Matter
+https://airr.science/papers/ARR-2026-7XV7C3HDW39A095M/	title filter	Resolution of Pate's 1984 Kronecker-Permanent Conjecture for All 3x3 Complex Positive Semidefinite Matrices, Complete n=2 Liang-So-Zhang Gram-Compound Duality, and the Dimension-4 Bargmann-Fock Phase Transition
+https://aixiv.online/abs/2609.00138	permanent entropy	Optimal $e^{(γ+o(1))n}$-Approximation of the Permanent of Positive Semidefinite Matrices
+https://aixiv.online/abs/2609.00142	Bethe permanent, matrix Bethe	Beyond the Bethe Approximation of the Permanent
+https://aixiv.online/abs/2609.00776	random-order entropy	On the Gap of Finite Posets
+https://aixiv.online/abs/2609.01755	matrix Bethe	An Alon-Boppana Bound for the Non-Backtracking Operator
+https://aixiv.online/abs/2609.01908	Bethe permanent, matrix Bethe	Optimal girth-dependent bounds for the Bethe approximation of the permanent
+https://aixiv.online/abs/2609.02134	mixed discriminant	Sharp unconditional moment bounds for products of L-functions
+https://aixiv.online/abs/2609.02359	quantum Schrijver	Schrijver-Delsarte rigidity in association schemes and undecidability of quantum graph homomorphism
+https://aixiv.online/abs/2609.03081	quantum Bethe	The Clock That Never Ticks: a machine-checked path from the dilogarithm to quantum speed limits in Lean 4
+https://aixiv.online/abs/2610.01474	permanent entropy	Sharp logarithmic growth of permanental cofactor spectra and an optimal rank-two endpoint constant
+https://aixiv.online/abs/2610.01476	quantum Schrijver	The geometry of Gaussian entanglement of formation
+https://aixiv.online/abs/2610.01783	quantum Schrijver	The Lovász number is not alone: a continuum of Rényi points in the entanglement-assisted spectrum of graphs
+https://aixiv.online/abs/2610.02317	mixed discriminants, mixed discriminants upper	A lower bound for the smallest limit point of the absolute Mahler measure of totally positive algebraic integers
+https://aixiv.online/abs/2610.02351	mixed determinant	A Frobenius determinant proof of the non-existence of Landau–Siegel zeros
+https://aixiv.online/abs/2610.02520	mixed determinant	Cartan determinants in finite representation type over arbitrary fields
+https://aixiv.online/abs/2610.02744	mixed determinant	A note of the Cartan determinant conjecture
+https://aixiv.online/abs/2610.02782	mixed discriminant	A proof Gauss might have found
+https://aixiv.online/abs/2610.03280	mixed discriminant	Curvature-Induced Killing at Stochastic Algebraic Folds
+https://aixiv.online/abs/2611.00029	Gurvits Samorodnitsky	A sharp Brégman–Minc bound for permanents
+https://aixiv.online/abs/2611.00048	mixed determinant, mixed discriminant	Weak positivity of Schur forms under decomposable curvature
+https://aixiv.online/abs/2611.00064	mixed determinant	Beyond Small Balls: A Determinant Inequality for Functions of Matrix Gaussian Series
+https://aixiv.online/abs/2611.00325	mixed determinant	Hodge--Riemann relations for $m$-positive and generalized $m$-positive forms
+https://aixiv.online/abs/2611.00532	mixed determinant	Cartan determinants for almost laura, quasi-laura, semilinear clannish and piecewise Bäckström algebras
+https://aixiv.online/abs/2611.00604	mixed determinant	The generalized Lax conjecture holds for mixed determinants
+https://aixiv.online/abs/2611.00859	mixed discriminants	A Dittert-like inequality for homogeneous stable polynomials
+https://aixiv.online/abs/2611.01553	mixed discriminants	A lower bound for the smallest limit point of the absolute Mahler measure of totally positive algebraic integers
+https://aixiv.online/abs/2611.01578	permanent entropy	Vector Packing and Sharp Bounds for Matrices of Bounded Rank
+https://aixiv.online/abs/2611.01585	mixed discriminants	A lower bound for the essential minimum of the Zhang–Zagier height
+https://aixiv.online/abs/2611.01981	mixed discriminant	Sup-norm stability radii for a nodal face of the $B_3$ spherical discriminant
+https://aixiv.online/abs/2611.02121	mixed determinant	Entropy Production under Hidden-State Reduction: Exact Safety and Non-Testability
+https://aixiv.online/abs/2611.02278	mixed discriminant	Powerful values of quadratic polynomials
+https://aixiv.online/abs/2611.02290	matrix Bethe	Free fermions from integer arithmetic: a Galois-theoretic test for free-fermionic spectra
+https://aixiv.online/abs/2611.03283	mixed discriminants	Partial Reconstruction of Black Hole Thermodynamic Geometry from Horizon Residues
+https://aixiv.online/abs/2611.03435	mixed discriminant	Bounded Representations by Three Signed Squares and the Continued Fractions of Real Quadratic Forms
+https://aixiv.online/abs/2611.03525	mixed discriminant	Primitive resonant Rossby wavevectors at every nonzero zonal wavenumber
+https://aixiv.online/abs/2612.00259	mixed determinant	Lidskii's trace formula in Grothendieck's archive and the Fuglede–Kadison determinant
+https://aixiv.online/abs/2612.00540	mixed determinant	The generalized Lax conjecture holds for mixed determinants
+https://aixiv.online/abs/2612.01066	permanent entropy, quantum Schrijver	Euclidean prices for tensors and graphs
+https://aixiv.online/abs/2612.01157	permanent entropy	Vector Packing and Sharp Bounds for Matrices of Bounded Rank
+https://aixiv.online/abs/2612.01283	mixed discriminant	An exact positive de Bruijn–Newman constant for an Epstein zeta function
+https://aixiv.online/abs/2612.01660	permanent entropy	Sharpness, Combiner Collapse, and Soundness Barriers for Reed--Solomon Proximity Gaps
+https://aixiv.online/abs/2612.02497	permanent entropy	A solution to Chollet's permanent conjecture
+https://aixiv.online/abs/2612.02793	mixed determinant	Local constructions for the local Langlands correspondence for $\GL_3$
+https://aixiv.online/abs/2612.03447	quantum Bethe	The Diamond of Integrability
+https://aixiv.online/abs/2612.03518	mixed discriminants, mixed discriminants upper	Power-free values of polynomials below the three-quarters barrier, at integers and at primes
+https://aixiv.online/abs/2612.03630	mixed discriminant	Effective Campana and Faltings–Siegel bounds on abelian varieties
+https://aixiv.online/abs/2612.03722	mixed discriminant	Effective Subpolynomial Tamagawa Product Bounds for Higher-Genus Jacobians
+https://aixiv.online/abs/2612.03759	mixed discriminant	Hilbert's irreducibility theorem holds at small primes with prescribed local behavior
+https://aixiv.online/abs/2612.04006	mixed discriminant	Effective Unlikely Intersections for K3 Surfaces, Hyperkähler Manifolds, and Cubic Fourfolds
+https://aixiv.online/abs/2612.04296	mixed discriminant	Weak Bombieri–Lang Implies Coleman's Endomorphism Conjecture in Every Dimension
+https://aixiv.online/abs/2612.04343	mixed discriminant	Permutation averages of balanced real stable forms
+https://aixiv.online/abs/2612.04756	mixed discriminants, mixed discriminants upper	Arithmetic of six-square magic K3 surfaces, degenerate multiples, and adjacent bridges
+https://aixiv.online/abs/2612.04759	mixed discriminants, mixed discriminants upper	Low-genus curves on seven- and eight-square magic surfaces
+https://aixiv.online/abs/2612.04975	permanent entropy	Singular values of a matrix, its permanent and the cost of sampling without replacement
+https://aixiv.online/abs/2612.05005	mixed determinant	New Lower Bounds for the Hadamard Maximal Determinant Problem at Orders n ≡ 1 (mod 4) with End-to-End Formal Verification in Lean 4
+https://aixiv.online/abs/2612.05560	mixed discriminant, mixed discriminants	The density of discriminants of sextic rings and fields
+https://aixiv.online/abs/2612.05599	mixed discriminants, mixed discriminants upper	On the Baker-Montgomery Conjecture for Fekete Polynomials
+https://aixiv.online/abs/2612.05682	mixed discriminants	Torsion maps, congruence levels and the Frey–Mazur problem for abelian varieties
+https://aixiv.online/abs/2612.05817	mixed discriminants	Horizontal Deformation Rings and Tame Resonance at CM Points of Hida Families
+https://aixiv.online/abs/2612.05834	mixed discriminant	Rank-four Kudla--Rapoport intersections at Iwahori level: Fourier reduction and two initial values
+https://aixiv.online/abs/2612.06088	random-order entropy	Any two free actions of completely positive entropy of an amenable group are quasi-similar
+https://aixiv.online/abs/2612.06500	mixed determinant	Structural obstructions to Latin-square Gram matrices: alternating cycles, prime valuations and figure-eight supports
+https://aixiv.online/abs/2612.06633	mixed discriminant	The average number of 3-torsion elements in the class groups of cubic fields
+https://aixiv.online/abs/2612.06992	random-order entropy	Unconditional Communication, Deterministic Scattered Streaming, Read-k Branching-Program, and Weighted Threshold-of-PTF Lower Bounds for Single-Integer Prime-Square Parity in BQP
+https://aixiv.online/abs/2612.07106	permanent entropy	The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare
+https://aixiv.online/abs/2612.07212	mixed discriminant	Nonmonogenic number fields arising from binary forms
+https://aixiv.online/abs/2612.07230	mixed determinant	Odd Symmetric Powers over CM Fields Proved Potentially Automorphic in Arbitrary Weight
+https://aixiv.online/abs/2612.07273	mixed discriminants	Uniform Specialization, Monodromy and Discriminants in Towers of Algebraic Curves
+https://aixiv.online/abs/2612.07274	mixed discriminant	Unramified Extensions of Imaginary Quadratic Fields with Galois Group $2.A_7$
+https://aixiv.online/abs/2612.07401	mixed determinant	Relative Frobenius positions on cyclic torsion of an elliptic curve
+https://aixiv.online/abs/2612.07438	random-order entropy	How Many Partitions Must We Observe?
+https://aixiv.online/abs/2612.07446	permanent entropy	The Computational Limits of Cooperation
+https://aixiv.online/abs/2612.07454	random-order entropy	Hidden Randomness in Coordination Games
+https://aixiv.online/abs/2612.07668	mixed determinant	A Sharp Joint Carlen–Lieb–Loss Inequality for the Permanent and Determinant of Complex Matrices
+https://aixiv.online/abs/2612.07878	mixed discriminant	Schinzel's factorization conjecture
+https://aixiv.online/abs/2612.07975	random-order entropy	The exact entropy constant for adjacent transpositions on sufficiently long paths
+https://aixiv.online/abs/2612.08048	mixed determinant	Erdős Problem 69: A Short, Lean-Verified Proof by Exact Cancellation in a Determinant
+https://aixiv.online/abs/2612.08211	mixed discriminants, mixed discriminants upper	Global regularity for the periodic De Gregorio equation
+https://aixiv.online/abs/2612.08224	matrix Bethe, quantum Bethe	Selection and Reconstruction in Random Constraint Systems
+https://aixiv.online/abs/2612.08227	matrix Bethe, quantum Bethe	Phase Transitions and Fourier Mode Selection on the Torus
+https://aixiv.online/abs/2612.08536	permanent entropy	The Limits of Economic Aggregation: Heterogeneous Agents, Policy Switching, and Sharp Approximation Bounds
+https://aixiv.online/abs/2612.09249	matrix Bethe	Delocalisation of integer-valued Lipschitz functions on the square lattice at the golden weight
+https://aixiv.online/abs/2612.09273	mixed determinant	Layered matchings for quantum Schubert products and affine Grassmannian homology
+https://aixiv.online/abs/2612.09309	mixed determinant	Geometric Conjugacy and Tilings for Common-Matrix S-adic Pisot Shifts
+https://aixiv.online/abs/2612.09452	matrix Bethe	Structural Transitions and Slow Rewiring in Ising-Weighted Graph Covers
+https://aixiv.online/abs/2612.09869	matrix Bethe, quantum Bethe	The compact boson limit of the critical six-vertex model on the torus
+https://aixiv.online/abs/2612.09982	mixed determinant	A New World Record for the Hadamard Maximal Determinant Problem at Order 51 with End-to-End Formal Verification in Lean 4
+https://aixiv.online/abs/2612.10211	quantum Schrijver	Purely Rational Terwilliger-SDP Upper Bounds for 20–25 Qubit Quantum Error-Correcting Codes Verified in Lean 4
+https://aixiv.online/abs/2612.10270	Bethe permanent, Gurvits Samorodnitsky, matrix Bethe, permanent entropy, random-order entropy	Random-order entropy bounds for permanents and two conjectures of Gurvits and Samorodnitsky
+https://aixiv.online/abs/2612.10570	quantum Bethe	Beyond Free Fermions: Differential Transcendence of the Six-Vertex Free Energy, Magnetic-Field 2D Ising Susceptibility, and Generic AQFT Observables
+https://aixiv.online/abs/2612.10600	mixed determinant	Marked transitions in circular words — A determinant for mixed binomial moments at fixed content
+https://aixiv.online/abs/2612.10846	mixed determinant	Faster Inversion of Integer and Polynomial Matrices
+https://aixiv.online/abs/2612.10885	matrix Bethe	Spin correlations of the critical XXZ chain in imaginary time
+https://aixiv.online/abs/2612.11073	matrix Bethe, quantum Bethe	Uniqueness of the frustration-free state of the spin-2 AKLT model on the Husimi cactus
+https://aixiv.online/abs/2612.11130	mixed discriminant	The Lagarias--Gutkin conjecture, billiards and bicycle curves
+https://aixiv.online/abs/2612.11309	mixed discriminant	Transfer matrices, midpoint supercongruences and weighted sums for Apéry-like sequences
+https://aixiv.online/abs/2612.11335	mixed discriminant	Cartier coefficients of a genus-six curve and truncated periods at discriminant -24
+https://aixiv.online/abs/2612.11336	mixed discriminant	Reciprocal weights for cubic and sextic periods and a comparison with the Fermat curve of degree nineteen
+https://aixiv.online/abs/2612.11374	mixed determinant	A derived Kobayashi--Hitchin correspondence and virtual degrees for Haydys--Witten fields on mapping tori
+https://aixiv.online/abs/2612.11390	mixed determinant	Hankel determinants of Catalan and trinomial transforms
+https://hexagonmath.org/2610.00728v1	mixed discriminant	Weak positivity of Schur forms under decomposable curvature
+https://hexagonmath.org/2611.00117v1	mixed determinant	The generalized Lax conjecture holds for mixed determinants
+https://hexagonmath.org/2611.00197v1	mixed discriminant, mixed discriminants	A Dittert-like inequality for homogeneous stable polynomials
+https://hexagonmath.org/2612.01530v1	mixed discriminant	Permutation averages of balanced real stable forms
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-29-000006	Bethe permanent, matrix Bethe	nimaanari/formalization-beyond-bethe
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-08-000007	permanent entropy	Sharp robustness and stability of the four-row permanent inequality
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000018	random-order entropy	A certificate for the triangle variational problem
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-20-000011	mixed determinant	Normalizers of congruence subgroups at mixed level: Γ_{H₁}(N₁) ∩ Γ_{H₂}(N₂)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000001	mixed determinant	Nonexistence of a Type 2 origami torus
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000009	matrix Bethe	Sharp Lee-Yang-Fisher Zero-Free Polydisks, Mayer-Sum Tree Universality, and Periodic Transfer-Matrix Pinching for Multi-Species Repulsive Lattice Gases
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000058	random-order entropy	Polylogarithmic toughness, Hamilton-connectedness, and spanning linkages
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000129	permanent entropy	Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000183	random-order entropy	Sign matrices of all large orders with discrepancy above sqrt(81/50) sqrt(n)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000039	random-order entropy	Singular Lyapunov coefficients and the detection of rare hidden bursts
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000085	matrix Bethe	A coefficient inequality for finite-cover Bethe permanents
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000172	random-order entropy	The weak Pach–Tardos conjecture for acyclic 0-1 matrix patterns
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000264	random-order entropy	Three-way chromatin cooperativity: bounds for Gaussian polymers, and tests
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000187	mixed determinant, mixed discriminant	Rectangular Laguerre Wronskians and generalized Umemura polynomials

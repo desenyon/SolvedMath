@@ -1,0 +1,19 @@
+curve 0.0: degrees (4, 0, 0), 5 coefficients, 1 zero, minimum 0
+curve 0.1: degrees (4, 0, 0), 5 coefficients, 1 zero, minimum 0
+curve 0.2: degrees (0, 0, 0), 1 coefficients, 1 zero, minimum 0
+curve 0.3: degrees (6, 0, 0), 7 coefficients, 0 zero, minimum 3858907/2187000000
+box 0 left: degrees (8, 7, 0), 72 coefficients, 16 zero, minimum 0
+box 0 right: degrees (8, 7, 0), 72 coefficients, 8 zero, minimum 0
+curve 1.0: degrees (6, 0, 0), 7 coefficients, 2 zero, minimum 0
+curve 1.1: degrees (6, 0, 0), 7 coefficients, 1 zero, minimum 0
+curve 1.2: degrees (6, 0, 0), 7 coefficients, 2 zero, minimum 0
+curve 1.3: degrees (8, 0, 0), 9 coefficients, 0 zero, minimum 509413801/295245000000
+box 1 left: degrees (9, 7, 0), 80 coefficients, 17 zero, minimum 0
+box 1 right: degrees (9, 7, 0), 80 coefficients, 8 zero, minimum 0
+box 2: degrees (9, 7, 2), 240 coefficients, 6 zero, minimum 0
+box 3: degrees (9, 7, 2), 240 coefficients, 96 zero, minimum 0
+log(1/2) in [-173287/250000, -693147/1000000]
+log(101/270) in [-491651/500000, -983301/1000000]
+log(11/60) in [-33929/20000, -1696449/1000000]
+log(7/10) in [-14267/40000, -178337/500000]
+log(3/10) in [-1203973/1000000, -300993/250000]

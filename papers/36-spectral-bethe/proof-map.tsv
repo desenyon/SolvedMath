@@ -1,0 +1,41 @@
+Claim	Source	Declarations
+complex coefficient normalization	lean/M/Coefficient.lean	Bethe.mixed Bethe.mixed_eq
+diagonal specialization	lean/M/Blocks.lean	Bethe.diagonal_formula
+nonnegative real value and homogeneous estimate	lean/M/Induction.lean	Bethe.mixed_bound
+entropy product on arbitrary trace-one tuples	lean/Bethe.lean	Bethe.mixed_discriminant_upper
+row comparison, including exact equality	lean/Bethe.lean	Bethe.sharp_row
+entropy examples in all even orders	lean/Bethe.lean	Bethe.even_equality
+variational inequality over PSD inputs	lean/Bethe.lean	Bethe.variational_upper
+necessity of both constants	lean/Bethe.lean	Bethe.sharp_base
+normalization and behavior at zero	lean/M/State.lean	Bethe.normalize Bethe.F_zero Bethe.F_scale Bethe.F_nonneg
+existence of extremum	lean/M/Max.lean	Bethe.maximize Bethe.Peak.vary
+stationarity, frame and slot value	lean/M/Balance.lean	Bethe.Peak.stationary Bethe.Peak.frame Bethe.Peak.eig
+trace variation through degree three	lean/M/Trace.lean	Bethe.Axis.tr_move Bethe.Axis.sq_move Bethe.Axis.cu_move
+derivative and specialization at minus one	lean/M/Flow.lean	Bethe.Axis.F_deriv Bethe.Axis.F_cut
+rank-one removal and compression	lean/M/Basis.lean	Bethe.slot_proj Bethe.slot_frame
+rank-one removal and compression	lean/M/Cut.lean	Bethe.Orth.F_cut Bethe.cut_bound
+conversion from eigenvalues to moments	lean/M/Axis.lean	Bethe.Orth.moments Bethe.Orth.tau_own
+order reduction	lean/M/Step.lean	Bethe.Peak.product Bethe.Peak.step
+induction including the empty family	lean/M/Induction.lean	Bethe.bound_all
+spectral constraints	lean/M/Sums.lean	Spectral.Simplex.row Spectral.Simplex.limits
+directional constraints	lean/M/Moments.lean	Spectral.Simplex.moments
+mass and loss	lean/M/Loss.lean	Spectral.Row.constants Spectral.Moments.small Spectral.Moments.paid Spectral.Moments.loss Spectral.Row.finish
+exponential interpolation	lean/M/Chord.lean	Spectral.chord2 Spectral.exp_bound Spectral.cost_bound
+monotonicity after clearing denominators	lean/M/Lift.lean	Spectral.liftND Spectral.gap_lift
+parameter ranges and clamping	lean/M/Bounds.lean	Spectral.seg Spectral.halves Spectral.clamp Spectral.bounds
+univariate price bounds	lean/M/Price.lean	Spectral.price_small Spectral.price_middle Spectral.price_large
+univariate polynomial certificates	lean/M/Curve.lean	Spectral.curve0 Spectral.curve1
+Bernstein certificate, lower range	lean/M/Box0l.lean	Spectral.box0l
+Bernstein certificate, lower range	lean/M/Box0r.lean	Spectral.box0r
+Bernstein certificate, middle range	lean/M/Box1l.lean	Spectral.box1l
+Bernstein certificate, middle range	lean/M/Box1r.lean	Spectral.box1r
+Bernstein certificate, middle range	lean/M/Box2.lean	Spectral.box2
+Bernstein certificate, upper range	lean/M/Box3.lean	Spectral.box3
+logarithmic interpolation	lean/M/Log.lean	Spectral.margin_nonneg Spectral.k1_bound Spectral.k2_bound
+rational endpoint enclosures	lean/M/Numeric.lean	Spectral.Cert.log_box
+one-variable entropy bounds	lean/M/Entropy.lean	Spectral.w_small Spectral.w_fall Spectral.w_positive Spectral.w_ratio Spectral.w_large Spectral.binary
+simplex entropy inequality	lean/M/Factor.lean	Spectral.Simplex.sumW Spectral.Simplex.factor_bound
+row equality and product on spectra	lean/M/Theorem.lean	Bethe.pair_iff Bethe.row_sharp Bethe.spectral_bound
+diagonal sharpness family	lean/M/Blocks.lean	Bethe.blocks_mixed Bethe.blocks_attain
+spectral Bethe score and determinant-one congruences	lean/M/Variational.lean	Bethe.scores_bdd Bethe.beta_lower Bethe.beta_row Bethe.capacity_bound
+sharpness with two half identities	lean/M/Sharp.lean	Bethe.twin_disc Bethe.twin_capacity

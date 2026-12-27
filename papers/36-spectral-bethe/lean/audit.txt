@@ -1,0 +1,358 @@
+def Bethe.ones.{u_2} : (I : Type u_2) → [Fintype I] → [DecidableEq I] → I →₀ ℕ :=
+fun I [Fintype I] [DecidableEq I] => ∑ i, Finsupp.single i 1
+def Bethe.pencil.{u_1} : {I : Type u_1} → [Fintype I] → (I → Bethe.Sq I) → Matrix I I (MvPolynomial I ℂ) :=
+fun {I} [Fintype I] A => Matrix.of fun i j => ∑ k, MvPolynomial.C (A k i j) * MvPolynomial.X k
+def Bethe.mixed.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → (I → Bethe.Sq I) → ℂ :=
+fun {I} [Fintype I] [DecidableEq I] A => (Bethe.pencil A).det.coeff (Bethe.ones I)
+def Bethe.State.{u_1} : {I : Type u_1} → [Fintype I] → Bethe.Sq I → Prop :=
+fun {I} [Fintype I] M => Matrix.PosSemidef M ∧ Matrix.trace M = 1
+def Bethe.spectrum.{u_1} : {I : Type u_1} →
+  [Fintype I] → [DecidableEq I] → {M : Bethe.Sq I} → Matrix.PosSemidef M → I → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] {M} p => ⋯.eigenvalues
+def Bethe.rowFactor.{u_1} : {I : Type u_1} → [Fintype I] → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] a => √(Spectral.h (Spectral.t2 a) (Spectral.t3 a))
+def Bethe.pair.{u_1} : {I : Type u_1} → (I → ℝ) → Prop :=
+fun {I} a => ∃ i j, i ≠ j ∧ a i = 1 / 2 ∧ a j = 1 / 2 ∧ ∀ (k : I), k ≠ i → k ≠ j → a k = 0
+def Bethe.F.{u_1} : {I : Type u_1} → [Fintype I] → [DecidableEq I] → Bethe.Sq I → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] M => Spectral.energy (Bethe.rt M) (Bethe.rt (M ^ 2)) (Bethe.rt (M ^ 3))
+def Bethe.blocks.{u_2} : (J : Type u_2) → [DecidableEq J] → J × Bool → J × Bool → ℝ :=
+fun J [DecidableEq J] i j => if i.1 = j.1 then 1 / 2 else 0
+def Bethe.diagTuple.{u_1} : {I : Type u_1} → [DecidableEq I] → (I → I → ℝ) → I → Bethe.Sq I :=
+fun {I} [DecidableEq I] a i => Matrix.diagonal fun j => ↑(a i j)
+def Bethe.twin : Bool → Bethe.Sq Bool :=
+Bethe.diagTuple fun x x_1 => 1 / 2
+def Bethe.test.{u_1} : {I : Type u_1} → [Fintype I] → (I → ℝ) → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] a p => Real.exp (∑ i, (p i * (Real.log (a i) - Real.log (p i)) + (1 - p i) * Real.log (1 - p i)))
+def Bethe.scores.{u_1} : {I : Type u_1} → [Fintype I] → (I → ℝ) → Set ℝ :=
+fun {I} [Fintype I] a => {r | r = 0 ∨ ∃ p, Spectral.Simplex p ∧ (∀ (i : I), a i = 0 → p i = 0) ∧ r = Bethe.test a p}
+def Bethe.beta.{u_1} : {I : Type u_1} → [Fintype I] → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] a => sSup (Bethe.scores a)
+def Bethe.values.{u_1} : {I : Type u_1} →
+  [Fintype I] → [DecidableEq I] → {A : I → Bethe.Sq I} → (∀ (i : I), Matrix.PosSemidef (A i)) → Set ℝ :=
+fun {I} [Fintype I] [DecidableEq I] {A} p => {r | ∃ S, Matrix.det S = 1 ∧ r = ∏ i, Bethe.beta (Bethe.spectrum ⋯)}
+def Bethe.capacity.{u_1} : {I : Type u_1} →
+  [Fintype I] → [DecidableEq I] → {A : I → Bethe.Sq I} → (∀ (i : I), Matrix.PosSemidef (A i)) → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] {A} p => sInf (Bethe.values p)
+def Spectral.h : ℝ → ℝ → ℝ :=
+fun t z => t + Spectral.c * (1 - 3 * t + 2 * z) / 6
+def Spectral.t2.{u_1} : {I : Type u_1} → [Fintype I] → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] a => ∑ i, a i ^ 2
+def Spectral.t3.{u_1} : {I : Type u_1} → [Fintype I] → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] a => ∑ i, a i ^ 3
+def Spectral.factor.{u_1} : {I : Type u_1} → [Fintype I] → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] a => ∏ i, (1 - a i) ^ (1 - a i)
+def Spectral.c : ℝ :=
+11 / 10
+def Spectral.energy : ℝ → ℝ → ℝ → ℝ :=
+fun s t z => t + Spectral.c * (s ^ 3 - 3 * s * t + 2 * z) / (6 * s)
+structure Spectral.Simplex.{u_1} {I : Type u_1} [Fintype I] (a : I → ℝ) : Prop
+number of parameters: 3
+fields:
+  Spectral.Simplex.pos : ∀ (i : I), 0 ≤ a i
+  Spectral.Simplex.total : ∑ i, a i = 1
+constructor:
+  Spectral.Simplex.mk.{u_1} {I : Type u_1} [Fintype I] {a : I → ℝ} (pos : ∀ (i : I), 0 ≤ a i) (total : ∑ i, a i = 1) :
+    Spectral.Simplex a
+def Spectral.P : ℝ → ℝ → ℝ :=
+fun b a => Spectral.c * b + (2 - Spectral.c) * a + Spectral.c * a ^ 2
+def Spectral.D : ℝ → ℝ → ℝ → ℝ :=
+fun b x v => x * Spectral.P b x + (2 - Spectral.c + 2 * Spectral.c * x) * v
+def Spectral.N : ℝ → ℝ → ℝ → ℝ :=
+fun b x v => Spectral.c * x * (b - x + x ^ 2) * (1 + x) + (2 * (1 - x) - Spectral.c * (1 + x) * (1 - 2 * x)) * v
+def Spectral.gap : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun m x v t z A Q =>
+  2 * Spectral.h t z * (Spectral.N (Spectral.b z) x v + A * (1 - x) * Spectral.D (Spectral.b z) x v) -
+    Q * (1 - x) * Spectral.D (Spectral.b z) x v *
+      (2 * Spectral.h t z - m * Spectral.P (Spectral.b z) m - Spectral.D (Spectral.b z) x v)
+def Spectral.mass : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun t z x y w => Spectral.dir z x y w / (2 * Spectral.h t z)
+def Spectral.fee : ℝ → ℝ → ℝ → ℝ :=
+fun m t z => Spectral.cost (Spectral.B m t z) (Spectral.V m t z)
+Bethe.mixed_discriminant_upper.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {A : I → Bethe.Sq I}
+  (s : ∀ (i : I), Bethe.State (A i)) :
+  ↑(Bethe.mixed A).re = Bethe.mixed A ∧
+    0 ≤ (Bethe.mixed A).re ∧
+      (Bethe.mixed A).re ≤ ∏ i, Bethe.rowFactor (Bethe.spectrum ⋯) ∧
+        ∏ i, Bethe.rowFactor (Bethe.spectrum ⋯) ≤
+          √2 ^ Fintype.card I * ∏ i, ∏ j, (1 - Bethe.spectrum ⋯ j) ^ (1 - Bethe.spectrum ⋯ j)
+Bethe.sharp_row.{u_1} {I : Type u_1} [Fintype I] {a : I → ℝ} (p : ∀ (i : I), 0 ≤ a i) (s : ∑ i, a i = 1) :
+  Bethe.rowFactor a ≤ √2 * Spectral.factor a ∧
+    (Bethe.rowFactor a = √2 * Spectral.factor a ↔
+      ∃ i j, i ≠ j ∧ a i = 1 / 2 ∧ a j = 1 / 2 ∧ ∀ (k : I), k ≠ i → k ≠ j → a k = 0)
+Bethe.even_equality.{u_2} (I : Type u_2) [Fintype I] [DecidableEq I] :
+  ∃ A,
+    ∃ (s : ∀ (i : I × Bool), Bethe.State (A i)),
+      (Bethe.mixed A).re = √2 ^ Fintype.card (I × Bool) * ∏ i, Spectral.factor (Bethe.spectrum ⋯)
+Bethe.variational_upper.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {A : I → Bethe.Sq I}
+  (p : ∀ (i : I), Matrix.PosSemidef (A i)) : (Bethe.mixed A).re ≤ √2 ^ Fintype.card I * Bethe.capacity p
+Bethe.sharp_base {C : ℝ} (hC : 0 ≤ C)
+  (h :
+    (Bethe.mixed Bethe.twin).re ≤ C ^ 2 * Bethe.capacity ⋯ ∨
+      (Bethe.mixed Bethe.twin).re ≤ C ^ 2 * ∏ i, Spectral.factor (Bethe.spectrum ⋯)) :
+  √2 ≤ C
+Bethe.mixed_bound.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {A : I → Bethe.Sq I}
+  (p : ∀ (i : I), Matrix.PosSemidef (A i)) :
+  ↑(Bethe.mixed A).re = Bethe.mixed A ∧ 0 ≤ (Bethe.mixed A).re ∧ (Bethe.mixed A).re ^ 2 ≤ ∏ i, Bethe.F (A i)
+Bethe.diagonal_formula.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] (a : I → I → ℝ) :
+  Bethe.mixed (Bethe.diagTuple a) = ↑(∑ σ, ∏ i, a i (σ i))
+Bethe.bound_all.{u_2} (I : Type u_2) [Fintype I] [DecidableEq I] : Bethe.Bound I
+Bethe.capacity_bound.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {A : I → Bethe.Sq I}
+  (p : ∀ (i : I), Matrix.PosSemidef (A i)) : (Bethe.mixed A).re ≤ √2 ^ Fintype.card I * Bethe.capacity p
+Bethe.blocks_mixed.{u_3} (J : Type u_3) [Fintype J] [DecidableEq J] :
+  Bethe.mixed (Bethe.diagTuple (Bethe.blocks J)) = ↑((1 / 2) ^ Fintype.card J)
+Bethe.twin_capacity : Bethe.capacity ⋯ = 1 / 4
+Bethe.Peak.step.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {A : I → Bethe.Sq I} [Nonempty I]
+  (ih : ∀ (i : I), Bethe.Bound (Bethe.Gone i)) (p : Bethe.Peak A) : (Bethe.disc A).re ^ 2 ≤ ∏ i, Bethe.F (A i)
+Bethe.Peak.stationary.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {A : I → Bethe.Sq I} {Q : Bethe.Sq I}
+  (p : Bethe.Peak A) (ne : (Bethe.disc A).re ≠ 0) (i : I) (q : Bethe.Axis Q) :
+  ((Bethe.slot A i) (A i * Q)).re = (Bethe.disc A).re * Bethe.tau (A i) Q
+Bethe.Peak.frame.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I] {A : I → Bethe.Sq I} {Q : Bethe.Sq I}
+  (p : Bethe.Peak A) (ne : (Bethe.disc A).re ≠ 0) (q : Bethe.Axis Q) : ∑ j, Bethe.tau (A j) Q = 1
+'Bethe.mixed_discriminant_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.sharp_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.even_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.variational_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.sharp_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.axis_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.rep_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.tau_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.State.tau_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.disc_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.disc_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.slot_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.slot_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.slot_move_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Peak.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Peak.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Peak.eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.col_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.rep_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.rep_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.rep_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.proj_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.slot_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.slot_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.slot_basic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.slot_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.diagonal_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.blocks_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.blocks_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.blocks_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.toggle_inj' depends on axioms: [propext, Quot.sound]
+'Bethe.toggle_of_fst' depends on axioms: [propext, Quot.sound]
+'Bethe.blocks_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.blocks_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.blocks_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.seg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.g0_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.g1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.g2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.g3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.clamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.cap_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.cap_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.ph_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.box0l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.box0r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.box1l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.box1r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.box2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.box3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.chord2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.pick_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.onto_of_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.linear_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.sign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.mixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.curve0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.curve1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.cut_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.rest_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.rest_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.trace_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.F_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.disc_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.disc_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.disc_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.disc_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.disc_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.disc_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.disc_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.slot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.slot_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.outside_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.basic_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.w_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.dw_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.dd_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.dw_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.dw_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.two_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.small_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.large_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.W_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.W_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.w_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.w_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.w_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.w_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.w_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.w_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.w_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.w_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.bin_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.dbin_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.sumW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.W_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.exp_ent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.factor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.rt_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.F_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.F_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.step_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.flow_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.F_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.d_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.d_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.liftND' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.gap_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.mono_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.margin_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.margin_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.log_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.log_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.log_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.k1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.k2_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.dir_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.loss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Row.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Row.bpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Moments.mass_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Moments.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Moments.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Moments.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Row.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.compact_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.compact_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.compact_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.pos_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Peak.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Peak.vary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.avg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.avg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.avg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.tail_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Cert.horner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Cert.exp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Cert.exp_enclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Cert.log_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.price_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.price_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.price_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.half_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.half_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.blocks_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.even_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.twin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.twin_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.twin_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.twin_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.twin_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.rep_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.rt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.State.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.State.rt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.State.F_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Orth.F_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.State.F_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.F_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.F_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.trace_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.F_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.one_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.State.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Top.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Peak.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.close_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Peak.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.sq_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.cu_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.sq_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.cu_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.split_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.sum_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.hpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.sum_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.Simplex.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.row_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.spectral_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.row_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.eigen_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.move_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.shift_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.tr_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.sq_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.tr_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.Axis.cu_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.scores_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.beta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.beta_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.beta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.spectral_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.beta_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bethe.capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

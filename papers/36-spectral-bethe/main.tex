@@ -1,0 +1,753 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\lam}{\lambda}
+\date{27 December 2026. Research draft.}
+\title[Spectral Bethe bounds]{Sharp spectral Bethe bounds for mixed discriminants}
+\hypersetup{pdftitle={Sharp spectral Bethe bounds for mixed discriminants},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Let $A_1,\ldots,A_n$ be complex positive semidefinite matrices of
+order $n$ and trace one. Write $a_{ij}$ for the eigenvalues of $A_i$.
+We bound the coefficient of $z_1\cdots z_n$ in
+$\det(\sum_i z_i A_i)$ by
+$2^{n/2}\prod_{i,j}(1-a_{ij})^{1-a_{ij}}$.
+The matrices may have unrelated eigenbases. The bound is sharp in
+every even dimension. An intermediate product bound uses only the
+second and third spectral moments of each input. Its proof optimizes
+over the inputs, then compresses along a single eigenvector chosen
+by comparing the losses in all the other slots. We also obtain a
+sharp variational bound under simultaneous congruences.
+\end{abstract}
+\maketitle
+
+\section{A spectral row factor}
+
+For $n$ Hermitian positive semidefinite matrices of order $n$, put
+\[
+ D(A)=[z_1\cdots z_n]\det\Big(\sum_{i=1}^n z_i A_i\Big).
+\]
+There is no factorial divisor. If
+$A_i=\diag(a_{i1},\ldots,a_{in})$, expansion of the product of the
+diagonal entries gives $D(A)=\per(a_{ij})$.
+
+For a probability vector $a$, define
+\begin{equation}\label{factors}
+\begin{aligned}
+ t&=\sum_j a_j^2,\qquad z=\sum_j a_j^3,\qquad c=\frac{11}{10},\\
+ H(t,z)&=t+\frac c6(1-3t+2z),\\
+ R(a)&=\sqrt{H(t,z)},\qquad E(a)=\prod_j(1-a_j)^{1-a_j}.
+\end{aligned}
+\end{equation}
+We use natural logarithms, $0\log 0=0$ and $0^0=1$.
+
+\begin{theorem}\label{main}
+Suppose $\tr A_i=1$ for all $i$. Write $a_i=\lam(A_i)$ for the
+eigenvalues with multiplicity. Then
+\begin{equation}\label{mainineq}
+ 0\le D(A)\le \prod_i R(a_i)\le 2^{n/2}\prod_i E(a_i).
+\end{equation}
+For each probability vector $a$,
+\[
+ R(a)\le\sqrt2\,E(a),
+\]
+with equality exactly when two entries are $1/2$ and the others
+are zero. Both upper bounds in \eqref{mainineq} are attained
+simultaneously in every even dimension.
+\end{theorem}
+
+Gurvits \cite[Conjecture 5.1]{G} and Gurvits and Samorodnitsky
+\cite[Conjecture 1.5]{GS} proposed the last bound for permanents
+of doubly stochastic matrices. Anari and Rezaei
+\cite[Theorem 4]{AR} proved the optimized Bethe comparison.
+Nguyen \cite[Theorems 1.2 and 1.3]{N} proved the direct bound for
+row-stochastic matrices by estimating a factor defined through a
+random ordering. In \cite[\S11, item 6]{N} he asks for a
+noncommutative analogue of the row estimate.
+
+Theorem~\ref{main} gives such an analogue. Its factor $R$ is the
+explicit function in \eqref{factors}. Whether Nguyen's original
+random-order factor bounds mixed discriminants slot by slot is
+a separate question. We impose no condition on $\sum_i A_i$.
+Section~\ref{var} gives the variational version and specifies
+where the optimization over coordinates enters.
+
+The proof separates two problems. Compression lowers the dimension
+by one, but costs something in every remaining slot. We choose
+the slot to remove by comparing one real number per matrix.
+The choice works because the derivative of the spectral factor
+gives weights that sum to one across the slots at a maximum.
+Sections~\ref{losssec}--\ref{boxes} prove the required compression
+estimate. Section~\ref{entropy} compares the explicit factor
+with $E$.
+
+\section{Choosing a direction for compression}\label{induction}
+
+Extend the square of $R$ homogeneously to positive semidefinite
+matrices. With $s=\tr M$, $t=\tr M^2$ and $z=\tr M^3$, set
+\begin{equation}\label{energy}
+ F(M)=t+\frac{c}{6s}(s^3-3st+2z)\quad(s>0),\qquad F(0)=0.
+\end{equation}
+Thus $F(rM)=r^2 F(M)$ for $r\ge0$. On trace-one inputs
+$F=H(t,z)>0$, since the coefficient of $t$ in $H$ is positive
+and the constant term is positive.
+
+Fix a trace-one $M$ and a unit vector $v$. Use the notation
+\begin{equation}\label{mom}
+ \begin{gathered}
+ b=(1-z)/3,\qquad P(u)=2u+c(b-u+u^2),\\
+ x=v^*Mv,\qquad y=v^*M^2v,\qquad w=v^*M^3v,\\
+ \tau_M(v)=\frac{2y+c(bx-y+w)}{2H(t,z)}.
+ \end{gathered}
+\end{equation}
+In an eigenbasis these moments are expectations of $a,a^2,a^3$
+with weights given by the squared moduli of the coordinates of $v$.
+In particular $\tau_M(v)=\E[aP(a)]/(2H)$. For each eigenvalue $a_j$,
+\[
+ 3(b-a_j+a_j^2)=(1-a_j)^3-\sum_{k\ne j}a_k^3\ge0,
+ \qquad \sum_j a_jP(a_j)=2H.
+\]
+It follows that $\tau_M(v)\ge0$.
+
+Let $m$ be the largest eigenvalue. Define
+\begin{equation}\label{price}
+ B=1-\frac{mP(m)}{2H},\qquad
+ V=1-\frac{P(m)^2}{4H},\qquad
+ T(M)=\begin{cases}-\log(1-V)/B&B>0,\\0&B=0.\end{cases}
+\end{equation}
+Here $0\le B\le1$, $V<1$ and $V\le B$ because $P(m)\ge2m>0$.
+In particular $\exp(-T(M) B)\le 1-V$ even at $B=0$.
+
+\begin{lemma}[Compression]\label{compression}
+Let $M|_{v^\perp}$ denote the compression to the orthogonal
+complement of $v$, in any orthonormal basis. Then
+\begin{equation}\label{closs}
+ F(M|_{v^\perp})\le F(M)\exp\big(-T(M)\tau_M(v)\big).
+\end{equation}
+\end{lemma}
+
+We first show how this estimate yields the product bound.
+For the rank-one projection $Q=vv^*$ put $S=I+rQ$,
+$\delta=2r+r^2$. Cyclicity of trace and $QMQ=xQ$ give
+\begin{equation}\label{variation}
+\begin{aligned}
+ \tr(SMS)&=1+\delta x,\\
+ \tr((SMS)^2)&=t+2\delta y+\delta^2x^2,\\
+ \tr((SMS)^3)&=z+3\delta w+3\delta^2xy+\delta^3x^3.
+\end{aligned}
+\end{equation}
+Indeed, one expands the traces of powers of $M(I+\delta Q)$.
+At $r=-1$ the traces are those of the compressed matrix.
+At zero, differentiation in \eqref{energy} gives
+\begin{equation}\label{derivative}
+ \left.\frac{d}{dr}F(SMS)\right|_{r=0}=4F(M)\tau_M(v).
+\end{equation}
+
+Write $L_i(X)$ for $D(A)$ with $A_i$ replaced by $X$. We recall
+the coefficient identities used below, cf.\ \cite{Gmix,B}.
+Expanding the determinant and retaining each variable once gives
+\[
+ D(A)=\sum_{\sigma,\pi\in S_n}\operatorname{sgn}(\sigma)
+ \operatorname{sgn}(\pi)\prod_i(A_i)_{\sigma(i),\pi(i)}.
+\]
+Thus $L_i$ is linear. Conjugation of the scalar $D$ has the same
+effect as taking the adjoint in every slot. In particular $D$ is
+real on Hermitian tuples. Multiplication on the left by a common
+matrix $U$ and on the right by $W$ multiplies $D$ by
+$\det U\det W$. In a basis starting with $v$, expansion in the
+entry contributed by $Q$ gives
+\begin{equation}\label{slot}
+ L_i(Q)=D\big((A_j|_{v^\perp})_{j\ne i}\big).
+\end{equation}
+Expanding one slot into rank-one projections now proves $D\ge0$
+by induction, starting with the empty determinant $1$.
+
+\begin{lemma}\label{stationarity}
+Suppose $A$ maximizes $D(A)^2/\prod_i F(A_i)$ over trace-one
+positive semidefinite tuples and $D(A)\ne0$. For every unit $v$,
+\begin{equation}\label{frame}
+ \Re L_i(A_iQ)=D(A)\tau_{A_i}(v),\qquad
+ \sum_i\tau_{A_i}(v)=1.
+\end{equation}
+If $v$ is an eigenvector of $A_i$ of eigenvalue $m>0$, then
+\begin{equation}\label{slotvalue}
+ 2F(A_i)L_i(Q)=D(A)P_i(m),
+\end{equation}
+where $P_i$ is computed from $A_i$.
+\end{lemma}
+\begin{proof}
+Homogeneity allows any nonzero positive semidefinite replacement
+in one slot. At zero the same cross-multiplied inequality holds
+by linearity. Thus the function
+\[
+ L_i(SA_iS)^2 F(A_i)-D(A)^2 F(SA_iS)
+\]
+has a maximum of zero at $r=0$. The derivative of
+$L_i(SA_iS)$ at zero is $2\Re L_i(A_iQ)$ by the
+adjoint identity. Equation~\eqref{derivative} gives the first
+identity of \eqref{frame}. Applying the right multiplication
+rule with $I+rQ$ and comparing the linear terms gives
+$\sum_i L_i(A_iQ)=D(A)$. Taking real parts gives the second
+identity. Finally $A_iQ=mQ$ and
+$\tau_{A_i}(v)=mP_i(m)/(2F(A_i))$, giving \eqref{slotvalue}.
+\end{proof}
+
+\begin{proof}[Proof of the first upper bound, assuming Lemma~\ref{compression}]
+We prove $D(A)^2\le\prod_i F(A_i)$ for all positive semidefinite
+inputs by induction on $n$. The empty case is immediate. A zero
+slot gives zero on both sides. Otherwise normalize each trace
+and take a maximum of the ratio in Lemma~\ref{stationarity}.
+It exists by compactness and positivity of the denominator.
+A zero maximum suffices, so assume $D(A)>0$ there.
+
+Choose $i$ minimizing $T(A_i)$ and $v$ a unit eigenvector of $A_i$
+for its largest eigenvalue $m$. Use $B,V,T,P$ from this slot.
+Equations~\eqref{frame} and \eqref{price} give
+$\sum_{j\ne i}\tau_{A_j}(v)=B$. By \eqref{slot}, induction and
+Lemma~\ref{compression},
+\[
+ L_i(Q)^2\le \prod_{j\ne i} F(A_j|_{v^\perp})
+ \le \e^{-TB}\prod_{j\ne i} F(A_j)
+ \le \frac{P(m)^2}{4F(A_i)}\prod_{j\ne i} F(A_j).
+\]
+The middle inequality uses $\tau_{A_j}(v)\ge0$. Substitution
+of \eqref{slotvalue} and cancellation of $P(m)^2$ prove the claim.
+\end{proof}
+
+\section{The loss in one slot}\label{losssec}
+
+Keep the notation of \eqref{mom} and \eqref{price}, suppress the
+subscript on $\tau$, and put $s=1-m$. We use the following two
+functions of $m$ throughout the scalar argument.
+\begin{equation}\label{aq}
+ A=\frac{11}{60}\max(1-2m,0),\qquad
+ q=\frac{403}{500}+\frac34\max(1/3-m,0).
+\end{equation}
+In Sections~\ref{losssec}--\ref{boxes}, $A$ is a scalar.
+
+\begin{lemma}\label{chord}
+Suppose $0<V\le B$, $V<1$ and
+\begin{equation}\label{pricebounds}
+ V\le B(1-A),\qquad -\log(1-V)-V\le B^2q .
+\end{equation}
+For $0\le\tau\le B$,
+\[
+ 1-\e^{-T\tau}\le \tau(1-A)+q\tau(B-\tau).
+\]
+For $\tau\ge B$ the left side is at most $\tau$.
+\end{lemma}
+\begin{proof}
+For $0\le u\le1$ and $l\ge0$,
+\[
+ 1-\e^{-lu}\le u^2(1-\e^{-l})+lu(1-u).
+\]
+The difference vanishes at $l=0$ and its derivative is
+$u(u\e^{-l}+1-u-\e^{-lu})\ge0$ by convexity.
+Take $u=\tau/B$ and $l=-\log(1-V)$. The right side becomes
+$uV+u(1-u)(l-V)$, giving the claim. For $\tau\ge B$, concavity
+of $1-\e^{-T\tau}$ gives the upper bound $\tau V/B$.
+\end{proof}
+
+Write $H'=F(M|_{v^\perp})$ and $d=1-H'/H$. If $x=1$, the
+compression is positive semidefinite of trace zero and hence zero.
+For $x<1$, substitution of $\delta=-1$ in \eqref{variation} yields
+\begin{equation}\label{expr}
+ 2H(1-x)(d-\tau)=2(1-x)(y-x^2)+c(1+x)(bx-y+w).
+\end{equation}
+Both terms are nonnegative by variance and
+$\E[a(b-a+a^2)]\ge0$. Thus $d\ge\tau$. The claim
+$d\ge1-\e^{-T\tau}$ follows at once for $V\le0$ or $\tau=0$.
+By Lemma~\ref{chord} the remaining tasks are to prove
+\eqref{pricebounds} when $V>0$ and to show
+\begin{equation}\label{pay}
+ d-\tau\ge \tau\big(q(B-\tau)-A\big)
+ \qquad(0<\tau<B).
+\end{equation}
+
+\subsection{Restrictions on the moments}
+Delete one occurrence of $m$ and let $\ell$ be the sum of the
+pairwise products in the remaining list. Thus
+\[
+ 2\ell=s^2+m^2-t,\quad
+ t\le m,\quad z\le mt,\quad z\le m^3+s(t-m^2).
+\]
+For $m\ge1/3$,
+\begin{equation}\label{tail}
+ \ell\ge\ell_0=\max(0,m(s-m)).
+\end{equation}
+Only $m\le1/2$ needs proof. If every remaining entry is at most
+$s-m$, their squared sum is at most $s(s-m)\le m^2+(s-m)^2$.
+Otherwise remove a largest remaining entry $r\in[s-m,m]$.
+The squared sum is at most $r^2+(s-r)^2\le m^2+(s-m)^2$,
+as required.
+
+Let $\nu=y-x^2$. Each remaining entry $a$ satisfies $a(s-a)\le\ell$,
+since its products with the other remaining entries occur in $\ell$.
+For $a=m$ the same bound follows from \eqref{tail} when $m\ge1/3$.
+Taking expectations gives
+\begin{equation}\label{variance}
+ \nu\ge x(s-x)-\ell\qquad(m\ge1/3).
+\end{equation}
+We also have $\eta=w-x^3-2x\nu=\E[a(a-x)^2]\ge0$. Define
+\begin{equation}\label{dn}
+\begin{aligned}
+ \DD_b(x,u)&=xP(x)+(2-c+2cx)u,\\
+ \NN_b(x,u)&=cx(b-x+x^2)(1+x)\\
+   &\hspace{12mm}+\big[2(1-x)-c(1+x)(1-2x)\big]u .
+\end{aligned}
+\end{equation}
+Here and below $P$ uses the subscript $b$ of $\DD_b$.
+The two identities to keep in mind are
+\begin{equation}\label{ndreal}
+\begin{aligned}
+ 2H\tau&=\DD_b(x,\nu)+c\eta,\\
+ 2H(1-x)(d-\tau)&=\NN_b(x,\nu)+c(1+x)\eta .
+\end{aligned}
+\end{equation}
+
+In the range $0<\tau<B$ one has $0<x\le\min(m,s)$.
+Indeed $x=0$ would give $y=w=0$. Since $P$ is increasing,
+\[
+ xP(x)\le 2H\tau< 2H-mP(m)
+   =\sum_{\text{remaining }a} aP(a)\le sP(s).
+\]
+The bound $x\le m$ is immediate.
+
+\subsection{Reducing the loss estimate to a polynomial}
+For given $m,x$, let $\bar t\ge t$, $z\le\bar z\le1$ and
+$0\le u\le\nu$. A bar on $b,H,P$ means to use these larger
+moments. In particular $\bar H\ge H$ and $0\le\bar b\le b$.
+With $D_0=\DD_{\bar b}(x,u)$, $N_0=\NN_{\bar b}(x,u)$ put
+\begin{equation}\label{gap}
+ G=2\bar H\big(N_0+A(1-x)D_0\big)
+   -q(1-x)D_0\big(2\bar H-m\bar P(m)-D_0\big).
+\end{equation}
+
+\begin{lemma}\label{reduce}
+If $0<\tau<B$, the existence of such $\bar t,\bar z,u$ with
+$G\ge0$ implies \eqref{pay}.
+\end{lemma}
+\begin{proof}
+Since $D_0\le 2H\tau$ and $m\bar P(m)\le mP(m)$, we have
+\[
+ B-\tau\le 1-\frac{m\bar P(m)+D_0}{2\bar H}.
+\]
+Hence $G\ge0$ gives
+$N_0/D_0\ge (1-x)(q(B-\tau)-A)$. Here $D_0>0$ because $x>0$.
+
+To compare this ratio with \eqref{ndreal}, first increase $u$ to
+$\nu$. The numerator of the derivative of $\NN_{\bar b}/\DD_{\bar b}$
+in $u$, after multiplying by $\DD_{\bar b}^2$, is
+\[
+ 2x^2\big(2-c-2c\bar b+(3c-2)x\big)\ge0,
+\]
+since $\bar b\le1/3$. Also
+\[
+ (1+x)\DD_{\bar b}(x,\nu)-\NN_{\bar b}(x,\nu)
+   =2x(2\nu+x^2+x)\ge0.
+\]
+Increasing $\bar b$ to $b$ and restoring $\eta$ adds
+$c(x(b-\bar b)+\eta)$ to the denominator and $1+x$ times
+that amount to the numerator. This can only increase the ratio.
+By \eqref{ndreal} the new ratio is $(1-x)(d-\tau)/\tau$.
+\end{proof}
+
+\section{Certificates on bounded intervals}\label{boxes}
+
+This section verifies \eqref{pricebounds} and \eqref{gap} by
+polynomial inequalities of degree at most nine in each variable.
+We give the changes of variables and the full arithmetic rule
+for reproducing the sign checks.
+
+\subsection{Coefficient rule}
+For a polynomial $f(X)=\sum_j f_j X^j$ on a unit cube, take
+$d_i=\deg_{X_i}f$ and compute
+\begin{equation}\label{bern}
+ C_k=\sum_{j\le k} f_j\prod_i \binom{d_i-j_i}{k_i-j_i}
+ \qquad(0\le k_i\le d_i).
+\end{equation}
+Multiplication of each $X_i^{j_i}$ by
+$(X_i+(1-X_i))^{d_i-j_i}$ shows that
+\[
+ f=\sum_k C_k\prod_i X_i^{k_i}(1-X_i)^{d_i-k_i}.
+\]
+In every check below the $C_k$ are nonnegative. The tables list
+the degrees and counts of zero coefficients. An identically
+zero polynomial is entered as one zero. The following loop
+specifies the arithmetic of both tables, using rational numbers.
+\begin{quote}\small
+For each polynomial specified in a row, expand sums and products
+in the indicated unit variables. Initialize the array $C$ to its
+monomial coefficients, filling missing entries with zeros.
+For each coordinate $i$, visit every line of the array parallel to
+that axis. Make a copy $b_0,\ldots,b_{d_i}$ of the line.
+Replace its entry $k$ by
+$\sum_{j=0}^k b_j\binom{d_i-j}{k-j}$.
+After all axes have been processed, check the sign of each entry.
+\end{quote}
+The accompanying Lean proofs instead expand the resulting
+identities in the real polynomial variables and check positivity
+of the displayed sums of products.
+
+\subsection{The logarithmic estimate}
+For $0\le v<1$ set $L(v)=-\log(1-v)-v$. We use
+\begin{equation}\label{logenv}
+ L(v)\le v^2k(v),\qquad k(v)\text{ given by }
+ \begin{cases}
+  .773+1.112(v-1/2),&1/2\le v\le169/270,\\
+  .913+2.15(v-169/270),&169/270\le v\le49/60 .
+ \end{cases}
+\end{equation}
+We use each line on its closed interval, so both bounds hold at the common endpoint.
+All finite decimals in the proof are exact.
+To check each line separately write $k(v)=a+dv$.
+The derivative of $v^2 k(v)-L(v)$ is
+\[
+ \frac{v}{1-v}\big((1-v)(2a+3dv)-1\big).
+\]
+The parenthesis is decreasing on the indicated interval since
+$3d\le2a+6dv$ there. The difference therefore has its minimum at an endpoint.
+The needed upper bounds on $-\log(1-v)$ at the successive endpoints
+are $.693148$, $.983302$ and $1.696450$.
+The same derivative argument with $d=0$ shows that if
+$L(y)\le k y^2$ for a constant $k\ge0$, then $L(v)\le k v^2$
+for $0\le v\le y$.
+
+Here is a rational check of all logarithms used in the proof.
+For $|u|\le16$ put
+\[
+ U(u)=\left(\sum_{j=0}^9\frac{(u/16)^j}{j!}
+          +\frac{11(u/16)^{10}}{10\cdot10!}\right)^{16}.
+\]
+The absolute tail starting at degree ten is bounded by its first
+term times $11/10$ before taking the sixteenth power. Thus
+$\exp u\le U(u)$. For the successive arguments
+$1/2,101/270,11/60,7/10,3/10$, take respectively
+\[
+ l=-10^{-6}\,(693148,\ 983302,\ 1696450,\ 356675,\ 1203973).
+\]
+For each argument $r$ and corresponding entry $l$,
+$U(l)\le r$ and $rU(-l-10^{-6})\le1$ by rational arithmetic.
+This encloses $\log r$ between $l$ and $l+10^{-6}$.
+
+\subsection{Bounding the rate}
+Suppose $V>0$. For $m\le1/2$ take
+\[
+ t_0=\begin{cases}m&m\le1/3,\\
+ 2m^2+(1-2m)^2&1/3\le m\le1/2,\end{cases}
+ \qquad z_0=mt_0,\quad H_0=H(t_0,z_0).
+\]
+Then $t\le t_0$ by \eqref{tail} and $z\le z_0$. Put
+$p=2m+c((1-z_0)/3-m+m^2)$ and $y_0=1-p^2/(4H_0)$.
+We have $2m\le p\le P(m)$. Indeed $1-mt_0-3m+3m^2$ equals
+$(1-2m)(1-m)$ in the first range and
+$(1-2m)(1-2m+3m^2)$ in the second.
+Consequently $V\le y_0$.
+
+For the two ranges of $m$ the following four polynomials are
+nonnegative. Here $[l,r]$ and $k(v)=a+dv$ refer to the indicated
+line of \eqref{logenv}.
+\begin{equation}\label{curves}
+\begin{aligned}
+ &4H_0(1-l)-p^2,\qquad p^2-4H_0(1-r),\\
+ &(4H_0-2mp)(1-A)-(4H_0-p^2),\\
+ &4H_0q-(1-A)^2\big(4H_0 a+d(4H_0-p^2)\big).
+\end{aligned}
+\end{equation}
+\begin{center}\small
+\begin{tabular}{cccc}
+\toprule
+$m$ in terms of $M\in[0,1]$ & $[l,r]$ & Degrees in $M$ & Zeros by polynomial\\
+\midrule
+$M/3$ & $[169/270,49/60]$ & $4,4,0,6$ & $1,1,1,0$\\
+$(M+2)/6$ & $[1/2,169/270]$ & $6,6,6,8$ & $2,1,2,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two checks put $y_0$ in the required interval.
+The third gives $V\le B(1-A)$, since its left side increases
+on replacing $H_0$ by $H\le H_0$ and $p$ by $P(m)\ge p$.
+Indeed the dependence on $H_0$ is through $-4AH_0$ and
+$p^2-2mp(1-A)$ increases for $p\ge2m$.
+The fourth gives $(1-A)^2 k(y_0)\le q$. Therefore
+$L(V)\le V^2 k(y_0)\le B^2q$.
+
+For $m\ge1/2$, we have $t\le m^2+s^2$ and $z\le m^3+s^3$,
+so $H\le m^2+s^2$. This gives $V\le1/2$. Now $A=0$, $V\le B$
+and $L(V)\le.773 V^2\le qB^2$. This proves \eqref{pricebounds}.
+
+\subsection{The compression polynomial}
+It remains to make the choices in Lemma~\ref{reduce}. For
+$m\le1/3$ use $\bar t=m,\bar z=m^2,u=0$. For $m\ge1/3$ put
+\[
+ Y=x(s-x),\quad l=\min\{\ell,\max(\ell_0,Y)\},\quad
+ u=\max(0,Y-l),
+\]
+\[
+ \bar t=m^2+s^2-2l,\qquad
+ \bar z=m^3+\min(m,s)(s^2-2l).
+\]
+The tail bounds give $\bar t\ge t$, $z\le\bar z\le1$, and
+\eqref{variance} gives $u\le\nu$.
+
+The table gives all substitutions for \eqref{gap}.
+The independent variables $M,X,U$ range over $[0,1]$.
+For the first two rows use $f=4X/5$ and $f=(4+X)/5$
+in separate checks. In the second row $u=0$, and in the last
+two rows $u=Y-l$.
+\begin{center}\small
+\begin{tabular}{cccccc}
+\toprule
+ & $m$ & $x$ & $l$ & Degrees & Zeros\\
+\midrule
+0 & $M/3$ & $mf$ & --- & $(8,7,0)$ & $16,8$\\
+1 & $(M+2)/6$ & $(s-m)f$ & $\ell_0$ & $(9,7,0)$ & $17,8$\\
+2 & $(M+2)/6$ & $s-m+(3m-1)X$ & $\ell_0+U(Y-\ell_0)$ & $(9,7,2)$ & $6$\\
+3 & $(M+1)/2$ & $sX$ & $UY$ & $(9,7,2)$ & $96$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $1/3\le m\le1/2$ the identity
+$Y-\ell_0=(x-(s-m))(m-x)$ explains the split. In row 1
+we have $Y\le\ell_0$, so $l=\ell_0$. In row 2 the chosen $l$
+belongs to $[\ell_0,Y]$. For $m\ge1/2$ we have $\ell_0=0$.
+These substitutions therefore cover the entire range
+$0\le x\le\min(m,s)$, including collapsed intervals.
+Nonnegativity of the coefficients in \eqref{bern} proves $G\ge0$.
+Lemma~\ref{reduce} now gives \eqref{pay}, completing the proof
+of Lemma~\ref{compression}.
+
+\section{The comparison with entropy}\label{entropy}
+
+To prove the second bound in \eqref{mainineq} it suffices to
+control a sum of one-variable functions. Set
+\[
+ W(x)=(1-x)\log(1-x)+
+ \Big(\frac12+\log 2-\frac{11}{60}\Big)x
+ -\frac9{20}x^2-\frac{11}{30}x^3.
+\]
+Indeed,
+\begin{equation}\label{sumW}
+ \sum_j W(a_j)=\log E(a)+\tfrac12+\log 2-H.
+\end{equation}
+The tangent inequality $\log(2H)\le2H-1$ gives
+\[
+ \log R(a)+\sum_j W(a_j)\le \log(\sqrt2\,E(a)).
+\]
+
+\begin{lemma}\label{entropy-lemma}
+For every probability vector $a$, $\sum_j W(a_j)\ge0$.
+Equality holds precisely for two half entries and zeros elsewhere.
+\end{lemma}
+\begin{proof}
+We have $W(0)=W(1/2)=0$ and, for $0\le x<1$,
+\begin{align*}
+ W'(x)&=-\log(1-x)-\tfrac12+\log 2-\tfrac{11}{60}
+         -\tfrac9{10}x-\tfrac{11}{10}x^2,\\
+ (1-x)W''(x)&=(x-\tfrac12)(\tfrac{11}{5}x-\tfrac15).
+\end{align*}
+Put $k=W(.3)/.3$. The logarithm enclosures of
+Section~\ref{boxes} give
+\[
+ .009\le k\le W'(0),\qquad W'(.3)\le-.002,\qquad
+ W(.7)\ge-.001,\qquad W'(.7)\ge.009.
+\]
+On $[0,.3]$, the derivative of $W(x)-kx$ starts nonnegative,
+increases up to $1/11$, then decreases. The minimum of
+the function $W(x)-kx$ therefore occurs at an endpoint, where
+it vanishes. On $[.3,.5]$, $W'\le-.002$. It follows that
+$W(x)>0$ for $0<x<1/2$. We will also use
+\begin{equation}\label{ratio}
+ W(x)\ge\frac{W(y)}y\,x
+ \qquad(0\le x\le y,\quad .3\le y\le .5).
+\end{equation}
+For $x\ge.3$ this follows from monotonicity and nonnegativity
+of $W$. For smaller $x$ use $W(y)/y\le k$.
+
+Only a largest entry $m>1/2$ remains to be considered. If $m\le.7$,
+apply \eqref{ratio} with $y=1-m$ to the remaining entries.
+Their sum of $W$-values is at least $W(1-m)$. To see that this
+suffices, put
+\[
+ g(x)=W(x)+W(1-x)-(x-1/2)^4.
+\]
+We have $g(1/2)=g'(1/2)=0$ and
+\[
+ x(1-x)g''(x)=(x-1/2)^2\big(1+12(x-1/2)^2\big)
+ \qquad(0<x<1).
+\]
+Thus $W(m)+W(1-m)>0$ in this case.
+If $.7\le m\le1$, the other entries contribute at least
+$.009(1-m)$. On $[.7,1)$ the function $W(m)+.009(1-m)$ is
+nondecreasing and positive at $.7$, and the value at $1$ is
+positive by substitution. This proves strictness whenever
+$m>1/2$. For $m\le1/2$ equality forces every positive entry to
+be $1/2$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Lemma~\ref{entropy-lemma} and \eqref{sumW} prove the row bound.
+For two half entries, $H=1/2$ and $E=1/2$, so equality holds.
+In dimension $2k$ take a diagonal tuple whose rows of diagonal
+entries form $k$ disjoint two-by-two blocks with every entry
+$1/2$ inside a block and zero elsewhere. A contributing permutation
+independently fixes or exchanges the two coordinates in each block.
+Hence $D=2^k(1/2)^{2k}=2^{-k}$, which attains both bounds.
+\end{proof}
+
+\section{A variational upper bound}\label{var}
+
+For a nonnegative vector $a$, define
+\begin{equation}\label{beta}
+ \bb(a)=\sup_{p}\exp\left(\sum_j
+   p_j(\log a_j-\log p_j)+(1-p_j)\log(1-p_j)\right).
+\end{equation}
+Here $p$ ranges over probability vectors supported on the positive
+entries of $a$. The first term is zero if $p_j=0$, and
+$\bb(0)=0$. The scores are bounded above since
+$-p_j\log p_j\le1-p_j$ and only a fixed finite list of positive
+$a_j$ occurs. For an arbitrary positive semidefinite tuple set
+\[
+ K(A)=\inf_{\substack{S\in\C^{n\times n}\\ \det S=1}}
+          \prod_i\bb\big(\lam(S^* A_i S)\big).
+\]
+
+\begin{theorem}\label{vthm}
+For all complex Hermitian positive semidefinite inputs,
+\[
+ D(A)\le 2^{n/2}K(A).
+\]
+The least nonnegative base in a bound of the form $C^n K(A)$
+is $\sqrt2$.
+\end{theorem}
+\begin{proof}
+For a nonzero input $M$ write $s=\tr M$ and $a=\lam(M)$.
+The trial vector $p=a/s$ gives $\bb(a)\ge sE(p)$.
+Consequently
+\[
+ \sqrt{F(M)}=sR(p)\le\sqrt2\,sE(p)\le\sqrt2\,\bb(a).
+\]
+This also holds at $M=0$. Apply the homogeneous product bound
+to $(S^*A_iS)_i$. Its mixed discriminant equals $D(A)$ by the
+transformation rule. The estimate holds for every admissible
+$S$, so taking the infimum proves the upper bound.
+
+Take $A_1=A_2=I_2/2$. For $a=(1/2,1/2)$ the entropy terms in
+\eqref{beta} cancel because $1-p_1=p_2$. Hence $\bb(a)=1/2$
+and $S=I$ gives $K(A)\le1/4$. Since $D(A)=1/2$, the bound
+just proved gives equality and forces $C\ge\sqrt2$.
+\end{proof}
+
+The independent optimizations in \eqref{beta} matter. Eriksson
+\cite[Problem 8.3]{Er} asks about a different expression in
+the original coordinates, with a joint constraint on the
+optimizing matrices. The notes \cite[Theorems 2 and 3]{Q}
+give a counterexample to that comparison and study a relaxation
+under congruences. Theorem~\ref{vthm} uses the spectral scores
+in \eqref{beta} directly, including for singular inputs.
+It requires neither a minimizer nor a duality formula.
+
+\section*{Formal verification}
+
+The accompanying project uses Lean 4.35.0 and Mathlib.
+In \texttt{Bethe.lean}, the mixed discriminant is the
+square-free coefficient of the determinant over a multivariate
+polynomial ring with complex coefficients. The proof establishes
+reality and nonnegativity before using the real part in the
+bounds. The table gives the final declarations in the namespace
+\texttt{Bethe}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration\\
+\midrule
+Theorem~\ref{main}, product bounds & \texttt{mixed\_discriminant\_upper}\\
+Row comparison and equality & \texttt{sharp\_row}\\
+Equality in even dimensions & \texttt{even\_equality}\\
+Theorem~\ref{vthm}, all positive semidefinite inputs & \texttt{variational\_upper}\\
+Optimality of both bases & \texttt{sharp\_base}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The coefficient and basis calculations adapt earlier real
+matrix code \cite{Code18}. The rational logarithm bounds use
+the exponential enclosure of \cite{Code29}. Each polynomial
+certificate is an identity proved in Lean followed by a sign
+check. The accompanying Python program recomputes the coefficient
+tables and endpoint enclosures using rational arithmetic. It is
+independent of the Lean proofs. Two builds produced byte-identical
+exports of all 248 named theorems and their dependencies. Six
+kernels accepted each export. The audit reports only propositional
+extensionality, classical choice and quotient soundness.
+
+\begin{thebibliography}{10}
+\bibitem{AR} N. Anari and A. Rezaei,
+\emph{A tight analysis of Bethe approximation for permanent},
+SIAM J. Comput. \textbf{54} (2025), FOCS19-81--FOCS19-101.
+Numbering follows \href{https://arxiv.org/abs/1811.02933v2}{arXiv:1811.02933v2}.
+\bibitem{B} A. Barvinok,
+\emph{Concentration of the mixed discriminant of well-conditioned matrices},
+Linear Algebra Appl. \textbf{493} (2016), 120--133.
+\bibitem{Er} L. Eriksson,
+\emph{Non-commutative Schrijver theory on the quantum Birkhoff polytope},
+\href{https://airr.science/papers/ARR-2026-3CBHQHXKXX9VPRWM/versions/v1/}{AIRR
+ARR-2026-3CBHQHXKXX9VPRWM}, v1 (2026).
+\bibitem{Gmix} L. Gurvits,
+\emph{Van der Waerden conjecture for mixed discriminants},
+\href{https://arxiv.org/abs/math/0406420}{arXiv:math/0406420} (2004).
+\bibitem{G} L. Gurvits,
+\emph{Unleashing the power of Schrijver's permanental inequality
+with the help of the Bethe approximation},
+\href{https://arxiv.org/abs/1106.2844}{arXiv:1106.2844} (2011).
+\bibitem{GS} L. Gurvits and A. Samorodnitsky,
+\emph{Bounds on the permanent and some applications},
+Proc. 55th IEEE Symposium on Foundations of Computer Science (2014),
+90--99. Numbering follows \href{https://arxiv.org/abs/1408.0976}{arXiv:1408.0976}.
+\bibitem{N} T. Nguyen,
+\emph{Random-order entropy bounds for permanents and two conjectures
+of Gurvits and Samorodnitsky},
+\href{https://arxiv.org/abs/2612.40351v1}{arXiv:2612.40351v1} (2026).
+\bibitem{Q} Solved Conjectures,
+\href{https://itsdavis.com/solved-conjectures/results/quantum-schrijver/bounds/}{\emph{Eriksson's
+quantum Schrijver and Bethe conjectures, bounds}}, online notes,
+accessed 27 December 2026.
+\bibitem{Code18} SolvedMath,
+\href{https://github.com/desenyon/SolvedMath/tree/efac8f45d54e83d2ff73b9eb5140855f634ff060/papers/18-mixed-discriminants/lean/Mixed}{\emph{Lean
+sources for manuscript 18}}, revision \texttt{efac8f4} (2026).
+\bibitem{Code29} SolvedMath,
+\href{https://github.com/desenyon/SolvedMath/tree/4b29afd112847f855e70a1ec1d008f1727e8156f/papers/29-marcus-modulus/lean/M}{\emph{Lean
+sources for manuscript 29}}, revision \texttt{4b29afd} (2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
