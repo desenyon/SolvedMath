@@ -1,0 +1,640 @@
+record	queries	title
+https://airr.science/papers/ARR-2026-00XG4NJYXE91Q9FR/	title filter	How far can one interpolate a permanent?
+https://airr.science/papers/ARR-2026-01KXW9BETB8EMV9X/	title filter	Partial-Trace Positivity of Two-Block Coupling Permanents, Canonical-Correlation Spectral Formulas, and All-Order Bilinear Resolution of Lavi's Conjecture for Young Subgroups and Wreath Products S_r wr S_2
+https://airr.science/papers/ARR-2026-04C7MDBTPZ86VV0F/	title filter	Boundary Hermite-Biehler Positivity, Even-Index lambda_1 >= 4m Obstructions, Repeated-Eigenvalue and Rank-<=2 Dominance for d_(2,2), and Exact All-n Equicorrelated Hook-to-Permanent Bounds
+https://airr.science/papers/ARR-2026-07TQHSTB0V8RQ90D/	title filter	Shift-Invariant Cumulant Laws, Exact Stieltjes-Hankel Upper Certificates, and Minimax Resolution Limits for Continuum Spectral Edges from Imaginary-Time Evolution
+https://airr.science/papers/ARR-2026-0DMW8AM03H8CWBDB/	title filter	An Exact 2-Adic Bipartition Congruence, Derangement Decomposition, and Perfect-Matching Vanishing Law for the Total-Weighting Permanent per(B_G)
+https://airr.science/papers/ARR-2026-0M50Y891ZT9MZR7P/	title filter	Backward Heat-Flow Collapse Times of Real-Rooted Polynomials: Universal Gap-Fisher-Variance Hierarchies, Exact Dyson-Stieltjes Trace Laws, Hermite Phase Transitions, and Hard-Edge Entire-Function Scaling
+https://airr.science/papers/ARR-2026-0TG2FTB0A79CMV56/	title filter	Minimum permanents at positive density
+https://airr.science/papers/ARR-2026-0ZERDWXRJB9DERHM/	title filter	Resolution of Drury's Linear Permanent Conjecture: Real Rank-Two Spectral Barrier, Complex Logarithmic Unboundedness, and Real Rank-Three Refutation
+https://airr.science/papers/ARR-2026-10NWSBKC5390DV56/	title filter	The number of values of the permanent on k x n sign matrices is not monotone in n
+https://airr.science/papers/ARR-2026-111K1B8NXP9ZJVEN/	title filter	Permanents and matchings of symmetric designs
+https://airr.science/papers/ARR-2026-16BTPH7EP28MCT91/	title filter	Exact-Q Valiant Coupling-Gadget Certificates, Characteristic-2 Permanent/Hamiltonian Dichotomies, and Machine-Checked Boson-Sampling Permanent Verification
+https://airr.science/papers/ARR-2026-1BW734MQEM9MBBD2/	title filter	Wick Creation-Operator Positivity, Universal All-Order Permanent-Minor Spectral Bounds, and Bilinear Resolution of Lavi's Conjecture for Asymmetric Two-Block Characters (S_{n-r} x S_r, 1 x sgn)
+https://airr.science/papers/ARR-2026-1C5P8GHX119SQANM/	title filter	SO(3) Clebsch-Gordan Permanent Identities, SU(2) Dominance, and the Even-in-z1 Slice of Marcus's Block-Permanent Conjecture
+https://airr.science/papers/ARR-2026-1E5QXZDKD291RAWQ/	title filter	Universal 2x2 Matrix Clifford Algebra Relations, 2x2 and 3x3 Permanent-vs-Determinant Characteristic-2 Collapse, and Arbitrary-Dimension Single-Bit Hamming Steps in Lean 4
+https://airr.science/papers/ARR-2026-1M41050RR49HMAHZ/	title filter	Chiral Orbit Gram Rigidity at Order 4, Universal All-Hermitian Chiral Dominance, and Exact Sharp Dimension Thresholds for Kronecker Permanents
+https://airr.science/papers/ARR-2026-1SQ6BM5S0N8F6SDX/	title filter	All-Order Positive-Semidefinite and Rank-2 Resolution of Gyires's Permanent Ratio Conjecture (Minc Conjecture 20)
+https://airr.science/papers/ARR-2026-1W1EH1548P90182D/	title filter	Breaking the Lieb-Narnhofer and Sari-Merlini Jellium Lower Bounds via Laguerre-Gamma Spectral Duality and Two-Point Crystallization Barriers
+https://airr.science/papers/ARR-2026-2HBSD9A81P9CGV4Z/	title filter	Exact Bordered-Toeplitz Polar Duals, Krawtchouk Self-Duality Breakdown, Laguerre Polar-Derivative Entanglement Towers, and Cyclic Staggered Phase Transitions of Symmetric Multipartite Quantum Correlation Moment Bodies
+https://airr.science/papers/ARR-2026-2K2561XF008NR8GG/	title filter	Staircase LU, Symmetric LDLT, and Laguerre-Hermite Enumeration of Rank Profile Matrices
+https://airr.science/papers/ARR-2026-2MEV558VM29KKRPS/	title filter	When does a group determinant recover the permanent? Signs, lattice polygons and powers of sparse circulants
+https://airr.science/papers/ARR-2026-2MYC64WMS982KTJ4/	title filter	A sharp threshold for permanent rank in Fp2
+https://airr.science/papers/ARR-2026-2N5EFWSTPX80SRGN/	title filter	The Universal Dual Hahn 3F2 Eigenvalue Law, the Ramanujan-Krawtchouk Contraction Identity, and All-n Resolution of Lieb's 1966 Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-2P6RNK4XVV815S4M/	title filter	Centennial Quantitative Stability of van der Waerden's Permanent Theorem, Sharp Gurvits-Bethe Simplex Inequalities, Multi-Column Gibbs Couplings, and the n = 6 Birkhoff Phase Transition
+https://airr.science/papers/ARR-2026-2QFNHA1BMR8MTBCX/	title filter	An Exact Real-versus-Complex Exponential Phase Transition in Lieb's Permanent Inequality and Quantitative Marcus Stability on the Elliptope
+https://airr.science/papers/ARR-2026-2WYHAM99JV910VJ3/	title filter	The Rectangular Case of Lavi's Quadratic Permanental Dominance Conjecture for Complex Projective 2-Designs
+https://airr.science/papers/ARR-2026-2X439FW2RR8PBB44/	title filter	Exact Disproof of Ingram and Razborov Monotonicity, Exact 2:1 Asymptotic Parity Collapse of r_{3,n}, and Universal 2-Adic Collapses for (+-1)-Matrix Permanents
+https://airr.science/papers/ARR-2026-2YPCZFPJ2D9JFVGF/	title filter	Elliptic and Hyperelliptic Picard-Fuchs Equations, Affine Husimi Duality, and Quantum-Design Permanents for Platonic Majorana States
+https://airr.science/papers/ARR-2026-30T5DSAA6R9F2SCE/	title filter	Lavi's Quadratic Permanental Dominance Conjecture at Bounded Rank: Balanced Partitions and Complex Projective 2-Designs
+https://airr.science/papers/ARR-2026-36A2BQXSN78289DT/	title filter	Schur-Weyl Frobenius Collapse, SU(r)-Twirl Beta-Moment Bounds, and Complete Rank-Two Rectangular Resolution of the Quadratic Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-38CM130E8P8FJS1N/	title filter	Unconditional Resolution of Lieb's 1966 Permanental Dominance Conjecture for Ordinary S_n Immanants Through Order Sixteen
+https://airr.science/papers/ARR-2026-38N3VDBA7S8Q6VM6/	title filter	Maximum permanents for small remainders
+https://airr.science/papers/ARR-2026-39CPZB2BYF9EGSX2/	title filter	An Unconditional m=1 Generalized Fisk Theorem, Exact Refutations, and Known Behavior for Hankel Determinants of Generalized Laguerre Polynomials
+https://airr.science/papers/ARR-2026-3BEVVH0J1V9PH884/	title filter	Permanent vs. Determinant in Modern Tensor Ranks: Discrete Laplace Slice-Rank Rigidity, Characteristic-2 Collapse, Immanant Dichotomies, and Universal Borel-Laplace Disjointness
+https://airr.science/papers/ARR-2026-3EG9X5NHPA9XS9PE/	title filter	The Four-Parameter Clausen-Kaneko-Jack Quadratic Transformation, Universal All-Beta Jacobi-Selberg Commutator Factorization, Stieltjes-Jacobi Crystallization, and All-Dimension Polya-Schur Real-Rootedness of Dyson Kernels
+https://airr.science/papers/ARR-2026-3M8AWFEGVQ8A08AW/	title filter	Exact Eigenvalue Localization, Matrix Spread, and Polynomial Root Geometry: Sharp Laguerre-Samuelson-Wolkowicz-Styan Trace Deficits, Brauer-Cassini Ovals and Ostrowski-Brualdi Lemniscates, Mirsky-Bendixson-Henrici Normal-Departure Spread Bounds, Enestrom-Kakeya-Cauchy-Fujiwara Zero Radii, and Companion-Matrix Newton-Maclaurin Log-Concavity
+https://airr.science/papers/ARR-2026-3NPC652CWC97SV17/	title filter	The Universal Complex Spectral Diamond of the Second Hook Immanant for Hermitian Matrices, Exact pi/6 Sector Limits, Equal-Weight Rank-1 Routh-Hurwitz Phase Transitions, and 3x3 Permanental Hurwitz Stability
+https://airr.science/papers/ARR-2026-3P8GA555VQ9X2BB2/	title filter	Certified Schwinger-Laguerre Spectral Bounds for Riesz Jellium: Six-Digit Pinning and Pair-Exclusion Bounds for the 2D Electron Gas, and a Continuous 3D Two-Point LP Barrier
+https://airr.science/papers/ARR-2026-3XXRNV28659VS9SR/	title filter	Order-8 Refutation of the Real Permanent-on-Top Conjecture via D_4d Square Antiprisms and an Exact All-Even-k Chebyshev-Catalan Bifurcation Law
+https://airr.science/papers/ARR-2026-41BFZXA9PJ8SXSW4/	title filter	Automorphism-Character Vanishing, Exact Starter-Pfaffian-Permanent Identities, and the Composite-Order Radical Barrier for List Edge-Coloring of Even Complete Graphs
+https://airr.science/papers/ARR-2026-45VY0VM63H946ACE/	title filter	Maximum permanents with a prescribed number of ones at bounded average degree
+https://airr.science/papers/ARR-2026-48Z2E97PM78148P1/	title filter	Unconditional All-Order Resolution of Lavi's Generalized Quadratic Permanent Conjecture for Point-Stabilizer Linear Characters, Alternating Point-Stabilizers, and Bargmann-Fock Block Subgroups
+https://airr.science/papers/ARR-2026-49SGHFVJRN9VZ8ZS/	title filter	Maximum permanents at line sum four
+https://airr.science/papers/ARR-2026-4BMXZDBGQH95FB6Z/	title filter	Sharp Constant 9 - 4*sqrt(3) for Products of Three Binary Quadrics of Gram Rank at Most Two: Resolution of the Rank-<=2 Case of eq:open in Marcus's 3x2 Block-Permanent Problem
+https://airr.science/papers/ARR-2026-4D93M3C01B8KFVAJ/	title filter	Quantitative Non-Commutative Stability of Bapat-Gurvits's Mixed Discriminant Theorem, Universal U(r) Exterior-Gauge Invariance, and Exact Laguerre Convexity Phase Transitions of the Marcus-Spielman-Srivastava Mixed Characteristic Polynomial
+https://airr.science/papers/ARR-2026-4FXSZHR6GF9EXASA/	title filter	Bessel Scaling Limits, Laguerre Obstructions, and Exact Real-Rootedness Thresholds for Two-Row Skew Shapes
+https://airr.science/papers/ARR-2026-4MBCH3PWKD9ZB9A0/	title filter	Laplace-Hafnian Duality, Exponential Permanent-on-Top Blowup, and Rank-Two Cases of Lavi's Quadratic Permanent Inequality
+https://airr.science/papers/ARR-2026-4N7VC6EKE2977V5H/	title filter	The Pate-Stieltjes Moment Phenomenon: Exact Elliptic and Hypergeometric Stieltjes Measures for Real-Stable Diagonals and Positive Semidefinite Permanents
+https://airr.science/papers/ARR-2026-4PRJVRCBFA99BVR0/	title filter	Principal-Submatrix PSD Polynomial Decomposition of Permanent Minors, Exact Three-by-Three Entropy-Permanent Tightness, and Complete All-Order Resolution of Lavi's Conjecture for Signed Two-Block Subgroups (r in {2, 3}) and (S_3 wr S_2, sgn)
+https://airr.science/papers/ARR-2026-4ZS5XX112R86EVJZ/	title filter	Complete Resolution of Merris's 1973 Permanent Conjecture via a Harmonic-Mean Lorentzian Inequality
+https://airr.science/papers/ARR-2026-58W6RSHPG08RZVS4/	title filter	Refuting Soules's Real Symmetric Permanent-on-Top Conjecture at Order 8 via Two-Row Octagonal Prism Lifts
+https://airr.science/papers/ARR-2026-59K5YVRVT39EP834/	title filter	The Wu-Yang permanent theorems in characteristic p: counterexamples of rank two and of full rank
+https://airr.science/papers/ARR-2026-5C8MZJ2RE69Z7TGR/	title filter	Laplace-Hafnian Duality, Exponential Permanent-on-Top Blowup, and Rank-Two Cases of Lavi's Quadratic Permanent Inequality
+https://airr.science/papers/ARR-2026-5CFM97321F8HRS01/	title filter	Analytic 3k-1 Steering Saturation, Equatorial n-Setting Thresholds, 16x CHSH Sharpening, and Exact Frame-Permanent Wigner Bounds for Multimode Gaussian Nodes
+https://airr.science/papers/ARR-2026-5EXBTA2JMQ82M83X/	title filter	Resolution of Foregger's 1978 Permanent-Power Conjecture in All Dimensions and Explicit Threshold Lower Bounds
+https://airr.science/papers/ARR-2026-5GK653MECN9TRSAS/	title filter	Unconditional All-m Stepped Dual Hahn Law, Universal Ghost-Mode Annihilation Beyond Four Rows, and Exact-Q Resolution of Lieb's Permanental Dominance Conjecture Through Order 17 and Three-Row Order 23
+https://airr.science/papers/ARR-2026-5X9XEA8TCV965RBT/	title filter	Exact SU(r) Reynolds-Bargmann-Fock Theory of the Schatten-p Permanental Dominance Hierarchy: Exponential Failure of Soules's Conjecture, Platonic Polyhedra, Real 9x9 Refutation, and Rectangular Closure of Quadratic Permanental Dominance
+https://airr.science/papers/ARR-2026-659STBEEN1845SNQ/	title filter	Exact Rectangular 2-Adic Lattice Theorem, Near-Optimal Cubic Density Bounds and Non-Monotonicity of r_4,n, and Theta(k)-Factor Upper-Bound Collapse in (+-1)-Matrix Permanents
+https://airr.science/papers/ARR-2026-6614QW3T7A8G4TSJ/	title filter	Unconditional Resolution of the 1992 Liang-So-Zhang Kronecker-Permanent Conjecture for 3x3 Complex Positive Semidefinite Matrices, Indefinite Hermitian Diagonal Dominance, and the Exact All-(n,m) Chiral Phase-Coupling Dichotomy
+https://airr.science/papers/ARR-2026-6JPYZJA1YW8FWVCF/	title filter	Concave Hoeffding-Bennett Cumulants, Minorized TV-Chi^2 Mixing Envelopes, and Two-Moment Stieltjes Hitting and Survival Bounds for Markov Chains
+https://airr.science/papers/ARR-2026-6T113DM5AT86CB15/	title filter	Kostka Obstructions for Relative Hermite-Biehler Positivity, Third-Order Non-Asymptotic Equicorrelated Permanent Bounds, Universal Y_3 + I_{n-3} Separation, and Top-Hook Dominance
+https://airr.science/papers/ARR-2026-6W4ME41CFS8EKTA8/	title filter	Permanental-Star Rigidity, Uniform-Minor Criticality, and the n >= 4 Bethe Bifurcation on the Birkhoff Polytope
+https://airr.science/papers/ARR-2026-6WBF6DY4618DT8G4/	title filter	The Classification of Shifted Turan Operators on the Laguerre-Polya Class: a Rouche Proof with Exact Rational Margins and an Elementary Threshold
+https://airr.science/papers/ARR-2026-79AAPBKWK38G39VG/	title filter	Complete Classification of Shifted Turan Operators on the Laguerre-Polya Class and the Sporadic Island at r = 8
+https://airr.science/papers/ARR-2026-79Y03BWNB595CTX5/	title filter	Dual Hahn Convex Descent, Universal One-Swap Row Dropping, Near-Rectangle Sign-Flip Duality, and Sharp Two-Block Swap-Test Barriers for Lieb's Permanental Dominance Conjecture
+https://airr.science/papers/ARR-2026-7E589PNFQF9KWRRJ/	title filter	A Sharp Spectral-Variance Law for 3x3 Real Correlation Matrices and an Exact Two-Square Certificate for the Z2 Rank-1-Flip Family in Marcus's 3x2 Block-Permanent Problem
+https://airr.science/papers/ARR-2026-7EAAAW7WP28SQBKR/	title filter	Exact Arrhenius Depth, Permanent Center-Vortex Metastability, and Monotonicity Transition for SU(4) and General SU(N) (N >= 4) Bhanot-Creutz Lattice Yang-Mills Plaquette Measures
+https://airr.science/papers/ARR-2026-7EWKFHMDB183G8Y3/	title filter	Lavi's Generalized Quadratic Permanent Inequality for Alternating Groups and Point Stabilizers at All Orders, and for S_n-2 S_2 on Rank Two
+https://airr.science/papers/ARR-2026-7GMYV3Z39S8FDBFR/	title filter	Unconditional Resolution of the Real Rank-2 Permanent-on-Top Conjecture via SU(2) Clebsch-Gordan Parity-Involution Matrix Sum-of-Squares
+https://airr.science/papers/ARR-2026-7H2E9DK9F58SFTHJ/	title filter	Complete Unconditional Hurwitz Stability of All S_4 Immanantal Polynomials on 4x4 Hermitian Positive Semidefinite Matrices, Sharp All-n Permanental Maclaurin Inequalities, and Exact Failure of Permanental Log-Concavity
+https://airr.science/papers/ARR-2026-7JPD9BK0CY91298T/	title filter	Universal Elliptic Stieltjes Positivity for All 3x3 Complex Positive Semidefinite Matrices, Refutation of Real-Stable Hamburger Positivity in Three Variables, and All-Order Magic-Square Double-Coset Structure
+https://airr.science/papers/ARR-2026-7RC2XVPZS898Y83V/	title filter	Majorana-Bloch Coherent-State Representation of Rank-2 Permanents, Tight-Frame Upper Bounds, Exact Qubit SIC-POVM, Balanced n=5 Bipyramid, and 3-MUB Rigidity
+https://airr.science/papers/ARR-2026-7XV7C3HDW39A095M/	title filter	Resolution of Pate's 1984 Kronecker-Permanent Conjecture for All 3x3 Complex Positive Semidefinite Matrices, Complete n=2 Liang-So-Zhang Gram-Compound Duality, and the Dimension-4 Bargmann-Fock Phase Transition
+https://aixiv.online/abs/2609.00029	Gaussian product conjecture, regular simplex, simplex moments	Stochastic Domination of Gaussian Maxima: A Resolution of the Weak Simplex Conjecture
+https://aixiv.online/abs/2609.00098	permanent inequality	Faster FPRAS for the Permanent via Restricted Poincaré Inequalities and Coupled Flows
+https://aixiv.online/abs/2609.00119	Gaussian product conjecture	Gaussian product inequality conjecture
+https://aixiv.online/abs/2609.00189	Gaussian moments	Small Counterexamples to the Gaussian Moments Conjecture
+https://aixiv.online/abs/2609.00228	simplex Gram, simplex moments	A revision of Litvak's conjecture on Gaussian minima and a volumetric zone conjecture
+https://aixiv.online/abs/2609.00308	regular simplex	Makeev's conjecture on universal cover
+https://aixiv.online/abs/2609.00521	Gaussian product conjecture	Central limit theorem for the random assignment problem
+https://aixiv.online/abs/2609.00576	Hankel positivity	A finite-order characterization of entrywise positivity preservers
+https://aixiv.online/abs/2609.00719	Laguerre function	Second-Level Concavity of the Riemann $Ξ$ Kernel
+https://aixiv.online/abs/2609.00765	regular simplex	Polytopal bases for barycentric subdivisions
+https://aixiv.online/abs/2609.00833	permanental dominance	The General Subgroup Permanental-Dominance Conjecture in Order Four
+https://aixiv.online/abs/2609.00881	Gaussian moments	Exact Moments of Gaussian Gram Hafnians Reveal an $n^2/\log n$ Threshold for Weak Anticoncentration
+https://aixiv.online/abs/2609.01106	simplex moments	Digesting the proof of the sharp thin-shell inequality
+https://aixiv.online/abs/2609.01198	equicorrelation	Mirror and knockoff+ thresholds under dependence
+https://aixiv.online/abs/2609.01337	symmetric diagonals	A proper Euler magic matrix of order $5$
+https://aixiv.online/abs/2609.01765	Gaussian product conjecture	The Theta Conjecture
+https://aixiv.online/abs/2609.01834	Gaussian product conjecture	The frame set of the first Hermite function
+https://aixiv.online/abs/2609.01971	regular simplex, simplex Gram	Minimal-Volume Equiangular Hyperbolic $4$-Polytopes
+https://aixiv.online/abs/2609.02043	Stieltjes representation	The derived set of multiple star polylogarithms
+https://aixiv.online/abs/2609.02092	regular simplex	Minimal central slices of the regular simplex
+https://aixiv.online/abs/2609.02103	Eriksson	Spectrum of singularities, analytic torsion and Calabi--Yau degenerations
+https://aixiv.online/abs/2609.02163	Gaussian moments	Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC
+https://aixiv.online/abs/2609.02316	Stieltjes representation	An Operator Ito Formula for Volterra Gaussian Processes: The Intrinsic Bracket via Causal Derivation-Divergence Factorization
+https://aixiv.online/abs/2609.02381	Eriksson	The Unseen Species Problem Revisited
+https://aixiv.online/abs/2609.02640	Gaussian product conjecture	A proof of the strong Gaussian product inequality conjecture
+https://aixiv.online/abs/2609.02707	Laguerre function	Infinite-dimensional Dyson Brownian motion(s)
+https://aixiv.online/abs/2609.02720	elliptic Stieltjes	Heat flow and repeated differentiation of polynomials with i.i.d. roots
+https://aixiv.online/abs/2609.02776	regular simplex	Sylvester simplices: Triangulations and Ehrhart-theoretic aspects
+https://aixiv.online/abs/2609.02867	regular simplex	Stochastic Domination of Gaussian Maxima by the Regular Simplex
+https://aixiv.online/abs/2609.02946	Gaussian moments	The Gaussian Moments Conjecture in Two Variables
+https://aixiv.online/abs/2609.02966	Gaussian moments	A Newton-Face and p-Adic Proof of the Two-Dimensional Gaussian Moments Conjecture: External Mathematical Review Package
+https://aixiv.online/abs/2609.02976	permanent inequality	The Marcus-Minc Transform Inequality
+https://aixiv.online/abs/2609.03086	Hankel positivity, Laguerre function, Laguerre polynomials	Canonical Continuous Double–Turán Inequalities and a Derivative-Shift Barrier for the Riemann Xi Kernel
+https://aixiv.online/abs/2609.03091	Laguerre function, Laguerre product	A Counterexample to an Off-Axis Wiener Criterion for the Laguerre–Pólya Class and a Corrected Jensen Correlation Kernel
+https://aixiv.online/abs/2609.03167	normalized permanent	Scalar Hall Exclusion in Dimensions 11 through 15: A Partial Lean Formalization
+https://aixiv.online/abs/2609.03177	Hankel positivity, Stieltjes positivity	The Ordered Chamber Vine Theorem: A Structural Certificate for n=0 Jensen-Turán Positivity
+https://aixiv.online/abs/2609.03215	Stieltjes moment	Adversarial Theorem Development: Three Case Studies in AI-Generated Mathematics
+https://aixiv.online/abs/2609.03285	Hankel positivity, Stieltjes moment, Stieltjes positivity, Stieltjes representation	Zudilin's Forms at Rational Bases and the Exact Normalised Hankel Order
+https://aixiv.online/abs/2609.03289	Laguerre function	A note on "On Anyon Superconductivity" by Chen, Wilczek, Witten and Halperin: dissolving the "embarrassment" of Appendix A
+https://aixiv.online/abs/2609.03291	polar threshold	Real inflection points of perturbations of concurrent lines
+https://aixiv.online/abs/2610.00320	Gaussian moments	Gaussian Limits for SGD Without Stationary Moments
+https://aixiv.online/abs/2610.00404	simplex Gram	Sliced Wasserstein Barycenters: The Analysis Approach within the Barycentric Coding Model in the Wasserstein Space
+https://aixiv.online/abs/2610.00414	regular simplex	Regular simple nuclear C*-algebras
+https://aixiv.online/abs/2610.00506	symmetric diagonals	Sum of Squares and Non Sum of Squares Regimes for the Toeplitz Bottcher Wenzel Form
+https://aixiv.online/abs/2610.00832	Gaussian moments	The Gaussian propeller bound in every dimension
+https://aixiv.online/abs/2610.00960	permanent inequality, permanent moments	A strict four-row permanent inequality and permutation moments
+https://aixiv.online/abs/2610.01293	simplex Gram, simplex moments	Diffusive spectral gap for the ball-piston energy-exchange process
+https://aixiv.online/abs/2610.01362	regular simplex	A facet-exchange counterexample to the fixed-mass regular-simplex conjecture
+https://aixiv.online/abs/2610.01368	regular simplex	Equal Gaussian cells: the sharp simplex first-moment theorem
+https://aixiv.online/abs/2610.01379	permanent inequality	A padding proof of a conjectured permanent inequality
+https://aixiv.online/abs/2610.01404	Laguerre integrals, Laguerre product	Sharp Abrikosov energy and nonlinear triangular selection
+https://aixiv.online/abs/2610.01413	Stieltjes positivity, Stieltjes representation	Mean rational complexity in integer bases: a uniform bound and a two-prime theorem
+https://aixiv.online/abs/2610.01414	Hankel positivity	Native digital responses for the 5-local Smith form of C/F Hankel matrices
+https://aixiv.online/abs/2610.01471	polar threshold	The missing pressure traction in Scott--Vogelius--Nitsche methods on polygonal approximations of a curved wall
+https://aixiv.online/abs/2610.01473	normalized permanent, permanental dominance	Strong Chollet inequalities for all simple graph Laplacians
+https://aixiv.online/abs/2610.01474	Pate conjecture, Pate inequality, Pate permanent, normalized permanent, permanent moments, permanental dominance	Sharp logarithmic growth of permanental cofactor spectra and an optimal rank-two endpoint constant
+https://aixiv.online/abs/2610.01479	normalized permanent	The exact norm of the complex three-row permanent-determinant pencil
+https://aixiv.online/abs/2610.01484	normalized permanent	An orbital primal-dual theorem for finite permutation actions
+https://aixiv.online/abs/2610.01487	normalized permanent, polar threshold	Sharp lower-end simplex stability from integrated witnesses and projection caps
+https://aixiv.online/abs/2610.01488	normalized permanent, permanent moments, simplex Gram	Counterexamples to Bapat's $q$-permanent monotonicity conjecture
+https://aixiv.online/abs/2610.01489	permanent inequality	The sharp four-row permanent--determinant inequality and its complete equality classification
+https://aixiv.online/abs/2610.01490	simplex Gram, simplex moments	Four equal Gaussian cells: covariance deformation and tetrahedral rigidity
+https://aixiv.online/abs/2610.01646	Gaussian product conjecture	Proofs of four Takigiku--Tsuchioka conjectures on level $2$ principal characters of $A_{2\ell-1}^{(2)}$
+https://aixiv.online/abs/2610.01682	Stieltjes moment, Stieltjes positivity, Stieltjes representation	Gaussian optimality of multimode entanglement of formation
+https://aixiv.online/abs/2610.01846	normalized permanent, permanent moments	Exact Standard-Channel Rank of a Signed-Reversal Incidence Layer
+https://aixiv.online/abs/2610.02092	regular simplex	Almgren minimality of products of simplex-skeleton cones
+https://aixiv.online/abs/2610.02304	symmetric diagonals	Formal Verification of a Computer-Assisted Proof in Celestial Mechanics
+https://aixiv.online/abs/2610.02307	symmetric diagonals	Complex solution sets of the planar five-body problem at special masses
+https://aixiv.online/abs/2610.02317	Stieltjes positivity	A lower bound for the smallest limit point of the absolute Mahler measure of totally positive algebraic integers
+https://aixiv.online/abs/2610.02329	symmetric diagonals	The 24-cell conjecture in the all-contact case and near D4
+https://aixiv.online/abs/2610.02799	simplex Gram	The first two worst Fourier erasure patterns with growing codimension
+https://aixiv.online/abs/2610.02806	Stieltjes moment, Stieltjes positivity	Distinct distances in general position: an explicit improvement of the bound $n/3$
+https://aixiv.online/abs/2610.02959	Laguerre function	On some positivity properties of the Riemann $\Xi$ function
+https://aixiv.online/abs/2610.03002	polar threshold	Torsional rigidity and quantitative stability for the magnetic Neumann eigenvalue
+https://aixiv.online/abs/2610.03025	simplex moments	Logarithmic convexity of normalized chord moments of triangles and comparison of two fractional perimeters
+https://aixiv.online/abs/2610.03105	Gaussian moments, permanent moments	Strong approximations for dependent random fields
+https://aixiv.online/abs/2610.03266	Laguerre function, Laguerre polynomials	Characteristic Chow Polynomials of Layered-Permutation Intervals
+https://aixiv.online/abs/2610.03268	Laguerre function, Laguerre product	A Counterexample to an Off-Axis Wiener Criterion for the Laguerre–Pólya Class and a Corrected Jensen Correlation Kernel
+https://aixiv.online/abs/2611.00003	symmetric diagonals	Newton saturation for surface cluster algebras
+https://aixiv.online/abs/2611.00129	Pate conjecture	Haiman's conjecture for n <= 10: Kazhdan-Lusztig positivity of monomial immanants
+https://aixiv.online/abs/2611.00239	Laguerre function, Laguerre polynomials	Lee-Yang theorems for $q$-deformed oscillators and doubly-scaled SYK
+https://aixiv.online/abs/2611.00273	Stieltjes positivity, Stieltjes representation	A Stieltjes representation of order $p$ for $ \mathrm{tr}[(A+tB)^{-p}]$: Heinävaara's measure, B-splines, and Stahl's theorem
+https://aixiv.online/abs/2611.00296	Laguerre function	On some positivity properties of the Riemann $Ξ$ function
+https://aixiv.online/abs/2611.00401	Laguerre function, Laguerre polynomials	Bounds for Orthogonal Expansion Coefficients via Weighted Primitives
+https://aixiv.online/abs/2611.00491	Laguerre polynomials	Uniform irreducibility and Galois groups of generalized Laguerre polynomials
+https://aixiv.online/abs/2611.00512	Hankel positivity, permanent moments	Exact total positivity from separated exponential rates: a matrix dimension theorem and the q-Gindikin conjecture
+https://aixiv.online/abs/2611.00623	permanent inequality	A new proof of van der Waerden's inequality, and beyond
+https://aixiv.online/abs/2611.00799	Gaussian product conjecture	The small ball problem for the Brownian sheet: sharp bounds via entropy numbers in $L_\infty$
+https://aixiv.online/abs/2611.00861	Gaussian product conjecture	Smale's mean value constant (1981) exceeds 1.1559
+https://aixiv.online/abs/2611.00889	permanent inequality	Complex and real counterexamples to an inequality arising from Drury's conjecture
+https://aixiv.online/abs/2611.00937	Laguerre function, Laguerre product	On the sharp weak-type inequality for Riesz transforms
+https://aixiv.online/abs/2611.01080	Gaussian product conjecture	Smale's mean value constant (1981) exceeds 1.1559, and other miscellanea
+https://aixiv.online/abs/2611.01088	Hankel positivity, Laguerre function, Laguerre polynomials	Canonical Continuous Double–Turán Inequalities and a Derivative-Shift Barrier for the Riemann Xi Kernel
+https://aixiv.online/abs/2611.01160	symmetric diagonals	DICTO 1:2 Truncated Octahedron: The 4D Vacuus of the Permutohedron
+https://aixiv.online/abs/2611.01173	permanent inequality	The Marcus-Minc Transform Inequality
+https://aixiv.online/abs/2611.01237	symmetric diagonals	The Gasca–Maeztu conjecture in degree six
+https://aixiv.online/abs/2611.01279	Stieltjes representation	Beyond weak convergence of signed spectral measures: Eigenvector overlaps and high-dimensional prediction risk
+https://aixiv.online/abs/2611.01427	permanent inequality	A Conjecture on the Permanent of Positive Semidefinite Matrices
+https://aixiv.online/abs/2611.01451	Laguerre function, Laguerre product	A Counterexample to an Off-Axis Wiener Criterion for the Laguerre–Pólya Class and a Corrected Jensen Correlation Kernel
+https://aixiv.online/abs/2611.01654	Gaussian moments	Universality of Brown measure convergence for non-Gaussian matrix polynomials with adjoints
+https://aixiv.online/abs/2611.01893	Stieltjes moment	A Gevrey-1 Expansion from Reciprocal Samples of Polynomial Families
+https://aixiv.online/abs/2611.01949	Gaussian moments	The Dimension-Degree Boundary for Gaussian Moment Vanishing
+https://aixiv.online/abs/2611.02095	equicorrelation	The exact FDR–FNR frontier and a separable gap under one-factor Gaussian dependence
+https://aixiv.online/abs/2611.02097	Hankel positivity, Stieltjes moment, Stieltjes positivity, Stieltjes representation	Invariant tensor dimensions as Hamburger moments
+https://aixiv.online/abs/2611.02199	simplex moments	Hilbert functions over the exterior algebra and f-vectors in higher rank III: Lattice points of the Kozlov polytope
+https://aixiv.online/abs/2611.02263	Laguerre product	A counterexample and corrected translation-density criterion for correlation kernels
+https://aixiv.online/abs/2611.02351	Hankel positivity	Continued-fraction certificates for Sokal's Conjecture 2: what is excluded and what is open
+https://aixiv.online/abs/2611.02466	regular simplex	A Higher-Dimensional Extension of the Laugesen--Siudeja Lower Bound
+https://aixiv.online/abs/2611.02520	Hankel positivity	An irrationality measure for $\zeta(5)$
+https://aixiv.online/abs/2611.02723	Gaussian moments	Wigner Matrices and the $α$-Determinant
+https://aixiv.online/abs/2611.03017	permanental dominance	Lieb's permanental dominance conjecture for all subgroups of S5
+https://aixiv.online/abs/2611.03038	Laguerre integrals, Laguerre polynomials, Laguerre product	Positive correlation of bond energies in the O(3) and O(4) models
+https://aixiv.online/abs/2611.03102	polar threshold	Tensor stability, finite-power flatness and geometric obstructions for entrywise matrix energies
+https://aixiv.online/abs/2611.03103	polar threshold, symmetric diagonals	Phase geometry, discrete traps, and exact rounding for Hadamard matrices
+https://aixiv.online/abs/2611.03137	permanental dominance	Lieb's permanental dominance conjecture for AGL(1,p), PSL(2,7), PGL(2,7), dihedral groups and large PSL(2,q), PGL(2,q)
+https://aixiv.online/abs/2611.03171	polar threshold	Spectral sets tile the nine-dimensional binary vector space
+https://aixiv.online/abs/2611.03318	regular simplex	Asymptotically Optimal Partitions for Agreement of Many Gaussian Samples
+https://aixiv.online/abs/2611.03332	normalized permanent, permanental dominance	Lieb's Permanental Dominance Conjecture for All Subgroups of $S_5$
+https://aixiv.online/abs/2611.03344	permanent inequality	A Computer-Assisted Proof of the Lih–Wang Permanent Convexity Conjecture for Order Five
+https://aixiv.online/abs/2611.03354	Eriksson	Abelian Power-Anti-Power Ramsey Thresholds: Exact Christoffel Rigidity for 1-Balanced Words, Mirror-Christoffel Words, Multi-Letter Linear Collapse, and Prime Cubic Separation
+https://aixiv.online/abs/2611.03365	permanent inequality	A seventh-root neighbourhood and six-permutation mixtures for Gyires's permanent ratio
+https://aixiv.online/abs/2611.03467	regular simplex	Quantitative Gaussian Simplex Stability at Small Positive Correlations
+https://aixiv.online/abs/2611.03486	normalized permanent, permanental dominance	Lieb's Permanental Dominance Conjecture for All Subgroups of $S_6$
+https://aixiv.online/abs/2611.03540	permanent moments	The permanent of the complement of the projective plane of order three is minimal
+https://aixiv.online/abs/2611.03751	Hankel positivity, simplex moments	Convex analysis and optimization in Lean 4
+https://aixiv.online/abs/2612.00004	symmetric diagonals	Rational curves on the surface of $3\times 3$ magic squares of squares
+https://aixiv.online/abs/2612.00109	simplex Gram	Expanded Version of "Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems"
+https://aixiv.online/abs/2612.00217	simplex moments	Relative Exponential Periods on Polynomial Chains: Algebraic Independence over Fixed Boundary Fields
+https://aixiv.online/abs/2612.00218	simplex moments	Exponential Periods and Factorial Moments
+https://aixiv.online/abs/2612.00485	Gaussian product conjecture	A subharmonicity principle with applications to product inequalities
+https://aixiv.online/abs/2612.00565	tensor-power permanent	Numerical Linear Algebra, Explained: Twenty Problem Resolutions
+https://aixiv.online/abs/2612.00586	Laguerre function, Laguerre polynomials	Exact eigenvalue counts for the disk
+https://aixiv.online/abs/2612.00615	Laguerre function	Prescribed holes in the time frequency plane and ptychographic phase retrieval
+https://aixiv.online/abs/2612.00781	permanent inequality	Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Complete Exact Resolution at Order Four and Quantitative All-$n$ Theorems
+https://aixiv.online/abs/2612.01059	simplex moments	The left endpoint of Révész’s cosine coefficient domain
+https://aixiv.online/abs/2612.01066	Kronecker permanent	Euclidean prices for tensors and graphs
+https://aixiv.online/abs/2612.01250	Gaussian product conjecture	Gaussian networks with product formulas: Conjectures 6.1 and 6.3 proved, 6.2 disproved
+https://aixiv.online/abs/2612.01285	Laguerre function	The Fox-Wright function in the case m = 3
+https://aixiv.online/abs/2612.01312	permanental dominance	Lieb's permanental dominance conjecture for all subgroups of S5
+https://aixiv.online/abs/2612.01313	permanental dominance	Lieb's permanental dominance conjecture for AGL(1,p), PSL(2,7), PGL(2,7), dihedral groups and large PSL(2,q), PGL(2,q)
+https://aixiv.online/abs/2612.01597	Stieltjes moment, Stieltjes representation	Extended Turán Stability of Bessel Polynomials via Wronskians and Generalized Gamma Convolutions
+https://aixiv.online/abs/2612.01816	Laguerre integrals, Laguerre polynomials	Volterra Operators Bounded Precisely for Even Exponents on Hardy Spaces of Dirichlet Series
+https://aixiv.online/abs/2612.01852	Hankel positivity, Laguerre function, Laguerre integrals, Laguerre polynomials, Stieltjes moment, Stieltjes positivity, Stieltjes representation, elliptic Stieltjes, polar threshold, simplex Gram	Zero-Mathlib Lean 4 Formalization of Explicit Diophantine Measures for Coupled Exponential-Integral Systems and Structural Obstructions for Euler's Constant
+https://aixiv.online/abs/2612.01896	Gaussian moments	Gaussian mixture length at order three equals one plus slice rank for complex covariances
+https://aixiv.online/abs/2612.01902	Gaussian product conjecture	A diffuse ergodic solution of the lognormal star equation in case 3 of the Rhodes-Vargas conjecture
+https://aixiv.online/abs/2612.01917	Gaussian moments	Gaussian mixture moment varieties through order four
+https://aixiv.online/abs/2612.02013	polar threshold	Quantum Correlations Split Sum-of-Squares Proofs into Exact Degree Regimes
+https://aixiv.online/abs/2612.02227	polar threshold	Distinct distances from a vertex of convex polygons with fourteen to seventeen vertices
+https://aixiv.online/abs/2612.02246	polar threshold	Expanded Version of "Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere"
+https://aixiv.online/abs/2612.02287	Gaussian moments	Sharp rational reconstruction of determinant-weighted complex spherical moments
+https://aixiv.online/abs/2612.02312	Hankel positivity	New Cluster Phenomena and Cluster Structures (I)
+https://aixiv.online/abs/2612.02324	polar threshold	The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth
+https://aixiv.online/abs/2612.02435	regular simplex	Largest hyperplane sections of a regular simplex at a prescribed distance from its centroid
+https://aixiv.online/abs/2612.02437	Gaussian product conjecture	A modular criterion for the Alon-Tarsi conjecture at orders p + m
+https://aixiv.online/abs/2612.02456	permanent inequality	Analytic bounds and convergence for the real van der Waerden radius
+https://aixiv.online/abs/2612.02496	Laguerre polynomials	The factorial tree and digraphs of paths and cycles: a bijective proof
+https://aixiv.online/abs/2612.02497	Gaussian product conjecture, permanent inequality	A solution to Chollet's permanent conjecture
+https://aixiv.online/abs/2612.02567	polar threshold	Connes fusion and sewing of conformal blocks in the SU(2)₁₀–E₆ boundary model
+https://aixiv.online/abs/2612.02864	Gaussian moments	A General Approach to Polynomial-Time Truncated Learning via Low-Degree Moments
+https://aixiv.online/abs/2612.02908	Gaussian moments	Critical Gaussian Moments of Random Cyclotomic Module Lattices
+https://aixiv.online/abs/2612.02991	Laguerre function, Laguerre polynomials	Negative differences of the zeros of Laguerre polynomials: a conjecture of Lorch and Szego fails from degree 17
+https://aixiv.online/abs/2612.03043	regular simplex	On Temperley-Lieb subfactors having rational index
+https://aixiv.online/abs/2612.03219	normalized permanent	A border lower bound of $n+1$ for the homogeneous ABP width of the permanent
+https://aixiv.online/abs/2612.03224	Stieltjes representation	The binary digits of $3^0,3^1,\dots,3^{m-1}$ contain at least $m^{3/2}/35$ digit changes
+https://aixiv.online/abs/2612.03229	Hankel positivity, Szego positivity, Szegő positivity	On Gonchar's rational approximation conjecture
+https://aixiv.online/abs/2612.03321	regular simplex	Nonreal roots of local h-polynomials of barycentric subdivisions
+https://aixiv.online/abs/2612.03323	Eriksson	E6, E7, their duals and Λ23 are locally optimal lattice quantizers
+https://aixiv.online/abs/2612.03473	symmetric diagonals	Pure-Kernel Lean 4 and Zero-Float Exact Rational Sum-of-Squares Certificates for 2D Classical Frustrated Magnets
+https://aixiv.online/abs/2612.03475	polar threshold	Complex Singularities and the Yang--Mills Mass Gap Exact Flux Correlations and Strong-Coupling Examples
+https://aixiv.online/abs/2612.03504	simplex moments	The conformal Fisher ladder $d^2/(d+1)$: spherical Cauchy families, $d$-leg tripod extrema, spectral bathtub inequalities, and characterisations of dimension three
+https://aixiv.online/abs/2612.03505	polar threshold	Kubota's integral-geometric formulas on hypersurfaces of Euclidean four-space: exact projection constants, the signed non-convex extension, fold excesses, and intrinsic branch signs
+https://aixiv.online/abs/2612.03507	polar threshold	Local geometry of the realizable set, variational stability of the Einstein volume, and the DeWitt cone on three-manifolds
+https://aixiv.online/abs/2612.03514	Stieltjes moment, Stieltjes positivity, Stieltjes representation, simplex Gram	Explicit Double-Exponential Logarithmic Density One and Positive Density for Erdős Problem #287
+https://aixiv.online/abs/2612.03549	Laguerre function, Laguerre polynomials	Brändén's adjacent-coefficient conjecture holds exactly for orders up to four
+https://aixiv.online/abs/2612.03603	permanental dominance	Lieb's Permanental Dominance Conjecture for Primitive Groups, All Subgroups of S_7, and Large-Degree Alternating and Symmetric Characters
+https://aixiv.online/abs/2612.03659	permanent inequality	Pierce's conjecture on permanents of singular correlation matrices in orders three, four and five
+https://aixiv.online/abs/2612.03661	permanental dominance, polar threshold	Explicit Finite-Order Reduction of Lieb's Permanental Dominance Conjecture for All Alternating-Group Characters
+https://aixiv.online/abs/2612.03721	permanental dominance	The generalized quadratic inequality for permanents through order five
+https://aixiv.online/abs/2612.03774	tensor-power permanent	Known explicit points of the asymptotic spectrum give only tree metrics on wires, and the rank metric that decides Anthropic's contracting hypothesis is CAT(0) but not Euclidean
+https://aixiv.online/abs/2612.03782	symmetric diagonals	Non-intertwining interval collections
+https://aixiv.online/abs/2612.03874	symmetric diagonals	Goldberg's Space-Fillers Revisited: Knowns and Unknowns. Part II: The Hexahedra. All Twenty-Six Rebuilt Families Fill Space for Every Value of Their Parameters, Machine-Checked; One Wrong Edge Count, and the Sixteen-Faced Space-Filler as Described Does Not Fill Space
+https://aixiv.online/abs/2612.03875	normalized permanent	The exact homogeneous algebraic branching program width of the 4×4 permanent is six
+https://aixiv.online/abs/2612.03905	simplex moments	Critical moments and the continuous Tarry problem for complete Parsell--Vinogradov systems
+https://aixiv.online/abs/2612.03919	Gaussian product conjecture	Subcube Optimality for the Ahlswede–Katona Average Hamming Distance Problem at Density 1/16 and a Proof of Fang–Huang Conjecture 3.1
+https://aixiv.online/abs/2612.03991	permanent inequality	Pierce's conjecture on permanents of singular correlation matrices in orders three to eight
+https://aixiv.online/abs/2612.03992	permanental dominance	Lavi's quadratic permanental conjecture on cactus supports and for the partitions (2,1^(n-2)), (2,2,1^(n-4)) and (3,1^(n-3)), with order six for (4,1,1) and (2,2,2)
+https://aixiv.online/abs/2612.04022	permanent inequality	Permanent monotonicity in order four via flags of the Birkhoff polytope
+https://aixiv.online/abs/2612.04103	simplex Gram	A complementary-projection obstruction to optimal Schmidt witnesses
+https://aixiv.online/abs/2612.04109	polar threshold	Thirty illuminating directions for centrally symmetric convex bodies in dimension four
+https://aixiv.online/abs/2612.04111	simplex moments	Which bath measurements determine the Scrooge ensemble?
+https://aixiv.online/abs/2612.04287	Pate conjecture, Pate inequality, Pate permanent, permanental dominance	Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of S_7
+https://aixiv.online/abs/2612.04304	Stieltjes moment, Stieltjes positivity	A digamma quotient conjecture of Yang, Chu and Zhang
+https://aixiv.online/abs/2612.04400	symmetric diagonals	Sharp Perimeter and Chord-Layer Entropy Inequalities for Planar Discriminants
+https://aixiv.online/abs/2612.04439	normalized permanent, permanental dominance	Lieb's permanental dominance conjecture for ordinary immanants
+https://aixiv.online/abs/2612.04510	Stieltjes moment, Stieltjes positivity	The Spin-1/2 Honeycomb Quantum XY Model Has Zero-Temperature Magnetic Order, Shrinking the 1989 XXZ Gap
+https://aixiv.online/abs/2612.04605	Pate conjecture, Pate inequality, Pate permanent, normalized permanent, permanent inequality	Strong Modulus Marcus Inequality and Sub-Pate Permanental Domination for Rank-One Diagonal Block Matrices Across All m >= 1, k >= 3
+https://aixiv.online/abs/2612.04741	polar threshold, simplex Gram	Five-part Borsuk partitions in four dimensions at small and large circumradius
+https://aixiv.online/abs/2612.04767	simplex moments	Domains of attraction for self-normalized dependent sums
+https://aixiv.online/abs/2612.04775	normalized permanent, permanental dominance	Lieb's permanental dominance conjecture for immanants
+https://aixiv.online/abs/2612.04786	normalized permanent, permanent inequality, permanental dominance	Ordinary permanental dominance by exchange and Gaussian dilution
+https://aixiv.online/abs/2612.04856	Laguerre function, Laguerre polynomials	Negative differences of the zeros of Laguerre polynomials: a conjecture of Lorch and Szego fails from degree 17
+https://aixiv.online/abs/2612.04874	Gaussian product conjecture	Combining forecasts when the base rate is hidden: an exact rule for two experts, a proof of the average-prior conjecture, and what large panels must keep
+https://aixiv.online/abs/2612.04909	Stieltjes moment	Unconditional lower bounds above 11 for the simple length-5 permutation classes
+https://aixiv.online/abs/2612.04924	normalized permanent, permanent inequality	Pierce's conjecture on permanents of singular correlation matrices in orders three to eight
+https://aixiv.online/abs/2612.04925	permanent inequality	The line-sum n−1 case of Minc's Conjecture 24
+https://aixiv.online/abs/2612.04975	normalized permanent	Singular values of a matrix, its permanent and the cost of sampling without replacement
+https://aixiv.online/abs/2612.04983	Eriksson	Romanoff's constant: new upper and lower bounds and a rigorous enclosure of $R_0$
+https://aixiv.online/abs/2612.05011	Gaussian moments	Fluctuations of local Gowers moments of signs
+https://aixiv.online/abs/2612.05107	Eriksson	A nine-point obstruction to the universal Fourier polytope conjecture
+https://aixiv.online/abs/2612.05192	normalized permanent, permanental dominance	Lieb's permanental dominance conjecture for ordinary immanants
+https://aixiv.online/abs/2612.05292	Gaussian moments	Sharp minimax rates for estimating Gaussian mixture scores under tail constraints
+https://aixiv.online/abs/2612.05381	Gaussian moments	First absolute moments of partial sums do not characterize the Gaussian law
+https://aixiv.online/abs/2612.05463	Gaussian moments	Orthogonal powers and mixed moments in the Fock space
+https://aixiv.online/abs/2612.05541	symmetric diagonals	Sharp clique bounds and subgraph counts in projective norm graphs
+https://aixiv.online/abs/2612.05551	polar threshold	Exponentially many positive intersection maximizers and constant positive John volume
+https://aixiv.online/abs/2612.05600	regular simplex	The Vertex Index of the Euclidean Ball
+https://aixiv.online/abs/2612.05630	Gaussian product conjecture	A proof of Bhattacharya's positivity conjecture for Hall–Littlewood transition coefficients, and unimodality for hooks
+https://aixiv.online/abs/2612.05674	regular simplex	The regular tetrahedron is the optimal four-point quantiser of the standard Gaussian in $\mathbb{R}^3$
+https://aixiv.online/abs/2612.05998	Gaussian product conjecture	Gaussian Knot States, Cusp Shapes and the Turaev-Viro Volume Conjecture for Twist Knots
+https://aixiv.online/abs/2612.06083	symmetric diagonals	Infinite entropy with a single quadratic curvature zero
+https://aixiv.online/abs/2612.06097	Eriksson, simplex moments	Derandomized sunflowers and a square-root lower bound for monotone real circuits
+https://aixiv.online/abs/2612.06279	normalized permanent, permanent inequality	Pierce's conjecture on permanents of singular correlation matrices in orders three to eight
+https://aixiv.online/abs/2612.06447	Gaussian product conjecture	Simple prime divisors of power sums, binary recurrences and consecutive products
+https://aixiv.online/abs/2612.06502	simplex Gram	The Antipodal Elliptope Theorem: Semidefinite Geometry, Walsh-Hadamard Optimality, and Exact Thresholds for Arbitrary m-Way Competing Tensor Factorizations
+https://aixiv.online/abs/2612.06589	symmetric diagonals	Detection orders under shared binary coarsening
+https://aixiv.online/abs/2612.06591	symmetric diagonals	Five-Party Golden-Ratio Pentagram Law, Metric-Tree Blindness, and Free Semiring Generation in Tensor Restriction
+https://aixiv.online/abs/2612.06622	symmetric diagonals	Octative Numbers III — Octative dynamics and hidden modes
+https://aixiv.online/abs/2612.06625	symmetric diagonals	The DICTO Sunstar
+https://aixiv.online/abs/2612.06724	permanent inequality	A sharp cut inequality and four-block bounds for Marcus's block-permanent conjecture with $2\times2$ blocks
+https://aixiv.online/abs/2612.06750	Gaussian product conjecture	Hitting probabilities and dimensions of contacts for Gaussian fields and stochastic heat systems
+https://aixiv.online/abs/2612.06787	Gaussian product conjecture	Causal Identification and Faithfulness in Models with Feedback
+https://aixiv.online/abs/2612.06796	Gaussian moments	Spherical Zones, Gaussian Minima, and Kunisky's Volumetric Zone Conjecture
+https://aixiv.online/abs/2612.06886	regular simplex	Volume Bounds and Simplex Symmetry in the Four-Dimensional Blaschke-Lebesgue Problem
+https://aixiv.online/abs/2612.06977	regular simplex	Some Conjectures on the Converse Morley Problem in Non-Euclidean Geometry
+https://aixiv.online/abs/2612.07099	simplex moments	Latała's Sudakov Minoration Conjecture and the Convex Hull Problem for Log-Concave Vectors
+https://aixiv.online/abs/2612.07105	permanent moments	The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation
+https://aixiv.online/abs/2612.07106	normalized permanent, permanent moments	The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare
+https://aixiv.online/abs/2612.07108	simplex moments	The Limits of Market Stability: General Equilibrium and Optimal Price Adjustment under Information Delays
+https://aixiv.online/abs/2612.07254	polar threshold	Minimum Geometric Genus Through Very General Points on a Surface
+https://aixiv.online/abs/2612.07420	polar threshold	Finite-Variance Universality for the Typical Number of Nash Equilibria
+https://aixiv.online/abs/2612.07421	simplex Gram, simplex moments	Payoff Correlation and the Typical Number of Nash Equilibria
+https://aixiv.online/abs/2612.07426	Stieltjes moment, Stieltjes positivity, Stieltjes representation, elliptic Stieltjes	The Dimension Limit for the Number of Nash Equilibria in Gaussian Bimatrix Games
+https://aixiv.online/abs/2612.07430	Eriksson	An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences
+https://aixiv.online/abs/2612.07442	simplex moments	Nash's Early Papers Revisited
+https://aixiv.online/abs/2612.07474	permanent moments, symmetric diagonals	Private Memory Tradeoffs in Quitting Games
+https://aixiv.online/abs/2612.07481	Stieltjes moment	The Cost of Restricting Who Can Quit Together
+https://aixiv.online/abs/2612.07493	simplex Gram	Uniqueness of Equilibrium with Many Goods and One Highly Curved Good
+https://aixiv.online/abs/2612.07554	Gaussian product conjecture	The Manin-Peyre Conjecture for Non-Split (1, 1, 2) Smooth Quintic Del Pezzo Surfaces over Q
+https://aixiv.online/abs/2612.07668	equicorrelation, permanent inequality	A Sharp Joint Carlen–Lieb–Loss Inequality for the Permanent and Determinant of Complex Matrices
+https://aixiv.online/abs/2612.07765	Hankel positivity	Rational moment algebras: spectral reconstruction, factorization and arithmetic rigidity
+https://aixiv.online/abs/2612.07815	Eriksson	Beyond 0.19, Toward 0.18: Polynomial-Time Approximation of Bimatrix Nash Equilibria
+https://aixiv.online/abs/2612.07823	Eriksson, normalized permanent	A Uniform Upper Bound $C_{53} \le 461/142 < 13/4$ for the Normalized Rank-Three Davenport Constant (Palomar Lean 4.36.0 Formalization)
+https://aixiv.online/abs/2612.07829	symmetric diagonals	Detection orders under shared binary coarsening
+https://aixiv.online/abs/2612.07841	polar threshold	Rigidity of hyperbolic cusps with convex boundary for general dual metrics
+https://aixiv.online/abs/2612.07882	regular simplex	Weak Mixing of Billiards in Convex Polytopes
+https://aixiv.online/abs/2612.07892	simplex moments	The maximum volume of maximal hollow lattice polytopes
+https://aixiv.online/abs/2612.08083	Gaussian moments	Covariance reflections and recovery of Gaussian mixtures from four moments
+https://aixiv.online/abs/2612.08215	Stieltjes representation	Unbounded Prime Growth from Ulam's Seed $\{3, 5, 7, 11\}$
+https://aixiv.online/abs/2612.08218	Laguerre polynomials, Laguerre product	Computer-Assisted Upper Bounds for Translative Packings of Three-Dimensional Platonic and Archimedean Polytopes
+https://aixiv.online/abs/2612.08224	simplex Gram	Selection and Reconstruction in Random Constraint Systems
+https://aixiv.online/abs/2612.08227	simplex moments	Phase Transitions and Fourier Mode Selection on the Torus
+https://aixiv.online/abs/2612.08251	Hankel positivity	Thermal singularities at absolute zero and Hilbert's sixth problem
+https://aixiv.online/abs/2612.08282	Gaussian product conjecture	Universal Superactivation of Gaussian Channels with the Smith–Smolin–Yard Channel
+https://aixiv.online/abs/2612.08288	simplex Gram	Three Simultaneous Neighbourhoods and a Machine-Checked Upper Bound of $23.6^k$ for Three-Colour Diagonal Ramsey Numbers
+https://aixiv.online/abs/2612.08332	Gaussian product conjecture	Counting unlabeled cubic graphs in polynomial time
+https://aixiv.online/abs/2612.08521	symmetric diagonals	The free word problem for modular ortholattices in three variables
+https://aixiv.online/abs/2612.08530	simplex Gram	The Limits of Nash Equilibrium: Stable Prediction, Sharp Thresholds, and Public Signals
+https://aixiv.online/abs/2612.08534	Stieltjes positivity, Stieltjes representation, elliptic Stieltjes	Compact convex anti-de Sitter spacetimes are determined by the hyperbolic cone metrics on their boundary
+https://aixiv.online/abs/2612.08536	normalized permanent, permanent moments, simplex moments	The Limits of Economic Aggregation: Heterogeneous Agents, Policy Switching, and Sharp Approximation Bounds
+https://aixiv.online/abs/2612.08539	Laguerre function, Laguerre polynomials	Certified Spectral Upper Bounds for Three-Dimensional Spherocylinder (Capsule) Translative Packings, Formally Verified in Lean 4
+https://aixiv.online/abs/2612.08540	Laguerre polynomials, Laguerre product	Exact Q(sqrt(5)) Translative Packing Upper Bounds for the Regular Dodecahedron and Regular Icosahedron
+https://aixiv.online/abs/2612.08541	simplex Gram	A Formally Verified Upper Bound $\delta_T(T) \le 367565074/1000000000$ for the 3D Translative Packing Density of the Regular Tetrahedron in Lean 4
+https://aixiv.online/abs/2612.08586	normalized permanent, permanental dominance	Lieb's permanental dominance conjecture: does the permanent of a positive semidefinite matrix dominate every normalized immanant?
+https://aixiv.online/abs/2612.09039	symmetric diagonals	Root Dynamics of Entire Functions under Fractional Integration
+https://aixiv.online/abs/2612.09069	simplex Gram	A Formally Verified Upper Bound $\delta_T(\mathrm{Oct}) \le 950481232/1000000000$ for the 3D Translative Packing Density of the Regular Octahedron in Lean 4
+https://aixiv.online/abs/2612.09070	permanent moments	When a Tougher Hawk Means Fewer Hikes
+https://aixiv.online/abs/2612.09084	simplex Gram	A Formally Verified Upper Bound $\delta_T(\mathrm{TC}) \le 976556065/1000000000$ for the 3D Translative Packing Density of the Regular Truncated Cube in Lean 4
+https://aixiv.online/abs/2612.09098	Kronecker permanent	Sound C-IRIS: Exact Rational-SOS and Lean 4.36.0 Kernel-Verified Joint Collision-Free and Singularity-Free 6-DOF UR5e Motion Polytopes
+https://aixiv.online/abs/2612.09099	normalized permanent	A Formally Verified Upper Bound $C_{31b} \le 83/120$ on the Four-Letter (DNA) Chvatal-Sankoff Constant in Lean 4
+https://aixiv.online/abs/2612.09100	simplex Gram	Higher Theories and the Algebra of Logoi
+https://aixiv.online/abs/2612.09102	Kronecker permanent	A Formally Verified Upper Bound $C_{96} \le 16933/50000 = 0.33866$ on the Caccetta-Haggkvist Directed Triangle Constant in Lean 4
+https://aixiv.online/abs/2612.09108	simplex Gram	A Formally Verified Upper Bound $\delta_T(\mathrm{CO}) \le 918912684/1000000000$ for the 3D Translative Packing Density of the Regular Cuboctahedron in Lean 4
+https://aixiv.online/abs/2612.09368	Gaussian moments	The Gaussian MMSE curve and all moments do not determine the input law
+https://aixiv.online/abs/2612.09531	Hankel positivity	What low-frequency absorption knows about a spherical black hole: pressure of matter, sharp multipole bounds, and corrections to general relativity
+https://aixiv.online/abs/2612.09632	Eriksson	Limit shapes of lozenge tilings via the reduced parameterization
+https://aixiv.online/abs/2612.09644	regular simplex	Minimum-Volume Projections of a Regular Simplex and Sharp Stability
+https://aixiv.online/abs/2612.09658	Hankel positivity, Stieltjes positivity, Stieltjes representation, elliptic Stieltjes	One positivity on a stack of three-spheres: the Riemann hypothesis read in flat four-space
+https://aixiv.online/abs/2612.09660	Laguerre polynomials, Laguerre product	Certified RP^2 Harmonic-SDP Upper Bounds for Freely Rotating (Congruent) Three-Dimensional Spherocylinder Packings, Formally Verified in Lean 4
+https://aixiv.online/abs/2612.09662	permanent moments	The Distributional Foundations and Limits of Macroeconomic Policy: Household Heterogeneity, Wealth–Earnings Dependence, and Optimal Monetary and Fiscal Policy
+https://aixiv.online/abs/2612.09670	polar threshold	Exact Global Optimality and Uniqueness of the Three-Dimensional Lennard--Jones Clusters $\mathrm{LJ}_8$ and $\mathrm{LJ}_9$: An Unconditional Lean 4 Kernel Proof and a Certified Whole-Box Replay
+https://aixiv.online/abs/2612.09673	Kronecker permanent, permanent moments	Geometry-Independent Directivity Ceilings for Binaural Rigid-Head Acoustic Beamforming via Parity-Reduced Matrix-SOS Semidefinite Programming and Pure Lean 4 Verification
+https://aixiv.online/abs/2612.09675	Laguerre integrals, Laguerre product, Szego positivity, Szegő positivity	\bfseries A Complete Variational Theory of the Two-Dimensional Untruncated Lennard--Jones $(12,6)$ Potential Finite Clusters, $O(\sqrt{N})$ Surface Energy, and Exact Zero-Gap Crystallization in Pure Lean 4
+https://aixiv.online/abs/2612.09679	permanent moments	Exact Chordal-Sparse Lasserre Level-2 Moment-SOS and Lean 4 Certified ε-Optimality Brackets for Looped Hydraulic and 4th-Generation District Heating Networks
+https://aixiv.online/abs/2612.09680	Laguerre function, Laguerre integrals, Laguerre polynomials, Laguerre product	Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact Spectral Densities of Positive Contractions
+https://aixiv.online/abs/2612.09685	simplex moments	Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4
+https://aixiv.online/abs/2612.09699	Eriksson	A coupling-uniform spectral gap for the Langevin dynamics of two-dimensional SU(2) lattice Yang–Mills theory
+https://aixiv.online/abs/2612.09871	regular simplex	The simplex bound for coverings of the three-sphere
+https://aixiv.online/abs/2612.09887	Laguerre function, Laguerre polynomials	A Counterexample to Laguerre Interpolation for Zero-Diminishing Sequences
+https://aixiv.online/abs/2612.09963	Eriksson	Exact Witt-Class Bounds, Bent Cayley Classifications, and Improved Ramsey Multiplicity Constructions
+https://aixiv.online/abs/2612.10031	Stieltjes moment, Stieltjes representation	Resolution of Berndt's Open Problem on Ramanujan's Quartic Stieltjes Continued Fraction
+https://aixiv.online/abs/2612.10101	Eriksson	An independent seven-vertex flag-algebra certificate that the Turán density of the complete 4-graph on five vertices is below 0.69888 (computer-assisted)
+https://aixiv.online/abs/2612.10198	Eriksson, simplex moments	The moment threshold for equal weights in sums of exponentials
+https://aixiv.online/abs/2612.10220	Laguerre polynomials, Laguerre product	Rigorous SE(3) Harmonic-SDP Packing Density Upper Bounds for Freely Rotating Finite Flat-Ended 3D Circular Cylinders
+https://aixiv.online/abs/2612.10249	simplex Gram	Boundary limits for the directional gap of a four-point Weber functional
+https://aixiv.online/abs/2612.10257	Hankel positivity	State counts near Tribonacci place values – Minimal automata, common recurrences and Hankel determinants
+https://aixiv.online/abs/2612.10270	permanent inequality	Random-order entropy bounds for permanents and two conjectures of Gurvits and Samorodnitsky
+https://aixiv.online/abs/2612.10271	Laguerre polynomials	Counterexamples to a Conjecture of Marcus, Spielman, and Srivastava on Mixed Characteristic Polynomials
+https://aixiv.online/abs/2612.10352	Pate conjecture, Pate permanent	Soules' conjecture for real positive semidefinite matrices holds exactly through order five
+https://aixiv.online/abs/2612.10403	Gaussian moments	Independent companions of linear projections: classification in dimension three and counterexamples in dimension four
+https://aixiv.online/abs/2612.10428	Eriksson	Extremal cover times, hitting times and Kemeny's constant on regular graphs
+https://aixiv.online/abs/2612.10439	Laguerre function, Laguerre polynomials	An inequality for polynomials with separated real zeros
+https://aixiv.online/abs/2612.10593	Gaussian moments	A stochastic order for Gaussian Ising cut energies across the Nishimori tilt
+https://aixiv.online/abs/2612.10699	simplex Gram	An Unconditional All-$N$ Closed-Form Upper Bound for Finite Sidon Sets, Quantitative Modular Equidistribution, and Symmetric Window-and-Table Barriers
+https://aixiv.online/abs/2612.10712	Hankel positivity, Stieltjes moment, Stieltjes positivity	Continued fractions for two families of Graham--Knuth--Patashnik recurrences
+https://aixiv.online/abs/2612.10714	Stieltjes moment	Black holes with the same static Love numbers
+https://aixiv.online/abs/2612.10772	Eriksson	The lollipop conjecture and the second-largest hitting time index
+https://aixiv.online/abs/2612.10977	Hankel positivity	Sign changes and counting profiles for Turán determinants of Apéry-like polynomials
+https://aixiv.online/abs/2612.10978	Laguerre polynomials	Non-Holonomicity under Christoffel and Uvarov Transformations of Orthogonal Polynomials
+https://aixiv.online/abs/2612.11082	polar threshold	Orthogonal-Parity Insdel Obstructions for Self-Dual Codes and a Cubic Field-Size Bound for Rate-1/2 Reed-Solomon Codes
+https://aixiv.online/abs/2612.11087	symmetric diagonals	An elliptic curve construction for every $3\times 3$ magic square with six square entries and two lines of squares through the center
+https://aixiv.online/abs/2612.11287	regular simplex	Maximum-volume projections of a regular simplex in codimension two
+https://aixiv.online/abs/2612.11317	Eriksson	Two 43-ray qutrit Kochen–Specker systems: modular obstructions, projector models and Eriksson's Conjecture 11
+https://aixiv.online/abs/2612.11331	Laguerre polynomials	Induced paths and stable substitutions in independence polynomials
+https://hexagonmath.org/2610.00274v1	Stieltjes	Finite Projective Source Geometry for GL2: Abel Resolvents and Central-Jet Degree Laws
+https://hexagonmath.org/2610.00323v1	Pate	A sqrt(17/2) Lower Bound for Depth Reduction in Explainable Planar k-Center Clustering
+https://hexagonmath.org/2610.00584v1	Laguerre	On some positivity properties of the Riemann ΞΞ function
+https://hexagonmath.org/2610.00717v1	Stieltjes	A Proof of Petz's Conjecture on the Scalar Curvature of the Kubo–Mori Metric
+https://hexagonmath.org/2610.00732v1	Stieltjes	Wigner–Yanase–Dyson Metrics Have Monotone Curvature
+https://hexagonmath.org/2611.00087v1	Laguerre	Uniform irreducibility and Galois groups of generalized Laguerre polynomials
+https://hexagonmath.org/2611.00165v1	Pate	Anomalous regularization of passive scalars up to the Obukhov-Corrsin exponent
+https://hexagonmath.org/2611.00264v1	Stieltjes	Wieferich co-occurrence along exponential sequences: a weighted tail estimate and its application to (⋆′)
+https://hexagonmath.org/2611.00416v1	Pate	Convergence Criteria for Measure-Valued Population Dynamics with Mutation and Horizontal Transfer
+https://hexagonmath.org/2611.00448v1	Pate	Points from Processes: Vakarelov’s Dynamic Mereotopology and Whitehead’s Point-Free Program
+https://hexagonmath.org/2611.00483v2	Pate	A lower bound for the Bohr radius of the bidisc
+https://hexagonmath.org/2611.00603v1	Stieltjes	Invariant tensor dimensions as Hamburger moments
+https://hexagonmath.org/2611.00659v1	equicorrelation	The exact FDR–FNR frontier and a separable gap under one-factor Gaussian dependence
+https://hexagonmath.org/2611.01129v4	Laguerre	The real-rootedness threshold for set partitions counted by large blocks
+https://hexagonmath.org/2611.01332v1	Laguerre	The permanent of the complement of the projective plane of order three is minimal
+https://hexagonmath.org/2611.01352v2	Stieltjes	Resolution of Holland's (1977, 1984) problems on Bloch functions and singular Zygmund measures, and other miscellanea
+https://hexagonmath.org/2612.00035v1	Pate	Elliptic curves with large Tate–Shafarevich 2-torsion over quadratic fields of least discriminant
+https://hexagonmath.org/2612.00106v1	Laguerre	A Zeta Integral and its Laguerre-Pólya Class
+https://hexagonmath.org/2612.00134v2	Stieltjes	The Euler–Mascheroni Constant γ: Four-Plane 5,020-Digit Certification, Universal Sondow Prime-Log Obstructions, 10²²⁰ Colossally Abundant RH Envelopes, Open-Problem Epistemology, and Theoretical Frameworks
+https://hexagonmath.org/2612.00384v1	Laguerre	Certified Multi-Cell Laguerre Local Optimality, Kernel-Checked Universal-Cover Rigidity, and Point-Defect Spectroscopy of the Weaire–Phelan (`A15`) Foam
+https://hexagonmath.org/2612.00438v1	Pate	Veronese varieties through general points in every dimension and degree
+https://hexagonmath.org/2612.00440v1	Pate	Anomalous Dissipation for the Navier–Stokes Equations with a Viscosity-Independent Force
+https://hexagonmath.org/2612.00745v1	Stieltjes	Runde, Spronk, and Wiersma's (2026) connected-group and tensor-product problems for Fourier–Stieltjes algebras have negative answers
+https://hexagonmath.org/2612.00858v1	Pate	The Thermodynamic Cost of Heredity
+https://hexagonmath.org/2612.00937v1	Eriksson	E6, E7, their duals and Λ23 are locally optimal lattice quantizers
+https://hexagonmath.org/2612.01055v1	Stieltjes	Noise-Induced Spectral Outliers and Non-Monotonicity in SNR for High-Dimensional Mixture Models
+https://hexagonmath.org/2612.01075v1	Pate	Near-Zone Viscous Dissipation Is Paid by the Source, Not by the Gravitational Wave
+https://hexagonmath.org/2612.01112v2	Pate	The conformal Fisher ladder d2/(d+1)d2/(d+1): spherical Cauchy families, dd-leg tripod extrema, spectral bathtub inequalities, and characterisations of dimension three
+https://hexagonmath.org/2612.01250v1	Pate	Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of S_7
+https://hexagonmath.org/2612.01675v2	Stieltjes	The Spin-1/2 Honeycomb Quantum XY Model Has Zero-Temperature Magnetic Order, Shrinking the 1989 XXZ Gap
+https://hexagonmath.org/2612.01706v1	Laguerre, Pate, Stieltjes	Strong Modulus Marcus Inequality and Sub-Pate Permanental Domination for Rank-One Diagonal Block Matrices Across All m >= 1, k >= 3
+https://hexagonmath.org/2612.01811v2	Pate	On convergence to the target for Wasserstein gradient flows of Maximum Mean Discrepancy with energy kernels
+https://hexagonmath.org/2612.02030v2	Eriksson	Romanoff's constant: new upper and lower bounds and a rigorous enclosure of R0R0​
+https://hexagonmath.org/2612.02217v1	Pate	Satellites Pin Thwaites Glacier's Bed Friction Without Assumed Sliding Laws
+https://hexagonmath.org/2612.02247v1	Stieltjes	Unconditional lower bounds above 11 for the simple length-5 permutation classes
+https://hexagonmath.org/2612.02562v1	Pate	Prophet Inequalities for Present-Biased Selection
+https://hexagonmath.org/2612.02801v1	Stieltjes	Oscillating slopes under a Stieltjes measure: a counterexample
+https://hexagonmath.org/2612.02828v7	permanent	The Chow Rank of the Permanent and Rigidity of First-Derivative Covers in Large Orders
+https://hexagonmath.org/2612.02879v2	permanent	One Universal Tower Makes Elliptic Curves and All Symmetric Powers Permanently Automorphic
+https://hexagonmath.org/2612.02881v2	permanent	Joint Sato–Tate Law Proved for Elliptic Curve Pairs in Every CM Frobenius Class
+https://hexagonmath.org/2612.03025v2	Pate	The price of a shared bit is the energy of a hypersurface: Euclidean tensor prices and the Steiner ladder in four dimensions
+https://hexagonmath.org/2612.03088v1	Pate	Lean formalization of OpenAI English proof of AEC eventual categoricity
+https://hexagonmath.org/2612.03177v1	permanent	Directed Shortest Paths and Minimum-Cost Arborescences with Integer Weights in O(mlog⁡log⁡log⁡n)O(mlogloglogn) Time
+https://hexagonmath.org/2612.03259v1	Pate	How Much Coordination Can Finite Knowledge Guarantee?
+https://hexagonmath.org/2612.03295v1	permanent	Counting satisfying assignments with the permanent of a zero-free matrix
+https://hexagonmath.org/2612.03377v1	Eriksson	Ahlfors regular spaces with regular maps to the real line admit bi-Lipschitz embeddings into Euclidean space
+https://hexagonmath.org/2612.03419v2	Pate	Vacuum transport without a prescribed wavelength
+https://hexagonmath.org/2612.03488v2	Pate	Onsager's conjecture at the critical exponent. I. The Besov case
+https://hexagonmath.org/2612.03543v3	permanent	The Chow Rank of the Determinant Exceeds 2n−12n−1
+https://hexagonmath.org/2612.03549v3	permanent	The Border Chow and Tensor Ranks of the 4×44×4 and 5×55×5 Permanents
+https://hexagonmath.org/2612.03550v3	permanent	Limits of Coupled Flattenings and Polynomial Certificates for the Permanent
+https://hexagonmath.org/2612.03551v3	permanent	Local Multipliers and Sums of Products: Signed Cancellation on Every Open Set
+https://hexagonmath.org/2612.03587v1	Pate, normalized complex Gaussian moments, permanent	Log-Convexity of Normalized Complex Gaussian Moments and the Permanent Conjectures of Pate and Yuan--Parrilo
+https://hexagonmath.org/2612.03650v2	permanent	An Explicit, Asymptotically Sharp Lower Bound for the Chow Rank of the Permanent
+https://hexagonmath.org/2612.03669v2	Pate	Grothendieck–Katz Conjecture Proved in Every Rank for Generic Curves of Large Genus
+https://hexagonmath.org/2612.03766v3	permanent	The Chow Rank of the Permanent: Barriers, Border Ranks, and Asymptotic Rigidity
+https://hexagonmath.org/2612.03827v1	permanent	Tight Bounds for Online Forest Partitioning
+https://hexagonmath.org/2612.03980v1	permanent	The Map Is Not the Territory: When Zero-sorry Lean Proofs Quietly Change the Theorem in Claude's VP≠VNPVP=VNP and OpenAI's N9/4N9/4 Releases
+https://hexagonmath.org/2612.04068v3	permanent	The Limits of Rational Expectations
+https://hexagonmath.org/2612.04069v1	permanent	Two Explicit 136-Vertex (6,8)-Ramsey Graphs Proving R(6,8) >= 137 via Blue-Triangle Obstruction Surgery
+https://hexagonmath.org/2612.04326v1	permanent	Permanent cuts in Luce permutations and the information in two split trees
+https://hexagonmath.org/2612.04493v1	permanent	The Tetranacci Rauzy Tile Is a Closed Three-Ball
+https://hexagonmath.org/2612.04517v1	simplex	The Eisenbud–Goto inequality for simplicial toric surfaces and partial bounds in arbitrary dimension
+https://hexagonmath.org/2612.04554v1	simplex	Analytic, Geometric, and Slice Rank of 3-Tensors: Realisable Oscillation Patterns, Cyclic-Arc Simplex Tensors, and Weighted G-Stable Rank Rounding
+https://hexagonmath.org/2612.04673v2	permanent	Exact Determinantal Complexity of Universal Sums of Products of Linear Forms
+https://hexagonmath.org/2612.04674v2	permanent	Super-Exponential Border Chow Rank of Inversion-Weighted qq-Permanents over Arbitrary Fields
+https://hexagonmath.org/2612.04676v2	equicorrelation, permanent	A Sharp Joint Carlen–Lieb–Loss Inequality for the Permanent and Determinant of Complex Matrices
+https://hexagonmath.org/2612.04687v1	Stieltjes	The Ball Fails to Minimize the Variance of Euclidean Distances in Dimensions Five and Higher
+https://hexagonmath.org/2612.04756v2	simplex	Minimum-Volume Projections of a Regular Simplex and Sharp Stability
+https://hexagonmath.org/2612.04775v1	permanent	Fluctuations of the complex Gaussian permanent
+https://hexagonmath.org/2612.04782v1	permanent	Minimum permanents of regular matrices at vanishing density: progress on three conjectures of Minc and Ryser
+https://hexagonmath.org/2612.04849v1	simplex	Higher-Order Slice-Rank Stability, Weighted G-Stable Rank Rounding, Non-Commutative Rank, and Complete Classification of Geometric Rank <= 3 Tensors
+https://hexagonmath.org/2612.04874v1	Stieltjes	Sharp Stiff-Fluid Sound Asymptotics and Sectorial Bounds for Causal Relaxation Systems
+https://hexagonmath.org/2612.04881v1	simplex	Moments of the shifted prime-divisor functions over Shifted Primes
+https://hexagonmath.org/2612.04921v1	simplex	Universal Gaussian energy minimization at the deep holes of E6∗E6∗​ and the Coxeter-Todd lattice K12K12​
+https://hexagonmath.org/2612.04928v2	simplex	Pairwise local optimality and rigidity in Gaussian k-means
+https://hexagonmath.org/2612.04979v1	permanent	Uniform Finite Survival for Reciprocal Mersenne Subsums at Exact Denominators
+https://hexagonmath.org/2612.05005v1	Stieltjes	Continuous Euclidean Transport
+https://hexagonmath.org/2612.05022v2	simplex	A counterexample to Plurality is Stablest for many candidates
+https://hexagonmath.org/2612.05078v1	permanent	On the support of a product of linear forms, weighted permanents and additive bases
+https://hexagonmath.org/2612.05094v1	simplex	The maximum volume of maximal hollow lattice polytopes
+https://hexagonmath.org/2612.05132v3	simplex	Cosmic-Ray Air Showers Rule Out Pure Protons Above Five Quintillion Electron Volts
+https://hexagonmath.org/2612.05242v2	simplex	Weak Mixing of Billiards in Convex Polytopes
+https://hexagonmath.org/2612.05283v1	simplex	Sharp hardness for MAX-kk-CUT
+https://hexagonmath.org/2612.05360v1	simplex	When Is the Conditional E-Variable Growth-Rate Optimal? Exact Reverse Information Projections for k-Sample Exponential Families
+https://hexagonmath.org/2612.05369v1	simplex	The Exact Asymptotic Diameter of the dd-Dimensional ndnd Rubik's Hypercube
+https://hexagonmath.org/2612.05393v1	simplex	A note on the topological types of Wasserstein spaces and metric-valued LpLp spaces
+https://hexagonmath.org/2612.05415v1	permanent	The sharp partial-theta threshold for collision-weighted permanents and path sums
+https://hexagonmath.org/2612.05493v2	simplex	A counterexample at n = 30 to Conjecture 6.39 of Adams et al. on FindStat Statistic 494
+https://hexagonmath.org/2612.05558v1	Eriksson	The Sharp Logarithmic Sobolev Inequality for a Sphere in a Linear Field
+https://hexagonmath.org/2612.05562v1	permanent	$\NPR\neq\PARR$, $\Sigma_2^{\RR}\neq\PARR$, and $\BIPR\neq\PARR$
+https://hexagonmath.org/2612.05648v1	simplex	Complete integer factorization strictly below the heuristic GNFS constant (64/9)^(1/3) under RH and Dirichlet GRH: two-tier multi-field OneNorm cascade, independent-fan Poisson collapse, and scoped structural obstructions
+https://hexagonmath.org/2612.05690v1	simplex	Three Simultaneous Neighbourhoods and a Machine-Checked Upper Bound of 23.6k23.6k for Three-Colour Diagonal Ramsey Numbers
+https://hexagonmath.org/2612.05804v1	simplex	From Pairwise Decoding to Purification and Quantum Theory
+https://hexagonmath.org/2612.05896v2	Eriksson	Clifford Minor Inequalities, Eriksson's Conjectures, and the Marcus-de Oliveira Conjecture
+https://hexagonmath.org/2612.05953v1	simplex	Non-Archimedean Simplicial Volume of Three-Manifolds and Approximation in Towers
+https://hexagonmath.org/2612.05965v3	simplex	Product Inequalities for Simplicial Volume
+https://hexagonmath.org/2612.05981v1	Laguerre	Improved constants in a Fourier extremal problem: the least quadratic non-residue and the least prime in an arithmetic progression under GRH
+https://hexagonmath.org/2612.06018v1	simplex	Arithmetic tensor geometry and algebraic topology
+https://hexagonmath.org/2612.06093v2	simplex	Parallel Convex Minimization on ℓpℓp​ Balls
+https://hexagonmath.org/2612.06115v1	simplex	Simplex coverings and sharper lower bounds for asymptotic Wilf density
+https://hexagonmath.org/2612.06171v1	permanent	Superpolynomially many limit cycles in planar polynomial systems
+https://hexagonmath.org/2612.06203v1	permanent	The ADE Kernel-Lattice Tower, E_8 Permanent All-Base Disconnection, and Higher-Rank Toric Flops of Positive-Definite Nahm Sums
+https://hexagonmath.org/2612.06218v1	permanent	Unitary divisibility commutators Rational similarity and nilpotency thresholds
+https://hexagonmath.org/2612.06263v1	permanent	Planar field-Ising and 3- and 4-state Potts polynomials, and the third replica moment of the 2D Edwards–Anderson model, are VNP-hard
+https://hexagonmath.org/2612.06265v1	simplex	Curved Simplex Hilbert Transforms in Every Dimension N ≥ 4 and Anisotropic Twisted Paraproducts
+https://hexagonmath.org/2612.06339v8	permanent	Independent transversals under a union condition
+https://hexagonmath.org/2612.06445v3	permanent	Predictable Volatility Breaks Bonferroni: Sharp Asymptotics and Certified Failures of Student Multiple Testing
+https://hexagonmath.org/2612.06512v1	permanent	Pairwise distinct permanental minors of random binary matrices
+https://hexagonmath.org/2612.06612v2	Stieltjes	One positivity on a stack of three-spheres: the Riemann hypothesis read in flat four-space
+https://hexagonmath.org/2612.06669v1	permanent	One more copy. How independent tests reveal hidden generators
+https://hexagonmath.org/2612.06719v2	simplex	Maximum convex-hull volume of polycubes with one more cell than a simplex
+https://hexagonmath.org/2612.06787v1	Stieltjes	Resolution of Berndt's Open Problem on Ramanujan's Quartic Stieltjes Continued Fraction
+https://hexagonmath.org/2612.06815v1	Pate	PSPACE-Completeness of Generalized Surface (k, 1)-Sprouts and Local Incidence and Partition-Escape Obstructions for Capacity-3 and Planar Sea-Face Simulations
+https://hexagonmath.org/2612.06836v1	simplex	The simplex bound for coverings of the three-sphere
+https://hexagonmath.org/2612.06950v1	simplex	Sharp Putinar degrees at transverse intersections: Products of constraints and the first missing face
+https://hexagonmath.org/2612.06974v1	Laguerre	A Counterexample to Laguerre Interpolation for Zero-Diminishing Sequences
+https://hexagonmath.org/2612.07017v1	Pate	Plasma Echoes Suppress Collisionless Heating in Magnetized Turbulence
+https://hexagonmath.org/2612.07028v1	simplex	Coladangelo’s CHSH test certifies maximal entanglement without cross penalties
+https://hexagonmath.org/2612.07052v1	Stieltjes	The Prime Jacobi Operator as a Spectral Corollary of the Riemann Hypothesis
+https://hexagonmath.org/2612.07058v2	permanent	Sharp bounds for rectangular permanents with prescribed slice sums
+https://hexagonmath.org/2612.07243v2	permanent	On the cross number conjecture of Gao and Wang for finite abelian pp-groups
+https://hexagonmath.org/2612.07244v1	permanent	Transcendental-Free Synaptic Tensor Learning on Dyadic Lattices: Divisive Dendritic Shunting, Dead-Zone Shortcut Dichotomies, Backpropagation-Free Three-Factor Plasticity, and Lean 4 Formalization
+https://hexagonmath.org/2612.07249v1	Stieltjes	Weighted Calderón formulas and domains of functions of sectorial operators
+https://hexagonmath.org/2612.07251v1	simplex	Direct Exact F_113 and F_257 State-Sum Separation of an Irreducible Fake RP^4 and Un-Split Exotic 4-Manifold Pairs
+https://hexagonmath.org/2612.07270v3	simplex	Limits of uniform linear extensions are extremal: proof of conjectures of Brightwell–Luczak and Vershik
+https://hexagonmath.org/2612.07272v1	simplex	The infimum of the top-kk Switch load-balancing loss
+https://hexagonmath.org/2612.07335v1	Stieltjes	An Arithmetic Criterion for Non-Holonomicity and Its Application to Continued Fractions for Euler’s Constant
+https://hexagonmath.org/2612.07387v1	simplex	Zero-Doubling 4/3 Planar Half-Integral Metric TSP: Gadget-Tait (B_2 <= 1/12) and the Series-Parallel Closing Law
+https://hexagonmath.org/2612.07403v1	permanent	Smaller circuits for permanents and hafnians
+https://hexagonmath.org/2612.07424v1	Eriksson	Extremal cover times, hitting times and Kemeny's constant on regular graphs
+https://hexagonmath.org/2612.07578v2	Pate, permanent	Soules' conjecture for real positive semidefinite matrices holds exactly through order five
+https://hexagonmath.org/2612.07591v1	simplex	Geometric domination in lattice grids: the order n^{2/3}, higher dimensions, lattice polygons, multiple domination and related collinearity problems
+https://hexagonmath.org/2612.07592v2	permanent	Monotone approximation of the permanent near the all-ones matrix: a sharp threshold, the partition principle and random formulas
+https://hexagonmath.org/2612.07625v1	Laguerre	An inequality for polynomials with separated real zeros
+https://hexagonmath.org/2612.07646v2	Pate	Short answers to four questions on degrees, distances and eigenvalues of graphs
+https://hexagonmath.org/2612.07730v1	Stieltjes	P-recursiveness of Stieltjes coefficients for polygamma functions on arithmetic progressions
+https://hexagonmath.org/2612.07766v1	Pate	Eight Times the Power at Most Doubles the Proven Limit on the Heat a Flow Can Take from a Wall
+https://hexagonmath.org/2612.07797v1	simplex	A sharp simplex bound counting only positive weights in ReLU network compression
+https://hexagonmath.org/2612.07799v1	permanent	Sharp Bounds and Exact Recovery from Local Visit Counts in Closed-Walk Expansions of the Permanent
+https://hexagonmath.org/2612.07896v1	permanent	Proofs of Two Permanent Congruences]{Proofs of Two Permanent Congruences
+https://hexagonmath.org/2612.07967v1	Laguerre	Non-Holonomicity under Christoffel and Uvarov Transformations of Orthogonal Polynomials
+https://hexagonmath.org/2612.08014v1	Laguerre	Specht's (1965) Zero-Location Problem Solved for Hermite and Laguerre Polynomials
+https://hexagonmath.org/2612.08200v1	simplex	From continuous potentials to matrix multiplication
+https://hexagonmath.org/2612.08205v1	permanent	The path has the most zero forcing sets of every size
+https://hexagonmath.org/2612.08324v1	simplex	A fourth-root law for tidal recovery from clocks: Four sharp cases and a fixed class without a limit
+https://hexagonmath.org/2612.08333v2	simplex	The probability that a Gaussian random polynomial is Hurwitz or Schur stable
+https://hexagonmath.org/2612.08373v1	Stieltjes	Counting Positive Spectral Lines from Finite Stieltjes Samples with an Unknown Offset
+https://hexagonmath.org/2612.08380v1	permanent	All fixed moments of the Haar permanent and the law of a square block
+https://hexagonmath.org/2612.08382v1	permanent	Photon correlations and classical simulation of Haar boson sampling
+https://hexagonmath.org/2612.08449v1	Eriksson	Row exchanges, worst Fourier blocks and optimal positive measurement arrays
+https://hexagonmath.org/2612.08452v1	simplex	Formalized Algebraic Coding Theory: Fundamental Bounds, the MacWilliams Identity, and the Perfect Hamming-Simplex Family in Lean 4
+https://hexagonmath.org/2612.08485v1	simplex	Exact Rational Linear Algebra, Farkas' Lemma, Linear Programming Duality, and von Neumann's Minimax Theorem in Lean 4
+https://hexagonmath.org/2612.08506v1	simplex	Parallel Query Depth for Smooth Convex Minimization on ℓ_p Balls and General Convex Bodies
+https://hexagonmath.org/2612.08558v1	simplex	The sharp constant for reducing quantum state discrimination to pairs
+https://hexagonmath.org/2612.08559v1	Pate	Minimum dissipation for a reversible binary signal. A strict gap between exact and approximate realization
+https://hexagonmath.org/2612.08596v1	permanent	The sharp exponential constant in the permanent-on-top problem
+https://hexagonmath.org/2612.08801v1	simplex	An improved lower bound for the density of ball coverings in three dimensions
+https://hexagonmath.org/2612.08827v1	permanent	Cyclic flats and nowhere-zero vectors in positive characteristic
+https://hexagonmath.org/2612.09050v1	simplex	Maximum-volume projections of a regular simplex in codimension two
+https://hexagonmath.org/2612.09055v1	Laguerre	Induced paths and stable substitutions in independence polynomials
+https://hexagonmath.org/2612.09114v1	simplex	Continuity of the Phase Transition in Three- and Higher-Dimensional Classical XYXY, Villain, and Complex Scalar O(2)O(2) Models
+https://hexagonmath.org/2612.09177v1	Laguerre	Equally Spaced Zeros Determine the Sharp Mesh in a Four-point Laguerre Inequality
+https://hexagonmath.org/2612.09293v1	permanent	The Maximum Number of Directed 1-Factors in Tournaments
+https://hexagonmath.org/2612.09338v1	simplex	Explicit Positive Lebesgue Measure of Multidimensional Limit Points of Consecutive Normalized Prime Gaps
+https://hexagonmath.org/2612.09371v1	Pate, simplex	Explicit Uniform Frequencies of Small Multi-Prime Gaps and Distinct Gap Lengths
+https://hexagonmath.org/2612.09381v1	simplex	Exponential Imperfection-Degree Dependence of Ordinary Slice-Rank Descent
+https://hexagonmath.org/2612.09427v1	simplex	Infinite games and nonprojective symmetries of four-dimensional convex bodies
+https://hexagonmath.org/2612.09482v2	simplex	Borsuk's Five-Part Theorem for Cospherical Sets in Four Dimensions
+https://hexagonmath.org/2612.09500v1	permanent	Optimal Inverse Histories and Component Energies for the Collatz Map
+https://hexagonmath.org/2612.09540v1	Hankel positivity	One-jump counterexamples to third-order Hankel positivity for double Hoggatt transformations
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-27-000002	Laguerre function	BrandonMYates/csordas-comparator
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-27-000019	normalized permanent, permanent inequality	yuhangshi888/sun-cotangent-permanent-counterexample-lean
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-25-000018	Hankel positivity	Irrationality of the Riemann zeta value at five
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-03-000005	regular simplex	Optimal Information and Concavification in Bayesian Persuasion
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-08-000007	permanent inequality	Sharp robustness and stability of the four-row permanent inequality
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000007	Gaussian moments	Classical theorems of Fröhlich and Spencer: the Kosterlitz–Thouless transition, massless phases of abelian gauge theories, and Anderson localization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-16-000020	simplex Gram	The augmented Descartes theorem in every dimension, its converses, and Soddy's two spheres
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-22-000017	permanent inequality	Counting Steiner triple systems: Wilson (1974) and Linial–Luria (2013)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-27-000017	Hankel positivity	Bounds for the iteration x ↦ a mod x
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000015	Gaussian moments	QuarticPairing: the pairing of the twists in Conjecture 1.2 of David, Dunn, Hamieh and Lin
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000033	Gaussian moments	BKT asymptotics for the quenched free energy of hierarchical pinning
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000005	simplex Gram	The Heine–Shephard problem
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000016	Gaussian moments	Erdős–Kac theorem
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-20-000017	Gaussian moments	Cutoff phenomenon for fast diffusion and porous medium equations
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-21-000004	regular simplex	The Dehn–Hadwiger invariant in four dimensions
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-21-000005	permanent inequality	Numerical Linear Algebra, Explained: Twenty Problem Resolutions
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000016	polar threshold	Tensor stability and flat orthogonal optimization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000078	normalized permanent	Exact Simultaneous Leakage-Free State Preparation in Arbitrarily Many Localized Two-State Subspaces of an Infinite Ammann–Beenker Graph
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-02-000010	Gaussian moments	Discrete wave turbulence for a coupled system of quintic Schrödinger equations, formalized in Lean 4
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000017	regular simplex	Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000037	symmetric diagonals	Exact Leakage Coupling and Local Cancellation in an Infinite Ammann–Beenker Graph
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000045	Gaussian product conjecture	Exact ranks of congruent number curves: all n ≤ 113, all primes below 337 and six primes up to 593, without BSD
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000089	normalized permanent	Exact Two-Qubit Product-State Preparation without Leakage on an Infinite Ammann–Beenker Graph
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000012	polar threshold	Quantitative Sendov Critical-Gap Bounds: Complex Quartic Lower Bound 31/100, Certified Refutation of the 3/10 Conjecture, and All-Degree Structural Barriers
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000043	Gaussian product conjecture	PSD Characterization of the Global Alignment Kernel and All-Bandwidth Gaussian Counterexample
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000032	Gaussian product conjecture	Dimension-uniform same-set counting for the Gaussian law of BKLM Conjecture 6.1
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000044	Gaussian moments	Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value Theorems for ζ(s) Under RH
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000045	normalized permanent	The stochastic corrector collapses at large copy number below the Eigen threshold qσ = 1
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000012	regular simplex	An 86-Part Borsuk Partition in Eight Dimensions
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000018	Gaussian product conjecture	Unconditional Algebraic, Diophantine, and Cohomological Core of Stelzig's (2022) Refined Betti and 3-Fold Problems and Maximal Frolicher Non-Degeneracy
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000031	Laguerre function	Hayman-Lingham Problem 2.74: no 2p + 2 consecutive zero Taylor coefficients in V_{2p}
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-10-000050	normalized permanent	Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000012	Eriksson	Erdős Problem 1033: a triangle of degree sum more than 4574n/3125 in every graph with more than n²/4 edges, for every n, and the exact value h(3682) = 5390
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000029	simplex moments	Muller's ratchet clicks in finite time: the infinite-dimensional Fleming-Viot ratchet diffusion
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000046	Gaussian moments	Four-Moment Martingale Option Pricing: Uniform Black-Scholes Dominance and Globally Regularized Two-Gaussian Mixtures
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000048	Gaussian moments	Yang-Mills mass gap: a reduction of the transfer gap to collar decay
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000061	simplex moments	The two-type Ξ-Fleming–Viot process with frequency-dependent selection: well-posedness and moment duality
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000002	Eriksson	Rational Upper Bounds on the Sum-Difference Exponent and C_3a (C_3a <= 4687684450769913/3593842235630380)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000056	Eriksson	Bilinear algorithms below 5m products and tensor-rank bounds for 3x2 by 2xm matrix multiplication
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000019	regular simplex, simplex Gram	Shields and Kazarinoff inequalities for closed simplex faces
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000022	Gaussian moments	Néel order for small frustration in the 2D spin-1/2 J1-J2 Heisenberg antiferromagnet, given two computer checks, and its unique ground state
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000043	Gaussian moments, Stieltjes moment	The Spin-1/2 Honeycomb Quantum XY Model Has Zero-Temperature Magnetic Order, Shrinking the 1989 XXZ Gap
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000057	Gaussian product conjecture	Powerful Numbers, Greatest Prime Factors, Ramsey Partitioning, and WOWII Graph Disproofs IV
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000061	Hankel positivity	Explicit Degree Bounds for Integrated Polynomial Detection of Off-Critical-Line Zeros
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000088	permanental dominance	Lieb's permanental dominance conjecture for ordinary immanants and its equality cases
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000125	Eriksson	A Lean proof of the Komlós discrepancy bound 6.8386
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000129	normalized permanent	Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000038	Gaussian product conjecture	Pauli-rotation pairs, the level-6 angle reduction, and the finite core of Theorem F, toward Wang and Zhang's four-qubit generalized semi-Clifford conjecture
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000121	Gaussian product conjecture	Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000222	Eriksson	Positive Ricci curvature, collapse, and Euclidean distortion: a Lean formalization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000250	Gaussian moments	Correlation, Quantum Coherence, and Multipartite Entanglement in Truncated Möbius Systems
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000317	Gaussian moments	Sharp moment comparisons for real Gaussian chaoses
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000015	permanent inequality	Square-root cancellation for the signs of Latin squares (Alpoge)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000037	Gaussian moments	Global and one-point fluctuations of uniform alternating sign matrices
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000082	simplex Gram, simplex moments	Erdős Problem #30 / Ben Green #31 / Tao Constant 5a: All-N Closed-Form Sidon Bound, Modular Equidistribution, and Wishart–Tao Separation
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000040	Laguerre function, Laguerre polynomials, Laguerre product	Stieltjes continued fractions, weighted Motzkin paths, and q-Meixner polynomials for generalized q-Fishburn series
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000166	regular simplex, simplex Gram	Upper Bound on the 3D Translative Packing Density of the Regular Tetrahedron (delta_T(T) <= 367565074 / 1000000000)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000010	regular simplex, simplex Gram	Upper Bound on the 3D Translative Packing Density of the Regular Truncated Cube (delta_T(TC) <= 976556065 / 1000000000)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000053	Gaussian moments	Mass gap, correlation length and equation of state of the critical three-dimensional Ising model in a magnetic field
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000071	regular simplex, simplex Gram	Upper Bound on the 3D Translative Packing Density of the Regular Cuboctahedron (delta_T(CO) <= 918912684 / 1000000000)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000088	Gaussian moments	A criterion for the Elliott–Halberstam conjecture using Dirichlet zeros in a common window
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000037	Gaussian moments	Stable particles and scattering states in the 3D Ising scaling limit, from cited results
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000196	Gaussian moments	Massive scaling limit, mass gap and nonlinear response of the three-dimensional Ising model above the Curie point
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000276	Gaussian moments	Timing Alone Catches Single Molecules Secretly Burning Energy
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000321	regular simplex, simplex Gram	Erdős Problem 174: every non-degenerate simplex is Ramsey
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000059	Gaussian moments	Quantum particles in the Anderson model are shown to diffuse in certain random lattices at weak disorder
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000109	polar threshold	Sharp maximum and two-sided panel bounds with spare capacity
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000141	normalized permanent	Simultaneous next wins, normalized frequencies and affine rank
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000165	regular simplex	A sharp simplex bound counting only positive weights in ReLU network compression
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000187	Laguerre function, Laguerre polynomials	Rectangular Laguerre Wronskians and generalized Umemura polynomials
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000201	Laguerre function	Beam-splitter states of Fock-bounded pure states need not be extreme Wigner-positive states (OQM F17)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000208	Gaussian product conjecture	Terai's Conjecture for Primitive Pythagorean Triples with c ≡ 5 (mod 8)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000211	Gaussian moments, Gaussian product conjecture	The Wishart product inequality and spectral correlation

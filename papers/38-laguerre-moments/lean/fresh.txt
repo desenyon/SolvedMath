@@ -1,0 +1,2 @@
+0f97328e00e13682642f3813418322a9fe0d5be7f43437fac68f53a450c16eb5  .lake/second.ndjson
+Fresh build and comparison passed

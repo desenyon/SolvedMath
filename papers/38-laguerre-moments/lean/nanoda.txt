@@ -1,0 +1,6 @@
+.lake/full-closure.ndjson: OK
+Sun Dec 27 21:09:52 UTC 2026
+Checking all exported declarations with nanoda
+nanoda accepted the export
+0f97328e00e13682642f3813418322a9fe0d5be7f43437fac68f53a450c16eb5  .lake/full-closure.ndjson
+Sun Dec 27 21:15:13 UTC 2026

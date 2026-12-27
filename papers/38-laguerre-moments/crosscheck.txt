@@ -1,0 +1,4 @@
+175 exact permanent comparisons, including replication zero
+Unshifted and shifted order-six Hankel tests passed for all nonconstant samples
+442 square coefficient comparisons through degree 16
+Five joint moment and support matrices of order 36 passed

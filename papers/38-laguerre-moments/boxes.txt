@@ -1,0 +1,4 @@
+normal 437 boxes with disjoint interiors and correct total volume
+Zoned false 582 boxes with disjoint interiors and correct total volume
+Zoned true 136 boxes with disjoint interiors and correct total volume
+Corner referrals 3

@@ -1,0 +1,781 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Res}{\operatorname{Res}_{z=0}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\code}[1]{\texttt{#1}}
+\date{27 December 2026. Research draft.}
+\title[Moments of repeated permanents]{Stieltjes moments of repeated permanents for a shifted identity and a regular simplex}
+\hypersetup{pdftitle={Stieltjes moments of repeated permanents for a shifted identity and a regular simplex},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Let $J_k$ be the all-ones matrix of order $k$. For every $m\ge4$, $a>0$
+and $a+mb\ge0$, the numbers $\per(J_k\otimes(aI_m+bJ_m))/(k!)^m$
+are the moments of a probability measure on the nonnegative half-line.
+This includes the Gram matrix of a regular simplex. The main step is
+a probability law on a fixed rectangle that represents the square of
+a Laguerre function simultaneously for all degrees and both signs of
+its argument. We construct the law from decreasing densities obtained
+by integrating along parabolic arcs. A finite set of polynomial
+enclosures proves the required derivative inequality. The proof,
+including these enclosures, is formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{The two families}
+Write $J_m$ for the $m$ by $m$ matrix with every entry equal to one.
+For an $m$ by $m$ matrix $M$ put
+\[
+ F_k(M)=\frac{\per(J_k\otimes M)}{(k!)^m},\qquad k=0,1,\ldots,
+\]
+with the empty permanent equal to one. Write $S_m$ for the matrix
+with diagonal entries one and all other entries $-1/(m-1)$.
+
+\begin{theorem}\label{main}
+Let $m\ge4$, $a>0$ and $a+mb\ge0$. For $M=aI_m+bJ_m$
+there is a Borel probability measure $\mu_M$ on $[0,\infty)$ with
+\[
+ F_k(M)=\int t^k\,\dd\mu_M(t)\qquad(k\ge0).
+\]
+In particular this holds for $S_m=\frac{m}{m-1}(I_m-J_m/m)$.
+\end{theorem}
+
+The cases $b\ge0$ and $M=S_m$ answer both parts of Eriksson's
+Open Problem 7.3 \cite[p.~26]{E}. The endpoint is singular, and the
+proof uses only limits of individual moments there. The conclusion
+requires a single measure to work at every replication order. This
+distinction matters for the relation to Pate's inequality \cite{P}.
+Peng and Wu \cite[Secs.~1.1 and 8.4]{PW} prove log-convexity for
+normalized complex Gaussian moments and discuss further consequences
+conditional on a Stieltjes representation. Our result concerns the
+specific matrices in Theorem~\ref{main}. The general positive
+semidefinite case remains outside its scope.
+
+Eriksson \cite{E,E2} gives a polar method for small rank, the
+Laguerre integral used below, a three-variable theorem and finite
+Hankel tests at regular simplices. An earlier manuscript in this
+series treats $S_4$ separately \cite{Tetra}. The new ingredient for
+arbitrary dimension is the following product identity. Set
+\[
+ L_k(u)=\sum_{j=0}^k\binom{k}{j}\frac{(-u)^j}{j!},\quad
+ \B(u)=\sum_{j\ge0}\frac{u^j}{(j!)^2},\quad
+ W_{d,k}(t)=\e^{dt}L_k(-2dt),\qquad q=(2k+1)d.
+\]
+
+\begin{theorem}\label{square}
+There is a probability law for $(X,Y)$ on $[-2,2]\times[0,4]$ such that
+\begin{equation}\label{pair}
+ W_{d,k}(t)^2=\E\big[\e^{Xt}\B(qYt)\big]
+ \qquad(d=\pm1,\ k\ge0,\ t>0).
+\end{equation}
+\end{theorem}
+
+In the classical Laguerre product formula a Laguerre function of the
+same degree remains under the integral, with an oscillatory weight
+\cite{K,V}. In \eqref{pair} the degree occurs on the right only
+through the dilation $q$. After a Laplace transform, this allows
+one to remove two factors at a time with positive mixing weights.
+
+\section{Removing pairs}
+
+Call a real sequence $f$ positive on polynomial tests if
+$\sum c_jf_j\ge0$ whenever $\sum c_j t^j\ge0$ for all $t\ge0$,
+with finite sums. This property passes through pointwise limits,
+positive integrals with integrable coordinates, and multiplication
+of $f_j$ by $C r^j$ for $C,r\ge0$.
+
+\begin{lemma}\label{compact}
+If $f$ passes these tests, $f_0=1$ and $f_j\le D^j$ with $D>0$,
+then $f$ has a representing probability measure on $[0,D+1]$.
+\end{lemma}
+\begin{proof}
+Put $R=D+1$. If $P$ is nonnegative on $[0,R]$, then
+$P(t)+C(t/R)^n$ is nonnegative on the half-line for all sufficiently
+large $n$ and one fixed $C$. Indeed, on $[R,\infty)$ one can take
+$C$ to be the sum of the absolute coefficients of $P$ weighted by
+the corresponding powers of $R$. The added test contributes at most
+$C(D/R)^n$, so $f$ also passes the interval tests. In the product
+topology on sequences, a separating continuous linear functional
+depends on only finitely many coordinates. Subtracting its separating
+constant from its zeroth coefficient would give a failed interval
+test if $f$ lay outside the closed convex hull of $(t^j)_j$ for
+$0\le t\le R$. Finite convex combinations are moment sequences
+of atomic probabilities. The image of the weakly compact space of
+probabilities on this interval under the moment map is closed.
+\end{proof}
+
+We need an initial case in which the argument of $L_k$ varies
+with $k$.
+\begin{lemma}\label{vary}
+For $x\ge0$, the sequence $L_k(-(2k+1)x)$ passes the polynomial tests.
+\end{lemma}
+\begin{proof}
+For $x=0$ use evaluation at one. Otherwise set $c=x/2$ and take
+$\alpha\in(0,\pi/2)$ with $\alpha\tan\alpha=c$. For $0<u<\alpha$ put
+\[
+ h=\sqrt{u\cot u/c},\quad s=\sqrt{u\tan u/c},\quad
+ v=\pm\sqrt{1-s^2},\quad H=\sqrt{1+h^2},
+ \quad z=\tfrac12(Hv-1+\mathrm i hs).
+\]
+Use continuous endpoint values. The two arcs start on opposite sides
+of zero and meet at $u=\alpha$. With $r=(h-\mathrm i s)/(H-v)$,
+direct multiplication gives $zr=(hv+\mathrm i Hs)/2$ and
+$r^2=1+1/z$. As $chs=u$ and $s=h\tan u$, $\e^{xz}r$ is real
+and positive. Differentiation gives
+\[
+ \frac{z'}{zr}=\frac{h'}H+\mathrm i\frac{s'}v .
+\]
+Thus the imaginary part of
+$\e^{(2k+1)xz}(1+1/z)^k\,\dd z/z$ on each arc is
+$(\e^{xz}r)^{2k+1}(s'/v)\,\dd u$.
+For a nonnegative polynomial test the corresponding linear combination
+has nonnegative imaginary integral along the positive arc and the
+reverse of the negative arc. This follows also by monotonicity of the
+imaginary part of a primitive in the open upper half-plane, so no
+endpoint derivative bound is needed. For each $k$ the imaginary integral
+from the positive to the negative real endpoint is $\pi$ times the
+constant term of $\e^{(2k+1)xz}(1+1/z)^k$. Indeed only the logarithm
+in the primitive has an imaginary jump, since all coefficients are real.
+This constant term is precisely $L_k(-(2k+1)x)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{square}]
+For $A>m$ and $y\ge0$ consider the sequence
+\[
+ I_m(A,y)_k=\int_0^\infty \e^{-At}W_{d,k}(t)^m\B(qyt)\,\dd t .
+\]
+The sign $d$ stays fixed. We claim this sequence passes the tests.
+For $m=0$ the value is $A^{-1}\e^{qy/A}$. For $m=1$ use
+\begin{align*}
+ &\int_0^\infty \e^{-ct}L_k(-rt)\B(zt)\,\dd t\\
+ &\hspace{12mm}=\frac{\e^{z/c}}c
+ (1+r/c)^k L_k\left(-\frac{zr}{c(c+r)}\right),
+ \qquad c>0,\quad c+r>0 .
+\end{align*}
+To check the identity, integrate each term of $L_k$ against the
+series for $\B$. The coefficient of $(r/c)^j$ after removing $c^{-1}$
+is $\binom{k}{j}\sum_{n\ge0}\binom{n+j}{j}(z/c)^n/n!$.
+Expanding the binomial by Vandermonde gives the formula.
+Taking $c=A-d$, $r=2d$ and $z=qy$ reduces the claim to
+Lemma~\ref{vary} with $x=2y/(A^2-1)$.
+
+For $v,w\ge0$, integration over a uniform angle $\phi$ gives
+\[
+ \B(qvt)\B(qwt)=\E_\phi\B\big(qt(v+w+2\sqrt{vw}\cos\phi)\big).
+\]
+Indeed the $n$th power of the expression in parentheses averages to
+$\sum_j\binom nj^2 v^j w^{n-j}$ by expanding a squared complex modulus.
+Applying \eqref{pair} and this identity yields
+\[
+ I_{m+2}(A,y)_k=\E_{X,Y,\phi}
+ I_m(A-X,y+Y+2\sqrt{yY}\cos\phi)_k .
+\]
+Here $A-X>m$ if $A>m+2$, and the new second argument is in
+$[0,(\sqrt y+2)^2]$. All exchanges are absolutely convergent.
+For example, $\B(|z|t)\le\e^{|z|/\epsilon+\epsilon t}$ for
+$\epsilon>0$ by retaining the diagonal terms of two exponential
+series. Choose $\epsilon$ smaller than the strict decay margin.
+This proves the claim by induction.
+
+For any real $b$ we have the identity of \cite[Thm.~1.5]{E}
+\begin{equation}\label{basic}
+ F_k(I_m+bJ_m)=\int_0^\infty \e^{-s}L_k(-bs)^m\,\dd s .
+\end{equation}
+For completeness, pair the polynomials $\prod_i(z_i+bz_0)^k$
+and $\prod_i(z_i+z_0)^k$ with distinct monomials orthogonal and
+squared norms $\nu!$ for multi-index $\nu$. Matching the factors
+in the two products gives the repeated permanent, since each matching
+of equal variables contributes once. If $j_i$ copies of $z_0$ are
+chosen in group $i$, the two sides must have the same $j_i$.
+Dividing by $(k!)^m$ leaves
+$(\sum j_i)!\prod_i\binom{k}{j_i}b^{j_i}/j_i!$, giving \eqref{basic}.
+
+For $b\ne0$ and $1+mb>0$ set $d=\operatorname{sgn}(b)$,
+$c=2d/b$. Then $c+md>m$ and \eqref{basic} equals
+$cI_m(c+md,0)_k$ by substitution. At $b=0$ it is one.
+As $b$ decreases to $-1/m$ the polynomial tests pass to the limit
+by continuity of each permanent. Scaling the matrix by $a>0$ multiplies
+the sequence by $(a^m)^k$. Finally $F_0=1$ and if $|M_{ij}|\le C$
+with $C>0$, then $F_k\le (mk)!C^{mk}/(k!)^m\le(2^{m^2} C^m)^k$
+by bounding each factor $\binom{jk}{k}$ of the factorial ratio by $2^{jk}$. Lemma~\ref{compact} completes the proof.
+\end{proof}
+
+\section{Which joint moments are needed?}
+
+Write $\langle\cdot\rangle$ for averaging in $\theta$ over $[0,\pi]$.
+Let
+\[
+ R(z,\theta)=\frac{\cosh z-\cos\theta}{\sinh z},\qquad
+ K_n(z)=\frac{\langle R(z,\theta)^n\rangle}{\sinh z},\qquad
+ c_{ni}=\Res z^i K_n(z).
+\]
+Here $\Res f(z)$ denotes the coefficient of $z^{-1}$ in $f$.
+In the formal proof this real residue is computed as the integral
+of $\re(zf(z))$ on $z=\e^{\mathrm i u}$, $0\le u\le\pi$, divided
+by $\pi$. The integrands have conjugation symmetry and no singularity
+on the punctured closed unit disc.
+
+\begin{lemma}\label{law}
+A finite positive measure on the rectangle in Theorem~\ref{square}
+suffices if, for all $b,i\ge0$, its moments satisfy
+\begin{equation}\label{lawformula}
+ \E X^bY^i=\frac{2^{b+i}b!\,i!}{(b+i)!}\,c_{b+i,i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The mass is $c_{00}=1$. The coefficient of $t^n$ on the right of
+\eqref{pair} is $2^n/n!$ times
+$\sum_{i=0}^n c_{ni}q^i/i!=\Res \e^{qz}K_n(z)$.
+All expansions converge absolutely and uniformly on the rectangle
+for bounded $t$. To evaluate this residue, average the product
+$(\e^z-\e^{\mathrm i\theta})^n(\e^z-\e^{-\mathrm i\theta})^n$
+over a full turn. Symmetry reduces the average to a half turn and
+only equal Fourier indices survive. Hence
+\[
+ \langle R^n\rangle
+ =\frac{\sum_{j=0}^n\binom nj^2\e^{2jz}}{(\e^{2z}-1)^n}.
+\]
+For $d=1$ the substitution $u=\e^{2z}-1$ gives the residue
+$\sum_{j=0}^n\binom nj^2\binom{k+j}{n}$. This equals
+\[
+ \sum_{j=0}^n\binom nj\binom{k+j}{j}\binom{k}{n-j}.
+\]
+Indeed, in the first sum expand
+$\binom{k+j}{n}=\sum_i\binom k{n-i}\binom ji$.
+In the second expand
+$\binom{k+j}j=\sum_i\binom ki\binom ji$.
+Use $\binom nj\binom ji=\binom ni\binom{n-i}{j-i}$
+in each and sum over $j$ by Vandermonde. The first becomes
+$\sum_i\binom ni\binom k{n-i}\binom{n+i}i$,
+and the second gives the same sum with $i$ replaced by $n-i$.
+The last display is $n!$ times the coefficient of $v^n$ in
+$\e^vL_k(-v)^2$, since $[v^j]\e^vL_k(-v)=\binom{k+j}j/j!$.
+Changing the sign of $q$ multiplies the residue by $(-1)^n$
+by the parity of $K_n$. Taking $v=2dt$ proves the identity.
+\end{proof}
+
+We construct the law using densities for the events $Y>s$.
+For $0\le s\le4$ put $\theta_s=\arccos(1-s/2)$ and define
+\begin{equation}\label{cut}
+ B_n(s,z)=\int_{\theta_s}^{\pi}
+ \left(R(z,\theta)-\frac{s}{2z}\right)^n
+ \frac{\dd\theta}{\sinh z},\qquad
+ C_n(s)=\frac1\pi\Res B_n(s,z).
+\end{equation}
+These are continuous in $s$ on the integration circle and after taking
+the residue, respectively.
+
+\begin{lemma}\label{tail}
+Suppose that for $0<s<4$ there are nonnegative integrable functions
+$\rho_s$ on $(-1,1)$, nonincreasing in $s$ pointwise, with
+\begin{equation}\label{horizontal}
+ \int_{-1}^1 p^n\rho_s(p)\,\dd p=C_n(s)\qquad(n\ge0).
+\end{equation}
+Then there is a law satisfying \eqref{lawformula}.
+\end{lemma}
+\begin{proof}
+In the $(p,w)$ plane with $|p|<1$ let $Y$ be the supremum of
+$\{0\}$ together with the levels $s$ for which $0<w<\rho_s(p)$.
+The set $\{Y>s\}$ is an increasing union of subgraphs at levels
+decreasing to $s$ from above. By continuity of $C_n$, its $p^n$
+integral is $C_n(s)$, also at zero. For signed integrands one first
+uses $n=0$ to get a finite mass bound. Restrict area to $\{Y>0\}$
+and set $X=2p$.
+
+For a fixed $\theta$ put $e=2(1-\cos\theta)$ and
+\[
+ U_{bj}(s)=\Res \frac{z^j}{\sinh z}
+               \left(R(z,\theta)-s/(2z)\right)^b.
+\]
+Then $U_{b+1,j+1}(e)=0$ by removal of the pole of the factor in
+parentheses, and $U'_{b+1,j+1}=-(b+1)U_{bj}/2$. For $i>0$ let
+$T_{ibj}=i\int_0^e s^{i-1}U_{bj}(s)\,\dd s$ and put
+$T_{0bj}=U_{bj}(0)$. Integration by parts gives
+\[
+ T_{i+1,b,j}=\frac{2(i+1)}{b+1}T_{i,b+1,j+1},
+ \qquad T_{ib0}=\frac{2^i b!i!}{(b+i)!}U_{b+i,i}(0).
+\]
+Averaging in $\theta$ proves \eqref{lawformula} by integration over
+levels, since $\theta\ge\theta_s$ means $s\le e$. These exchanges
+use continuous integrands on compact sets before the residue is taken.
+\end{proof}
+
+\section{The arc and its endpoints}
+
+For $|p|<1$ define
+\[
+ D(s,p,z)=\cosh z-p\sinh z-\frac{s}2\frac{\sinh z}{z},
+ \qquad F_p(z)=2z\big(\coth(z/2)-p\big).
+\]
+Use removable values at zero. We seek a point $z=a+\mathrm i b$
+with $0<b<\pi$ where $D=-1$, equivalently $F_p(z)=s$.
+Here $a,b$ denote arc coordinates, independent of the
+matrix parameters of Theorem~\ref{main}. Write $S=\sinc b=\sin b/b$,
+$C=\cos b$ and $\Delta=\cosh a-C$. Put
+\[
+ P(a,b)=\frac{\sinh a-aS}{\Delta},\qquad
+ H(a,b)=\frac{2(a^2+b^2)S}{\Delta}.
+\]
+At $(0,0)$ the continuous values are $0,4$. Direct calculation gives
+\[
+ F_p(a+\mathrm i b)=H(a,b)+2(a+\mathrm i b)(P(a,b)-p).
+\]
+For each $0\le b\le\pi$ there is exactly one $a=a(p,b)$ with
+$P(a,b)=p$. Indeed $P$ is odd in $a$ with limits $\pm1$, and
+\begin{align*}
+ \Delta^2P_a={}&(1-S)(1-C)+(S-C)(\cosh a-1)\\
+ &+S\big(a\sinh a-2(\cosh a-1)\big).
+\end{align*}
+For $b>0$ the first term is positive and the others nonnegative
+by $\sin b-b\cos b\ge0$ and $a\sinh a\ge2(\cosh a-1)$.
+At $b=0$ the latter inequality is strict off zero.
+Strict monotonicity and continuity give continuous dependence of $a$.
+
+Along this curve $H$ decreases strictly from
+$4((a(p,0)/2)/\sinh(a(p,0)/2))^2$ to zero. In fact,
+$\im F'_p=2bP_a>0$ on the open curve, so the derivative
+of $H$ along it is $-|F'_p|^2/\im F'_p$.
+Given $0<s<4$, let $r_s>0$ be the unique positive solution of
+$H(r_s,0)=s$ and set $p_s=P(r_s,0)$. The initial height decreases
+with $|p|$ because $\sinh v/v$ increases for $v>0$.
+The endpoint $z_*(s,p)=a+\mathrm i b$ thus exists for $|p|<p_s$,
+is differentiable in $p$, and extends continuously to $\pm r_s$
+at $p=\pm p_s$.
+
+For now take $p$ and $0<b<\pi$ as parameters, $a=a(p,b)$ and
+$s=H(a,b)$. Use the arc
+\begin{equation}\label{arc}
+ z=a-\frac{p b^2}{16}(1-l^2)+\mathrm i bl,\qquad
+ l=\sin v,\quad 0\le v\le\pi/2 .
+\end{equation}
+Set $t=l^2$, $m_0=p/8$, $J=1-\mathrm i blm_0$.
+Then $z_v=\mathrm i b\cos v\,J$. The next lemma is the computational
+part of the proof. Its verification is given in Sections~\ref{sign}
+and~\ref{boxes}.
+
+\begin{lemma}\label{cert}
+On this parameter range there is a continuous complex function $L$
+satisfying $1+D=b^2(1-t)L$, including the continuous extension of
+the quotient at $t=1$. Write $N=2-b^2(1-t)L$ and $Z=LN$.
+The real parts of $L,N,Z$ are positive. For fixed $p,l$,
+\begin{equation}\label{ineq}
+ \frac{\partial}{\partial b}\re\frac{J}{\sqrt Z}
+ \ \ge\ b(1-2t)\frac3{40}(1+V^{-3/2}),\qquad
+ V=\frac52t(1-t)+
+ \begin{cases}a^2/16+3S,& |a|\le3,\\5/4,& |a|>3.\end{cases}
+\end{equation}
+All complex square roots are principal.
+\end{lemma}
+
+Define $\rho_s$ to be zero for $|p|\ge p_s$ and otherwise set
+\begin{equation}\label{density}
+ \rho_s(p)=\frac1{\pi^2}\int_0^{\pi/2}\re\frac{J}{\sqrt Z}\,\dd v
+ \quad\text{at }a+\mathrm i b=z_*(s,p).
+\end{equation}
+Since $|blm_0|<1$ and $|\im\sqrt Z|<\re\sqrt Z$, the integrand
+is positive. Pair $v$ with $\pi/2-v$. The two lower bounds in
+\eqref{ineq} cancel, as $t$ is replaced by $1-t$ with the same $V$.
+The paired integrand therefore increases weakly with $b$. Since
+$b$ decreases with $s$ and the interval of support shrinks, $\rho_s$
+decreases pointwise. It is continuous on the open support and
+bounded there by comparison with $\rho_{s/2}$ on a compact subinterval
+of its larger support. It remains to establish \eqref{horizontal}.
+
+\section{Recovering the horizontal moments}
+\begin{proof}[Proof of \eqref{horizontal} assuming Lemma~\ref{cert}]
+Keep $s$ fixed. We integrate in $p$ by constructing an explicit
+primitive. Define
+\[
+ d_0=1-s/2,\quad h_0=\sqrt{1+d_0},\quad
+ f(z)=\frac{D(s,0,z)-d_0}{\sinh z},\quad
+ h=\frac{f(z)-p}{\sqrt{1+D(s,p,z)}+h_0}.
+\]
+The value of $f$ at zero is removable. We have
+$h_0+h\sinh z=\sqrt{1+D}$ and
+$f(z)-h(2h_0+h\sinh z)=p$. Define
+\[
+ Q_n(p,z)=\int_0^h
+ \frac{2\big(f(z)-u(2h_0+u\sinh z)\big)^n}
+      {\sqrt{2-(h_0+u\sinh z)^2}}\,\dd u ,
+\]
+on the straight segment. Along it $h_0+u\sinh z$ interpolates
+between $h_0$ and $\sqrt{1+D}$. The radicand avoids the nonpositive
+real axis. Indeed if the interpolated value is nonreal, its square
+cannot lie in $[2,\infty)$, and if the endpoint is real both ends
+lie in $[0,\sqrt2)$ by $\re N>0$. This also works at $z_*$ and
+at the collapsed arcs at $p=\pm p_s$. Thus $Q_n$ is continuous on
+the closed family of arcs. The integral as a function of the two
+independent variables $(z,h)$ is locally holomorphic there.
+
+Two useful identities follow from the choice of coordinate $u$.
+At fixed $z$, before the endpoint,
+\[
+ \partial_p Q_n=-\frac{p^n}{\sqrt{1+D}\sqrt{1-D}}.
+\]
+At $z_*$ we have $Q_n(p,z_*)=-B_n(s,z_*)$.
+For the second identity substitute
+$h_0+u\sinh z_*=\sqrt2\cos(\theta/2)$ with
+$\theta_s\le\theta\le\pi$. The numerator base becomes
+$R(z_*,\theta)-s/(2z_*)$, and $2\,\dd u$ divided by the square
+root becomes $-\dd\theta/\sinh z_*$.
+
+Take a primitive $G$ of $B_n(s,\cdot)$ in the strip
+$0<\im z<\pi$, extended locally across the nonzero real axis.
+Use the arc \eqref{arc} with $a+\mathrm i b=z_*(s,p)$ and put
+\[
+ U(p)=\frac1{\pi^2}\im\left(G(z_*)+
+       \int_0^{\pi/2} Q_n(p,z)\,z_v\,\dd v\right).
+\]
+For $v<\pi/2$ we obtain
+\begin{equation}\label{transport}
+ \partial_p(Q_n z_v)=\partial_v(Q_n z_p)-
+ p^n\frac{\mathrm i J}{\sqrt Z}.
+\end{equation}
+Here $z_p$ differentiates the moving arc at fixed $s$.
+The square roots multiply with the stated sign because $L$ and $N$
+have positive real parts, and $b\cos v$ cancels exactly.
+For clarity, the first term on the right extends continuously
+to the top of the arc. Differentiating
+$f(z)-h(2h_0+h\sinh z)=p$ along $v$ gives
+\[
+ 2h_v=(f'(z)-h^2\cosh z)\frac{\mathrm i J}{\sqrt L}.
+\]
+This gives the continuous extension of the derivative of the
+integral with upper limit $h$. The remaining factors in
+$\partial_v(Q_n z_p)$ are continuous up to the endpoint on every
+compact interior $p$-interval. Thus \eqref{transport} permits
+differentiation under the integral, using the extension as a
+local bound and ignoring the single endpoint.
+
+The upper boundary term cancels $G'(z_*)\partial_p z_*$
+and the lower one is real. Therefore $U'(p)=-p^n\rho_s(p)$.
+The integral in $U$ vanishes continuously as either arc collapses.
+The jump in the imaginary part of $G$ from $r_s$ to $-r_s$ is
+$\pi\Res B_n(s,z)$, by integration on the upper semicircle with
+real-axis segments to the two endpoints. We conclude
+\[
+ \int_{-p_s}^{p_s}p^n\rho_s(p)\,\dd p
+ =U(-p_s)-U(p_s)=C_n(s).
+\]
+This is \eqref{horizontal}. Together with Lemmas~\ref{law}
+and~\ref{tail} it will prove Theorem~\ref{square}.
+\end{proof}
+
+\section{A real test for the derivative}\label{sign}
+
+We prove Lemma~\ref{cert} in two steps. First we remove all square
+roots from sufficient conditions for \eqref{ineq}. We then verify
+those conditions with rational bounds on closed boxes. Reflection
+$a\mapsto-a$, $p\mapsto-p$ conjugates $L,N,Z,J$, so we take $a\ge0$.
+
+Use $x=b^2$. Write $Z=A+\mathrm i blB$ and
+$Z'=bU+\mathrm i lE$, where a prime means differentiation in $b$
+at fixed $p,l$. Write $M=|Z|$, $X=xtB^2=M^2-A^2$. Define
+\[
+ R=tm_0 B-\tfrac12(U+tm_0 E),\qquad
+ T=-m_0 A-\tfrac12(E-xm_0 U),\qquad D_0=tBT .
+\]
+Indeed $J'Z-JZ'/2=bR+\mathrm i lT$. For $A>0$ put
+$\gamma=\sqrt{(M+A)/(2M)}$. The real part of the quotient of
+this last expression by $Z^{3/2}$ gives
+\[
+ \frac{M^{5/2}}b\frac{\partial}{\partial b}\re\frac J{\sqrt Z}
+ =\gamma\left(R(2A-M)+D_0\frac{M+2A}{M+A}\right).
+\]
+To see the factor on $D_0$, write $\arg Z=2\alpha$ and use
+$\sin(3\alpha)=\sin\alpha(1+2\cos(2\alpha))$.
+The second term in parentheses is at least
+$d_0=\min(D_0,3D_0/2)$. In both tests below we require
+$\re L,\re N,A,V>0$.
+
+\subsection*{Lower half}
+For $t\le1/2$ choose $h,w\ge0$ and $r>0$ and put
+$C_0=(1-2t)(1+h)^3(3/40)A^2$. It suffices to check
+\begin{align*}
+ &R\ge0,\qquad X\le 2hA^2,\qquad A\le w^2V,\\
+ &V\big((1-h)RA+d_0-C_0(r+A/r)/2\big)\ge C_0w .
+\end{align*}
+In fact $M\le A+X/(2A)\le(1+h)A$. As
+$\gamma\ge\sqrt{A/M}$, we have
+$M^{5/2}\le\gamma(1+h)^3 A^{5/2}$. Now use
+$\sqrt A\le(r+A/r)/2$ and $\sqrt A/V^{3/2}\le w/V$.
+We use $r=5/8$ except near one corner.
+
+\subsection*{Upper half}
+For $t\ge1/2$ choose $r,w\ge0$ and put
+\[
+ G=(2t-1)\tfrac3{16}(r^3+w^3)-R,\qquad
+ P_0=2RA+d_0-(2t-1)\tfrac9{80}(r^5+Vw^5).
+\]
+It suffices to check
+\[
+ P_0+GA\ge0,\qquad
+ G\ge0\quad\text{or}\quad 2A(P_0+GA)+GX\ge0 .
+\]
+These imply $P_0+GM\ge0$ by the same bounds on $M$. Apply
+$y^{5/2}\ge(5r^3y-3r^5)/2$ at $y=M$, and the analogous
+inequality with $w$ at $y=M/V$, multiplied by $V$. This gives
+\[
+ R(2A-M)+d_0\ge -(2t-1)\tfrac3{40}(1+V^{-3/2})M^{5/2}.
+\]
+Multiplication by $\gamma\in(0,1]$ preserves this lower bound.
+This proves both sufficient conditions.
+
+\section{Verification on closed boxes}\label{boxes}
+
+\begin{proof}[Proof of Lemma~\ref{cert}]
+We give the recurrences, the enclosure procedure and the treatment
+of the two zeros on the boundary. Exact box endpoints and the
+choices of constants for the preceding tests are part of the proof
+files \code{L/Field*} and \code{L/Bank*}.
+
+\subsection*{The bounded chart}
+Let $0\le a\le3$, $u=a^2$, $w=xt$, $\delta=z-a$, $Q=\delta^2+x$.
+The reason to divide first by $Q$ is that $1+D$ vanishes at both
+$\delta=\pm\mathrm i b$. The remaining factor is explicit,
+\[
+ \frac{Q}{x(1-t)}=1+\frac{p^2x(1-t)}{256}-\mathrm i bl\,p/8 .
+\]
+Use the entire functions $f(y)=\cosh\sqrt y$ and
+$g(y)=\sinh\sqrt y/\sqrt y$. Denote a divided difference by
+$[y,v]f$, with the derivative on the diagonal. Set
+\[
+ j=\frac{[u,-x]g}{[u,-x]f},\quad r=\frac S{[u,-x]f},\quad
+ c=1-jx(1-t)/16 .
+\]
+Thus $p=aj$, $r=s/2$, $z=ac+\mathrm i bl$. For the derivative
+$\dot y=y'/b$ use
+\[
+ \lambda=\frac{-2j_x}{j+2u j_u},\qquad
+ \dot u=2u\lambda,\quad \dot j=-j\lambda,\quad \dot x=2.
+\]
+These follow from $\dot a=a\lambda$ at fixed $p$, including $a=0$.
+
+Read a quadruple $(e,f_1,g_1,h)$ at even or odd index as
+\begin{align*}
+ &e+\delta a f_1+Q(g_1+\mathrm i bl a h),\\
+ &ae+\delta f_1+Q(ag_1+\mathrm i bl h),
+\end{align*}
+respectively. The following two linear maps convert the next index
+to the present index while multiplying its value by $z$,
+\begin{align*}
+ B_{\rm even}&=(ue-xf_1,\ e+f_1,\ ucg_1-wh+f_1,\ g_1+ch),\\
+ B_{\rm odd}&=(e-xf_1,\ e+uf_1,\ cg_1-wh+f_1,\ g_1+uch).
+\end{align*}
+The identities use $\delta^2=Q-x$ and are valid also for $Q=0$
+independently of $c,w$ there. Iterate
+\[
+ Y_i=(s_i,0,0,0)+\frac1{i+1}B_i(Y_{i+1}),\qquad
+ s_i=\begin{cases}1-r/(i+1),& i\text{ even},\\ -j,&i\text{ odd}.\end{cases}
+\]
+The factorial denominators ensure convergence with first derivatives
+locally uniformly. The value of $Y_0$ is $D$ by the exponential
+series. Evaluating at $\delta=\mathrm i b$ gives
+$e+\mathrm i ba f_1=-1$, so $e=-1$ and $af_1=0$.
+Thus the last pair gives precisely $(1+D)/Q$. Multiplying by the
+explicit factor above gives $L$ even at $t=1$. This also proves
+continuity without restricting $a$, since the same identities hold
+on every bounded chart. For the numerical bounds on this chart
+we start at $i=36$ with each entry and its derivative in $[-16,16]$.
+For example the operator norm in the maximum norm is bounded
+by $41/2$ on the checked ranges. The geometric majorants for the
+series and its differentiated series are in \code{L/QuadSize}
+and \code{L/QuadStep}.
+
+\subsection*{The unbounded chart}
+When $a\ge3$ use $q=1/a$, $d=\e^{-a}$, $K=1+d^2-2dC$.
+Now $p=(1-d^2-2adS)/K$. Write
+\[
+ A_1=\frac{d-C-qxS}K,\quad E_1=\frac{q(d-C)+S}K,\quad
+ B_1=d(1-dA_1),\quad F_1=d(q-dE_1).
+\]
+Expanding $\cosh$ and $\sinh$ into exponentials gives
+\[
+ (1+q\delta)(1+D)=1+q\delta+
+ \e^\delta(A_1+E_1\delta)+\e^{-\delta}(B_1+F_1\delta).
+\]
+Subtract the linear remainder at $\delta=\pm\mathrm i b$, which
+vanishes. With $f_1=[\delta^2,-x]f$, $g_1=[\delta^2,-x]g$,
+division by $Q$ gives
+\[
+ (A_1+E_1\delta)(f_1+\delta g_1)
+ +(B_1+F_1\delta)(f_1-\delta g_1)+(E_1-F_1)S.
+\]
+Divide this by $1+q\delta$ and multiply by $Q/(x(1-t))$.
+The result agrees with the bounded formula, by continuity also
+at $t=1$. Here $\re(1+q\delta)\ge 1-\pi^2/48>0$.
+
+Differentiating $p$ gives, with $T_1=-\dot S$,
+\[
+ W=-\dot a=\frac{(T_1-qpS)K}
+ {q(2d-C(1+d^2)-SK)+S(1-d^2)},\qquad
+ \dot q=q^2W,\quad \dot d=dW.
+\]
+On $[3,32]$ compute $\exp(-a/32)$ by the Taylor recursion
+$Y_i=1-(a/32)Y_{i+1}/(i+1)$ starting with $|Y_{16}|\le2$,
+then square five times. Beyond $32$ the bounds
+\[
+ 0\le qW\le1/8,\qquad |d|,|ad|,|dW|\le 2^{-38}
+\]
+suffice. For the first bound use $T_1>1/16$ and
+$C+9T_1<20S$, verified on eight intervals in $x$ in
+\code{L/CliffProof}. Indeed the denominator divided by $q$
+is at least
+$-C+(32(1-d^2)-K)S-d^2>9T_1-d^2>8KT_1$.
+The numerator is positive since $q\le 1/32$.
+The exponential bounds follow from the decrease of $ad$ and
+$W\le a/8$. In this range enclose $\dot q$ by $q/16\pm1/512$.
+
+\subsection*{Divided differences}
+For either chart take $y=u$ or $\delta^2$. The Taylor recursion for
+values at $-x$ and differences at $y,-x$ is
+\[
+ (v_i,h_i)=\left(k_i-\frac{xv_{i+1}}{n_i},
+ \frac{v_{i+1}+yh_{i+1}}{n_i}\right),\qquad
+ n_i=(2i+1)(2i+2),
+\]
+where $k_i=1$ for $f$ and $1/(2i+1)$ for $g$.
+Use bounds $\pm4$ at $i=12$ for each coordinate and derivative.
+For complex values we store the real part and the coefficient of
+$\mathrm i bl$, so multiplication uses $(\mathrm i bl)^2=-w$.
+The bounds for this recursion follow by summing the majorant
+series from index $12$ with the allowed input sizes. All derivative
+enclosures use the product and quotient rules.
+
+\subsection*{Arithmetic and coverage}
+Normalize each of three box coordinates to $[-1,1]$. Store a
+polynomial of total degree at most three in these variables
+and an absolute error bound, both scaled by $2^{42}$. On multiplying
+$P\pm e$ and $Q_1\pm f_2$ in unscaled units, the error before
+truncation is bounded by
+\[
+ e(\|Q_1\|_1+f_2)+\|P\|_1f_2,
+\]
+where the norms sum the absolute coefficients. Add the mass of
+discarded terms and an allowance for rounding. A positive constant
+term larger than the remaining mass plus error certifies positivity.
+For efficient evaluation the three variables have digit indices
+$1,22,28$, with exponents adding their corresponding indices.
+The $169$ base-$2^{128}$ digits accommodate products through degree
+six. The bounds on carries, the exponent table, truncation, rounding
+and division are verified in Lean.
+
+Take $0\le x\le646815/65536$ and $0\le t\le1$.
+The upper bound on $x$ exceeds $\pi^2$. The subdivision uses
+$437$ boxes with $0\le u\le9$, $582$ with $3\le a\le32$,
+and $136$ with $0\le q\le1/32$. The files give a recursive
+union proof of coverage and verify each test by kernel reduction.
+Three boxes require a separate argument in the
+first group.
+
+\subsection*{The corners}
+At $u=0,x=\pi^2$ the lower endpoint $t=0$ has $N=0$
+and the upper endpoint $t=1$ has $L=0$.
+In both cases $A=V=0$. For $u\le9/128$, $9.79\le x<\pi^2$
+and $t\le1/256$ or $t\ge255/256$, check the directional
+derivatives away from the respective corner along each coordinate
+axis. The functions with positive derivatives in all three
+directions are
+\[
+\begin{array}{c|llll}
+ t\le1/256 & \re N & V & A-.019u-.94t & 4V/9-A\\
+ t\ge255/256 & \re L & V & A & .05A-.0044V-.001u .
+\end{array}
+\]
+Each function is therefore positive by the mean value theorem,
+since $x<\pi^2$. The bounded chart gives $B=aG_1$,
+$D_0=uD_1$ without division. Direct bounds in the lower region give
+\[
+ \re L>0,\quad A\le .012,\quad |G_1|\le .04,\quad
+ R\ge .048,\quad D_1\ge-10^{-6}.
+\]
+These imply the lower test with $(h,w,r)=(1/8,2/3,1/8)$.
+Indeed $X\le 10ut(.04)^2\le A^2/4$ and
+$C_0((r+A/r)/2+w/V)\le .04 A$. In the upper region we find
+\[
+ \re N>0,\qquad .025\le R\le .026,\qquad D_1\ge-.0004 .
+\]
+They imply the upper test with $(r,w)=(0,13/25)$ and $G\ge0$.
+The two derivative calculations and these direct checks appear
+in \code{L/RampProof}, with the implications in \code{L/Corner}.
+This completes the verification of Lemma~\ref{cert}.
+\end{proof}
+
+The moment construction now gives Theorem~\ref{square} and the
+permanent argument gives Theorem~\ref{main}.
+
+\subsection*{Formal verification}
+{\raggedright
+In Lean 4.35.0, \code{Lag.full\_interval} proves
+Theorem~\ref{main} and \code{Lag.laguerre\_square} proves
+Theorem~\ref{square}. The exact two families in the question are
+covered by \code{Lag.eriksson\_7\_3}. The file \code{Fidelity.lean}
+extracts the source assertion with matrix entries and permutation
+sums written out. All 246 project modules were replayed with
+\code{leanchecker}. A fresh build produced a byte-identical export
+for the 2,096 named project theorems. The independent Rust checker
+\code{nanoda} accepted the full dependency closure with only
+propositional extensionality, classical choice and quotient soundness
+permitted as axioms.
+\par}
+
+\begin{thebibliography}{9}
+\bibitem{E} L. Eriksson,
+\emph{The Pate--Stieltjes moment phenomenon: exact elliptic and
+hypergeometric Stieltjes measures for real-stable diagonals and
+positive semidefinite permanents},
+\href{https://airr.science/papers/ARR-2026-4N7VC6EKE2977V5H/versions/v1/}{AIRR
+ARR-2026-4N7VC6EKE2977V5H}, v1 (2026).
+\bibitem{E2} L. Eriksson,
+\emph{Universal elliptic Stieltjes positivity for all $3\times 3$
+complex positive semidefinite matrices, refutation of real-stable
+Hamburger positivity in three variables, and all-order magic-square
+double-coset structure},
+\href{https://airr.science/papers/ARR-2026-7JPD9BK0CY91298T/versions/v1/}{AIRR
+ARR-2026-7JPD9BK0CY91298T}, v1 (2026).
+\bibitem{P} T. H. Pate, \emph{An inequality involving permanents
+of certain direct products}, Linear Algebra Appl. \textbf{57} (1984),
+147--155.
+\bibitem{PW} Q. Peng and P. Wu, \emph{Log-convexity of normalized
+complex Gaussian moments and the permanent conjectures of Pate and
+Yuan--Parrilo}, \href{https://hexagonmath.org/2612.03587v1}{Hexagon
+2612.03587v1} (2026).
+\bibitem{K} T. Koornwinder, \emph{The addition formula for Laguerre
+polynomials}, SIAM J. Math. Anal. \textbf{8} (1977), 535--540.
+\bibitem{Tetra} \emph{A Stieltjes moment representation for the
+regular tetrahedron}, SolvedMath, research draft 33 (2026).
+\bibitem{V} M. Voit, \emph{Multidimensional Heisenberg convolutions
+and product formulas for multivariate Laguerre polynomials},
+\href{https://arxiv.org/abs/1201.3776}{arXiv:1201.3776} (2012).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

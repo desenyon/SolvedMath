@@ -1,0 +1,6 @@
+Lag.eriksson_7_3 as the sole export root
+43660 theorems in the dependency closure
+2069 named project theorems in the dependency closure
+437 compact cells (434 direct and 3 corner referrals), 718 large cells, both corner checks and cliff_all in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 1248e0daa90ded20a42f1b9e71bbf4b6c844b61b2f7cf384187426d134394592
