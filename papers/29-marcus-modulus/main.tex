@@ -1,0 +1,916 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sg}{\sigma}
+\newcommand{\ent}{H}
+\date{27 December 2026. Research draft.}
+\title[The modulus inequality for orthogonal pairs]{A strong modulus inequality for pairs of orthogonal vectors}
+\hypersetup{pdftitle={A strong modulus inequality for pairs of orthogonal vectors},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Let $A$ be the Gram matrix of a finite family of pairs of vectors,
+with the two vectors in each pair orthogonal. Replace each two by two
+block by the absolute value of its permanent. We prove that the
+permanent of the resulting matrix is at most $\per A$, with equality
+for nonzero vectors exactly when the pairs are mutually orthogonal.
+This answers the first question of Petkov's Remark~1.4. We use Gaussian variables only for the original Gram matrix.
+Instead, induction bounds the probability that two specified indices
+are transposed under the permanent distribution. We use this bound
+to choose which of two rows to predict from the other in a random
+ordering. The resulting entropy estimate matches a Gaussian lower
+bound at the level of individual pairs.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+
+Let $I$ be a finite set and let $A$ be a complex Hermitian positive
+semidefinite matrix indexed by $I\times\{0,1\}$. Write $A_{ij}$ for
+the block on rows of pair $i$ and columns of pair $j$. Set
+\[
+ G_{ij}=\per A_{ij},\qquad C_{ij}=\abs{G_{ij}}.
+\]
+We use the ordinary permanent $\per B=\sum_\sg\prod_i B_{i,\sg(i)}$,
+including the value one in dimension zero.
+
+\begin{theorem}\label{main}
+Suppose $A_{ii}$ is diagonal for each $i\in I$. Then
+\[
+ \per A\ \ge\ \per C\ \ge\ \abs{\per G}\ =\ \per G\ \ge\ 0.
+\]
+If every $A_{ii}$ is positive definite, either of the equalities
+$\per A=\per C$ and $\per A=\per G$ is equivalent to
+$A_{ij}=0$ for all $i\ne j$.
+\end{theorem}
+
+Marcus's conjecture asks for $\per A\ge\per G$ for blocks of a
+common size, with no orthogonality assumption \cite{MM}.
+Tubbenhauer \cite{Tub} proves it, in particular, for at most four
+blocks of arbitrary size. For blocks of size two, Prabha and
+Pattekar \cite{PP} give a directional inequality leading to bounds
+on the difference at small block counts. Petkov \cite{Pet} proves
+the modulus comparison for diagonal $A_{ii}$ of size at least
+three. For size two his Theorem~1.3 assumes $G_{ij}\ge0$.
+Theorem~\ref{main} removes that phase hypothesis for every number
+of pairs and every rank. We retain the local orthogonality in
+question~(1) of \cite[Remark~1.4]{Pet}. The question about general
+diagonal blocks in part~(2) is separate.
+
+The analytic starting point is Zhang's approach to Chollet's
+conjecture \cite{Zhang}. It compares a Gaussian integral with
+the entropy of a random permutation. A difficulty here is that
+taking absolute values entrywise need not preserve positive
+semidefiniteness. The Gaussian argument for the marginals in
+\cite[Eq.~(2.9)]{Zhang} therefore cannot simply be applied to $C$.
+We use Gaussian variables only on the side of $A$.
+
+The entropy estimate uses the random ordering of Anari and Rezaei
+\cite{AR}. Anari \cite[Lemmas 7 and 11]{An} keeps the divergence from
+a sequential predictor, and Liu \cite[Lemma 2.5]{Liu} retains a
+specified neighbor in the exposure calculation. The issue here is
+how to obtain a sufficient gain without a covariance for $C$.
+We first force a relation between the probabilities of fixing and
+interchanging a pair of indices. When one neighbor accounts for a
+large part of the moving mass of a row, that relation makes a
+prediction about the pair profitable. The direction of prediction
+depends on the moving mass. Section~\ref{signals} shows why all
+these predictions can be used together.
+
+\section{Induction and a constraint on two rows}\label{ind}
+
+Choose vectors $w_h$ with $A_{hk}=\langle w_h,w_k\rangle$,
+conjugate linear in the first variable. Then $G$ is the Gram matrix
+of the vectors
+\[
+ 2^{-1/2}(w_{i0}\otimes w_{i1}+w_{i1}\otimes w_{i0}).
+\]
+Every Gram permanent is real and nonnegative. Indeed, it is the
+inner product of the tensor of its vectors with the sum of all
+permutations of that tensor. Averaging over the group is an
+orthogonal projection. Thus the last two comparisons in the theorem
+follow from the triangle inequality and this observation.
+
+A zero vector gives a zero column in $A$ and in the corresponding
+block column of permanents. Otherwise we can assume
+\begin{equation}\label{unit}
+ A_{ii}=I_2.
+\end{equation}
+In fact, scaling the vectors by positive numbers $s_h$ multiplies
+all three permanents by $\prod_h s_h^2$. Under \eqref{unit}, $C$
+is symmetric with unit diagonal and entries in $[0,1]$.
+
+We recall the principal permanent inequality of Lieb \cite{Lieb}.
+For a Gram matrix $B$ on a disjoint union $J\sqcup K$,
+\begin{equation}\label{lieb}
+ \per B\ \ge\ \per B[J]\,\per B[K],
+\end{equation}
+where brackets denote principal restriction.
+Here is the tensor argument used in the verification. Average the
+tensor of all the vectors over permutations within $J$ and within $K$,
+obtaining $F\otimes H$. This leaves its full symmetrization unchanged,
+so we may use the averaged tensor in both slots of the inner product
+for $\per B$. Permutations preserving the two sets contribute
+$|J|!\,|K|!\,\|F\otimes H\|^2$, the right side of \eqref{lieb}.
+Every other permutation is a product of a permutation preserving the
+sets and a collection of disjoint exchanges between the two sets.
+Indeed the elements crossing in each direction can be matched
+bijectively. The preserving permutation acts trivially. Listing the
+exchanged coordinates first in each tensor, the remaining inner product is
+\[
+ \sum_{u,v}\left|\sum_x \overline{F(x,u)}H(x,v)\right|^2\ge0.
+\]
+Here $x$ ranges over basis labels on the exchanged slots and $u,v$
+over labels on the respective complementary slots. This proves
+\eqref{lieb}.
+
+We prove inductively that under \eqref{unit}
+\begin{equation}\label{bad}
+ \per A\le\per C\quad\Longrightarrow\quad A=I.
+\end{equation}
+This implies both the inequality and its strictness, since $A=I$
+gives equality. The empty case is immediate. Suppose \eqref{bad} holds
+for all smaller families and that $\per A\le\per C$ for the
+present family.
+For distinct $i,j$ write $B=A_{ij}$ and $c=C_{ij}$. Direct expansion gives
+\begin{equation}\label{two}
+ \per\begin{pmatrix}I_2&B\\B^*&I_2\end{pmatrix}
+ =1+\sum_{a,b}|B_{ab}|^2+c^2\ge(1+c)^2.
+\end{equation}
+The last inequality follows by bounding twice the absolute value
+of each of the two products in $\per B$ by the sum of the two
+squared moduli. Write $C^{ij}$ for the matrix with $i,j$ deleted.
+By \eqref{lieb}, \eqref{two} and induction,
+\begin{equation}\label{minor}
+ (1+C_{ij})^2\per C^{ij}\le\per A\le\per C .
+\end{equation}
+
+If a row of $C$ has only its diagonal entry, deleting that pair leaves
+$\per C$ unchanged. By \eqref{lieb} the permanent of the remaining
+Gram matrix is at most $\per A$. By induction that Gram matrix is
+the identity, so $\per C=1$. The complementary permanent in every
+two-pair cut is at least one by induction and the identity term
+of the corresponding modulus permanent. Now \eqref{two} makes
+every off-diagonal block zero. This also handles a single pair.
+
+Henceforth every row has a positive off-diagonal entry. Give a
+permutation $\sg$ of $I$ probability
+\[
+ \mu(\sg)=\frac{\prod_i C_{i,\sg(i)}}{\per C}.
+\]
+Use the notation
+\begin{align*}
+ p_{ij}&=\Prb(\sg(i)=j),& m_i&=1-p_{ii},\\
+ d_{ij}&=\Prb(\sg(i)=i,\ \sg(j)=j),&
+ t_{ij}&=\Prb(\sg(i)=j,\ \sg(j)=i)\qquad (i\ne j).
+\end{align*}
+Inversion gives $p_{ij}=p_{ji}$. The identity and a transposition
+of positive weight at each row give $0<m_i<1$. Moreover,
+$d_{ij}=\per C^{ij}/\per C$ and $t_{ij}=C_{ij}^2 d_{ij}$.
+Since $0\le C_{ij}\le1$, \eqref{minor} implies
+\begin{equation}\label{regular}
+ t_{ij}\le d_{ij},\qquad d_{ij}+3t_{ij}\le1 .
+\end{equation}
+In particular $t_{ij}\le1/4$. There must be at least three indices,
+since on two indices $d_{ij}+t_{ij}=1$ and $t_{ij}>0$.
+
+Our aim is to find positive numbers $v_i$ and a function $g$ such that,
+with $r_i=\sum_{j\ne i} C_{ij}v_j/v_i$,
+\begin{equation}\label{target}
+ \log\per C<\sum_i g(r_i)\le\log\per A .
+\end{equation}
+The strict bound uses \eqref{regular} and works for every choice of
+the $v_i$. The lower bound on $\per A$ will select those weights.
+
+\section{The Gaussian lower bound}\label{gauss}
+
+We give the analytic details because the weights must work for
+two possibly very different rows in the same pair. The replacement
+and the change of covariance follow \cite{Zhang}.
+For $x>0$ put
+\begin{align*}
+ b(x)&=\frac1{x(1+x)},&
+ a(x)&=\frac{x}{1+x}\e^{-b(x)},&
+ u(x)&=x(1-a(x)),\\
+ D(x)&=x-\log(1+x),&
+ R(x)&=\frac{a(x)}{1-a(x)},&
+ E_1(b)&=\int_b^\infty\frac{\e^{-t}}t\dd t.
+\end{align*}
+Define
+\begin{align}
+ \phi(x)&=-\log(1+x)+x(1-\e^{-b(x)})+E_1(b(x)),\nonumber\\
+ O(x)&=2\big(\phi(x)-(1-a(x))D(x)\big),&
+ S(x)&=2a(x)(1-a(x))D(x).\label{defO}
+\end{align}
+The function $a$ increases strictly from zero to one. Thus
+\begin{equation}\label{g}
+ g(R(x))=O(x)
+\end{equation}
+defines $g$ on the whole positive axis.
+
+\begin{lemma}\label{calculus}
+The function $u$ is nondecreasing and $0<u(x)<1$. For $x,r>0$,
+\begin{align}
+ g(r)&\ge O(x)+S(x)(\log r-\log R(x)),\label{support}\\
+ g(r)&\ge 2\big(\phi(x)-D(x)/(1+r)\big).\label{opt}
+\end{align}
+In particular, if $r^2\le yz$ with $r,y,z>0$, then
+$2g(r)\le g(y)+g(z)$.
+\end{lemma}
+
+\begin{proof}
+The bound $\e^{-b}\ge1-b$ gives
+$u(x)\le x/(1+x)+x/(1+x)^2<1$. Differentiation yields
+\[
+ u'(x)=1-\e^{-b(x)}\left(1+\frac{x}{(1+x)^3}\right)\ge0
+\]
+since $x/(1+x)^3\le b(x)$. Also $\phi'=(1-a)D'$ and
+$O'=S(\log R)'$. The factorization $S=2au(D/x)$ shows $S$ is
+nondecreasing, since $\log(1+x)\ge x/(1+x)$ gives
+$(D(x)/x)'\ge0$. The derivative of $O(t)-S(x)\log R(t)$ therefore
+changes sign from nonpositive to nonnegative at $x$. This proves
+\eqref{support}. For \eqref{opt}, $\phi(t)-D(t)/(1+r)$ is maximal
+where $a(t)=r/(1+r)$ by the formula for $\phi'$. Finally add
+\eqref{support} for $y,z$ with $R(x)=r$ and use $S(x)\ge0$.
+\end{proof}
+
+\subsection{A replacement on complex lines}
+For a positive parameter $x$ write
+\[
+ f_x(t)=
+ \begin{cases}
+ \e^{xt/(1+x)}/(1+x),&0\le t\le1/x,\\
+ x\e^{1/(1+x)}t/(1+x),&t\ge1/x.
+ \end{cases}
+\]
+Two identities for an exponential random variable $T$ of mean one are
+\begin{equation}\label{identities}
+ \E f_x(T)=1,\qquad \E\log f_x((1+x)T)=\phi(x).
+\end{equation}
+For the first identity, integration on the two pieces gives
+$1-\e^{-b(x)}$ and $\e^{-b(x)}$. For the second, add $\log(1+x)$
+to the integrand. The resulting function vanishes at zero, is
+continuous at $b(x)$, and has derivatives $x$ below $b(x)$ and
+$1/t$ above it. Integration by parts against $\e^{-t}$ proves the claim.
+
+Consider a finite product $F$ of factors $|L(z)|^2$ and
+$f_y(|L(z)|^2)$ on a complex line, with $L$ complex affine and
+$y>0$. Its mean on a circle centered at zero is nondecreasing in
+the radius. We include the justification at the join of the two
+pieces. Each factor has, at any $z_0$, a local lower bound of the
+form $|H(z)|$ with $H$ entire and equality at $z_0$. For a squared
+modulus take $H=L^2$. For the linear piece of $f_y$ multiply
+$L^2$ by the slope of that piece. This works globally since
+$f_y(t)/t$ is nonincreasing for $t>0$. For the exponential piece,
+write $c=L(z_0)$ and take
+\[
+ H(z)=\frac1{1+y}\exp\left(\frac{y}{1+y}
+                 (2L(z)\bar c-|c|^2)\right).
+\]
+Its modulus is at most the exponential expression at $|L(z)|^2$.
+That expression stays below $f_y(t)$ for $1/y\le t\le1/y+1$
+because its ratio to $t$ is decreasing there. Thus we can use one
+positive neighborhood radius for every center, by the gap between
+$\sqrt{1/y}$ and $\sqrt{1/y+1}$ and the Lipschitz bound for $L$.
+
+Multiplying the supports and applying the mean value formula gives
+the local submean inequality for $F$. Averaging over rotations
+gives it also for the radial function $U$ whose value at $z$ is
+the circular mean at radius $|z|$. For $\epsilon>0$,
+$U(z)+\epsilon |z|^2$ has strict local submean inequality, since
+averaging the added term on a circle of radius $h$ increases it by
+$\epsilon h^2$. Its maximum on any closed disc occurs on the
+boundary. Letting $\epsilon$ decrease to zero proves monotonicity.
+
+Let $Z$ have independent standard complex Gaussian coordinates,
+each of density $\pi^{-1}\e^{-|z|^2}$. If $L(Z)=\sum_d w_d Z_d$
+with $\sum_d |w_d|^2=1$, then $|L(Z)|^2$ has the law of $T$.
+For any product $F$ of the above kind on the ambient space,
+\begin{equation}\label{replace}
+ \E\big[|L(Z)|^2 F(Z)\big]\ge
+ \E\big[f_x(|L(Z)|^2) F(Z)\big].
+\end{equation}
+Indeed, separate this linear form as one Gaussian coordinate.
+Explicitly, with an independent scalar Gaussian $z$, the map
+\[
+ (Z,z)\longmapsto (Z+\bar w(z-L(Z)),L(Z))
+\]
+is an energy-preserving linear involution, hence preserves the
+joint density and volume. After this substitution fix $Z$ and
+average $F$ on the line parametrized by $z$. The circular mean
+$M(t)$ at radius $\sqrt t$ is nondecreasing. Since $f_x(t)/t$
+is nonincreasing and the means of $t$ and $f_x(t)$ agree, there
+is a crossing $t_0>0$ at which $t_0=f_x(t_0)$. Thus
+$(t-f_x(t))(M(t)-M(t_0))\ge0$. Integrating proves \eqref{replace}.
+All products here have at most polynomial growth, as $f_x$ is
+continuous and eventually linear.
+
+\subsection{Balancing the coordinates}
+Write $h,k$ for individual coordinates, including their pair labels.
+In the absence of isolated rows of $C$, each row of $A$ has a
+nonzero entry outside its pair. Otherwise every off-diagonal
+permanent in that block row would vanish. Set $W_{hk}=|A_{hk}|^2$,
+so every row sum of $W$ exceeds one. There are positive $x_h$ with
+\begin{equation}\label{balance}
+ x_h=\sum_k W_{hk}u(x_k).
+\end{equation}
+In fact let $s_-,s_+$ be the minimum and maximum row sums and
+choose $l$ by $R(l)=s_--1$. Then $l=s_-u(l)\le s_+$.
+The map on the right of \eqref{balance} is order preserving on
+$[l,s_+]^{2|I|}$ and maps this box into itself. The complete lattice
+fixed point theorem gives \eqref{balance}.
+
+\begin{lemma}\label{floor}
+For any positive solution of \eqref{balance},
+\[
+ 2\log\per A\ge\sum_h O(x_h).
+\]
+\end{lemma}
+
+\begin{proof}
+Take unit vectors $w_h$ with Gram matrix $A$ and write
+$L_h(Z)=\sum_d w_{hd}Z_d$. Then
+\[
+ \per A=\E\prod_h |L_h(Z)|^2
+       \ \ge\ \E\prod_h f_{x_h}(|L_h(Z)|^2).
+\]
+For the identity, expand both products of linear forms, conjugated
+and unconjugated. Rotation kills terms of unequal multiplicity in
+any coordinate. When multiplicities agree, the moment in a
+coordinate of multiplicity $k$ is $k!$ by radial integration.
+Their product counts precisely the permutations matching the
+two lists of coordinates. Summing gives the permanent. The
+inequality follows by successive applications of \eqref{replace}.
+
+Put $u_h=u(x_h)$ and diagonalize the positive operator
+$\sum_h u_h w_hw_h^*$ in an orthonormal basis. Denote its
+eigenvalues by $\lambda_d$ and set $P_{hd}=|w_{hd}|^2$ in this basis.
+The Gram matrix is unchanged. We have
+\begin{equation}\label{spectral}
+ \sum_d P_{hd}=1,\qquad
+ \sum_h u_hP_{hd}=\lambda_d,\qquad
+ \sum_d P_{hd}\lambda_d=x_h ,
+\end{equation}
+the last identity by \eqref{balance}. In the expectation of the
+product of $f_{x_h}$ make the substitution
+$Z_d\mapsto\sqrt{1+\lambda_d}\,Z_d$. Its density and volume factor
+relative to the original measure is
+$\prod_d(1+\lambda_d)\exp(-\lambda_d|Z_d|^2)$.
+The transformed linear form in row $h$ has squared norm of its
+coefficient vector $1+x_h$. Taking logarithms, applying Jensen's
+inequality and using \eqref{identities} yields
+\begin{equation}\label{tilted}
+ \log\per A\ge\sum_h\phi(x_h)-\sum_d D(\lambda_d).
+\end{equation}
+The expectation is positive. The logarithms are integrable by
+\eqref{identities} and the Gaussian second moments.
+
+For $s\ge0$ define $Q(s)=\int_0^1(1-(1+ts)^{-1})\dd t$.
+Then $sQ(s)=D(s)$ including at zero. The integrand as a function
+of $s$ lies below its tangent at $x$, with difference
+$t^2(s-x)^2/((1+tx)^2(1+ts))$. Thus \eqref{spectral} gives
+\[
+ \sum_d D(\lambda_d)
+ =\sum_h u_h\sum_d P_{hd}Q(\lambda_d)
+ \le\sum_h u_h Q(x_h)
+ =\sum_h (1-a(x_h))D(x_h).
+\]
+Substitution in \eqref{tilted} proves the lemma.
+\end{proof}
+
+\subsection{From coordinates to pairs}
+Choose $v_i=\sqrt{u_{i0}u_{i1}}$. For $j\ne i$ put
+$B_{aj}=\sum_b |A_{ia,jb}|^2u_{jb}$. The triangle inequality and
+Cauchy--Schwarz applied to the two rows with the second row
+reversed give
+\[
+ C_{ij}v_j\le\sqrt{B_{0j}B_{1j}}.
+\]
+By \eqref{unit} and \eqref{balance},
+$\sum_{j\ne i} B_{aj}=x_{ia}-u_{ia}=R(x_{ia})u_{ia}$.
+A second Cauchy--Schwarz inequality, now over $j$, gives
+$r_i^2\le R(x_{i0})R(x_{i1})$.
+Lemmas~\ref{calculus} and~\ref{floor} prove the second half of
+\eqref{target}.
+
+\section{Predicting a permutation}\label{signals}
+
+We now prove the strict upper bound in \eqref{target}. Fix arbitrary
+positive $v_i$. Replacing $C_{ij}$ by $B_{ij}=C_{ij}v_j/v_i$ leaves
+every permutation weight unchanged. The sum of the off-diagonal
+entries in row $i$ of $B$ is $r_i$. All logarithms below are natural
+and terms of zero mass contribute zero. Write
+\[
+ X(t)=t\log t,\quad X(0)=0,\qquad H(m)=-X(m)-X(1-m).
+\]
+For a probability vector $y$ on $I$, let $\pi$ be a uniform ordering
+of the columns and define
+\begin{equation}\label{expdef}
+ T(y)=\E_\pi\sum_k y_{\pi(k)}\log\left(\sum_{\ell\ge k}y_{\pi(\ell)}\right).
+\end{equation}
+
+\subsection{A prediction bound}
+Expose the rows in an independent uniform random order. At row $i$
+let $U$ be the set of columns still available and let
+$S=\sum_{k\in U}p_{ik}$. We may mark some of the columns on the
+basis of the past alone. Write $D_k\in\{0,1\}$ for their marks,
+and $W=\sum_{k\in U}p_{ik}D_k$. Predict $k\in U$ with probability
+\[
+ q_i(k)=\frac{p_{ik}(1-6D_k/7)}{S-6W/7}.
+\]
+Along a permutation of positive probability, $p_{i,\sg(i)}>0$
+and the denominator is positive. At a history where the
+denominator vanishes we assign zero to all predictions. Since
+$\log 7<2$ and $-\log(1-z)\ge z$ for $0\le z<1$, we have
+\[
+ \log q_i(\sg(i))\ge
+ \log p_{i,\sg(i)}-\log S+
+ \underbrace{\frac67\,\frac W S-2D_{\sg(i)}}_{J_i}.
+\]
+For any fixed row order, the products of the sequential predictions
+sum to at most one over permutations. This follows by summing
+over the last choice first and working backwards. Comparing with
+$\mu$ by $\log u\le u-1$ gives
+$\E\log\mu(\sg)\ge\sum_i\E\log q_i(\sg(i))$.
+
+For fixed $\sg$ the order of columns assigned is uniform. At row
+$i$ the available columns form the suffix beginning with $\sg(i)$.
+Averaging also over $\sg(i)$ therefore gives
+$\E\log S=T(p_{i\cdot})$. The preceding comparison becomes
+\[
+ \log\per C\le\sum_i\left(
+  \sum_k p_{ik}\log B_{ik}-\sum_k X(p_{ik})
+     +T(p_{i\cdot})-\E J_i\right).
+\]
+The sum of the first two terms in parentheses is at most
+$m_i\log r_i+H(m_i)$. Indeed $B_{ii}=1$ and the log-sum inequality
+on the other columns compares $p_{ik}/m_i$ with $B_{ik}/r_i$.
+This proves
+\begin{equation}\label{entbound}
+ \log\per C\le \sum_i
+ \left(m_i\log r_i+H(m_i)+T(p_{i\cdot})-\E J_i\right).
+\end{equation}
+
+\begin{lemma}\label{signal}
+At row $h$, suppose we mark every column except $y$ when an earlier
+row $b$ has taken $x$ and $y$ is still available. Use no marks
+otherwise. Assume $b\ne h$, $x\ne y$. Put
+\[
+ u=p_{hx}<1,\quad v=p_{hy},\quad
+ t=\Prb(\sg(b)=x,\ \sg(h)=y),\quad p=p_{bx}.
+\]
+Then
+\[
+ \E J_h\ge V(u,v,t,p)
+ :=\frac16\left(\frac67\frac{1-u-v}{1-u}\,t-2(p-t)\right).
+\]
+\end{lemma}
+
+\begin{proof}
+When $\sg(b)=x$ and $\sg(h)=y$, a column $k\ne x,y$ contributes
+its mass to $W$ if the rows $b,h,\sg^{-1}(k)$ occur in this order.
+The three rows are distinct, so the probability over orders is $1/6$.
+On this event $S\le1-u$. This gives the positive term, discarding
+only nonnegative contributions on other outcomes. When $\sg(b)=x$
+and $\sg(h)\ne y$, a mark on the actual choice requires precisely
+the order $b,h,\sg^{-1}(y)$. These are again three distinct rows.
+This gives the negative term.
+\end{proof}
+
+\subsection{Choosing the direction}
+For each $i$ choose $j=j(i)\ne i$ maximizing $p_{ij}$ off the
+diagonal. For the moment fix any distinct $i,j$ and abbreviate
+\[
+ m=m_i,\quad n=m_j,\quad f=1-n,\quad p=p_{ij},\quad
+ e=2p-m,\quad t=t_{ij},\quad d=d_{ij}.
+\]
+The events $\sg(i)=j$ and $\sg(j)=i$ have union of probability
+$2p-t$. Both imply that $i$ moves. The event that $j$ is fixed
+and $i$ moves is disjoint from this union, as is the event of a
+transposition of $i$ with $k\notin\{i,j\}$. Consequently
+\begin{equation}\label{unions}
+ e+f-d\le t,\qquad e+t_{ik}\le t\quad(k\ne i,j).
+\end{equation}
+In particular $e\le t$. Since $d+3t\le1$,
+$n\ge e+2t\ge3e$. Also $d\le\min(1-m,f)$ and $t\le d$ give
+$2p\le m-f+2d\le1$.
+
+Define two affine functions
+\[
+ L(m,e)=\frac{6e-4m}{21},\qquad
+ U(m,e)=\frac16\left(\frac67\,\frac{4m/3-51/100}{4}
+                      -2(1/4-e)\right).
+\]
+The correction we will use is
+\begin{equation}\label{credit}
+ K(m,e)=
+ \begin{cases}
+ 0,&e<3/20,\\
+ \max(0,L(m,e)),& e\ge3/20,\ m\le2/5,\\
+ \max(0,U(m,e)),& e\ge3/20,\ m>2/5.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{combine}
+There is a marking rule based only on the exposed rows for which
+\[
+ \sum_h\E J_h\ \ge\ \sum_i K(m_i,2p_{i,j(i)}-m_i).
+\]
+\end{lemma}
+
+\begin{proof}
+Use no rule for $i$ if its correction is zero. Otherwise take
+$j=j(i)$, with the abbreviations above.
+
+If $m\le2/5$, predict at row $j$ from row $i$ with $x=j,y=i$.
+The bound from Lemma~\ref{signal} is
+\[
+ V(1-n,p,t,p)=\frac16\left(\frac67\frac{n-p}{n}t-2(p-t)\right)
+ \ge L(m,e).
+\]
+Indeed $p\le n$, $t\ge e$ and $n\ge3e$ give
+$(n-p)t/n\ge e-p/3$. Substituting $p=(m+e)/2$ gives the stated bound.
+
+If $m>2/5$, predict at row $i$ from row $j$ with the same
+$x=j,y=i$. The bound is now
+\[
+ V(p,1-m,d,f)=\frac16\left(\frac67\frac{m-p}{1-p}d-2(f-d)\right).
+\]
+Put $l=4m/3-51/100$. Then $0\le l\le1$ and
+$(m-p)/(1-p)\ge l$. To see the latter, use
+$p\le(m+1/4)/2$ to get
+\[
+ m-l-(1-l)p\ge m-l-(1-l)(m+1/4)/2>0 .
+\]
+The last quadratic has its minimum at $553/800$ and is positive
+there. Now $d\ge t$, $f-d\le t-e$ and $t\le1/4$. Thus
+\[
+ \frac67\frac{m-p}{1-p}d-2(f-d)
+ \ \ge\ \frac67 l t-2(t-e)
+ \ \ge\ \frac67 l/4-2(1/4-e).
+\]
+This gives $U(m,e)$.
+
+It remains to check simultaneous use. If the first rule from $i$
+targets row $j$, then $m\le2/5$ and $e\ge3/20$.
+In row $j$ the excess toward $i$ is
+$2p-n=m+e-n\le m-2e\le1/10$. Toward any other $k\ne j,i$
+it is at most $t_{jk}-t_{ji}\le1/4-e\le1/10$ by
+\eqref{unions}. Thus $j$ cannot have an active rule of its own.
+If several first rules target $j$, they require distinct earlier
+rows to have taken the same column $j$, so their triggers are
+disjoint. At most one second rule targets any given row. We may
+therefore add the marks, keeping them binary. The expression $J_h$
+is linear in the marks because $S$ is the unmodified available
+mass. Summing the separate gains proves the claim.
+\end{proof}
+
+\section{A scalar comparison}\label{scalar}
+
+\subsection{Reducing the row to three entries}
+The expression $T$ in \eqref{expdef} is symmetric and convex on
+probability vectors. Indeed, conditional on the set of entries in a
+suffix, its first entry is uniform on that set. If $M_k$ is the
+mass of the suffix starting at $k$ and $N_k$ its length, then
+\[
+ T(y)=\E_\pi\sum_k X(M_k)/N_k.
+\]
+Convexity follows term by term. A transfer from a smaller entry to a
+larger one, leaving both nonnegative, can only increase $T$, because
+the old vector is a convex combination of the new vector and its
+transposition.
+
+For the maximizing $j$ in row $i$ set $m=m_i$ and
+$e=\max(0,2p_{ij}-m)$. We have $0\le e\le\min(m,1-m,1/4)$ by
+Section~\ref{signals}. Put $P=(m+e)/2$. Every off-diagonal entry
+is at most $P$ and their sum is $m\le2P$. Fill a largest one to $P$
+from the others, then collect the remaining mass at one other
+position by the same transfers. There are at least three positions.
+Zeros have no effect on the relative order of those three.
+Averaging their six orders gives
+\begin{align}
+ T(p_{i\cdot})&\le F(m,e):=T_3(1-m,(m+e)/2,(m-e)/2),\label{compress}\\
+ T_3(x,y,z)&=\frac{X(x)+X(y)+X(z)}3+
+         \frac{X(x+y)+X(x+z)+X(y+z)}6 .\nonumber
+\end{align}
+Replacing a negative excess by zero leaves $K$ unchanged.
+
+\begin{lemma}\label{gap}
+Whenever $0<m<1$, $0\le e\le\min(m,1-m,1/4)$ and $r>0$,
+\begin{equation}\label{scalarbound}
+ m\log r+H(m)+F(m,e)-K(m,e)<g(r).
+\end{equation}
+\end{lemma}
+
+\subsection{The ranges near zero}
+We first prove the lemma for $r\le1/10$ or $m\le9/1000$,
+with one endpoint deferred to the finite check below.
+The formula \eqref{compress} is convex in $(m,e)$ for
+$0\le m\le1$, $-m\le e\le m$. It is even in $e$, hence
+nondecreasing for $e\ge0$ with $m$ fixed. In particular,
+\begin{equation}\label{half}
+ H(m)+F(m,e)\le H(m)+F(m,m)=H(m)/2 .
+\end{equation}
+For $0<q<1$ let
+$H_q(m)=-m\log q-(1-m)\log(1-q)$.
+The inequality $H(m)\le H_q(m)$ at $q=r^2/(1+r^2)$ gives
+\[
+ m\log r+H(m)/2\le\tfrac12\log(1+r^2)\le r^2/2.
+\]
+
+We show $g(r)>r^2/2$ for $0<r\le1/10$. The estimates we need are
+\begin{equation}\label{near}
+ D(y)\ge\frac{y^2}{2(1+y)},\qquad
+ \phi(y)\ge D(y)-\frac3{32}y^4 .
+\end{equation}
+For the first, subtract and differentiate to get
+$y^2/(2(1+y)^2)\ge0$. For the second, $b\e^{-b}\le1/\e<3/8$
+gives $(D-\phi)'(y)=a(y)y/(1+y)\le3y^3/8$.
+The difference tends to zero at zero, using
+$0\le E_1(b)\le\e^{-b}/b$. Now choose $y=\sqrt r$ in
+\eqref{opt}. Since $y\le317/1000$, $(1+y)(1+r)<16/11$.
+Consequently
+\[
+ g(r)\ge 2\left(\frac r{1+r}D(y)-\frac3{32}r^2\right)
+ >2\left(\frac{11}{32}-\frac3{32}\right)r^2=r^2/2.
+\]
+When $r\ge1/10$ and $m\le m_0=9/1000$,
+$m_0\le(1-m_0)r^2$. Thus the affine bound
+$m\log r+H_{m_0}(m)/2$ has nonnegative slope and is largest on
+this interval at $m_0$. The check of \eqref{scalarbound} with
+$m=e=m_0$ and zero correction therefore suffices.
+
+\subsection{Eight affine choices}
+We prove the remaining estimates for all $r>0$ at once.
+Table~\ref{bands} lists triples consisting of a range for $m$,
+an affine value $e_*(m)$, and an affine deduction $k_*(m)$.
+For each row we verify
+\begin{equation}\label{band}
+ m\log r+H(m)+F(m,e_*(m))-k_*(m)<g(r).
+\end{equation}
+We allow $e_*(m)>1-m$ in these auxiliary checks. The arguments of
+$T_3$ are still nonnegative and sum to one.
+
+\begin{table}[ht]
+\caption{Affine choices for \eqref{band}. The final column counts the
+closed subintervals used in each check.}\label{bands}
+\centering
+\begin{tabular}{ccccc}
+\toprule
+ & range of $m$ & $e_*(m)$ & $k_*(m)$ & intervals\\
+\midrule
+A & $[9/1000,3/20]$ & $m$ & $0$ & 5\\
+B & $[3/20,9/40]$ & $3/20$ & $0$ & 2\\
+C & $[9/40,3/8]$ & $2m/3$ & $0$ & 2\\
+D & $[3/20,1/4]$ & $m$ & $L(m,m)$ & 1\\
+E & $[1/4,3/8]$ & $1/4$ & $L(m,1/4)$ & 2\\
+F & $[3/8,2/5]$ & $1/4$ & $0$ & 1\\
+G & $[2/5,1]$ & $853/2800-m/7$ & $0$ & 11\\
+H & $[2/5,1]$ & $1/4$ & $U(m,1/4)$ & 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is why these checks suffice. For A and F use monotonicity of
+$F$ in $e$ and $K\ge0$. Between $3/20$ and $3/8$ put
+$p=\max(3/20,2m/3)$ and $q=\min(m,1/4)$. Up to $p$ use B or C.
+On $[p,q]$ the correction is at least the line joining zero at $p$
+to $L(m,q)$ at $q$, since $L(m,p)\ge0$ and the threshold is met.
+Convexity in $e$ reduces this interval to its endpoints, using
+D or E at $q$. If $p=q$ the first bound suffices.
+For $m>2/5$, the zero of $U(m,e)$ as a function of $e$ is
+$853/2800-m/7$, between $3/20$ and $1/4$. Up to this zero use
+G. From it to $1/4$ use convexity after subtracting $U$, with
+endpoints G and H. The point $m=2/5$ itself is covered by F.
+
+\subsection{Checking an interval}\label{cert}
+Fix one row of Table~\ref{bands} and write $[l,h]$ for a
+subinterval. Put $q=(l+h)/2$. For rational $s$ and $x,y>0$ set
+\begin{align*}
+ B_s(m)&=H_q(m)+F(m,e_*(m))-k_*(m)+ms,\\
+ P_z(s)&=O(z)+S(z)(s-\log R(z)).
+\end{align*}
+We certify the following inequalities by rational enclosures.
+\begin{equation}\label{checks}
+ S(x)\le l,\qquad h\le S(y),\qquad
+ \max(B_s(l),B_s(h))<\min(P_x(s),P_y(s)).
+\end{equation}
+Indeed, $B_s$ is convex in $m$ and $H\le H_q$. If $\log r\le s$,
+add $m(\log r-s)\le S(x)(\log r-s)$ and use \eqref{support} at $x$.
+If $\log r\ge s$ use $y$ instead. Thus the strict endpoint tests
+give \eqref{band} on the full interval without bounding $\log r$
+in advance.
+
+For completeness we describe the rational verification in detail.
+For $|t|\le16$ use
+\[
+ U_0(t)=\left(\sum_{j=0}^9\frac{(t/16)^j}{j!}
+       +\frac{11}{36288000}(t/16)^{10}\right)^{16}.
+\]
+The tail at argument $t/16$ is bounded in absolute value by
+the absolute tenth term times $11/10$, by the geometric series.
+Thus $1/U_0(-t)\le\e^t\le U_0(t)$. We certify
+$L\le\log z\le H$ for $z>0$ by the rational tests
+$U_0(L)\le z$ and $zU_0(-H)\le1$, checking the ranges of the
+arguments. For each $B_s$ use lower bounds on $\log q,\log(1-q)$
+and upper bounds in the six terms $X$ of \eqref{compress}.
+Evaluate $X(0)$ directly.
+
+The only integral needed at the two tangencies satisfies, for $0<b\le8$,
+\begin{equation}\label{tail}
+ E_1(b)\ge-\log b-\frac{5773}{10000}
+             -\sum_{j=1}^{35}\frac{(-b)^j}{j\,j!}.
+\end{equation}
+To verify this, subtract the left side from the right side.
+The derivative of this difference is
+\[
+ \frac1b\left(\e^{-b}-\sum_{j=0}^{35}\frac{(-b)^j}{j!}\right)\ge0
+\]
+by the odd Taylor bound, obtained by successive integration from zero.
+At $8$ the negative of the sum in \eqref{tail} is at most
+$265674/100000$ by rational arithmetic, while
+$\log 8\ge20794415/10^7$ by the exponential bound. Thus the
+difference is nonpositive at $8$.
+
+At $z=x,y$, enclose $\e^{-b(z)}$ by $[d_-,d_+]$ and
+$\log(1+z)$ by $[h_-,h_+]$. Write $a_\pm=zd_\pm/(1+z)$.
+Check $0\le a_-\le a_+<1$, $h_+\le z$, $b(z)\le8$.
+Then $S(z)$ lies between
+\[
+ S_-=2a_-(1-a_+)(z-h_+),\qquad
+ S_+=2a_+(1-a_-)(z-h_-).
+\]
+Let $\ell$ be a lower bound for $\log z$ and $w$ an upper bound
+for $\log(a_+/(1-a_+))$. Since $-\log(1+z)-\log b(z)=\log z$,
+a lower bound for $\phi(z)$ is
+\[
+ \phi_-=\ell+z(1-d_+)-5773/10000-
+             \sum_{j=1}^{35}\frac{(-b(z))^j}{j\,j!}.
+\]
+In particular a lower bound for $P_z(s)$ is
+\[
+ 2\big(\phi_--(1-a_-)(z-h_-)\big)
+ +\min\{S_-(s-w),S_+(s-w)\}.
+\]
+These tests involve only rational operations and comparisons.
+
+\begin{proof}[Completion of the proof of Lemma~\ref{gap}]
+Table~\ref{params} gives the full list of intervals and parameters.
+The inequalities \eqref{checks} hold in every row. The accompanying
+Lean files \texttt{CertA} through \texttt{CertH} contain the
+rational bounds for each exponential and logarithm. Each row is
+checked by kernel reduction using \texttt{Cell.sound}, which
+implements the inequalities above. Joining the intervals at their
+common endpoints proves \eqref{band} for each of the eight choices.
+The reduction following Table~\ref{bands} and the estimates near
+zero prove the lemma.
+\end{proof}
+
+\begin{table}[p]
+\centering
+\caption{Exact data for \eqref{checks}. Divide the last three
+columns by $10^6$ to obtain $s,x,y$, respectively.}\label{params}
+\small
+\begin{tabular}{cccrrr}
+\toprule
+Choice & $l$ & $h$ & $10^6s$ & $10^6x$ & $10^6y$\\
+\midrule
+A & $9/1000$ & $213/8000$ & $-2260397$ & $441090$ & $580820$ \\
+A & $213/8000$ & $177/4000$ & $-1770075$ & $580790$ & $675430$ \\
+A & $177/4000$ & $159/2000$ & $-1384240$ & $675400$ & $823960$ \\
+A & $159/2000$ & $459/4000$ & $-1053037$ & $823930$ & $950030$ \\
+A & $459/4000$ & $3/20$ & $-817864$ & $950000$ & $1066100$ \\
+\addlinespace[3pt]
+B & $3/20$ & $3/16$ & $-626336$ & $1066070$ & $1184210$ \\
+B & $3/16$ & $9/40$ & $-461276$ & $1184180$ & $1299910$ \\
+\addlinespace[3pt]
+C & $9/40$ & $3/10$ & $-254277$ & $1299880$ & $1531310$ \\
+C & $3/10$ & $3/8$ & $-20419$ & $1531280$ & $1770320$ \\
+\addlinespace[3pt]
+D & $3/20$ & $1/4$ & $-492953$ & $1066070$ & $1376700$ \\
+\addlinespace[3pt]
+E & $1/4$ & $5/16$ & $-191272$ & $1376670$ & $1570410$ \\
+E & $5/16$ & $3/8$ & $-2207$ & $1570380$ & $1770320$ \\
+\addlinespace[3pt]
+F & $3/8$ & $2/5$ & $117741$ & $1770290$ & $1852870$ \\
+\addlinespace[3pt]
+G & $2/5$ & $19/40$ & $243984$ & $1852840$ & $2112200$ \\
+G & $19/40$ & $11/20$ & $420763$ & $2112170$ & $2393470$ \\
+G & $11/20$ & $5/8$ & $585873$ & $2393440$ & $2702690$ \\
+G & $5/8$ & $53/80$ & $704596$ & $2702660$ & $2869880$ \\
+G & $53/80$ & $7/10$ & $781774$ & $2869850$ & $3046730$ \\
+G & $7/10$ & $59/80$ & $857864$ & $3046700$ & $3234330$ \\
+G & $59/80$ & $31/40$ & $933133$ & $3234300$ & $3433870$ \\
+G & $31/40$ & $13/16$ & $1007820$ & $3433840$ & $3646700$ \\
+G & $13/16$ & $17/20$ & $1082154$ & $3646670$ & $3874370$ \\
+G & $17/20$ & $37/40$ & $1193473$ & $3874340$ & $4381400$ \\
+G & $37/40$ & $1$ & $1342589$ & $4381370$ & $4972160$ \\
+\addlinespace[3pt]
+H & $2/5$ & $19/40$ & $243984$ & $1852840$ & $2112200$ \\
+H & $19/40$ & $11/20$ & $420763$ & $2112170$ & $2393470$ \\
+H & $11/20$ & $5/8$ & $585873$ & $2393440$ & $2702690$ \\
+H & $5/8$ & $7/10$ & $743185$ & $2702660$ & $3046730$ \\
+H & $7/10$ & $31/40$ & $895498$ & $3046700$ & $3433870$ \\
+H & $31/40$ & $17/20$ & $1044988$ & $3433840$ & $3874370$ \\
+H & $17/20$ & $37/40$ & $1193473$ & $3874340$ & $4381400$ \\
+H & $37/40$ & $1$ & $1342589$ & $4381370$ & $4972160$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In the induction of Section~\ref{ind}, suppose we are left with
+a nonempty family and no isolated row of $C$. Equation
+\eqref{minor} gave \eqref{regular}. Use the positive $v_i$ from
+Section~\ref{gauss} and the predictions of Lemma~\ref{combine}
+in \eqref{entbound}. For $e_i=\max(0,2p_{i,j(i)}-m_i)$ we obtain
+\begin{align*}
+ \log\per C
+ &\le\sum_i\big(m_i\log r_i+H(m_i)+F(m_i,e_i)-K(m_i,e_i)\big)\\
+ &<\sum_i g(r_i)\le\log\per A .
+\end{align*}
+Here the first inequality uses \eqref{compress}, and the strict
+inequality follows from Lemma~\ref{gap} at every row. This
+contradicts the premise of \eqref{bad}. The isolated case already
+gave $A=I$, completing the induction. Undoing the scaling preserves
+all comparisons. With positive definite diagonal blocks, either
+equality in the statement forces equality with $\per C$ and hence
+block diagonality. Conversely, for a block diagonal matrix the
+three permanents are the product of the diagonal block permanents.
+\end{proof}
+
+\subsection*{Formal verification}
+The accompanying Lean theorem \texttt{Modulus.strong\_modulus}
+uses the matrix permanent for all three expressions. It quantifies
+over a finite index type and a positive semidefinite matrix, with
+the block condition stated using \texttt{Matrix.IsDiag}. Positive
+definiteness of the diagonal blocks enters only in the equality
+clause. The proof includes \eqref{lieb}, the Gaussian moment and
+replacement arguments, the finite prediction bound and the
+certificates of Section~\ref{cert}. The proof guide lists the
+modules and the commands for reproducing the verification.
+
+\begin{thebibliography}{99}
+\bibitem{An} N. Anari, \emph{Beyond the Bethe approximation of the
+permanent}, \href{https://arxiv.org/abs/2608.28031v2}{arXiv:2608.28031v2}
+(2026).
+\bibitem{AR} N. Anari and A. Rezaei, \emph{A tight analysis of Bethe
+approximation for permanent}, 60th Annual Symposium on Foundations
+of Computer Science (2019).
+\href{https://arxiv.org/abs/1811.02933}{arXiv:1811.02933}.
+\bibitem{Lieb} E. H. Lieb, \emph{Proofs of some conjectures on permanents},
+\href{https://doi.org/10.1512/iumj.1967.16.16008}{J. Math. Mech.
+\textbf{16} (1966), 127--134}.
+\bibitem{Liu} Z. Liu, \emph{Gram variance and permutation information in
+Chollet's permanent inequality},
+\href{https://doi.org/10.5281/zenodo.24423034}{Zenodo 24423034} (2026).
+\bibitem{MM} M. Marcus and H. Minc, \emph{Permanents},
+\href{https://doi.org/10.1080/00029890.1965.11970575}{Amer. Math.
+Monthly \textbf{72} (1965), 577--591}.
+\bibitem{Pet} S. Petkov, \emph{Strong modulus Marcus block-permanent
+inequality for all block counts with diagonal blocks of size at
+least three, and an all-rank generalization of Chollet's conjecture},
+\href{https://hexagonmath.org/pdf/2612.01991v1}{Hexagon 2612.01991v1} (2026).
+\bibitem{PP} A. Prabha and Y. Pattekar, \emph{A sharp cut inequality and
+four-block bounds for Marcus's block-permanent conjecture with
+$2\times2$ blocks},
+\href{https://arxiv.org/abs/2612.27459v1}{arXiv:2612.27459v1} (2026).
+\bibitem{Tub} D. Tubbenhauer, \emph{Positivity in symmetric webs and
+block permanents},
+\href{https://arxiv.org/abs/2611.22058v1}{arXiv:2611.22058v1} (2026).
+\bibitem{Zhang} T. Zhang, \emph{A solution to Chollet's permanent
+conjecture}, \href{https://arxiv.org/abs/2612.07595v1}{arXiv:2612.07595v1}
+(2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

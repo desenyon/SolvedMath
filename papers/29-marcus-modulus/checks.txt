@@ -1,0 +1,9 @@
+m = 0   random cases = 1   nonreal block permanents in 0 cases
+m = 1   random cases = 8   nonreal block permanents in 0 cases
+m = 2   random cases = 32   nonreal block permanents in 31 cases
+m = 3   random cases = 32   nonreal block permanents in 31 cases
+m = 4   random cases = 32   nonreal block permanents in 32 cases
+m = 5   random cases = 16   nonreal block permanents in 16 cases
+m = 6   random cases = 8   nonreal block permanents in 8 cases
+m = 7   random cases = 3   nonreal block permanents in 3 cases
+All Gram, zero-column, equality and modulus enclosure checks passed.
