@@ -1,0 +1,276 @@
+def Modulus.gram : {𝕜 : Type} → [RCLike 𝕜] → {K D : Type} → [Fintype D] → (K → D → 𝕜) → Matrix K K 𝕜 :=
+fun {𝕜} [RCLike 𝕜] {K D} [Fintype D] V => Matrix.of fun i j => ∑ d, (starRingEnd 𝕜) (V i d) * V j d
+def Modulus.unitRows : {𝕜 : Type} → [RCLike 𝕜] → {I D : Type} → [Fintype D] → (I → D → 𝕜) → Prop :=
+fun {𝕜} [RCLike 𝕜] {I D} [Fintype D] u => ∀ (i : I), Modulus.gram u i i = 1
+def Modulus.box : {𝕜 : Type} → [RCLike 𝕜] → {D : Type} → ℝ → (D → 𝕜) → Prop :=
+fun {𝕜} [RCLike 𝕜] {D} K x => ∀ (d : D), ‖x d‖ ≤ K
+def Modulus.project : {𝕜 : Type} →
+  [RCLike 𝕜] → {K D H : Type} → [Fintype H] → (H → Equiv.Perm K) → ((K → D) → 𝕜) → (K → D) → 𝕜 :=
+fun {𝕜} [RCLike 𝕜] {K D H} [Fintype H] e F x => ∑ h, F (x ∘ ⇑(e h))
+def Modulus.word : {𝕜 : Type} → [RCLike 𝕜] → {K D : Type} → [Fintype K] → (K → D → 𝕜) → (K → D) → 𝕜 :=
+fun {𝕜} [RCLike 𝕜] {K D} [Fintype K] V x => ∏ i, V i (x i)
+def Modulus.slices : {𝕜 D I : Type} → ((Option I → D) → 𝕜) → Matrix (I → D) D 𝕜 :=
+fun {𝕜 D I} F => Matrix.of fun s d => F fun i => i.elim d s
+def Modulus.flatten : {𝕜 : Type} →
+  [RCLike 𝕜] → {D I : Type} → [Fintype I] → [DecidableEq I] → (Option I → D → 𝕜) → Matrix (I → D) D 𝕜 :=
+fun {𝕜} [RCLike 𝕜] {D I} [Fintype I] [DecidableEq I] u => Modulus.slices (Modulus.project id (Modulus.word u))
+def Modulus.form : {𝕜 : Type} → [RCLike 𝕜] → {D : Type} → [Fintype D] → (D → 𝕜) → (D → 𝕜) → 𝕜 :=
+fun {𝕜} [RCLike 𝕜] {D} [Fintype D] v x => ∑ d, v d * x d
+def Modulus.size : {𝕜 : Type} →
+  [RCLike 𝕜] → {D : Type} → [Fintype D] → {S : Type} → [Fintype S] → Matrix S D 𝕜 → (D → 𝕜) → ℝ :=
+fun {𝕜} [RCLike 𝕜] {D} [Fintype D] {S} [Fintype S] X z => ∑ s, ‖Modulus.form (X s) z‖
+def Modulus.mass : {𝕜 : Type} → [RCLike 𝕜] → {A B : Type} → [Fintype A] → [Fintype B] → Matrix A B 𝕜 → ℝ :=
+fun {𝕜} [RCLike 𝕜] {A B} [Fintype A] [Fintype B] X => ∑ s, ∑ t, ‖X s t‖ ^ 2
+def Modulus.gap : {𝕜 : Type} →
+  [RCLike 𝕜] →
+    {I J : Type} → [Fintype I] → [DecidableEq I] → [Fintype J] → [DecidableEq J] → Matrix (I ⊕ J) (I ⊕ J) 𝕜 → ℝ :=
+fun {𝕜} [RCLike 𝕜] {I J} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] A =>
+  RCLike.re A.permanent - RCLike.re ((A.submatrix Sum.inl Sum.inl).permanent * (A.submatrix Sum.inr Sum.inr).permanent)
+def Modulus.Control : (𝕜 I D : Type) → [RCLike 𝕜] → [Fintype I] → [DecidableEq I] → [Fintype D] → ℕ → Prop :=
+fun 𝕜 I D [RCLike 𝕜] [Fintype I] [DecidableEq I] [Fintype D] r =>
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (u : Option I → D → 𝕜),
+        Modulus.unitRows u →
+          ∀ (z : D → 𝕜),
+            Modulus.box 1 z → ∀ (i : Option I), ‖Modulus.form (u i) z‖ ^ r ≤ C * Modulus.size (Modulus.flatten u) z
+def Modulus.cycleData : (𝕜 : Type) → Type → [RCLike 𝕜] → ℕ → Prop :=
+fun 𝕜 J [RCLike 𝕜] r =>
+  ∃ ω τ a,
+    (∀ (m : ℕ), 0 < m → m < r → ω ^ m ≠ 1) ∧ ‖ω‖ = 1 ∧ Modulus.box 1 a ∧ (∃ j, ‖a j‖ = 1) ∧ ∀ (j : J), a (τ j) = ω * a j
+def Modulus.spine : {𝕜 : Type} → [RCLike 𝕜] → {J : Type} → (I : Type) → (J → Bool → 𝕜) → I ⊕ J → Bool → 𝕜 :=
+fun {𝕜} [RCLike 𝕜] {J} I v => Sum.elim (fun x b => if b = true then 1 else 0) v
+def Modulus.arc : {𝕜 : Type} → [RCLike 𝕜] → {J : Type} → (J → 𝕜) → ℝ → J → Bool → 𝕜 :=
+fun {𝕜} [RCLike 𝕜] {J} a t j b => if b = true then ↑t * a j else ↑√(1 - (t * ‖a j‖) ^ 2)
+def Modulus.level : {I J : Type} → [Fintype I] → [Fintype J] → (I ⊕ J → Bool) → ℕ :=
+fun {I J} [Fintype I] [Fintype J] x => Modulus.countTrue x - Fintype.card I
+def Modulus.changeGap : {𝕜 : Type} →
+  [RCLike 𝕜] →
+    {I J : Type} →
+      [Fintype I] → [DecidableEq I] → [Fintype J] → [DecidableEq J] → ((I ⊕ J → Bool) → 𝕜) → (I ⊕ J → Bool) → 𝕜 :=
+fun {𝕜} [RCLike 𝕜] {I J} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] F x =>
+  (starRingEnd 𝕜) (F x) * (Modulus.project id F x - Modulus.project Modulus.blocks F x)
+def Modulus.failsBelow : (𝕜 I J : Type) →
+  [RCLike 𝕜] → [Fintype I] → [DecidableEq I] → [Fintype J] → [DecidableEq J] → ℕ → Prop :=
+fun 𝕜 I J [RCLike 𝕜] [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] r =>
+  ∀ (α : ℝ),
+    0 ≤ α →
+      α < ↑r →
+        ∀ (c : ℝ),
+          0 < c →
+            ∃ H,
+              H.PosSemidef ∧
+                (∀ (i : I ⊕ J), H i i = 1) ∧
+                  0 < Modulus.mass (H.submatrix Sum.inl Sum.inr) ∧
+                    Modulus.gap H < c * Modulus.mass (H.submatrix Sum.inl Sum.inr) ^ α
+def Modulus.threshold : (𝕜 : Type) → [RCLike 𝕜] → ℕ → ℕ → ℕ → Prop :=
+fun 𝕜 [RCLike 𝕜] p q k =>
+  (∃ c,
+      0 < c ∧
+        ∀ (H : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) 𝕜),
+          H.PosSemidef →
+            (∀ (i : Fin p ⊕ Fin q), H i i = 1) →
+              c * √(Modulus.mass (H.submatrix Sum.inl Sum.inr)) ^ k ≤ Modulus.gap H) ∧
+    ∀ (β : ℝ),
+      0 ≤ β →
+        β < ↑k →
+          ∀ (c : ℝ),
+            0 < c →
+              ∃ H,
+                H.PosSemidef ∧
+                  (∀ (i : Fin p ⊕ Fin q), H i i = 1) ∧
+                    0 < Modulus.mass (H.submatrix Sum.inl Sum.inr) ∧
+                      Modulus.gap H < c * √(Modulus.mass (H.submatrix Sum.inl Sum.inr)) ^ β
+Modulus.real_threshold (p q : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) : Modulus.threshold ℝ p q 4
+Modulus.complex_threshold (p q : ℕ) (hp : 0 < p) (hq : 0 < q) : Modulus.threshold ℂ p q (2 * max p q)
+Modulus.real_quartic (p q : ℕ) (hp : 0 < p) (hq : 0 < q) :
+  ∃ c,
+    0 < c ∧
+      ∀ (H : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℝ),
+        H.PosSemidef →
+          (∀ (i : Fin p ⊕ Fin q), H i i = 1) →
+            c * (∑ i, ∑ j, ‖H (Sum.inl i) (Sum.inr j)‖ ^ 2) ^ 2 ≤
+              H.permanent - (H.submatrix Sum.inl Sum.inl).permanent * (H.submatrix Sum.inr Sum.inr).permanent
+Modulus.complex_power (p q : ℕ) (hp : 0 < p) (hq : 0 < q) :
+  ∃ c,
+    0 < c ∧
+      ∀ (H : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ),
+        H.PosSemidef →
+          (∀ (i : Fin p ⊕ Fin q), H i i = 1) →
+            c * (∑ i, ∑ j, ‖H (Sum.inl i) (Sum.inr j)‖ ^ 2) ^ max p q ≤
+              (H.permanent - (H.submatrix Sum.inl Sum.inl).permanent * (H.submatrix Sum.inr Sum.inr).permanent).re
+Modulus.real_sharp (p q : ℕ) (hp : 0 < p) (hq : 2 ≤ q) : Modulus.failsBelow ℝ (Fin p) (Fin q) 2
+Modulus.complex_sharp (p q : ℕ) (hp : 0 < p) (hq : 0 < q) : Modulus.failsBelow ℂ (Fin p) (Fin q) (max p q)
+Modulus.obstruction {𝕜 : Type} [RCLike 𝕜] {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {r : ℕ}
+  (i : I) (h : Modulus.cycleData 𝕜 J r) : Modulus.failsBelow 𝕜 I J r
+Modulus.upper {𝕜 : Type} [RCLike 𝕜] {J : Type} [Fintype J] [DecidableEq J] {r : ℕ} (I : Type) [Fintype I]
+  [DecidableEq I] {v : J → Bool → 𝕜} {ω : 𝕜} {τ : Equiv.Perm J} {t : ℝ}
+  (h : ∀ (j : J) (b : Bool), v (τ j) b = (ω ^ if b = true then 1 else 0) * v j b)
+  (ho : ∀ (m : ℕ), 0 < m → m < r → ω ^ m ≠ 1) (ht : 0 ≤ t) (ht' : t ≤ 1)
+  (hv : ∀ (j : J) (b : Bool), ‖v j b‖ ≤ t ^ if b = true then 1 else 0) :
+  Modulus.gap (Modulus.gram (Modulus.spine I v)) ≤ ↑(Fintype.card (I ⊕ J → Bool)) * Modulus.terms I J * (t ^ 2) ^ r
+Modulus.orbit_bound {𝕜 : Type} [RCLike 𝕜] {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {r : ℕ}
+  {v : J → Bool → 𝕜} {ω : 𝕜} {τ : Equiv.Perm J} {t : ℝ}
+  (h : ∀ (j : J) (b : Bool), v (τ j) b = (ω ^ if b = true then 1 else 0) * v j b)
+  (ho : ∀ (m : ℕ), 0 < m → m < r → ω ^ m ≠ 1) (ht : 0 ≤ t) (ht' : t ≤ 1)
+  (hv : ∀ (j : J) (b : Bool), ‖v j b‖ ≤ t ^ if b = true then 1 else 0) (x : I ⊕ J → Bool) :
+  RCLike.re (Modulus.changeGap (Modulus.word (Modulus.spine I v)) x) ≤ Modulus.terms I J * (t ^ 2) ^ r
+Modulus.phased {𝕜 : Type} [RCLike 𝕜] {I J : Type} [Fintype I] [Fintype J] {v : J → Bool → 𝕜} {ω : 𝕜} {τ : Equiv.Perm J}
+  (h : ∀ (j : J) (b : Bool), v (τ j) b = (ω ^ if b = true then 1 else 0) * v j b) (x : I ⊕ J → Bool) :
+  Modulus.word (Modulus.spine I v) (x ∘ ⇑(Modulus.shift I τ)) = ω ^ Modulus.level x * Modulus.word (Modulus.spine I v) x
+Modulus.polygon (q : ℕ) (hq : 0 < q) : Modulus.cycleData ℂ (Fin q) q
+Modulus.signs (J : Type) [Nontrivial J] : Modulus.cycleData ℝ J 2
+Modulus.psd_permanent {K : Type} [Fintype K] [DecidableEq K] {H : Matrix K K ℂ} (h : H.PosSemidef) :
+  H.permanent.im = 0 ∧ 0 ≤ H.permanent.re
+Modulus.transfer {𝕜 : Type} [RCLike 𝕜] {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] {r : ℕ}
+  {A B : Type} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] [Nonempty (A ⊕ B)] (e : Option I ≃ A)
+  (f : Option J ≃ B) (ha : Modulus.Control 𝕜 I (A ⊕ B) r) (hb : Modulus.Control 𝕜 J (A ⊕ B) r) :
+  ∃ c,
+    0 < c ∧
+      ∀ (H : Matrix (A ⊕ B) (A ⊕ B) 𝕜),
+        H.PosSemidef → (∀ (i : A ⊕ B), H i i = 1) → c * Modulus.mass (H.submatrix Sum.inl Sum.inr) ^ r ≤ Modulus.gap H
+Modulus.factor_psd {𝕜 : Type} [RCLike 𝕜] {K : Type} [Fintype K] [DecidableEq K] {A : Matrix K K 𝕜} (h : A.PosSemidef) :
+  ∃ V, A = Modulus.gram V
+Modulus.gram_estimate {𝕜 : Type} [RCLike 𝕜] {I J D : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  [Fintype D] [DecidableEq D] {r : ℕ} [Nonempty D] (ha : Modulus.Control 𝕜 I D r) (hb : Modulus.Control 𝕜 J D r) :
+  ∃ c,
+    0 < c ∧
+      ∀ (V : Option I ⊕ Option J → D → 𝕜),
+        Modulus.unitRows V →
+          c * Modulus.mass ((Modulus.gram V).submatrix Sum.inl Sum.inr) ^ r ≤ Modulus.gap (Modulus.gram V)
+Modulus.together {𝕜 : Type} [RCLike 𝕜] {I J D : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+  [Fintype D] [DecidableEq D] {r : ℕ} (hu : Modulus.Control 𝕜 I D r) (hv : Modulus.Control 𝕜 J D r) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (u : Option I → D → 𝕜),
+        Modulus.unitRows u →
+          ∀ (v : Option J → D → 𝕜),
+            Modulus.unitRows v →
+              ∃ U,
+                ∀ (i : Option I) (j : Option J) (d : D),
+                  (‖(Matrix.of v * ↑U) j d * (starRingEnd 𝕜) ((Matrix.of u * ↑U) i d)‖ ^ 2) ^ r ≤
+                    C * Modulus.mass (Modulus.flatten u * (Modulus.flatten v).conjTranspose)
+Modulus.spectral_mass {𝕜 : Type} [RCLike 𝕜] {D S T : Type} [Fintype D] [DecidableEq D] [Fintype S] [Fintype T]
+  (X : Matrix S D 𝕜) (Y : Matrix T D 𝕜) :
+  ∃ U, Modulus.mass (X * Y.conjTranspose) = ∑ d, Modulus.colMass (X * ↑U) d * Modulus.colMass (Y * ↑U) d
+Modulus.power (𝕜 I D : Type) [RCLike 𝕜] [Fintype I] [DecidableEq I] [Fintype D] :
+  Modulus.Control 𝕜 I D (Fintype.card (Option I))
+Modulus.real_power (I D : Type) [Fintype I] [DecidableEq I] [Fintype D] : Modulus.Control ℝ I D 2
+Modulus.telescope {𝕜 : Type} [RCLike 𝕜] {D I : Type} [Fintype D] [Fintype I] [DecidableEq I] (u : Option I → D → 𝕜)
+  {M : ℝ} {a b : D → 𝕜} (ha : Modulus.box M a) (hb : Modulus.box M b) (t : 𝕜) (z : D → 𝕜)
+  (hd : ∀ (d : D), a d - b d = t * z d) :
+  ‖Modulus.polynomial u a - Modulus.polynomial u b‖ ≤
+    ↑(Fintype.card (Option I)) * (‖t‖ * M ^ Fintype.card I) * Modulus.size (Modulus.flatten u) z
+Modulus.drop_sq {I : Type} [Fintype I] [DecidableEq I] (a b : I → ℝ) (ha : ∀ (i : I), 1 ≤ ‖a i‖)
+  (hb : ∀ (i : I), ‖b i‖ ≤ ‖a i‖) (i : I) : ‖b i‖ ^ 2 ≤ (∏ j, a j) ^ 2 - (∏ j, (a j + b j)) * ∏ j, (a j - b j)
+Modulus.witness_aux {I : Type} (𝕜 D : Type) [RCLike 𝕜] [Fintype D] (s : Finset I) :
+  ∃ K, 1 ≤ K ∧ ∀ (u : I → D → 𝕜), Modulus.unitRows u → ∃ x, Modulus.box K x ∧ ∀ i ∈ s, 1 ≤ ‖Modulus.form (u i) x‖
+Modulus.exchange_bound {𝕜 : Type} [RCLike 𝕜] {D : Type} [Fintype D] {I J : Type} [Fintype I] [DecidableEq I] [Fintype J]
+  [DecidableEq J] [Nonempty D] (V : Option I ⊕ Option J → D → 𝕜) :
+  Modulus.mass (Modulus.flatten (V ∘ Sum.inl) * (Modulus.flatten (V ∘ Sum.inr)).conjTranspose) ≤
+    Modulus.coeff (Option I) (Option J) * Modulus.gap (Modulus.gram V)
+Modulus.exchange_mass {𝕜 : Type} [RCLike 𝕜] {D : Type} [Fintype D] {I J : Type} [Fintype I] [DecidableEq I] [Fintype J]
+  [DecidableEq J] (F : (Option I → D) → 𝕜) (G : (Option J → D) → 𝕜) :
+  RCLike.re (∑ x, (starRingEnd 𝕜) (Modulus.separate F G x) * Modulus.separate F G (x ∘ ⇑(Modulus.exchange I J))) =
+    Modulus.mass (Modulus.slices F * (Modulus.slices G).conjTranspose)
+Modulus.retained {𝕜 : Type} [RCLike 𝕜] {K H D : Type} [Fintype K] [DecidableEq K] [Fintype H] [Fintype D]
+  (e : H → Equiv.Perm K) (he : Function.Injective e) (F : (K → D) → 𝕜)
+  (inv : ∀ (t : H) (x : K → D), Modulus.project e F (x ∘ ⇑(e t)) = Modulus.project e F x)
+  (hn :
+    ∀ (σ : Equiv.Perm K), 0 ≤ RCLike.re (∑ x, (starRingEnd 𝕜) (Modulus.project e F x) * Modulus.project e F (x ∘ ⇑σ)))
+  (τ : Equiv.Perm K) (hτ : ∀ (t : H), e t ≠ τ) :
+  RCLike.re (∑ x, (starRingEnd 𝕜) (Modulus.project e F x) * Modulus.project e F (x ∘ ⇑τ)) ≤
+    ↑(Fintype.card H) ^ 2 * (RCLike.re (Modulus.symmSum F) - RCLike.re (Modulus.pairingSum F (Modulus.project e F)))
+'Modulus.real_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.complex_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.psd_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.threshold_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.real_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.complex_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.col_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tr_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.tr_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.spectral_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.unitary_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Control.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.cross_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.pairing' depends on axioms: [propext, Quot.sound]
+'Modulus.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.separate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.exchange_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.exchange_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.exchange_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.arc_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.arc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.arc_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.arc_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.block_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.choose_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.failsBelow.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.level_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.spine_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.word_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.phased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.project_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.project_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.split_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.block_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.blocks_inj' depends on axioms: [propext, Quot.sound]
+'Modulus.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.real_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.complex_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.diagonal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.test_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.size_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.test_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.Control.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.drop_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.drop_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.polynomial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.real_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.splice_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.reflect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.symmSum_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.project_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.full_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.factor_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.split_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.factor_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gram_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.realDiag_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.factor_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.gap_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.unitRows.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.scale_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.add_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.form_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modulus.witness_aux' depends on axioms: [propext, Classical.choice, Quot.sound]

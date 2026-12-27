@@ -1,0 +1,388 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\av}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\date{27 December 2026. Research draft.}
+\title[Sharp powers in Lieb's permanent inequality]{Sharp powers in Lieb's permanent inequality}
+\hypersetup{pdftitle={Sharp powers in Lieb's permanent inequality},pdfauthor={Research draft}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gap}{\Delta}
+\newcommand{\SYM}{\mathcal S}
+\newcommand{\fr}[1]{\norm{#1}_{\mathrm F}}
+\begin{document}
+\begin{abstract}
+Let $H$ be a correlation matrix with diagonal blocks $A,C$ of orders
+$p,q\ge2$ and off-diagonal block $B$. We determine the least exponent
+$k$ for which $\per H-\per A\,\per C\ge c_{p,q}\fr{B}^{k}$ uniformly
+with $c_{p,q}>0$. It is $4$ for real matrices and $2\max(p,q)$ for
+complex matrices. This proves Conjecture 7.4 of the AIRR Research
+Collective. The proof keeps one exchange of tensor slots in Lieb's
+inequality. Diagonalizing a single Gram matrix lets us estimate both
+blocks in the same directions. Over the reals, two opposite
+shifts give a quadratic directional estimate at every degree.
+\end{abstract}
+\maketitle
+
+\section{The two exponents}
+Let $\F=\R$ or $\C$. A correlation matrix over $\F$ is a positive
+semidefinite Hermitian matrix with diagonal entries one. Write
+\[
+ H=\begin{pmatrix} A&B\\ B^*&C\end{pmatrix},
+ \qquad
+ \gap(H)=\per H-\per A\,\per C,
+ \qquad \fr{B}^2=\sum_{i=1}^p\sum_{j=1}^q |B_{ij}|^2,
+\]
+where $A$ has order $p$ and $C$ has order $q$. We use
+$\per M=\sum_\sigma\prod_i M_{\sigma(i),i}$ with the sum over all
+permutations. Lieb's inequality gives $\gap(H)\ge0$ \cite{Lieb}.
+The question here is how fast this difference can approach zero.
+
+\begin{theorem}\label{main}
+For the indicated sizes let
+\[
+ k=\begin{cases}
+  4 & \F=\R,\quad p,q\ge2,\\
+  2\max(p,q)&\F=\C,\quad p,q\ge1 .
+ \end{cases}
+\]
+There is a constant $c>0$, depending only on the field and the two sizes,
+such that every correlation matrix $H$ satisfies
+\begin{equation}\label{goal}
+ \gap(H)\ge c\,\fr{B}^k .
+\end{equation}
+For every real $0\le\beta<k$ and every $c'>0$ there is such an $H$
+with $B\ne0$ and $\gap(H)<c'\fr{B}^{\beta}$.
+\end{theorem}
+
+The real lower bound answers \cite[Conjecture 7.4]{AIRR}. For one
+singleton block, \cite[Theorems 1.1 and 1.3]{AIRR} gives directional
+bounds by a Fock space argument. The complex examples of
+\cite[Theorem 1.4(a)]{AIRR} already force the power $2\max(p,q)$.
+The issue is to obtain a lower estimate when both diagonal blocks can
+approach singularity together. We do not optimize the constants.
+
+We first extract a sum of squares from the permanent difference.
+We then estimate each linear factor of a product by a contraction of
+its symmetric tensor. The key to using these estimates twice is the
+choice of basis in Section~\ref{basis}. It lets us multiply two bounds
+with the same power in each coordinate.
+
+\section{One exchange}
+Take $D=p+q$ and realize $H$ as the Gram matrix of unit rows
+$u_1,\ldots,u_p,v_1,\ldots,v_q$ in $\F^D$, using the spectral theorem.
+Our convention is $B_{ij}=\sum_d\overline{u_i(d)}v_j(d)$.
+For a list $u$ of length $m$, write $[m]=\{1,\ldots,m\}$ and set
+\[
+ W_u(x)=\prod_i u_i(x_i),\qquad
+ T_u(x)=\sum_{\sigma\in S_m} W_u(x\circ\sigma)
+ \qquad (x\in[D]^m).
+\]
+The tensor $T_u$ is unnormalized. We use the matrix
+\[
+ X_u(s,d)=T_u(d,s),\qquad s\in[D]^{m-1},\quad d\in[D],
+\]
+where $s$ is the empty tuple if $m=1$. Write $X=X_u$ and $Y=X_v$
+for our two lists.
+
+\begin{lemma}\label{exchange}
+With these normalizations,
+\[
+ \fr{XY^*}^{\,2}\le(p!q!)^2\gap(H).
+\]
+\end{lemma}
+\begin{proof}
+Write $R_\sigma W(x)=W(x\circ\sigma)$ and
+$\SYM_G=\sum_{\sigma\in G} R_\sigma$. The inner product on arrays
+is conjugate linear in the first entry. Expanding the products of sums
+in the Gram permanent gives
+\begin{equation}\label{pairing}
+ \per\operatorname{Gram}(u)=\langle W_u,T_u\rangle .
+\end{equation}
+In particular the permanent is real, since
+$\langle W_u,T_u\rangle=\norm{T_u}^2/m!$ by permutation invariance.
+
+Put $W=W_u\otimes W_v$, $G=S_p\times S_q$, $g=p!q!$, and
+$T=\SYM_G W=T_u\otimes T_v$. For $\sigma\in S_{p+q}$ put
+$Q(\sigma)=\langle T,R_\sigma T\rangle$. Summing over all permutations
+absorbs each of the two block symmetrizations with a factor $g$.
+For $\sigma\in G$, $Q(\sigma)=\norm{T}^2
+=g\per A\,\per C$. Thus
+\[
+ \sum_{\sigma\notin G}Q(\sigma)=g^2\gap(H).
+\]
+
+Write $\sigma=\tau\gamma$ where $\tau$ exchanges disjoint pairs
+across the blocks and $\gamma\in G$. Indeed, pair the positions of the first block in the image of
+the second with the positions of the second block in the image of the
+first. The resulting involution $\tau$ makes $\gamma=\tau\sigma$
+block preserving. Thus $T(x\circ\sigma)=T(x\circ\tau)$ by
+invariance under $\gamma$.
+Hold the unexchanged coordinates fixed and denote the two arrays in
+the exchanged coordinates by $f(a)$ and $h(b)$, ordering the pairs
+consistently. Their contribution is
+\[
+ \sum_{a,b}\overline{f(a)h(b)}\, f(b)h(a)
+   =\left|\sum_a\overline{f(a)}h(a)\right|^2.
+\]
+All contributions are nonnegative. Keeping just the transposition of
+the two first positions and summing over the fixed coordinates gives
+$\fr{XY^*}^2$.
+\end{proof}
+
+The positivity behind this lemma is classical
+\cite{Lieb,Djokovic,Neuberger,Reznick}. For the full coupling coefficients
+in terms of partial traces see \cite[Theorem 1.1(a)]{Eriksson}.
+We need only the single transposition.
+
+\section{Directional estimates}
+Let $u$ again have length $m$. We use bilinear evaluation, writing
+\[
+ L_i(z)=\sum_d u_i(d)z_d,\qquad P(z)=\prod_i L_i(z),\qquad
+ N(z)=\sum_s |(X_u z)_s|.
+\]
+We will only test directions with $\norm{z}_\infty\le1$.
+
+\begin{lemma}\label{eval}
+There is an $x$ with $\norm{x}_\infty\le K$ and
+$|L_i(x)|\ge1$ for all $i$, where $K\ge1$ depends only on $m,D$.
+If $\norm{a}_\infty,\norm{b}_\infty\le M$ and $a-b=t z$, then
+\begin{equation}\label{change}
+ |P(a)-P(b)|\le m |t| M^{m-1}N(z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start at zero. For each new row, multiply the current point by $2D+1$.
+If the new form has modulus less than one there, add twice the
+conjugate of the new row. This increases its value by $2$ and changes
+each earlier value by at most $2D$ in modulus. The bound on the point
+can be updated from $K$ to $(2D+1)K+2$, starting at $1$.
+
+For the second assertion, expand
+\[
+ \sum_{x\in[D]^m}T_u(x)\prod_i y_{x_i}=m!P(y).
+\]
+Change the factors on the left from $b$ to $a$ one at a time. At each
+step move the changed slot to the first place by symmetry. Sum that
+coordinate first. For fixed remaining coordinates $s$ it gives
+$t(X_u z)_s$ times the other $m-1$ factors. The latter have product
+of modulus at most $M^{m-1}$. Summing and using $m!\ge1$ proves
+\eqref{change}.
+\end{proof}
+
+\begin{lemma}\label{direction}
+There is a constant $C$ depending only on $m,D$ and the field such that
+for every $i$ and $\norm{z}_\infty\le1$,
+\[
+ |L_i(z)|^r\le C N(z),
+ \qquad r=\begin{cases}2&\F=\R,\\m&\F=\C.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Choose $x$ as in Lemma~\ref{eval}. Over either field put
+$a=L_i(z)x$ and $b=a-L_i(x)z$. Both have maximum norm at most $2DK$,
+and $L_i(b)=0$. Since $|P(x)|\ge1$,
+\[
+ |L_i(z)|^m\le |P(a)|=|P(a)-P(b)|
+ \le m DK(2DK)^{m-1} N(z).
+\]
+This proves the complex assertion without dividing by $L_i(z)$.
+
+Over $\R$, replace $x$ by $(D+1)x$ and write $a_j=L_j(x)$,
+$b_j=L_j(z)$. We now have $|a_j|\ge D+1$ and $|b_j|\le D$.
+Consequently every factor $a_j^2-b_j^2$ is nonnegative. Keeping
+the $i$th factor and bounding the others by $a_j^2$ gives
+\begin{align*}
+ P(x)^2-P(x+z)P(x-z)
+ &=\prod_j a_j^2-\prod_j(a_j^2-b_j^2)\\
+ &\ge b_i^2\prod_{j\ne i}a_j^2\ge b_i^2.
+\end{align*}
+The left side also equals
+\[
+ P(x)\bigl(P(x)-P(x+z)\bigr)+P(x+z)\bigl(P(x)-P(x-z)\bigr).
+\]
+For $M=(D+1)K+1$, the two coefficients have absolute value at most
+$(DM)^m$. Apply \eqref{change} to each difference with $t=\pm1$.
+This proves the square bound.
+\end{proof}
+
+\section{A common basis}\label{basis}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+Put $R=k/2$. Lemma~\ref{direction} holds with $R$ in place of $r$
+for both lists, after adjusting the constants. Indeed $R\ge r$ and
+$|L_i(z)|\le D$. Throughout the proof constants may depend on $p,q$
+and the field only.
+
+Choose a unitary matrix $U$ over $\F$ which diagonalizes $X^*X$,
+and write $z_d$ for its $d$th column. In the real case $U$ is
+orthogonal. Define
+\[
+ a_d=\sum_s |(XU)_{sd}|^2,\qquad b_d=\sum_t |(YU)_{td}|^2 .
+\]
+Then $(XU)^*(XU)=\diag(a_d)$ and $XY^*=(XU)(YU)^*$. Taking a
+cyclic trace gives
+\begin{equation}\label{energies}
+ \fr{XY^*}^2
+ =\operatorname{tr}\bigl((XU)^*(XU)(YU)^*(YU)\bigr)
+ =\sum_d a_d b_d .
+\end{equation}
+Only the first Gram matrix needs to be diagonal.
+
+Let $u' = uU$ and $v'=vU$ in row notation. Each $z_d$ has maximum
+norm at most one. Squaring the directional estimate and applying
+Cauchy--Schwarz to the sum over slices gives
+\[
+ |u'_{id}|^{2R}\le C_1 a_d,\qquad
+ |v'_{jd}|^{2R}\le C_2 b_d .
+\]
+Thus for every $i,j,d$,
+\[
+ |\overline{u'_{id}}v'_{jd}|^{2R}
+ \le C_1 C_2 a_db_d\le C_1 C_2\fr{XY^*}^{2}.
+\]
+The common change of basis preserves $B_{ij}=\sum_d
+\overline{u'_{id}}v'_{jd}$. Bound the sum by $D$ times the largest
+summand in modulus. Bounding the sum of $pq$ squared moduli in the
+same way yields
+\[
+ \fr{B}^{2R}\le (pq)^R D^{2R} C_1 C_2 \fr{XY^*}^{2}.
+\]
+Lemma~\ref{exchange} proves \eqref{goal}. No lower bound on a positive
+eigenvalue has entered the argument.
+\end{proof}
+
+\section{Why the powers cannot decrease}
+\begin{proof}[Proof of sharpness in Theorem~\ref{main}]
+In the complex case interchange the blocks if necessary so that
+$q\ge p$. The interchange preserves the gap and the Frobenius norm.
+As before, put $R=k/2$. We use the roots of unity and opposite
+pairs from \cite{AIRR}, with a common cancellation argument.
+
+Use two coordinates, marked $1$ and $0$. All $p$ first rows are
+$(1,0)$. For $0<t\le1$ the other rows are
+\[
+ v_j=\bigl(t c_j,\sqrt{1-t^2|c_j|^2}\bigr).
+\]
+Over $\C$ take $c_j=\omega^j$, $0\le j<q$, where $\omega$ is a primitive
+$q$th root of unity. Over $\R$ take $c_1=1,c_2=-1$ and $q-2$ zeros, with
+$\omega=-1$. The rows are unit vectors and $\fr{B}\ge t$.
+There is a permutation $\tau$ with $c_{\tau j}=\omega c_j$.
+Moreover $\omega^\ell\ne1$ for $0<\ell<R$.
+
+Let $W$ be the word array for the combined list and $G=S_p\times S_q$.
+By \eqref{pairing} the gap is
+\[
+ \operatorname{Re}\sum_x\overline{W(x)}
+ \bigl((\SYM_{S_{p+q}}W)(x)-(\SYM_G W)(x)\bigr).
+\]
+Only binary words $x$ starting with $p$ ones contribute. Suppose such
+a word contains $p+\ell$ ones in all. Every permuted word with nonzero
+value still begins with $p$ ones and has $\ell$ ones among the last
+$q$ positions. Thus its value has modulus at most $t^\ell$.
+
+If $\ell=0$, only permutations in $G$ can have nonzero value, so the
+two sums agree. If $0<\ell<R$, permute the last $q$ slots by
+$\tau^{-1}$ in each permuted word. Reindexing the factors of $W$
+shows that this operation multiplies its value by $\omega^\ell$.
+It also permutes the terms within each sum. Both sums therefore vanish.
+For $\ell\ge R$, each product with $\overline{W(x)}$ has modulus
+at most $t^{2R}$. The triangle inequality now gives
+\[
+ \gap(H)\le 2^{p+q}\bigl((p+q)!+p!q!\bigr)t^{2R}.
+\]
+For $0\le\beta<2R$, division by $\fr{B}^\beta$ gives an upper bound
+tending to zero with $t$. This proves the assertion for every $c'>0$.
+\end{proof}
+
+\section*{Formal verification}
+The file \texttt{LiebPower.lean} proves Theorem~\ref{main} in
+Lean 4.35.0. Its two final declarations are \texttt{Modulus.real\_threshold} and
+\texttt{Modulus.complex\_threshold}. Their definition of the
+threshold includes the quantifier over smaller real exponents.
+The exchange calculation adapts the permutation and reflection
+lemmas of the earlier SolvedMath development \cite{Code}.
+The proof package includes the dependency audit, the module replay
+and the external kernel reports for two builds with identical exports.
+
+\par
+The code uses \texttt{mass} for the squared Frobenius norm and
+\texttt{gap} for the real part of the permanent difference. The
+declaration \texttt{psd\_permanent} verifies reality for complex
+positive semidefinite matrices. The following declarations are in
+the namespace \texttt{Modulus}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Lean declaration\\
+\midrule
+Lemma~\ref{exchange} & \texttt{exchange\_bound}\\
+Lemma~\ref{eval} & \texttt{witness\_aux}, \texttt{telescope}\\
+Lemma~\ref{direction} & \texttt{power}, \texttt{real\_power}\\
+Identity \eqref{energies} & \texttt{spectral\_mass}\\
+Two directional bounds in one basis & \texttt{together}\\
+Passage from rows to matrices & \texttt{transfer}\\
+Cancellation and the upper estimate & \texttt{orbit\_zero}, \texttt{upper}\\
+Failure at smaller exponents & \texttt{real\_sharp}, \texttt{complex\_sharp}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{AIRR} AIRR Research Collective,
+\emph{An exact real-versus-complex exponential phase transition in
+Lieb's permanent inequality and quantitative Marcus stability on the
+elliptope}, \href{https://airr.science/papers/ARR-2026-2QFNHA1BMR8MTBCX/versions/v1/}{AIRR
+ARR-2026-2QFNHA1BMR8MTBCX}, v1 (2026).
+\bibitem{Djokovic} D. \v Z. Djokovi\'c,
+\emph{Simple proof of a theorem on permanents},
+Glasgow Math. J. \textbf{10} (1969), 52--54.
+\bibitem{Eriksson} L. Eriksson,
+\emph{Partial-trace positivity of two-block coupling permanents,
+canonical-correlation spectral formulas, and all-order bilinear
+resolution of Lavi's conjecture for Young subgroups and wreath
+products $S_r\wr S_2$},
+\href{https://airr.science/papers/ARR-2026-01KXW9BETB8EMV9X/versions/v1/}{AIRR
+ARR-2026-01KXW9BETB8EMV9X}, v1 (2026).
+\bibitem{Lieb} E. H. Lieb, \emph{Proofs of some conjectures on
+permanents}, J. Math. Mech. \textbf{16} (1966), 127--134.
+\bibitem{Neuberger} J. W. Neuberger, \emph{Norm of symmetric product
+compared with norm of tensor product}, Linear Multilinear Algebra
+\textbf{2} (1974), 115--121.
+\bibitem{Reznick} B. Reznick, \emph{An inequality for products of
+polynomials}, Proc. Amer. Math. Soc. \textbf{117} (1993), 1063--1073.
+\bibitem{Code} SolvedMath, \href{https://github.com/desenyon/SolvedMath/tree/4b29afd112847f855e70a1ec1d008f1727e8156f/papers/29-marcus-modulus/lean/M}{\emph{Lean
+sources for manuscript 29}}, revision \texttt{4b29afd} (2026).
+\end{thebibliography}
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
