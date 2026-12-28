@@ -1,0 +1,5 @@
+Independent.singleton as the sole export root
+4983 theorems in the dependency closure
+61 of 61 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 c39bf43c4b8611dd68c23b93d38c9736d60fa49d0dd084454a8a07243f57eb4f

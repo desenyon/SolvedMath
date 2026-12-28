@@ -1,0 +1,17 @@
+name = "coherent"
+version = "1.0.0"
+defaultTargets = ["Coherent"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "N"
+
+[[lean_lib]]
+name = "Coherent"
+
+[[lean_lib]]
+name = "Fidelity"

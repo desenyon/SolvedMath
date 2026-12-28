@@ -1,0 +1,242 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\set}[1]{\{#1\}}
+\date{28 December 2026. Research draft.}
+\title[Coherent forest colorings]{Coherent forest colorings\\ for two single-edge deletions}
+\hypersetup{pdftitle={Coherent forest colorings for two single-edge deletions},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Suppose each of $G-x$ and $G-y$ can be partitioned into $k$ forests.
+We prove that one coloring of the edges of $G$ works for both deletions.
+This answers the singleton question for graphic matroids posed by
+B\'erczi, Chandrasekaran, Kir\'aly and Szabo. The proof uses their
+two-color result on pairs of classes. Recoloring inside a tight vertex
+set allows us to prescribe the first exchange of a walk and then shorten it.
+\end{abstract}
+\maketitle
+
+\section{The common coloring}
+A forest coloring assigns colors to edges so that each color class
+is a forest. We allow unused colors, parallel edges and loops, with a
+loop counting as a cycle. All graphs are finite.
+
+\begin{theorem}\label{main}
+Let $x,y$ be edges of $G=(V,E)$ and let $k$ be a positive integer.
+If $G-x$ and $G-y$ each admit a forest coloring with $k$ colors,
+there is a map $f:E\to\{1,\ldots,k\}$ whose restriction to each of
+these two graphs is a forest coloring.
+\end{theorem}
+
+B\'erczi, Chandrasekaran, Kir\'aly and Szabo \cite[Theorem 1.5]{B}
+proved this for two colors. They ask in \cite[\S7, Problem 3]{B}
+whether it holds for $k\ge3$. Theorem~\ref{main} answers that part of
+the problem affirmatively. The singleton assumption matters. For
+general pairs of edge sets the same authors give graphic examples
+requiring a third color when each deletion separately needs only two.
+
+Write $D[U]$ for the edges of $D$ with both ends in $U$. Call $D$
+\emph{$p$-sparse} if
+\[
+                   |D[U]|\le p(|U|-1)
+           \qquad(\varnothing\ne U\subseteq V).
+\]
+A nonempty set attaining equality is \emph{tight} for $D$ at $p$.
+Intersecting tight sets have tight union and intersection. Indeed,
+the sum of the two edge counts is at most the sum for the union and
+intersection, and the two upper bounds have the same sum.
+
+Forests are precisely the $1$-sparse sets. To see this, every nonempty
+subset of a $1$-sparse edge set has average degree below two on its
+incident vertices, hence has a leaf. Conversely, if every nonempty
+edge subset has a leaf, remove a leaf and its edge from the graph on
+$U$ and induct on $|U|$ to obtain the bound. We use the term tight
+for a forest at $p=1$.
+
+\section{Two colors}
+We give a proof of the two-color step for use below. It uses the
+degree-three splitting method of \cite[\S6]{B}. We count the
+forbidden choices separately in the two edge sets.
+
+\begin{lemma}\label{pair}
+Suppose $X,Y$ are $2$-sparse and $|X\setminus Y|,|Y\setminus X|\le1$.
+There is a two-coloring of $X\cup Y$ restricting to a forest coloring
+of each set.
+\end{lemma}
+\begin{proof}
+Induct on $|X\cup Y|$. The empty case is immediate. On the set $S$
+of incident vertices there are at most $2(|S|-1)+1$ edges in the
+union. Neither set contains a loop. Choose a vertex $v$ of positive
+degree at most three in the union. At degree one or two, delete its
+edges, apply induction, and give the deleted edges distinct colors.
+
+At degree three let the incident edges be $a,b,c$ with other ends
+$u_a,u_b,u_c$. The ends may coincide. Say that $X$ forbids the pair
+$a,b$ if both edges belong to $X$ and some tight set for $X$ at
+$p=2$ avoids $v$ and contains $u_a,u_b$. If $X$ also forbids $a,c$,
+the two tight sets intersect at $u_a$. Their union is tight, avoids
+$v$ and contains all three other ends. Adding $v$ increases the edge
+count by at least three and the bound by two, a contradiction.
+Thus each of $X,Y$ forbids at most one pair.
+
+Choose a pair forbidden by neither, say $a,b$. Delete all three
+edges. In each set that contained both $a,b$, insert the same new
+edge $u_a u_b$. Any violation of sparsity would require a formerly
+tight set avoiding $v$ and containing both ends, by removing the
+now isolated $v$ from the test set if necessary. The two differences
+still have size at most one, since a new edge in just one set
+accounts for at least one deleted difference in that direction.
+
+Apply induction. Give $a,b$ the color of the new edge, choosing
+either color if it was never inserted, and give $c$ the other color.
+In each graph the first color either subdivides an edge, attaches
+one leaf or adds nothing. The other color adds at most one leaf.
+\end{proof}
+
+\section{Walks of exchanges}
+Assume $x\ne y$ and $k\ge2$, since otherwise the theorem is immediate.
+Let $P=E\setminus\{x,y\}$. Consider a forest coloring of $P$ with a
+distinguished color $t$ whose class $T$ can accept $x$. Such a coloring
+exists by restricting a coloring of $G-y$. We keep the label $t$
+fixed but allow the coloring of $P$ to vary.
+
+For a class $I$ and an edge $a\notin I$ we allow a step
+$a\to b$ of color $I$ if $b\in I$ and $I-b+a$ is a forest.
+A walk starts at $y$, follows such steps and ends at an edge $a$
+with a choice of a terminal color $I$ such that $a\notin I$ and
+$I+a$ is a forest. The length counts the steps. All tests use
+the same coloring of $P$ throughout a walk.
+
+\begin{lemma}\label{path}
+Every coloring under consideration admits a walk.
+\end{lemma}
+\begin{proof}
+If no walk exists, let $R$ consist of all edges reachable from $y$,
+including $y$. Fix a color class $I$. For $a\in R\setminus I$,
+the set $I+a$ fails the forest inequality, so a tight set for $I$
+contains both ends of $a$. Take a minimal such set $W$. Every
+$b\in I[W]$ allows a step $a\to b$. Indeed, if $I-b+a$ fails,
+there is a tight set for $I$ containing both ends of $a$ and
+missing an end of $b$. Intersecting with $W$ contradicts minimality.
+
+Consequently $I[W]\subseteq R$ and $W$ is tight for $I\cap R$.
+Each edge of $I\cap R$ also lies in a tight set, namely its two
+ends. Maximal tight sets for $I\cap R$ are pairwise disjoint by
+the union property. Every edge of $R$ lies within one of them,
+so every forest contained in $R$ has size at most $|I\cap R|$.
+
+Apply this inequality to the corresponding class of a forest coloring
+of $G-x$ restricted to $R$. Summing over all colors gives
+$|R|\le |R\cap P|=|R|-1$, a contradiction.
+\end{proof}
+
+\section{Prescribing the first step}
+Suppose Theorem~\ref{main} fails. Fix one of our colorings and
+a second color $i\ne t$, with class $I$. Set $D=T\cup I$.
+The set $D+x$ is $2$-sparse, being the union of two forests.
+If $D+y$ were $2$-sparse, Lemma~\ref{pair} on these two sets
+would finish the coloring by leaving all other classes alone.
+Hence a vertex set containing the ends of $y$ is tight for both
+$T$ and $I$. Choose such a set $W$ minimal and put $H=D[W]$.
+In particular $|H|=2(|W|-1)$.
+
+A step from $H\cup\{y\}$ using either selected color must end in
+$H$. Otherwise the exchange adds an edge inside $W$ without
+removing one there, violating tightness. The same count rules
+out a terminal choice of either color at any edge of $H\cup\{y\}$.
+
+\begin{lemma}\label{turn}
+For any $a\in H$ one can recolor $H$ so that $T$ can still accept
+$x$ and $y\to a$ is a step of color $t$. All old steps whose
+target lies outside $H$ remain valid with their original colors,
+as do all old terminal choices.
+\end{lemma}
+\begin{proof}
+The sets $H$ and $H-a+y$ are $2$-sparse. For the latter, one need
+only test subsets of $W$ since every edge is internal to $W$.
+A violating subset must contain both ends of $y$, be tight for
+both original colors and miss an end of $a$. This contradicts
+minimality.
+
+Apply Lemma~\ref{pair} to these two sets. Each color on $H$ has
+exactly $|W|-1$ edges, so $y$ must receive the color of $a$.
+Name that color $t$. This gives the required exchange within $W$.
+
+To check the rest of the graph, consider any forest $J$ tight on
+$W$. Replacing $J[W]$ by any forest on $W$ preserves the forest
+property. For a test set $U$ meeting $W$, the surviving old edges
+in $U$ number at most
+\[
+                |J[U\cup W]|-|J[W]|\le |U\setminus W|.
+\]
+At most $|U\cap W|-1$ new edges lie in $U$. Disjoint test sets
+are unchanged. This proves the replacement rule.
+
+Apply the rule to the two original classes and to $T+x$, where
+$x$ must be external to $W$ since $T$ is tight there.
+To check the new step, apply it once more to $T$, using the new
+internal forest with $y$ in place of $a$. For an old step of
+either selected color whose target is outside $H$, the removed
+edge is external to $W$. The entering edge must also be external,
+by tightness. Thus its exchanged forest still has the original
+internal edges, and the rule applies to it as well. The same
+reasoning works for a terminal addition. All other classes are
+unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{path} there is a walk. It cannot have length zero,
+since we can select $t$ and a second color to include its terminal
+choice. Select the two colors to include the first step instead.
+Its target lies in $H$. At the last visit to $H$, say at $a$,
+apply Lemma~\ref{turn}. Replace the prefix ending at $a$ by the
+single step $y\to a$ of color $t$. Every subsequent target lies
+outside $H$, and the terminal choice remains valid.
+
+We have thus obtained a walk starting with color $t$. Among all
+such walks over all eligible colorings, choose a shortest one.
+Select the two colors to include $t$ and the color of its second
+step, or its terminal choice if there is only one step.
+The first target lies in $H$, so the latter case is impossible.
+The second target also lies in $H$. Repeating the replacement
+at the last visit now removes at least two steps and inserts one.
+This contradicts minimality.
+\end{proof}
+
+\subsection*{Formal verification}
+The Lean theorem \texttt{Independent.singleton} quantifies over
+finite edge and vertex types and arbitrary endpoint maps. It uses
+the leaf characterization of forests and proves its equivalence
+with the edge count criterion. Its dependency closure contains all
+61 named results. Leanchecker replayed the 18 modules, and Nanoda
+checked identical exports from two builds.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{B} K. B\'erczi, K. Chandrasekaran, T. Kir\'aly and D. P. Szabo,
+\href{https://arxiv.org/abs/2612.26857v1}{\emph{Coherent colorings of matroids}},
+arXiv:2612.26857v1 (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
