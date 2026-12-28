@@ -207,6 +207,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 59](papers/59-wheel-arrays/) uses Lean 4.35.0. The [proof](papers/59-wheel-arrays/lean/Wheels.lean) gives both directions of the criterion. The [independent statement](papers/59-wheel-arrays/lean/Fidelity.lean) specifies the endpoints, the lists and the cut and edge counts for every spanning tree. The [verification record](papers/59-wheel-arrays/#verification) covers 33 named results, eight module replays and two byte-identical exports checked by Nanoda.
 
+## List coloring of matroid intersections manuscript 60
+
+[Paper 60](papers/60-common-lists/) uses Lean 4.35.0. The [proof](papers/60-common-lists/lean/CommonLists.lean) applies a convex potential to simultaneous exchanges. The [independent statement](papers/60-common-lists/lean/Fidelity.lean) specifies the separate input colorings, a common choice from the lists and the number of independence queries. The [verification record](papers/60-common-lists/#verification) covers 20 named results, eight module replays and two byte-identical exports checked by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
