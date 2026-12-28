@@ -211,6 +211,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 60](papers/60-common-lists/) uses Lean 4.35.0. The [proof](papers/60-common-lists/lean/CommonLists.lean) applies a convex potential to simultaneous exchanges. The [independent statement](papers/60-common-lists/lean/Fidelity.lean) specifies the separate input colorings, a common choice from the lists and the number of independence queries. The [verification record](papers/60-common-lists/#verification) covers 20 named results, eight module replays and two byte-identical exports checked by Nanoda.
 
+## Weighted painting manuscript 61
+
+[Paper 61](papers/61-weighted-painting/) uses Lean 4.35.0. The [strategy](papers/61-weighted-painting/lean/Painting.lean) preserves feasible covers as choices become irrevocable. The [independent game](papers/61-weighted-painting/lean/Fidelity.lean) checks every adaptive offer through the full token horizon. The [verification record](papers/61-weighted-painting/#verification) covers 18 named results, seven module replays and two byte-identical exports checked by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

@@ -68,6 +68,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/95f34cefc0787cf92488f98247352e50b467bf23) | **58** [Two vertex deletions with incompatible forest colorings](papers/58-vertex-deletions/main.pdf) | [Vertex deletions](papers/58-vertex-deletions/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/e91cd60e25ad7446fc85706f125455c5a4430cc6) | **59** [An exact selection criterion for wheel arrays](papers/59-wheel-arrays/main.pdf) | [Wheel arrays](papers/59-wheel-arrays/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/12fa3e6f4b4268f8ecc17e40363c49c0bd600e70) | **60** [An additive list bound for intersections of matroids](papers/60-common-lists/main.pdf) | [List coloring](papers/60-common-lists/#proof-guide) |
+| [2026-12-28](https://github.com/desenyon/SolvedMath/commit/0890a2bedd985ac08095ae68149c2b2a1d0fed7f) | **61** [Weighted painting for intersections of matroids](papers/61-weighted-painting/main.pdf) | [Weighted painting](papers/61-weighted-painting/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -135,5 +136,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **58** [Two vertex deletions with incompatible forest colorings](papers/58-vertex-deletions/main.pdf) | A 47-vertex counterexample for two prescribed vertex deletions. |
 | Pending review | **59** [An exact selection criterion for wheel arrays](papers/59-wheel-arrays/main.pdf) | A necessary and sufficient condition and a construction for all wheel sizes. |
 | Pending review | **60** [An additive list bound for intersections of matroids](papers/60-common-lists/main.pdf) | An additive bound for arbitrary lists and a polynomial query bound given the separate colorings. |
+| Pending review | **61** [Weighted painting for intersections of matroids](papers/61-weighted-painting/main.pdf) | A weighted token bound for adaptive offers and arbitrary matroids. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59 and 60 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60 and 61 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
