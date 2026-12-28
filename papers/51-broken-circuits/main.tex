@@ -31,11 +31,12 @@ The 127 points of binary projective geometry of rank seven require
 at least 25 bases without broken circuits in any common order.
 The density bound of Jafari and Moghaddamzadeh is 21, and 22 ordinary
 independent sets suffice. This answers both parts of their Question~7
-in the negative. In growing rank the ratio of the required number of
-bases to the larger of the proposed bounds eventually exceeds any
-fixed number below two. The proof counts the points that can occur early in
-a basis. Indicators of subspaces starting at distinct points give
-linearly independent functions of low degree.
+in the negative. In rank $d$ we determine the asymptotic minimum
+$(2+o(1))2^d/d$, even if a prescribed basis must come first.
+A triangular family of low-degree functions bounds the number of
+points that can occur early in any of the bases. For the matching
+upper bound we group vectors whose supports in one coordinate block
+are obtained from a common set by deleting distinct elements.
 \end{abstract}
 \maketitle
 
@@ -96,23 +97,38 @@ Consequently for every integer $r\ge1$ and all $d\ge2048r^3$,
 \]
 \end{theorem}
 
-The second theorem concerns a lower bound. It leaves open the optimal
-asymptotic ratio. The issue here is which points the bases can cover
-together. A related question occurs in Yuzvinsky's study of basic
+\begin{theorem}\label{sharp}
+For integers $m\ge2$ and $d\ge2048m^3$, every basis $B$ of $P_d$
+satisfies
+\begin{equation}\label{scaleN}
+ \left(2-\frac1m\right)\frac{2^d}{d}
+ \le \bc(P_d)\le\rbc(P_d\mid B)
+ \le\left(2+\frac1m\right)\frac{2^d}{d}.
+\end{equation}
+Also $\rbc(P_d\mid B)\le(2+1/m)\lambda(P_d)$.
+\end{theorem}
+
+Thus both covering numbers are asymptotic to $2^{d+1}/d$.
+Their ratios to either $\lambda(P_d)$ or $D(P_d)$ tend to two,
+uniformly in the prescribed basis. The upper bound allows the order
+to depend on $B$.
+
+A related question occurs in Yuzvinsky's study of basic
 pairs \cite[\S4.3]{Y}, where a basis and a disjoint set must both
 avoid broken circuits in a common order. In our setting the number
 of bases can be large. We control all their initial segments at once.
 
-For completeness the minima over NBC covers are attained. In any
-order, assign increasing integer labels to the points. For each
-$x\in E$, take a basis $T$ of minimum label sum among those containing
-$x$. If $C\setminus\{y\}\subseteq T$ for a circuit $C$ with least
-element $y$, then $y\notin T$ and $C$ is its fundamental circuit
-with $T$. Simplicity gives a $z\in C\setminus\{x,y\}$. Replacing
-$z$ by $y$ gives a basis containing $x$ with smaller label sum.
-Thus $T$ is NBC. Taking one such basis per point works even in
-an order with $B$ first. Forgetting that requirement gives
-$\bc(M)\le\rbc(M\mid B)$.
+We will use the extension property from \cite[\S10.1]{JM}.
+In any order a set $S$ avoiding broken circuits is independent,
+since a dependent set contains a circuit. Assign increasing integer
+labels to the points and take a basis $T$ of minimum label sum among
+those containing $S$. If $C\setminus\{y\}\subseteq T$ for a circuit
+$C$ with least element $y$, then $y\notin T$ and $C$ is its
+fundamental circuit with $T$. Some $z\in C\setminus\{y\}$ lies
+outside $S$. Replacing $z$ by $y$ preserves $S$ and decreases the
+label sum, a contradiction. Thus $T$ is NBC. Simplicity allows us
+to take any singleton as $S$, so covers exist even for an order with
+$B$ first. Forgetting that requirement gives $\bc(M)\le\rbc(M\mid B)$.
 
 \section{Points in the first positions}
 
@@ -236,9 +252,9 @@ $m(1+V(d,t))\le N$. Also
   2m(d-t-1)\le m(d+g)\le(m+1)d.
 \]
 Multiplying \eqref{profile} by $2m$ therefore gives
-\[
+\begin{equation}\label{direct}
  2(m-1)N\le(m+1)d\,k.
-\]
+\end{equation}
 Combining this with \eqref{budget} and taking $k=\bc(P_d)$ proves
 \eqref{gap}. Finally put $m=8r$ and use
 \[
@@ -246,17 +262,119 @@ Combining this with \eqref{budget} and taking $k=\bc(P_d)$ proves
 \]
 \end{proof}
 
-\newpage
+\section{A cover with a prescribed initial basis}
+
+We now construct a single order admitting a small cover. The
+construction uses one block of coordinates to specify a subset
+and another to distinguish the many points over the same subset.
+Two further blocks ensure that sums of group members occur late
+in the order.
+
+\begin{lemma}\label{construction}
+Let $d=n+3r$ with $n,r$ nonnegative integers. For every basis $B$
+of $P_d$ there is an order starting with $B$ and a cover by $k$
+NBC bases for that order with
+\begin{equation}\label{upper}
+ (n+1)k\le 2\cdot2^d+(n+1)(3\cdot2^{2r+n}+2^{3r}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use $B$ as coordinates. Write a point as $(a,b,H,y)$ with
+$a,b,y\in\F^r$ and $H\subseteq[n]$ representing the support of
+the remaining $n$ coordinates. Call a point regular if $a$ and $b$
+are both nonzero. Put the elements of $B$ first, then all regular
+points in decreasing order of $|H|$, then all other points. Break
+ties arbitrarily. No element of $B$ is regular.
+
+Fix nonzero $a,b$ and a set $C\subseteq[n]$. Consider a group of
+points of the form
+\[
+            (a,b,C\setminus\{i\},y_i),\qquad i\in I\subseteq C,
+\]
+with one point for each distinct $i$ in $I$. The words $y_i$ are
+arbitrary. A sum of an even positive number of distinct members has
+first two blocks zero and support in the third block equal to the
+set of deleted indices in the sum. There are at least two such
+indices. Hence the sum is neither in $B$ nor regular, and comes
+after every group member. A sum of an odd number of at least three
+distinct members is regular, with third block missing at least three
+indices of $C$ and no indices added. Again it comes later.
+
+A binary circuit sums to zero, since a minimal dependence uses all
+its vectors and the only nonzero scalar is one. A broken circuit
+inside the group would therefore express an earlier point as a sum
+of at least two distinct members. This is impossible. Each group
+extends to an NBC basis in the specified order.
+
+For fixed $a,b$ make
+\[
+           s(C)=\left\lfloor\frac{2^r}{n+1-|C|}\right\rfloor+1
+\]
+groups for each $C$, indexed by $1,\ldots,s(C)$. To place the
+points with a given $H\ne[n]$, assign their $2^r$ words $y$
+injectively to pairs $(i,t)$ with $i\notin H$ and
+$1\le t\le s(H\cup\{i\})$. This is possible because the number
+of pairs is
+\[
+       (n-|H|)\left(\left\lfloor\frac{2^r}{n-|H|}\right\rfloor+1\right)>2^r.
+\]
+Place the point in group $t$ for $C=H\cup\{i\}$. For a given
+$C,t,i$, the subset $H=C\setminus\{i\}$ is determined, and
+injectivity permits at most one word. This is exactly the group
+condition just proved. Deleting an element of $C$ also occurs in
+asymmetric covering codes \cite{CEK}. Here the copies indexed by
+$y$ allow different assignments over the same subset.
+
+Using $(n+1)\binom nj=(n+1-j)\binom{n+1}j$, we find
+\[
+ (n+1)\sum_{C\subseteq[n]}s(C)
+ \le (n+1)2^n+2^r\sum_{j=0}^n\binom{n+1}j
+ \le (n+1)2^n+2^r2^{n+1}.
+\]
+There are at most $2^{2r}$ choices for $a,b$. Cover separately
+each point with $a=0$, $b=0$ or $H=[n]$, using at most
+$2\cdot2^{2r+n}+2^{3r}$ additional bases. Adding these bounds
+gives \eqref{upper}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Use \eqref{direct} with parameter $8m$ in place of $m$.
+The lower bound in \eqref{scaleN} follows since
+$(2m-1)(8m+1)\le 2m(8m-1)$.
+
+For the upper bound take $r=\lfloor d/(8m)\rfloor$ and $n=d-3r$.
+Then $r\ge4(8m)^2$, $8mr\le d$ and $n\ge r$. Applying
+\eqref{scale} with parameter $8m$ gives $16md\le r^2$.
+Also $4r^2\le2^r$, by induction from $r=8$. Thus
+\[
+  64m(n+1)\le64md\le4r^2\le2^r.
+\]
+Write $E=3\cdot2^{2r+n}+2^{3r}$. Since $E\le4\cdot2^{d-r}$,
+we have $16m(n+1)E\le 2^d$. Furthermore
+\[
+ (2m+1)(n+1)-2md\ge d-3(2m+1)r\ge d/16,
+\]
+using $m\ge2$ and $r\le d/(8m)$. Multiplying \eqref{upper} by
+$md$ gives
+\[
+ md(n+1)k\le (2md+d/16)2^d\le(2m+1)(n+1)2^d.
+\]
+This proves the upper bound. Finally, the whole ground set gives
+$2^d\le2+(d-1)\lambda(P_d)$. Here $2^d>d+2$, so $\lambda(P_d)\ge2$
+and $2^d\le d\lambda(P_d)$. This proves the last assertion.
+\end{proof}
+
 \section*{Formal verification}
-The accompanying Lean 4.35.0 development proves both theorems and
-\eqref{profile}. The statement \texttt{Independent.broken\_circuit}
+The accompanying Lean 4.35.0 development proves all three theorems,
+\eqref{profile} and the existence of the cover in \eqref{upper}. The statement \texttt{Independent.broken\_circuit}
 specifies the ground set and linear independence and expands the
 covering conditions using Mathlib circuits and bases. The same
 injective labels order the ground set for every basis in a cover.
-All 72 named results occur in the dependency closure of this
-statement. Leanchecker replayed all 14 project modules. Nanoda
+All 99 named results occur in the dependency closure of this
+statement. Leanchecker replayed all 21 project modules. Nanoda
 checked two byte-identical exports from separate project builds,
-each containing 10,409 theorems with dependencies. The only axioms
+each containing 10,737 theorems with dependencies. The only axioms
 are propositional extensionality, classical choice and quotient
 soundness.
 
@@ -264,6 +382,9 @@ soundness.
 \bibitem{ASY} E. Abbe, A. Shpilka and M. Ye,
 \emph{Reed--Muller codes: Theory and algorithms},
 \href{https://arxiv.org/abs/2002.03317v2}{arXiv:2002.03317v2} (2020).
+\bibitem{CEK} J. N. Cooper, R. B. Ellis and A. B. Kahng,
+\emph{Asymmetric binary covering codes},
+\href{https://arxiv.org/abs/math/0309081}{arXiv:math/0309081} (2003).
 \bibitem{E} J. Edmonds,
 \emph{Minimum partition of a matroid into independent subsets},
 \href{https://doi.org/10.6028/jres.069B.004}{J. Res. Nat. Bur. Standards

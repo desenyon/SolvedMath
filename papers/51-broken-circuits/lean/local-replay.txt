@@ -10,5 +10,12 @@ replaying N.Upper
 replaying N.Ratio
 replaying N.Small
 replaying N.Exist
+replaying N.Extend
+replaying N.Frame
+replaying N.Slots
+replaying N.Star
+replaying N.Route
+replaying N.Assemble
+replaying N.Match
 replaying BrokenCircuit
 replaying Fidelity

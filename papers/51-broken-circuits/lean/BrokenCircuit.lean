@@ -1,5 +1,5 @@
 module
-public import N.Exist
+public import N.Match
 
 @[expose] public section
 noncomputable section
@@ -80,3 +80,46 @@ theorem near_double {d r : ℕ} (a : 1 ≤ r) (h : 2048*r^3 ≤ d) :
   exact (Nat.mul_le_mul_right _ w).trans (by
     rw [mul_assoc]
     exact (Nat.mul_le_mul_left r t).trans_eq (by ring))
+
+theorem density_floor (d : ℕ) (h : 8 ≤ d) :
+    2^d ≤ d * density (geom (Space d)) := by
+  let M := geom (Space d)
+  let p := density M
+  have y : Density M p :=
+    Nat.sInf_mem (s:={k | Density M k}) ⟨_,(upper (d:=d) (b:=1) (by decide)).1⟩
+  have j : (M.eRk M.E).toNat = d := by
+    rw [rank_eq Subset.rfl,span_ground,finrank_top,dimension]
+  have a := y _ Subset.rfl (by rw [j];omega)
+  rw [j] at a
+  have b := point_count (Space d)
+  rw [dimension] at b
+  change M.E.ncard + 1 = 2^d at b
+  have t := big_square d h
+  have c : d+2 < 2^d := by nlinarith
+  have e : 2 ≤ p := by
+    by_contra! w
+    have := Nat.mul_le_mul_right (d-1) (show p ≤ 1 by omega)
+    rw [one_mul] at this
+    omega
+  change 2^d ≤ d*p
+  rw [mul_comm]
+  have z : p*d = p*(d-1)+p := by
+    rw [← Nat.mul_succ,show (d-1).succ=d by omega]
+  omega
+
+theorem sharp {d m : ℕ} (a : 2 ≤ m) (h : 2048*m^3 ≤ d) :
+    (2*m-1)*2^d ≤ m*d*bcdec (geom (Space d)) ∧
+    ∀ B, (geom (Space d)).IsBase B →
+      m*d*rbcdec (geom (Space d)) B ≤ (2*m+1)*2^d ∧
+      m*rbcdec (geom (Space d)) B ≤ (2*m+1)*density (geom (Space d)) := by
+  refine ⟨match_lower a h (attained d),?_⟩
+  intro B p
+  obtain ⟨k,u,z⟩ := match_upper p a h
+  have w : rbcdec (geom (Space d)) B ≤ k :=
+    Nat.sInf_le (s:={j | RootedCover (geom (Space d)) B j}) u
+  have q := (Nat.mul_le_mul_left (m*d) w).trans z
+  have l : 8 ≤ d := by have := Nat.pow_le_pow_left a 3;omega
+  refine ⟨q,?_⟩
+  apply le_of_mul_le_mul_left _ (show 0 < d by omega)
+  rw [← mul_assoc,mul_comm d m]
+  exact q.trans ((Nat.mul_le_mul_left _ (density_floor d l)).trans_eq (by ring))

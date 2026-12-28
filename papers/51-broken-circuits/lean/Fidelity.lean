@@ -36,9 +36,20 @@ theorem broken_circuit :
       2*(m-1)^2*max (density d) (parts d+1) ≤ (m+1)^2*nb d) ∧
     (∀ d r : ℕ, 1 ≤ r → 2048*r^3 ≤ d →
       (2*r-1)*max (density d) (parts d+1) ≤ r*nb d) ∧
+    (∀ d r n : ℕ, d = r+r+n+r → ∀ B, (P d).IsBase B →
+      ∃ k, (∃ o : Vec d → ℕ, InjOn o (P d).E ∧
+        (∀ x ∈ B, ∀ y ∈ (P d).E \ B, o x < o y) ∧ covers d k o) ∧
+      (n+1)*k ≤ 2*2^d + (n+1)*(3*2^(r+r+n)+2^(r+r+r))) ∧
+    (∀ d m : ℕ, 2 ≤ m → 2048*m^3 ≤ d →
+      (2*m-1)*2^d ≤ m*d*nb d ∧
+      ∀ B, (P d).IsBase B →
+        m*d*rooted d B ≤ (2*m+1)*2^d ∧
+        m*rooted d B ≤ (2*m+1)*density d) ∧
     (∀ d, ∀ B, (P d).IsBase B → nb d ≤ rooted d B) := by
   refine ⟨fun d => Binary.geom (Vec d),fun d =>
     ⟨Binary.ground (Vec d),fun _ => Binary.linear_iff,Binary.geom_simple d⟩,?_⟩
   intro free covers nb rooted parts density
   exact ⟨Binary.separation.2,fun _ _ _ t o a b => Binary.profile ⟨o,a,b⟩ t,
-    fun _ _ => Binary.gap,fun _ _ => Binary.near_double, fun d B _ => Binary.rooted_ge d B⟩
+    fun _ _ => Binary.gap,fun _ _ => Binary.near_double,
+    fun _ _ _ q _ p => Binary.construct p q,fun _ _ => Binary.sharp,
+    fun d B _ => Binary.rooted_ge d B⟩
