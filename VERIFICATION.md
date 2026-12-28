@@ -195,6 +195,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 56](papers/56-affine-circuit-covers/) uses Lean 4.35.0. The [proof](papers/56-affine-circuit-covers/lean/LineCovers.lean) constructs the matroids from affine lines. The [independent statement](papers/56-affine-circuit-covers/lean/Fidelity.lean) specifies binary representability, covering number two, the edge and class bounds and the obstruction for pairs of bases. The [verification record](papers/56-affine-circuit-covers/#verification) covers 54 named results, 11 module replays and two byte-identical exports checked by Nanoda.
 
+## Coherent forest colorings manuscript 57
+
+[Paper 57](papers/57-coherent-forests/) uses Lean 4.35.0. The [proof](papers/57-coherent-forests/lean/Coherent.lean) shortens a walk of exchanges by recoloring two classes. The [independent statement](papers/57-coherent-forests/lean/Fidelity.lean) derives a single coloring for both deletions with a leaf in every nonempty monochromatic subgraph. The [verification record](papers/57-coherent-forests/#verification) covers 61 named results, 18 module replays and two byte-identical exports checked by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
