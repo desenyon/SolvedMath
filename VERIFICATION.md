@@ -163,6 +163,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 48](papers/48-sharp-order/) uses Lean 4.35.0. The [proof](papers/48-sharp-order/lean/SharpOrder.lean) bounds the normalized rank failure probability and error at each permanent value. The [independent statement](papers/48-sharp-order/lean/Fidelity.lean) uses explicit matrix counts and permutation sums with a common upper constant for all sizes and targets over each fixed field. The [verification record](papers/48-sharp-order/#verification) covers 283 named results from one root, 48 module replays and two byte-identical exports accepted by Nanoda.
 
+## Sparse permanent manuscript 49
+
+[Paper 49](papers/49-sparse-permanent/) uses Lean 4.35.0. The [proof](papers/49-sparse-permanent/lean/SparsePermanent.lean) gives a quantitative estimate for independent entries over odd finite fields and both limits for perfect matching counts modulo odd primes. The [independent statement](papers/49-sparse-permanent/lean/Fidelity.lean) expands the matrix and graph laws and counts matchings by permutations. The [verification record](papers/49-sparse-permanent/#verification) covers 149 named results from one root, 25 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
