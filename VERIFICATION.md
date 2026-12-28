@@ -203,6 +203,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 58](papers/58-vertex-deletions/) uses Lean 4.35.0. The [proof](papers/58-vertex-deletions/lean/StarPair.lean) rules out a common coloring. The [independent statement](papers/58-vertex-deletions/lean/Fidelity.lean) requires simplicity, two spanning trees for each deletion and failure of every coherent two-coloring. The [verification record](papers/58-vertex-deletions/#verification) covers 28 named results, 12 module replays and two byte-identical exports checked by Nanoda.
 
+## Spanning trees in wheel arrays manuscript 59
+
+[Paper 59](papers/59-wheel-arrays/) uses Lean 4.35.0. The [proof](papers/59-wheel-arrays/lean/Wheels.lean) gives both directions of the criterion. The [independent statement](papers/59-wheel-arrays/lean/Fidelity.lean) specifies the endpoints, the lists and the cut and edge counts for every spanning tree. The [verification record](papers/59-wheel-arrays/#verification) covers 33 named results, eight module replays and two byte-identical exports checked by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

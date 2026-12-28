@@ -8,7 +8,7 @@
   <a href="#open-problems">Open problems</a>
 </p>
 
-**SolvedMath** collects 58 manuscripts in combinatorics, complex geometry, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
+**SolvedMath** collects 59 manuscripts in combinatorics, complex geometry, matrix theory, number theory, spectral graph theory and theoretical computer science. Each paper comes with its source, a guide to the argument and a record of what Lean verifies.
 
 > **From the cover** · How many ways can you color the nine edges of $K_{3,3}$ with two colors so that every vertex sees both colors? The diagram shows one of 102. [Paper 10](papers/10-stars/) proves why disjoint copies of this graph attain the sharp bound.
 
@@ -33,7 +33,7 @@ Naitik Gupta reviewed the original proofs and calculations in these ten preprint
 | **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
 | **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
 
-### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58
+### Unsigned research drafts · 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 59
 
 These AI-generated manuscripts await independent human review of the arguments and their historical priority. Paper 11 also uses a cited case and 41 externally checked refutations for its finite threshold.
 
@@ -87,6 +87,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 | **56** | [Nearly quadratic circuit covers in binary matroids of covering number two](papers/56-affine-circuit-covers/main.pdf)<br>[Notes](papers/56-affine-circuit-covers/) · [Source](papers/56-affine-circuit-covers/source.zip) | [Affine lines](papers/56-affine-circuit-covers/#proof-guide) |
 | **57** | [Coherent forest colorings for two single-edge deletions](papers/57-coherent-forests/main.pdf)<br>[Notes](papers/57-coherent-forests/) · [Source](papers/57-coherent-forests/source.zip) | [Coherent forests](papers/57-coherent-forests/#proof-guide) |
 | **58** | [Two vertex deletions with incompatible forest colorings](papers/58-vertex-deletions/main.pdf)<br>[Notes](papers/58-vertex-deletions/) · [Source](papers/58-vertex-deletions/source.zip) | [Vertex deletions](papers/58-vertex-deletions/#proof-guide) |
+| **59** | [An exact selection criterion for wheel arrays](papers/59-wheel-arrays/main.pdf)<br>[Notes](papers/59-wheel-arrays/) · [Source](papers/59-wheel-arrays/source.zip) | [Wheel arrays](papers/59-wheel-arrays/#proof-guide) |
 
 <details>
 <summary><strong>Scope, assumptions and prior work</strong></summary>
@@ -140,6 +141,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **56** answers Question 3 of Bérczi and Schwarcz in the negative. Binary matroids of covering number two can require nearly quadratically many edges in any graph covering the circuits. Every partition reduction has a class of nearly linear size.
 - **57** settles the graphic case of the singleton question of Bérczi, Chandrasekaran, Király and Szabo for every number of colors. One edge coloring works after either of two specified deletions.
 - **58** answers the vertex question of Bérczi, Chandrasekaran, Király and Szabo in the negative. A simple graph admits a decomposition into two spanning trees after either of two vertex deletions, yet no common two-coloring works.
+- **59** proves that Jung’s divisibility condition for the wheel arrays arising from Harvey’s counterexample to Kahn’s basis conjecture is sufficient in all even ranks. The proof gives an explicit selection whenever the condition holds.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 
@@ -208,6 +210,7 @@ Each project records partial results and a remaining gap. All three conjectures 
 | Paper 56 | 4.35.0 | [Standalone proofs and replay instructions](papers/56-affine-circuit-covers/#verification) |
 | Paper 57 | 4.35.0 | [Standalone proofs and replay instructions](papers/57-coherent-forests/#verification) |
 | Paper 58 | 4.35.0 | [Standalone proofs and replay instructions](papers/58-vertex-deletions/#verification) |
+| Paper 59 | 4.35.0 | [Standalone proofs and replay instructions](papers/59-wheel-arrays/#verification) |
 | Paper 03, Section 4 | 4.35.0 | [Calculus proof and comparison](calculus/) |
 | Open problems | 4.34.1 | [Project-specific replay instructions](research/#reproduction) |
 

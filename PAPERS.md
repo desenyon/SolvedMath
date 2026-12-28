@@ -66,6 +66,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/ce3f44ae315c840ff4b4e1d1b756abd581aadf6e) | **56** [Nearly quadratic circuit covers in binary matroids of covering number two](papers/56-affine-circuit-covers/main.pdf) | [Affine lines](papers/56-affine-circuit-covers/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/c10d29e60c5a9040cf640ab4e3525708fbfc253b) | **57** [Coherent forest colorings for two single-edge deletions](papers/57-coherent-forests/main.pdf) | [Coherent forests](papers/57-coherent-forests/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/95f34cefc0787cf92488f98247352e50b467bf23) | **58** [Two vertex deletions with incompatible forest colorings](papers/58-vertex-deletions/main.pdf) | [Vertex deletions](papers/58-vertex-deletions/#proof-guide) |
+| [2026-12-28](https://github.com/desenyon/SolvedMath/commit/e91cd60e25ad7446fc85706f125455c5a4430cc6) | **59** [An exact selection criterion for wheel arrays](papers/59-wheel-arrays/main.pdf) | [Wheel arrays](papers/59-wheel-arrays/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -131,5 +132,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **56** [Nearly quadratic circuit covers in binary matroids of covering number two](papers/56-affine-circuit-covers/main.pdf) | No bound on partition reductions in terms of covering number alone, even for binary matroids. |
 | Pending review | **57** [Coherent forest colorings for two single-edge deletions](papers/57-coherent-forests/main.pdf) | A common forest coloring for two single-edge deletions, for all color counts. |
 | Pending review | **58** [Two vertex deletions with incompatible forest colorings](papers/58-vertex-deletions/main.pdf) | A 47-vertex counterexample for two prescribed vertex deletions. |
+| Pending review | **59** [An exact selection criterion for wheel arrays](papers/59-wheel-arrays/main.pdf) | A necessary and sufficient condition and a construction for all wheel sizes. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 59 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
