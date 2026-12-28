@@ -1,0 +1,5 @@
+Independent.maximum_gap as the sole export root
+16259 theorems in the dependency closure
+43 of 43 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 1955f2c76983f814e41554fe1f567068d43527b104a9c7a7071efebc39bca849

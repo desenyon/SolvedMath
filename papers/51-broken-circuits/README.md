@@ -1,4 +1,4 @@
-# Covering binary projective geometries by bases without broken circuits
+# Sharp bounds for covering matroids by bases without broken circuits
 
 [Manuscript](main.pdf) · [TeX](main.tex) · [Source archive](source.zip) · [Literature](LITERATURE.md) · [Formal statement](lean/Fidelity.lean) · [Proof map](proof-map.tsv)
 
@@ -7,6 +7,8 @@ Both parts of [Jafari and Moghaddamzadeh’s Question 7](https://hexagonmath.org
 This revision also determines the leading constant in growing rank. Both minima are asymptotic to $2^{d+1}/d$, uniformly over all prescribed bases. The explicit statement bounds each minimum between $(2-1/m)2^d/d$ and $(2+1/m)2^d/d$ for all integers $m\ge2$ and $d\ge2048m^3$.
 
 In rank $d$, put $D=\max\{\lambda,\operatorname{dec}+1\}$. For each positive integer $r$, every common order requires at least $(2-1/r)D$ bases when $d\ge 2048r^3$. For $r\ge2$ and the same ranks, even with a prescribed basis, at most $(2+1/r)\lambda$ bases suffice in a suitable order. The exact optimum in rank seven remains undetermined.
+
+At fixed rank, the largest possible factor can be much greater. In rank $d+1$ the supremum of either covering number divided by either proposed bound is exactly $d$. This remains true within matroids representable over finite fields of any one prime characteristic, allowing extension degrees to grow. See the [extremal proof and verification guide](extremal/).
 
 ## Proof guide
 
@@ -40,9 +42,11 @@ The minima use `sInf` on natural numbers. The proof constructs covers even with 
 
 The construction gives actual covers for every decomposition $d=r+r+n+r$ and every prescribed basis. The two-sided estimates are integer inequalities with an explicit threshold for each accuracy. The upper bound allows the order to depend on the prescribed basis. No bound on a worst fixed order is asserted.
 
+The [second project](extremal/) uses affine geometries. The penultimate point of any allowed basis comes first on a line, as does every earlier point. A bound from lifted codes shows that very few points can do so, forcing nearly one basis per point.
+
 ## Verification
 
-The proof uses Lean 4.35.0 with the pinned Mathlib revision. In a new checkout on Linux with Elan, Git, Bash, Python 3, GNU core utilities and bubblewrap with user namespaces, run
+The two projects use Lean 4.35.0 with the pinned Mathlib revision. In a new checkout on Linux with Elan, Git, Bash, Python 3, GNU core utilities and bubblewrap with user namespaces, run
 
     cd lean
     lake exe cache get
@@ -51,6 +55,8 @@ The proof uses Lean 4.35.0 with the pinned Mathlib revision. In a new checkout o
     bash external.sh
     bash fresh.sh
 
-The [axiom report](lean/audit.txt) covers all 99 named results. Leanchecker [replayed all 21 project modules](lean/local-replay.txt). The [export with one root](lean/single.txt) contains all 99 results in the dependency closure of `Independent.broken_circuit`. Nanoda checked the [full export](lean/external.txt) and the [export from a fresh project build](lean/fresh.txt) with the same pinned dependencies. Both contain 10,737 theorems including dependencies and agree byte for byte. The only axioms are propositional extensionality, classical choice and quotient soundness.
+In the binary project the [axiom report](lean/audit.txt) covers all 99 named results. Leanchecker [replayed all 21 project modules](lean/local-replay.txt). The [export with one root](lean/single.txt) contains all 99 results in the dependency closure of `Independent.broken_circuit`. Nanoda checked the [full export](lean/external.txt) and the [export from a fresh project build](lean/fresh.txt) with the same pinned dependencies. Both contain 10,737 theorems including dependencies and agree byte for byte. The only axioms are propositional extensionality, classical choice and quotient soundness.
+
+Repeat the commands inside [extremal/lean](extremal/lean/) for the second project. See its [verification record](extremal/#verification).
 
 Run pdflatex three times on main.tex to typeset the manuscript. This unsigned draft awaits human review.

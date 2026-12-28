@@ -23,20 +23,21 @@
 \DeclareMathOperator{\rk}{rk}
 \newcommand{\F}{\mathbb F_2}
 \date{28 December 2026. Research draft.}
-\title[Covering binary projective geometries]{Covering binary projective geometries\\ by bases without broken circuits}
-\hypersetup{pdftitle={Covering binary projective geometries by bases without broken circuits},pdfauthor={Research draft}}
+\title[Sharp bounds for broken-circuit covers]{Sharp bounds for covering matroids\\ by bases without broken circuits}
+\hypersetup{pdftitle={Sharp bounds for covering matroids by bases without broken circuits},pdfauthor={Research draft}}
 \begin{document}
 \begin{abstract}
-The 127 points of binary projective geometry of rank seven require
-at least 25 bases without broken circuits in any common order.
-The density bound of Jafari and Moghaddamzadeh is 21, and 22 ordinary
-independent sets suffice. This answers both parts of their Question~7
-in the negative. In rank $d$ we determine the asymptotic minimum
-$(2+o(1))2^d/d$, even if a prescribed basis must come first.
-A triangular family of low-degree functions bounds the number of
-points that can occur early in any of the bases. For the matching
-upper bound we group vectors whose supports in one coordinate block
-are obtained from a common set by deleting distinct elements.
+We answer both parts of Question~7 of Jafari and Moghaddamzadeh
+in the negative. In rank $s+1$, the sharp multiplier for either
+proposed bound on covers by bases without broken circuits is $s$.
+Affine geometries over fields of any fixed prime characteristic
+approach this factor. For binary projective geometries of growing
+rank $d$ both covering numbers are asymptotic to $2^{d+1}/d$.
+Already in rank seven the binary geometry needs at least 25 bases
+in any common order, against proposed bounds of 21 and at most 23.
+The lower bounds use triangular evaluation on the first points of
+subspaces. The binary upper bound groups vectors by deleting one
+coordinate at a time from a common support.
 \end{abstract}
 \maketitle
 
@@ -73,6 +74,30 @@ Their Example~10.4 shows that prescribing $B$ can increase the
 minimum. We give a matroid for which even the free choice of order
 cannot bring the minimum down to $D(M)$.
 
+How far can the proposed inequalities fail? At each fixed rank the
+largest possible multiplier has a simple formula.
+
+\begin{theorem}\label{extreme}
+Let $s\ge1$. Every simple matroid $M$ of rank $s+1$ satisfies
+\[
+ \bc(M)\le\rbc(M\mid B)\le |E|-s\le s\lambda(M)
+\]
+for every basis $B$. In fact every fixed order admits a cover by
+$|E|-s$ NBC bases. For every prime $c$ and every positive integer
+$m$ there is a finite affine geometry $M$ of rank $s+1$ over a
+field of characteristic $c$ for which
+\[
+             \bc(M)\ge (s-1/m)D(M).
+\]
+\end{theorem}
+
+Consequently $s$ is the supremum of the ratio of either covering
+number to either proposed bound, even within matroids representable
+over finite fields of any one prime characteristic. The field size
+is allowed to grow. We prove the theorem in Section~\ref{affine}.
+
+For comparison, we also determine the asymptotic ratio in a family
+over a single field.
 Let $P_d$ be the vector matroid of all nonzero elements of $\F^d$.
 Over $\F$ there is a single nonzero vector on each line, so this is
 the simple projective geometry $\mathrm{PG}(d-1,2)$ of rank $d$.
@@ -365,23 +390,144 @@ $2^d\le2+(d-1)\lambda(P_d)$. Here $2^d>d+2$, so $\lambda(P_d)\ge2$
 and $2^d\le d\lambda(P_d)$. This proves the last assertion.
 \end{proof}
 
+\section{The extremal ratio at fixed rank}\label{affine}
+
+The upper bound of Theorem~\ref{extreme} is immediate. Take an NBC
+basis in the given order, then for each remaining point take one NBC
+basis containing it. This uses $1+|E|-(s+1)$ bases. Taking $S=E$
+in the density formula gives $|E|\le 1+s\lambda(M)$.
+
+For sharpness we use the affine geometry $A_s(K)$, with points
+$x\in K^s$ represented by $(1,x)$ over a finite field $K$. It is
+simple, since these vectors are nonzero and no two distinct ones
+are proportional. The vectors span $K^{s+1}$ by subtraction of
+$(1,0)$, so the rank is $s+1$.
+
+\subsection*{The first points of lines}
+A point of an NBC basis other than its last point comes first on
+some affine line. Indeed, let $x$ be the point and let $y$ come
+later in the basis. Any point of their line earlier than $x$
+would give a circuit of size three with $x,y$, contradicting the
+NBC condition. Thus if $H$ is the set of first points of lines
+in the order, each basis covers at most one point outside $H$.
+
+We bound $|H|$ by the rank of the line-sum map, using the
+zero-digit argument of Guo, Kopparty and Sudan for lifted
+codes \cite[Lemma~3.7, Claim~3.8 and Proposition~4.1]{GKS}.
+Their application concerns Nikodym sets. For weak Nikodym sets
+every point outside the set lies on a line whose other points
+are all in the set, as in \cite[Theorem~1.1]{CHPYZ}. Here the
+line through a first point may contain other first points later
+in the order. We use triangularity to handle these intersections.
+
+\begin{lemma}\label{affbound}
+Let $K$ have prime characteristic $c$ and size $q=Q^h$, with
+$Q=c^t>s$ and $h,t$ positive integers. Every cover of $A_s(K)$ by
+$k$ NBC bases in a common order satisfies
+\begin{equation}\label{force}
+                  q^s\le (Q^s-1)^h+k.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $K$-valued functions on $K^s$ take the linear map
+\[
+             Tf(x,v)=\sum_{z\in K} f(x+zv).
+\]
+The images of the point indicators for $H$ are independent.
+In a nonzero relation, choose the latest point with nonzero
+coefficient and evaluate on a line starting there. Its coefficient
+is the only one that contributes, a contradiction.
+
+The monomial functions $x^e=\prod_i x_i^{e_i}$ with
+$0\le e_i<q$ span all functions, by interpolation in each variable.
+Write their exponents with $h$ digits in base $Q$. Suppose that
+in some position $i$ all $s$ exponents have digit zero, numbering
+from zero at the right. With $i+j+1=h$ write each exponent as
+\[
+     e_\nu=a_\nu+Q^{i+1}b_\nu,\qquad
+     0\le a_\nu<Q^i,\quad 0\le b_\nu<Q^j .
+\]
+Raising the monomial function to the $Q^j$-th power replaces each
+exponent by $a_\nu Q^j+b_\nu$, since $u^q=u$ on $K$.
+Each new exponent is less than $Q^{h-1}$. On any parametrized line
+the resulting polynomial in $z$ has degree at most
+$s(Q^{h-1}-1)<q-1$. Its sum vanishes, since the sum of $z^a$
+over $K$ is zero for $0\le a<q-1$. The power used is a Frobenius
+automorphism, so the original line sum vanishes as well.
+
+The remaining exponent vectors have at most $Q^s-1$ choices at
+each digit position. Therefore $|H|\le\rk T\le(Q^s-1)^h$.
+Counting points outside $H$ proves \eqref{force}.
+\end{proof}
+
+\subsection*{The comparison parameters}
+Write $N=q^s$ and suppose $q>s(s+1)$. We claim
+\begin{equation}\label{afford}
+                 sD(A_s(K))\le N+2s.
+\end{equation}
+For every set $S$ of rank at most $s$ we have
+$(q-1)|S|\le N$. Indeed all nonzero multiples of its representing
+vectors are distinct and lie in a space of dimension at most $s$.
+Thus $|S|\le b=\lfloor N/(s(s+1))\rfloor$.
+This bound for the lower ranks and $|S|\le N$ for rank $s+1$
+give $\lambda\le\lfloor N/s\rfloor+1$.
+
+Take $a=\lfloor N/(s+1)\rfloor+1$. Whenever more than $b$ points
+remain, remove a basis of the remaining set. Each such basis has
+$s+1$ points, so after at most $a$ steps at most $b$ points
+remain. Singletons now give $\dec\le a+b$. Since
+\[
+  s\left(\left\lfloor\frac N{s+1}\right\rfloor+b\right)
+  \le \frac{sN}{s+1}+\frac N{s+1}=N,
+\]
+this proves \eqref{afford}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{extreme}]
+Fix $c,s,m$ as in the theorem. Choose $Q=c^t>s(s+1)$, put
+$X=Q^s$, and take any integer $h\ge sm(2s+1)X$.
+Use the field of order $Q^h$ and put $L=(X-1)^h$, so $N=X^h$.
+By the binomial theorem, $hL\le (X-1)X^h$. As $L\ge1$,
+\[
+       sm(L+2s)\le sm(2s+1)L\le N.
+\]
+For $k=\bc(A_s(K))$, equations \eqref{force} and \eqref{afford}
+now yield
+\[
+ s(sm-1)D(A_s(K))
+ \le(sm-1)(N+2s)
+ \le sm(N-L)
+ \le smk.
+\]
+Dividing by $sm$ gives the result.
+\end{proof}
+
+\newpage
 \section*{Formal verification}
-The accompanying Lean 4.35.0 development proves all three theorems,
-\eqref{profile} and the existence of the cover in \eqref{upper}. The statement \texttt{Independent.broken\_circuit}
-specifies the ground set and linear independence and expands the
-covering conditions using Mathlib circuits and bases. The same
-injective labels order the ground set for every basis in a cover.
-All 99 named results occur in the dependency closure of this
-statement. Leanchecker replayed all 21 project modules. Nanoda
-checked two byte-identical exports from separate project builds,
-each containing 10,737 theorems with dependencies. The only axioms
-are propositional extensionality, classical choice and quotient
-soundness.
+We used Lean 4.35.0 for two projects.
+The statement \texttt{Independent.maximum\_gap} covers the general
+upper bound, the affine obstruction and the examples in every
+prime characteristic. The statement
+\texttt{Independent.broken\_circuit} covers the binary example,
+the position bound and the matching estimates for binary geometries.
+Both specify the representations using linear independence and
+expand the order and covering conditions with Mathlib circuits and
+bases. The asymptotic and supremum statements are expressed through
+the explicit inequalities for each accuracy.
+
+Each statement reaches all named results of its project, 43 and 99
+respectively. Leanchecker replayed every module, 11 in the first project and 21 in the second.
+For each project Nanoda checked two byte-identical exports from
+separate builds, containing respectively 16,259 and 10,737 theorems
+with dependencies. The only axioms are propositional extensionality,
+classical choice and quotient soundness.
 
 \begin{thebibliography}{9}
 \bibitem{ASY} E. Abbe, A. Shpilka and M. Ye,
 \emph{Reed--Muller codes: Theory and algorithms},
 \href{https://arxiv.org/abs/2002.03317v2}{arXiv:2002.03317v2} (2020).
+\bibitem{CHPYZ} T.-W. Chao, Z. Hunter, C. Pohoata, H.-H. H. Yu and S. Zhang,
+\emph{The Nikodym set problem over finite fields},
+\href{https://arxiv.org/abs/2612.02415v1}{arXiv:2612.02415v1} (2026).
 \bibitem{CEK} J. N. Cooper, R. B. Ellis and A. B. Kahng,
 \emph{Asymmetric binary covering codes},
 \href{https://arxiv.org/abs/math/0309081}{arXiv:math/0309081} (2003).
@@ -389,6 +535,9 @@ soundness.
 \emph{Minimum partition of a matroid into independent subsets},
 \href{https://doi.org/10.6028/jres.069B.004}{J. Res. Nat. Bur. Standards
 Sect. B \textbf{69B} (1965), 67--72}.
+\bibitem{GKS} A. Guo, S. Kopparty and M. Sudan,
+\href{https://people.csail.mit.edu/madhu/papers/2012/lifts-conf.pdf}
+{\emph{New affine-invariant codes from lifting}}, ITCS (2013).
 \bibitem{JM} A. Jafari and M. J. Moghaddamzadeh,
 \emph{On the support of a product of linear forms, weighted permanents
 and additive bases},
