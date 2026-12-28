@@ -1,0 +1,311 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\cL}{\mathcal L}
+\date{28 December 2026. Research draft.}
+\title[Sharp Lorentzian ratios for long odd cycles]{Sharp Lorentzian ratios for long odd cycles}
+\hypersetup{pdftitle={Sharp Lorentzian ratios for long odd cycles},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+We determine the optimal constant for the pure clique-web ratio
+with two vertices outside an odd cycle of length $p\ge7$.
+Over all strictly positive Lorentzian matrices the supremum is
+$(1+\cos(\pi/p))^p$. This proves sharpness of the regular-polygon
+construction of Tang and Wang for this family. The proof centers the
+two extra vertices symmetrically. Alternating two estimates around
+the cycle leaves a factor at a single vertex, which controls the
+separation of the two centers. The least upper bound is formalized
+in Lean.
+\end{abstract}
+\maketitle
+
+\section{The cycle problem}
+
+Let $\cL_n$ consist of the real symmetric matrices of order $n$
+with strictly positive entries and at most one positive eigenvalue,
+counted with multiplicity. We study the following ratio in the
+setting of Huang, Huh, Soskin and Wang \cite{H}. Take an odd integer
+$p$ and index the rows and columns by a cycle of length $p$ and two
+further indices $B,D$. Put
+\begin{equation}\label{ratio}
+ R(P)=
+ \frac{P_{BD}(P_{BB}P_{DD})^{(p-1)/2}
+       \prod_{i=0}^{p-1}P_{i,i+1}}
+      {\prod_{i=0}^{p-1}P_{iB}P_{iD}},
+\end{equation}
+where the cycle subscripts are taken modulo $p$.
+
+\begin{theorem}\label{main}
+For every odd integer $p\ge7$,
+\[
+ \sup_{P\in\cL_{p+2}} R(P)=(1+\cos(\pi/p))^p.
+\]
+\end{theorem}
+
+In the notation of Tang and Wang \cite[(1.7)]{TW}, this is the pure
+clique-web ratio with $q=2$ and $p=2r+3$. The web joins vertices at
+cyclic distance at least $r+1$. The largest cyclic distance is
+$r+1$, and the step $r+1$ has inverse $-2$ modulo $p$.
+Following that step gives the cycle in \eqref{ratio}.
+
+The five-cycle was the source of the seven-index counterexample of
+Baldi and Kummer \cite{BK}. Tang and Wang \cite[Theorem 1.9]{TW}
+determined its optimal constant. Their regular polygon
+\cite[Proposition 5.4]{TW} gives the lower bound in
+Theorem~\ref{main}. The new assertion is the matching upper bound
+for all the longer odd cycles.
+
+Here is the lower bound in cycle order. Set
+$\theta=\pi-\pi/p$, $v_B=v_D=0$ and
+$v_i=(\cos(i\theta),\sin(i\theta))$. For $0<a<1$ put
+\[
+ P_{jk}=1-a\,v_j\cdot v_k .
+\]
+The entries are positive and the quadratic form is nonpositive
+on the subspace of vectors with coordinate sum zero. Since
+$p\theta$ is a multiple of $2\pi$, all cycle entries are
+$1+a\cos(\pi/p)$, including the closing entry. Letting $a$ tend
+to one gives the asserted lower bound.
+
+\newpage
+\section{Symmetric coordinates}
+
+The following variant of the spherical representation in
+\cite[\S5]{TW} places both extra vertices on a common axis.
+
+\begin{lemma}\label{ball}
+For $P\in\cL_{p+2}$ there are unit vectors $x_i$ in a Euclidean
+space, a vector $b$ of norm zero or one and a number $u\ge0$
+such that, with
+\[
+ z_i=x_i\cdot b,\qquad y_i=1-z_i^2,\qquad
+ e_i=\frac{1-x_i\cdot x_{i+1}}2,\qquad
+ D(v)=\prod_i(1+v y_i),
+\]
+we have
+\begin{equation}\label{ballform}
+ \frac{R(P)}{2^p}=\frac{1+2u}{D(u)}\prod_i e_i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $[v,w]=v^\top Pw$ and use $E_j$ for the coordinate vectors.
+Define
+\[
+ a=\sqrt{P_{BB}},\qquad c=\sqrt{P_{DD}},\qquad
+ L=\sqrt{\frac{1+P_{BD}/(ac)}2},\qquad
+ W=\frac{E_B/a+E_D/c}{2L}.
+\]
+Then $[W,W]=1$. Put $r_j=[E_j,W]>0$. In particular $r_B=aL$
+and $r_D=cL$. The form is nonpositive on $[v,W]=0$, since otherwise
+there would be a positive definite plane. Applying this to
+$v-[v,W]W$ gives $[v,v]\le[v,W]^2$.
+
+It follows that $rr^\top-P$ is positive semidefinite. Add $P_{ii}$
+to its diagonal at each cycle vertex and divide row and column $j$
+by $r_j$ for each $j$. Take a Gram representation of the resulting
+matrix. The cycle vectors $x_i$ have norm one, and the vector $b_0$
+for $B$ satisfies $L^2(1-\|b_0\|^2)=1$. Thus $u=L^2-1\ge0$.
+Use $b=b_0/\|b_0\|$ when $b_0\ne0$, and $b=0$ otherwise.
+
+For distinct cycle vertices $i,j$ we have
+$P_{ij}=r_i r_j(1-x_i\cdot x_j)$. Moreover
+\[
+ P_{iB}=aLr_i(1-x_i\cdot b_0),\qquad
+ P_{iD}=cLr_i(1+x_i\cdot b_0),
+\]
+where the second identity follows from
+$P_{iB}/a+P_{iD}/c=2Lr_i$. Since $L^2\|b_0\|^2=u$,
+\[
+ P_{iB}P_{iD}=ac\,r_i^2(1+u y_i),\qquad P_{BD}=ac(1+2u).
+\]
+Substitution in \eqref{ratio} cancels the factors $r_i^2$ and
+$(ac)^p$, giving \eqref{ballform}.
+\end{proof}
+
+\section{Two estimates on the cycle}
+
+Write
+\[
+ E=\prod_i e_i,\qquad S=\sum_i y_i,\qquad
+ M=\max_i |z_i|,\qquad m=1-M^2=\min_i y_i .
+\]
+
+\begin{lemma}\label{round}
+For odd $p\ge7$ we have
+\[
+ E\le K_p=\cos^{2p}\left(\frac{\pi}{2p}\right),
+ \qquad K_p\ge 0.698 .
+\]
+\end{lemma}
+\begin{proof}
+Let $\theta_i$ be the angle between $x_i$ and $-x_{i+1}$.
+Following the vectors $(-1)^i x_i$ from $i=0$ to $p$ gives a path
+to the antipode of $x_0$. Thus $\sum_i\theta_i\ge\pi$ by the
+triangle inequality for angles. Since $e_i=\cos^2(\theta_i/2)$,
+the arithmetic-geometric mean inequality and concavity of the cosine
+on $[0,\pi/2]$ give
+\[
+ E^{1/(2p)}\le\frac1p\sum_i\cos(\theta_i/2)
+ \le\cos\left(\frac1{2p}\sum_i\theta_i\right)
+ \le\cos\left(\frac{\pi}{2p}\right).
+\]
+Using $\pi<22/7$ and $\cos x\ge1-x^2/2$ gives
+$K_p\ge(1-121/(98p^2))^{2p}$. At $p=7$ this last rational
+number exceeds $0.698$. For $p\ge9$ the $p$th power of the same
+base is at least $1-121/(98p)\ge0.85$.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{tilt}
+For $0\le t<1$ and $v=t^2/(1-t^2)$,
+\begin{equation}\label{tiltbound}
+ \frac E{D(v)}\le\frac{1-tM}{1+tM}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On each edge we can choose either $s=t$ or $s=-t$ in
+\begin{equation}\label{local}
+ (1-s^2)e_i\le(1-sz_i)(1-sz_{i+1}).
+\end{equation}
+Indeed, put $a=z_i$, $c=z_{i+1}$ and $d=x_i\cdot x_{i+1}$.
+Cauchy--Schwarz on the components perpendicular to $b$ gives
+$(d-ac)^2\le(1-a^2)(1-c^2)$, also valid for $b=0$. Put
+\[
+ H=(1-sa)(1-sc)+(a-s)(c-s).
+\]
+Then $2H=(1-s)^2(1+a)(1+c)+(1+s)^2(1-a)(1-c)\ge0$, and
+\[
+ H^2-(1-s^2)^2(1-a^2)(1-c^2)
+ =\big((1-sa)(c-s)+(1-sc)(a-s)\big)^2.
+\]
+Consequently $H\ge(1-s^2)(ac-d)$, which is \eqref{local}.
+
+Start at a vertex $k$ with $|z_k|=M$. Choose $s$ on the first edge
+so that $s z_k=tM$, then alternate signs. The last edge has the
+same sign as the first. At every vertex other than $k$, the two
+factors on the right of \eqref{local} multiply to
+$1-t^2 z_i^2=(1-t^2)(1+v y_i)$. At $k$ their product is
+$(1-tM)^2$. Dividing the product of \eqref{local} around the cycle
+by $(1-t^2)^pD(v)$ gives \eqref{tiltbound}.
+\end{proof}
+
+\section{Controlling the two extra vertices}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+By Lemma~\ref{ball} we need to show $A(u)E\le K_p$, where
+$A(u)=(1+2u)/D(u)$. If $S\ge2$, then $D(u)\ge1+uS\ge1+2u$,
+so Lemma~\ref{round} applies directly. Suppose henceforth that $S<2$.
+We will show $A(u)E\le0.698$.
+
+\smallskip
+\noindent\emph{Reduction of the parameter.}
+We can assume
+\begin{equation}\label{reduce}
+ (7+12u)m\le2 .
+\end{equation}
+Otherwise $m>0$ and, since $7m\le S<2$, there exists $w\in(0,u)$
+with $(7+12w)m=2$. Then
+\[
+ \frac{D(u)}{D(w)}
+ =\prod_i\left(1+\frac{(u-w)y_i}{1+w y_i}\right)
+ \ge1+\frac{7(u-w)m}{1+wm}=\frac{1+2u}{1+2w}.
+\]
+Thus $A(u)\le A(w)$, proving the reduction.
+
+\smallskip
+\noindent\emph{Small parameters.}
+Suppose $0\le u\le1/8$. If $M<0.89$ then each $y_i>1/5$.
+Some edge has $z_i z_{i+1}\ge0$, since the cycle is odd. There
+are at least five other vertices, so $y_i+y_{i+1}<1$.
+Consequently
+\[
+ z_i z_{i+1}=\sqrt{(1-y_i)(1-y_{i+1})}\ge\sqrt{y_i y_{i+1}} .
+\]
+The perpendicular estimate in Lemma~\ref{tilt} gives
+$x_i\cdot x_{i+1}\ge0$. Hence $e_i\le1/2$ and the other factors
+are at most one. We obtain $A(u)E\le5/8$.
+
+If $M\ge0.89$, compare $u$ to $v=1/8$. Since $1+x\le\e^x$,
+\[
+ \frac{D(v)}{D(u)}\le\exp((v-u)S)\le\exp(1/4-2u).
+\]
+Apply Lemma~\ref{tilt} at $t=1/3$ and use $1+2u\le\e^{2u}$ to get
+\[
+ A(u)E\le\e^{1/4}\frac{1-M/3}{1+M/3}
+ \le1.285\cdot\frac{211}{389}<0.698 .
+\]
+For the exponential bound, the terms from degree four onward
+in the series for $\e^{1/4}$ sum to at most
+$(1/4)^4(5/4)/4!$.
+
+\newpage
+\noindent\emph{Large parameters.}
+For $u>1/8$ write $t=\sqrt{u/(1+u)}$, so $1/3<t<1$.
+Condition \eqref{reduce} becomes
+\[
+ m\le\frac{2(1-t^2)}{7+5t^2}\le\frac4{17},
+ \qquad M\ge0.87 .
+\]
+Now Lemma~\ref{tilt} with $v=u$ yields
+\[
+ A(u)E\le (1+2u)\frac{1-tM}{1+tM}
+ =\frac{(1+t^2)(1+um)}{(1+tM)^2}
+ \le\frac{7(1+t^2)^2}{(7+5t^2)(1+0.87t)^2}\le0.698 .
+\]
+For the last comparison set $x=t-1/3$. Multiplying $0.698$ times
+the denominator minus the numerator by $5\,000\,000$ gives
+\[
+ \frac{54317908}{81}+\frac{720759226}{27}x
+ -\frac{54671989}{3}x^2+\frac{3920620}{3}x^3-21792095x^4.
+\]
+This is positive by $0\le x\le2/3$, $x^2\le2x/3$ and $x^4\le8x/27$.
+Both parameter ranges are covered. Since $2^p K_p=(1+\cos(\pi/p))^p$,
+this completes the proof.
+\end{proof}
+
+\section{Formal verification}
+
+The Lean theorem \texttt{LongCycles.cycle\_lub} gives the least
+upper bound in cycle order. The theorem \texttt{LongCycles.web\_lub}
+uses the step $(p-1)/2$. A separate statement in
+\texttt{Fidelity.lean}, \texttt{Independent.sharp\_cycles}, counts
+positive eigenvalues explicitly and selects each unordered pair
+by its cyclic distance. The proof includes the bijection between
+the two edge descriptions, the limiting construction and all
+numerical comparisons.
+
+\begin{thebibliography}{9}
+\bibitem{BK} L. Baldi and M. Kummer, \emph{A note on bounded ratios},
+\href{https://arxiv.org/abs/2609.03934v1}{arXiv:2609.03934v1} (2026).
+\bibitem{H} D. Huang, J. Huh, D. Soskin and B. Wang,
+\emph{Bounded ratios for Lorentzian matrices},
+\href{https://arxiv.org/abs/2510.25030v3}{arXiv:2510.25030v3} (2026).
+\bibitem{TW} H. Tang and L. X. W. Wang,
+\emph{Sharp optimal bounding constants of bounded ratios for
+Lorentzian matrices},
+\href{https://arxiv.org/abs/2612.38194v1}{arXiv:2612.38194v1} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

@@ -1,0 +1,17 @@
+name = "longCycles"
+version = "1.0.0"
+defaultTargets = ["LongCycles"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "C"
+
+[[lean_lib]]
+name = "LongCycles"
+
+[[lean_lib]]
+name = "Fidelity"
