@@ -61,6 +61,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/04bdf520d613c41c0c4aa728523c580974889e30) | **51** [Sharp bounds for covering matroids by bases without broken circuits](papers/51-broken-circuits/main.pdf) | [Broken circuits](papers/51-broken-circuits/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/9c7ff53625be1c34e5dfdb27fc8d518fc37b9f9b) | **52** [A counterexample to the fractional coloring bound for the intersection of two matroids](papers/52-fractional-coloring/main.pdf) | [Fractional coloring](papers/52-fractional-coloring/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/a4b79bb3d31405064dde801f67c614bb6652522e) | **53** [Common and coherent colorings of paving matroids](papers/53-paving-colorings/main.pdf) | [Paving matroids](papers/53-paving-colorings/#proof-guide) |
+| [2026-12-28](https://github.com/desenyon/SolvedMath/commit/25ae1af840ff7af059faf17d20352377072d9728) | **54** [Base orderability and the common covering problem of Davies and McDiarmid](papers/54-base-orderability/main.pdf) | [Base orderability](papers/54-base-orderability/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -121,5 +122,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **51** [Sharp bounds for covering matroids by bases without broken circuits](papers/51-broken-circuits/main.pdf) | Sharp factors at every rank, a binary counterexample and matching asymptotics for binary projective geometry. |
 | Pending review | **52** [A counterexample to the fractional coloring bound for the intersection of two matroids](papers/52-fractional-coloring/main.pdf) | Two binary matroids with common covering number 3 and fractional minimum 13/7. |
 | Pending review | **53** [Common and coherent colorings of paving matroids](papers/53-paving-colorings/main.pdf) | Common colorings for two paving matroids and coherent colorings for arbitrary exception sets. |
+| Pending review | **54** [Base orderability and the common covering problem of Davies and McDiarmid](papers/54-base-orderability/main.pdf) | A twelve-element counterexample with one partition matroid. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52 and 53 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 and 54 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).

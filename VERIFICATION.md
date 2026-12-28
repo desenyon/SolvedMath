@@ -183,6 +183,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 53](papers/53-paving-colorings/) uses Lean 4.35.0. The [proof](papers/53-paving-colorings/lean/Joint.lean) constructs a common coloring on overlapping domains. The [independent statement](papers/53-paving-colorings/lean/Fidelity.lean) includes all positive color counts and arbitrary exception sets in a paving matroid. The [verification record](papers/53-paving-colorings/#verification) covers 35 named results from one root, ten module replays and two byte-identical exports accepted by Nanoda.
 
+## Base orderability manuscript 54
+
+[Paper 54](papers/54-base-orderability/) uses Lean 4.35.0. The [proof](papers/54-base-orderability/lean/Rainbow.lean) computes both individual minima and the common minimum. The [independent statement](papers/54-base-orderability/lean/Fidelity.lean) specifies both families of bases and the symmetric exchange requirement. The [verification record](papers/54-base-orderability/#verification) covers 72 named results, 41 module replays and two byte-identical exports checked by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
