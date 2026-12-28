@@ -1,0 +1,17 @@
+name = "permanentUniversality"
+version = "1.0.0"
+defaultTargets = ["Universality"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "E"
+
+[[lean_lib]]
+name = "Universality"
+
+[[lean_lib]]
+name = "Fidelity"

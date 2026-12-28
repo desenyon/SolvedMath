@@ -1,0 +1,5 @@
+Independent.universality as the sole export root
+10511 theorems in the dependency closure
+157 of 157 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 6d2b8f98f367470b7e46242a18d62e577cf9275fd26c03518fb98f4c56f175c6

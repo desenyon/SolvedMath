@@ -1,0 +1,503 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\date{28 December 2026. Research draft.}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Universality of the permanent]{Universality of the permanent\\ over finite fields of odd order}
+\hypersetup{pdftitle={Universality of the permanent over finite fields of odd order},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Let the entries of a square matrix be independent samples from a fixed
+nonconstant distribution on a finite field of odd order. If the support
+lies in no affine copy of a proper subfield, the permanent converges
+in distribution to the uniform law. This covers every nonconstant law
+on an odd prime field. The result answers a question of Hunter, Kwan
+and Sauermann and extends to entries with different laws. We use
+orthogonality to control the distribution of all maximal permanental
+minors at once. A quadratic identity gives a strict contraction in a
+recurrence for simultaneous vanishing. A second induction, over additive
+subgroups, handles distributions on extension fields.
+\end{abstract}
+\maketitle
+
+\section{The distribution problem}
+
+For a square matrix $X$ over a fixed finite field $\F$ of odd order,
+write
+\[
+ \per X=\sum_{\sigma\in S_n}\prod_{i=1}^n X_{i,\sigma(i)}.
+\]
+How much does the distribution of $\per X$ remember about the entry
+law when $n$ is large? The question already arises for a biased coin
+taking values $0$ and $1$ modulo an odd prime. The limit is the
+same for every fixed bias strictly between zero and one.
+
+For uniform entries, the question goes back to Kopparty's problem over
+$\mathbb F_3$ \cite{O}. See also Scheinerman \cite{Sc}, Ghasemi, Gross
+and Kopparty \cite{G} and Hunter, Kwan and Sauermann \cite{H}.
+Sun, Yang and Zeng \cite{S} proved convergence to uniformity over
+every fixed odd field. Khodabandeh and Shinkar \cite{K} obtained
+exponential convergence in the uniform model.
+
+For nonconstant iid entries over $\mathbb F_p$, Hunter, Kwan and
+Sauermann \cite[Theorem 1.4]{H} bounded the lower and upper limiting
+probabilities of any value to within $O(p^{-3})$ of $1/p$.
+In the remark following that theorem they asked about general finite
+fields under a subfield condition motivated by the determinant.
+Even an upper bound by the determinant benchmark
+\[
+ \alpha_q=1-\lim_{n\to\infty}\prod_{j=1}^n(1-q^{-j})
+\]
+was open there. We obtain the limit $1/q$. In particular this gives
+strict separation, since the partial products decrease to a
+nonnegative limit and the second product is less than $1-1/q$.
+
+For a law $\mu$ on $\F$ and $d\in\F$ define its overlap by
+\[
+ \omega_d(\mu)=\sum_{x\in\F}\min\{\mu(x),\mu(x+d)\}.
+\]
+The following formulation allows the entry laws to change with $n$.
+
+\begin{theorem}\label{thm}
+Fix $D\subseteq\F$, $b\in D\setminus\{0\}$ and $\eta>0$. Suppose
+the elements $d/b$ for $d\in D$ generate $\F$ as a field.
+For every $\varepsilon>0$ there is $N$ such that the following
+holds for every $n\ge N$. Let $X$ be an $n\times n$ matrix with
+independent entries whose laws $\mu_{ij}$ satisfy
+\[
+ \omega_d(\mu_{ij})\ge\eta \qquad (i,j\in[n],\ d\in D).
+\]
+Then for every $z\in\F$,
+\[
+ \left|\Pr(\per X=z)-1/q\right|\le\varepsilon.
+\]
+\end{theorem}
+
+\begin{corollary}\label{iid}
+Let $\mu$ be a fixed law with at least two support points.
+Suppose $\supp\mu$ is contained in no set $u+bK$ with $b\ne0$
+and $K$ a proper subfield of $\F$. If $X_n$ has iid entries of
+law $\mu$, then for every sequence $z_n\in\F$,
+\[
+ \lim_{n\to\infty}\Pr(\per X_n=z_n)=1/q.
+\]
+For $q$ prime this holds for every nonconstant law.
+\end{corollary}
+\begin{proof}
+Choose distinct support points $u,v$. Take $D=\supp\mu-u$
+and $b=v-u$. If all $d/b$ belong to $K$, then
+$\supp\mu\subseteq u+bK$. Each overlap is at least the smallest
+positive mass, by the summand at $u$. Apply Theorem~\ref{thm}.
+In prime order the additive group of a subfield has order dividing
+$q$ and contains two distinct elements, so there is no proper subfield.
+\end{proof}
+
+\subsection*{Strategy}
+Exposing a column produces many linear forms in the same random
+vector. We control the change in every point probability under most
+of the resulting translations. The number of exceptional input
+coordinates is independent of the number of forms. We combine this
+estimate with the coordinate collisions of Sun, Yang and Zeng
+\cite[Section 3]{S}. The key is to save a constant factor when
+the old minors do not all vanish. Four translates of a set of
+coefficient vectors cannot meet if an associated symmetric form has
+a nonzero mixed term. This yields the required saving even when the
+number of distinct coefficients is small.
+
+\section{Independent coordinates}
+
+Keep $D,b$ as in Theorem~\ref{thm}. Put
+$t=\min(1,\eta/q)$ and $\rho=1-t$. Call a law admissible if
+$\omega_d\ge qt$ for all $d\in D$. In the proof all matrix entries
+are independent and admissible. For every $d\in D$ there is a pair
+$a,a+d$ both of mass at least $t$, by averaging. Taking $d=b$
+shows that each atom has mass at most $\rho<1$.
+
+Admissibility survives subtraction of an independent random variable.
+Indeed, if $U,V$ are independent of laws $\mu,\nu$, the mass of
+$U-V$ at $x$ is $\sum_y\nu(y)\mu(x+y)$. Taking the minimum at $x$
+and $x+d$ gives at least the average of the corresponding minima.
+Summing over $x$ proves the assertion.
+
+\begin{lemma}\label{smooth}
+Let $X=(X_i)_{i\in I}$ have independent admissible coordinates.
+Let $Y=g(X)$ take values in a finite abelian group, with masses
+$p(z)$. Suppose changing input $i$ from $a$ to $a+d$ translates
+the output by $s_i(d)$ for every $a$ and $d\in D$.
+For $e>0$ there is $G\subseteq I$ with
+\[
+ |I\setminus G|\le B(e):=\left\lceil\frac{1}{t(e/2)^2}\right\rceil
+\]
+such that
+\[
+ |p(z+s_i(d))-p(z)|\le e
+ \qquad(i\in G,\ d\in D,\ \text{all }z).
+\]
+\end{lemma}
+\begin{proof}
+For any real function $f(X)$, put $f_i(a)=\E f(X^{i\leftarrow a})$
+where the superscript denotes replacement. Write
+$h_i=f_i(X_i)-\E f(X)$. Each $h_i$ has mean zero, and distinct
+$h_i$ are orthogonal. Also $\E(fh_i)=\E(h_i^2)$, by averaging
+over the other inputs first. Thus
+\[
+ 0\le \E\Big(f-\sum_i h_i\Big)^2
+   =\E f^2-\sum_i \E h_i^2.
+\]
+Apply this to $f=\one_{\{Y=z\}}$ and sum over $z$.
+Writing $p_i(z,a)=\Pr(g(X^{i\leftarrow a})=z)$ yields
+\[
+ \sum_i\sum_z\sum_a \Pr(X_i=a)(p_i(z,a)-p(z))^2\le 1.
+\]
+Take $G$ to consist of indices whose contribution is at most
+$t(e/2)^2$. For each such index $|p_i(z,a)-p(z)|\le e/2$
+at every input atom of mass at least $t$, for all $z$.
+Choose a pair $a,a+d$ as above and use
+$p_i(z,a)=p_i(z+s_i(d),a+d)$.
+\end{proof}
+
+\section{Maximal minors and collisions}
+
+For an $n\times m$ matrix $A$ let $\Z_W(A)$ denote the event that
+every maximal permanental minor belongs to the additive subgroup
+$W\le(\F,+)$, where $m\le n$. Write $\Z(A)=\Z_{\{0\}}(A)$.
+The empty minor is $1$. We use $[x,A]$ for adjoining a column.
+For $m<n$ define the vector
+\[
+ Y_A(x)_R=\per [x,A]_R,\qquad
+ v_i=Y_A(e_i),\qquad |R|=m+1.
+\]
+Here $R$ specifies rows and $e_i$ is a coordinate vector. Expanding
+along the new column gives $Y_A(x)=\sum_i x_i v_i$.
+In particular, $v_i(R)$ is zero for $i\notin R$ and equals
+$\per A_{R\setminus\{i\}}$ otherwise.
+
+\begin{lemma}\label{merge}
+For $i\ne j$, suppose $v_i-v_j$ belongs to $W$ coordinatewise.
+Replace rows $i,j$ of $A$ by the single row $A_j-A_i$.
+The resulting matrix satisfies $\Z_W$.
+\end{lemma}
+\begin{proof}
+For a minor using the new row, take $R$ to consist of its other
+rows together with $i,j$. The minor is $v_i(R)-v_j(R)$ by
+linearity in the row. For a minor avoiding that row, adjoin $i$
+to its rows to form $R$. The same expression gives the minor
+since $v_j(R)=0$.
+\end{proof}
+
+The merged matrix still has independent admissible entries.
+This observation allows us to use the dimension reduction at each
+step with the same constants.
+
+\begin{lemma}\label{local}
+Suppose $m+1<n$. Fix $A$ and let $X$ be an independent admissible
+column of length $n$. Put
+\[
+ p=\Pr(Y_A(X)=0),\qquad
+ H=\#\{(i,j):v_i=v_j\},\qquad c=\max(3/4,\rho)<1.
+\]
+For every $e>0$,
+\begin{equation}\label{localbound}
+ p\le c H/n^2+(1-c)\one_{\Z(A)}+3e+2B(e)/n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $\Z(A)$ holds, $H=n^2$ and the conclusion follows. Otherwise
+some $v_i$ is nonzero. Use Lemma~\ref{smooth} with $Y=Y_A(X)$
+and write $G$ for the resulting set. Put
+$S=\{b v_i:i\in G\}$. We prove
+\begin{equation}\label{loss}
+ |S|(p-3e)\le c.
+\end{equation}
+
+For each set $U$ of $m+2$ rows define a symmetric matrix $Q$ by
+\[
+ Q_{ij}=\per [e_i,e_j,A]_U.
+\]
+Its diagonal vanishes. Row $i$ is zero when $i\notin U$.
+For $i\in U$ we have $Q_{ij}=v_j(U\setminus\{i\})$.
+Thus every relation among the $v_j$ holds among the corresponding
+columns of $Q$. In particular $v_r=v_s+v_l$ implies $Q_{sl}=0$.
+Indeed, $Q(e_r-e_s-e_l)=0$, so symmetry gives
+\[
+ 0=e_r^{\mathsf T}Qe_r=(e_s+e_l)^{\mathsf T}Q(e_s+e_l)=2Q_{sl}.
+\]
+Here we use odd characteristic.
+
+First suppose some $U$ and $i,j\in G$ have $Q_{ij}\ne0$.
+Set $u=bv_i$, $w=bv_j$. The four points
+\[
+ z,\quad z+u,\quad z+w,\quad z+u+w
+\]
+cannot all lie in $S$. Otherwise, after division by $b$, write
+them as $v_a,v_r,v_s,v_l$ in order. From
+$v_s=v_a+v_j$ and $v_l=v_r+v_j$ we get $Q_{aj}=Q_{rj}=0$.
+But $v_r=v_a+v_i$ then forces $Q_{ij}=0$.
+
+Consequently each outcome belongs to at most three of
+$S,S-u,S-w,S-u-w$. Each point in each translate has probability
+at least $p-3e$, by at most three applications of
+Lemma~\ref{smooth}, starting at zero. The sum of the probabilities
+of the four sets is at most three, giving \eqref{loss}.
+
+Now suppose every $Q_{ij}$ vanishes for $i,j\in G$ and all $U$.
+We find a coordinate $R$ where some $v_j(R)\ne0$ and
+$v_l(R)=0$ for every $l\in G$. This is immediate if all good
+vectors vanish. Otherwise choose $i\in G$ with $v_i\ne0$.
+Some $m$-set $T$ avoiding $i$ satisfies $\per A_T\ne0$.
+Choose $j$ outside $T\cup\{i\}$ and take $R=T\cup\{j\}$.
+Then $v_j(R)=\per A_T$ and, using $U=R\cup\{i\}$,
+$v_l(R)=Q_{il}=0$ for $l\in G$.
+Membership of $Y_A(X)$ in $S$ forces its $R$-coordinate to be
+zero. Given the other inputs this determines $X_j$, so the
+probability of membership is at most $\rho$. Each point in $S$
+has mass at least $p-e$, proving \eqref{loss} again.
+
+Finally, Cauchy--Schwarz on the multiplicities of the values in $S$
+gives $|G|^2\le |S| H$. As $n^2-|G|^2\le 2nB(e)$ and $p\le1$,
+multiplication by $p-3e$ when this is positive gives
+$n^2(p-3e)\le cH+2nB(e)$. The same bound holds trivially for
+$p\le3e$.
+\end{proof}
+
+\section{The rectangular estimate}
+
+\begin{lemma}\label{zero}
+Fix $k\ge1$. For an $(m+k)\times m$ matrix $A$ the probability
+of $\Z(A)$ tends to zero as $m\to\infty$, uniformly over all
+independent admissible entry laws.
+\end{lemma}
+\begin{proof}
+Call $a$ a bound at $(k,m)$ if it bounds the indicated probability
+for every such matrix. First, for every $m$ a bound is
+\begin{equation}\label{tail}
+ \frac{\rho^{k+1}}{1-\rho}.
+\end{equation}
+Indeed, expose the columns successively. Given a nonzero minor on
+$r$ rows after $r$ columns, expose the next column on these rows.
+For all extensions by one further row to vanish, each of the remaining
+$m+k-r$ independent entries must take one prescribed value. The
+coefficient is the nonzero minor. Summing the resulting bounds
+$\rho^{m+k-r}$ for the first failure, starting at $r=0$, gives
+\eqref{tail}.
+
+Next suppose $a\ge0$ and $a'$ are bounds at $(k,m)$ and
+$(k+1,m)$ respectively. With $n=m+1+k$ a bound at $(k,m+1)$ is
+\begin{equation}\label{rec}
+ ca+(1-c)a'+3e+\frac{c+2B(e)}n.
+\end{equation}
+To see this, write the matrix as $[X,A]$ and average
+\eqref{localbound} over $A$. Each off-diagonal collision is bounded
+in probability by $a$ using Lemma~\ref{merge} with $W=\{0\}$.
+Thus $\E H\le n+n^2a$. The old matrix has $k+1$ excess rows,
+giving the term $(1-c)a'$.
+
+Suppose $a'\ge0$ is a bound at $(k+1,m)$ for all large $m$.
+For every $d>0$, $a'+2d$ is a bound at $(k,m)$ for all large $m$.
+In fact choose $e=(1-c)d/4$, then $N$ large enough that the
+last fraction in \eqref{rec} is at most $e$ for $m\ge N$ and
+the bound $a'$ applies. Iteration from the trivial bound one
+gives $a'+d+c^j$ at $(k,N+j)$. Since $c<1$, the assertion follows.
+For any desired positive error choose $K\ge k$ so that
+\eqref{tail} at $K$ is strictly smaller than the error. Descend from
+$K$ to $k$ with total slack less than the difference.
+\end{proof}
+
+For an additive subgroup $W$ put
+\[
+ W'=\{x\in\F:dx\in W\text{ for all }d\in D\}.
+\]
+This is an additive subgroup and $bW'\subseteq W$. Thus $W'$ is
+proper whenever $W$ is proper. Moreover
+\begin{equation}\label{strict}
+ 1<|W|<q\quad\Longrightarrow\quad |W'|<|W|.
+\end{equation}
+Indeed, equality of the orders forces $bW'=W$, so all $d/b$
+preserve $W$ by multiplication. The set of scalars preserving $W$
+is a subfield, since every nonzero such scalar acts injectively
+and hence surjectively on $W$. The generation hypothesis makes this
+subfield all of $\F$, impossible when $W$ contains a nonzero element
+and is proper.
+
+\begin{lemma}\label{compress}
+Let $v_i\in\F^J$ for finite index sets $I,J$, let $X_i$ be
+independent admissible inputs and let $W$ be an additive subgroup.
+If
+\[
+ \Pr\left(\sum_{i\in I} X_i v_i\in W^J\right)\ge\delta>0,
+\]
+then the number of distinct columns $v_i$ modulo $W'$ is at most
+\[
+ L(\delta)=B(\delta/2)+\lceil 2/\delta\rceil^{|D|}.
+\]
+The number of distinct rows of the same array modulo $W'$ is at
+most $q^{L(\delta)}$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{smooth} for the sum in $(\F/W)^J$ with
+$e=\delta/2$. The zero vector has probability at least $\delta$.
+For every $i\in G$ and $d\in D$, the class of $dv_i$ has mass at
+least $\delta/2$. There are at most $\lceil 2/\delta\rceil$ such
+classes. The list of these classes over $D$ determines $v_i$
+modulo $W'$ coordinatewise. Count the lists and add one possibility
+for each exceptional input. For the row bound, retain a representative
+of each column class. Two rows that agree modulo $W'$ on these
+representatives agree modulo $W'$ in every column. Each retained
+entry has at most $q$ possible classes.
+\end{proof}
+
+\begin{lemma}\label{rect}
+For every proper additive subgroup $W$ and fixed $k\ge1$, the
+probability of $\Z_W$ for an $(m+k)\times m$ matrix tends to
+zero uniformly over independent admissible laws.
+\end{lemma}
+\begin{proof}
+Induct on $|W|$, using Lemma~\ref{zero} for the trivial subgroup.
+In the other cases \eqref{strict} applies. Write the matrix with
+$m+1$ columns and $m+1+k$ rows as $[X,A]$.
+If the conditional probability of $\Z_W([X,A])$ given $A$ is at
+least $\delta$, apply Lemma~\ref{compress} to $Y_A(X)$.
+Among the first $L(\delta)+1$ indices, available for large $m$,
+some distinct $i,j$ have $v_i-v_j$ in $W'$ coordinatewise.
+Lemma~\ref{merge} gives $\Z_{W'}$ for the merged matrix of size
+$(m+k)\times m$. For each fixed pair the induction hypothesis
+makes this event uniformly rare. A union bound over the fixed
+number of pairs shows that the probability of conditional success
+at least $\delta$ tends to zero. The unconditional success probability
+is at most $\delta$ plus this last probability. Let $\delta$ tend
+to zero.
+\end{proof}
+
+\section{Cofactors and the last column}
+
+For an $n\times(n-1)$ matrix $A$, write
+$u_i(A)=\per[e_i,A]$. These are the permanental cofactors of
+the last unexposed column.
+
+\begin{lemma}\label{cof}
+For every proper additive subgroup $W$ and fixed integer $B\ge0$,
+the probability that all but at most $B$ of the $u_i(A)$ belong
+to $W$ tends to zero, uniformly over admissible laws.
+\end{lemma}
+\begin{proof}
+Write $A=[X,C]$ and condition on $C$. The cofactor vector is
+$QX$, where
+\[
+ Q_{ij}=\per[e_i,e_j,C].
+\]
+This matrix is symmetric. Column $j$ is the vector $v_j$ for $C$
+in the notation of Section 3, with each set of $n-1$ rows indexed
+by its omitted row.
+
+Fix $\delta>0$ and a set $J$ of $q^{L(\delta)}+1$ row indices,
+where $L(\delta)$ is the bound in Lemma~\ref{compress}.
+If the conditional probability of $u_i(A)\in W$ for all $i\in J$
+is at least $\delta$, the row bound in that lemma applied to $Q$
+restricted to $J$ gives two rows in $J$ equal modulo $W'$.
+By symmetry the corresponding columns agree modulo $W'$.
+Merging these two rows of $C$ therefore gives $\Z_{W'}$ by
+Lemma~\ref{merge}. This matrix has $n-1$ rows and $n-2$ columns.
+Lemma~\ref{rect} with $k=1$ and a union bound over pairs in $J$
+give an unconditional bound $\delta+o(1)$ for the whole set $J$,
+uniformly in its choice.
+
+Take $B+1$ disjoint sets of this size. With at most $B$ exceptions,
+some set has all its cofactors in $W$. Consequently
+\[
+ \Pr\big(\#\{i:u_i(A)\notin W\}\le B\big)
+ \le (B+1)(\delta+o(1)).
+\]
+First send $n$ to infinity with $B$ and $\delta$ fixed, then send
+$\delta$ to zero.
+\end{proof}
+
+\subsection*{Approximate periods}
+A scalar distribution with many small translation errors may still
+be far from uniform on the whole field. The next argument identifies
+a subgroup on which the errors remain small and uses the cofactor
+estimate to rule out every proper possibility with high probability.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Write the square matrix as $[X,A]$ and fix $A$. Let $p$ be the
+conditional mass function of $\sum_i X_i u_i(A)$.
+Use Lemma~\ref{smooth} with $e=\varepsilon/2^{q+1}$ and define
+\[
+ T_j=\{s\in\F: |p(z+s)-p(z)|\le 2^j e \text{ for every }z\in\F\}.
+\]
+These sets increase, contain zero and are closed under negation.
+Since $\F$ has $q$ elements, some $j\le q$ satisfies
+$T_j=T_{j+1}$. The triangle inequality gives
+$T_j+T_j\subseteq T_{j+1}$, so $W=T_j$ is an additive subgroup.
+For each good index $i$, every $du_i(A)$ with $d\in D$ belongs
+to $T_0$. Hence $u_i(A)\in W'$.
+
+If $W$ is proper, so is $W'$, and all but $B(e)$ cofactors lie
+in $W'$. By Lemma~\ref{cof} and a union bound over the finitely
+many proper subgroups, this has probability $o(1)$ over $A$.
+Otherwise any two conditional masses differ by at most
+$2^q e=\varepsilon/2$. Their average over the field is $1/q$,
+so every mass is within $\varepsilon/2$ of $1/q$. Averaging
+over $A$ gives an error at most $\varepsilon/2+o(1)$, uniformly
+in the entry laws and the target. This proves the theorem.
+\end{proof}
+
+\subsection*{Formal verification}
+The accompanying Lean theorem \texttt{Independent.universality}
+expresses each probability as a sum of product weights over matrices,
+with the permanent expanded over permutations. It includes the
+uniform assertion of Theorem~\ref{thm}, the iid limit of
+Corollary~\ref{iid} and the strict comparison with the product
+limit $\alpha_q$. All 157 named results occur in its dependency
+closure.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{G} F. Ghasemi, G. Gross and S. Kopparty,
+\emph{Permanental rank versus determinantal rank of random matrices
+over finite fields},
+\href{https://arxiv.org/abs/2512.03221v1}{arXiv:2512.03221v1} (2025).
+\bibitem{H} Z. Hunter, M. Kwan and L. Sauermann,
+\emph{Permanents of random matrices over finite fields},
+\href{https://arxiv.org/abs/2603.15856v1}{arXiv:2603.15856v1} (2026).
+\bibitem{K} M. M. Khodabandeh and I. Shinkar,
+\emph{Exponential equidistribution of the permanent in odd characteristic},
+\href{https://arxiv.org/abs/2612.20484v1}{arXiv:2612.20484v1} (2026).
+\bibitem{O} S. Kopparty, Problem 9 in the problem session of
+\emph{Combinatorics}, Oberwolfach Rep. \textbf{14} (2017), no.~1,
+\href{https://doi.org/10.4171/OWR/2017/1}{p.~76}.
+\bibitem{Sc} D. Scheinerman,
+\emph{Fast computation of permanents over $\mathbb F_3$ via
+$\mathbb F_2$ arithmetic},
+\href{https://arxiv.org/abs/2407.20205v2}{arXiv:2407.20205v2} (2024).
+\bibitem{S} S. Sun, Y. Yang and J. Zeng,
+\emph{Asymptotic uniformity of permanents of random matrices over
+finite fields of odd characteristic},
+\href{https://arxiv.org/abs/2608.06391v2}{arXiv:2608.06391v2} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
