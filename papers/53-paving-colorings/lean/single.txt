@@ -1,0 +1,5 @@
+Independent.coloring as the sole export root
+5500 theorems in the dependency closure
+35 of 35 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 2a6412b11e0eac9e5c03ea027bb23be1e9301f0e0a032b3c6ac29f37b998bb88

@@ -1,0 +1,253 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\set}[1]{\{#1\}}
+\date{28 December 2026. Research draft.}
+\title[Colorings of paving matroids]{Common and coherent colorings of paving matroids}
+\hypersetup{pdftitle={Common and coherent colorings of paving matroids},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Two paving matroids on the same finite set admit a common
+$k$-coloring whenever each admits a $k$-coloring. This includes
+two colors. In a single paving matroid, any two separately
+$k$-colorable restrictions admit colorings that agree on their
+overlap. This answers the paving case of the singleton question
+of B\'erczi, Chandrasekaran, Kir\'aly and Szabo for arbitrary
+exception sets. We prove a more general result by exchanging
+elements between two color classes. Counting the possible failures
+of an exchange reduces the main case to two triples, where the
+intersection sizes of the forbidden sets give a contradiction.
+\end{abstract}
+\maketitle
+
+\section{Two coloring problems}
+
+A $k$-coloring of a set in a matroid assigns one of $k$ colors
+to each element so that each color class is independent.
+Colors may go unused. Throughout, matroids are finite and
+$k$ is a positive integer. A matroid is \emph{paving} if every
+set smaller than a basis is independent.
+
+\begin{theorem}\label{thm:pair}
+If two paving matroids on the same ground set each admit a
+$k$-coloring, then they admit a common $k$-coloring.
+\end{theorem}
+
+Lin \cite[Theorem~1.1]{Lin} proves a stronger result for $k\ge3$,
+requiring only one of the matroids to be paving and obtaining
+balanced classes. The example following that theorem shows that
+one paving matroid does not suffice for $k=2$. Our argument uses
+the second paving hypothesis to control exchanges between two
+classes without recourse to a third.
+
+B\'erczi, Chandrasekaran, Kir\'aly and Szabo \cite[Definition~1.1]{BCKS}
+study a related problem. For a matroid $M$ on $E$ and two exception
+sets $X,Y\subseteq E$, a coloring is \emph{coherent} if each color
+class $C$ satisfies
+\[
+ C\setminus X\in\mathcal I(M),\qquad C\setminus Y\in\mathcal I(M),
+\]
+where $\mathcal I(M)$ denotes the independent sets of $M$.
+They ask in \cite[Section~7, question~3]{BCKS} whether their
+two-color theorem for graphic matroids with singleton exceptions
+extends to paving matroids.
+
+\begin{theorem}\label{thm:coherent}
+Let $M$ be paving and $X,Y\subseteq E$. If $E\setminus X$ and
+$E\setminus Y$ each admit a $k$-coloring in $M$, then $E$ admits
+a coherent $k$-coloring.
+\end{theorem}
+
+\section{A common statement}
+
+Let $S$ be a subset of the ground set of $M$, and $T$ a subset
+of the ground set of $N$. The two ground sets may overlap.
+Write $n=\max\{|S|,|T|\}$.
+
+\begin{theorem}\label{thm:main}
+Suppose $S$ is $k$-colorable in $M$ and $T$ is $k$-colorable in $N$.
+Assume that every $I\subseteq S$ with $k|I|<n$ is independent in
+$M$ and every $J\subseteq T$ with $k|J|<n$ is independent in $N$.
+There is a coloring of $S\cup T$ whose restrictions to $S$ and $T$
+are proper in their respective matroids.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorems~\ref{thm:pair} and~\ref{thm:coherent}]
+A $k$-colorable set in a rank-$d$ matroid has size at most $kd$.
+In Theorem~\ref{thm:pair} take $S=T$ equal to the ground set.
+Then $n$ is at most $k$ times either rank, so the two paving
+hypotheses give the required independence. In
+Theorem~\ref{thm:coherent} take $N=M$, $S=E\setminus X$ and
+$T=E\setminus Y$. Now $n$ is at most $k$ times the rank of $M$.
+Elements in $X\cap Y$ may receive any color.
+\end{proof}
+
+\newpage
+\section{Exchanges}
+
+We adapt the exchange argument of \cite[Section~3]{Lin}. We work
+with two families of forbidden sets and keep every part the same size.
+
+Fix a positive integer $r$ and a set $D$ of $kr$ elements.
+Call a family $\A$ of subsets of $D$ \emph{admissible} if
+\begin{equation}\label{eq:size}
+ |H|\le k(r-1)\quad(H\in\A),\qquad
+ |H\cap J|<r-1\quad(H,J\in\A,\ H\ne J).
+\end{equation}
+An $r$-set is good for $\A$ if no member contains it. Write
+$A-a+b$ for $(A\setminus\{a\})\cup\{b\}$.
+
+\begin{lemma}\label{lem:swap}
+Let $A,B$ be disjoint $r$-sets good for $\A$.
+For fixed $b\in B$, at most one $a\in A$ makes $A-a+b$ bad.
+There is an $a\in A$ for which both $A-a+b$ and $B-b+a$ are good.
+\end{lemma}
+\begin{proof}
+Two different failures on the $A$ side would give two sets
+sharing $r-1$ elements. By \eqref{eq:size} they would have to
+lie in the same member of $\A$, which would contain $A$.
+
+For the other side, every member witnessing a failure on $B$
+contains $B-b$, so all such witnesses coincide. If there are no
+failures on $B$, any remaining choice on $A$ works. For $r=1$
+both singletons are already good. Assume then that $r\ge2$ and
+there is a witness $J$ on $B$. Some $a\in A$ lies outside $J$,
+since $A$ is good. If no exchange works, there is just one such
+$a$, and $A-a+b$ lies in a member $H$. Now $A-a\subseteq H\cap J$
+forces $H=J$. This puts $b$ in $J$ and contradicts goodness of $B$.
+\end{proof}
+
+\begin{lemma}\label{lem:repair}
+Suppose $A,B$ are as in Lemma~\ref{lem:swap}. Let $\B$ be a second
+admissible family and suppose $A\subseteq H\in\B$ and
+$Q=B\setminus H$ has size at least two. There are $a\in A$ and
+$b\in B$ such that both exchanged sets are good for $\A$,
+$A-a+b$ is good for $\B$, and $B-b+a$ is good for $\B$ whenever
+$B$ was.
+\end{lemma}
+
+\begin{proof}
+We choose $b$ in $Q$. Any such $b$ makes $A-a+b$ good for $\B$, since a witness would
+share $r-1$ points with $H$ and contain $b$. If $B$ is bad for
+$\B$, use Lemma~\ref{lem:swap}. When $|Q|=2$, the new $B$ has
+$r-1$ points of $H$ and one point outside, so again that lemma
+suffices. This two-point observation is also used in
+\cite[Section~3]{Lin}.
+
+Suppose now that $B$ is good for $\B$ and $|Q|\ge3$. For each
+$a\in A$ define three subsets of $Q$ by
+\[
+\begin{aligned}
+ X_a&=\{b:A-a+b\text{ is bad for }\A\},\\
+ Y_a&=\{b:B-b+a\text{ is bad for }\A\},\\
+ Z_a&=\{b:B-b+a\text{ is bad for }\B\}.
+\end{aligned}
+\]
+The sets $X_a$ are pairwise disjoint by the first assertion of
+Lemma~\ref{lem:swap}. Its proof uses only goodness of the set
+being changed. Applied to $B$ in each family, it gives
+$|Y_a|,|Z_a|\le1$.
+
+Assume that no exchange works. For each $a$, the three sets
+cover $Q$, so $X_a$ is nonempty. There are $r$ disjoint nonempty
+sets $X_a$ in $Q\subseteq B$ and $|B|=r$. Consequently
+$Q=B$ and every $X_a$ is a singleton. Covering $Q$ by the three
+sets now forces $r=3$, and every $Y_a$ is nonempty.
+
+Choose $a\in A$ and $b\in Y_a$. Choose $i\in A\setminus\{a\}$
+with $b\notin X_i$, possible since at most one $X_i$ contains $b$.
+Write $X_i=\{j\}$. There are members of $\A$ containing
+$A-i+j$ and $B-b+a$, respectively. They share $a$ and $j$, so
+they coincide by \eqref{eq:size}. The common witness contains
+$A-i$ and both elements of $B-b$. Thus $X_i$ has at least two
+elements, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:partition}
+For any two admissible families $\A,\B$ there is a partition of
+$D$ into $k$ sets of size $r$, each good for both families.
+\end{lemma}
+\begin{proof}
+Given a partition good for $\A$, choose among all such partitions
+one minimizing the number of parts bad for $\B$. If some part
+$A$ lies in $H\in\B$, at least $k$ points lie outside $H$. One
+of the other parts $B$ contains at least two of them. Lemma~\ref{lem:repair}
+decreases the number of bad parts, a contradiction. First apply
+this argument with the empty family in the role of $\A$ to get a
+partition good for the first prescribed family. Apply it again
+to accommodate the second.
+\end{proof}
+
+\section{Placing the two domains}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $r$ be the least positive integer with $kr\ge n$. Every subset
+of $S$ of size less than $r$ is independent in $M$, by the
+hypothesis for nonempty subsets and by the matroid axiom for the
+empty set. The same holds for $T$ in $N$.
+
+In $S$, take all inclusion-maximal subsets $H$ that contain no
+independent $r$-set. Each has size at most $k(r-1)$ by restricting
+a given $k$-coloring of $S$. If two such subsets share an
+$(r-1)$-set $L$, then $L$ is independent. An independent $r$-set
+in their union would augment $L$ by one element. That element
+belongs to one of the two subsets, contradicting its defining
+property. Hence their union has the same property and maximality
+makes them equal. This proves both conditions in \eqref{eq:size}.
+Make the analogous family in $T$.
+
+Take a set $D$ of $kr$ slots. Assign distinct slots to $S$.
+Keep the slots for $S\cap T$ and assign $T\setminus S$ distinct
+slots outside those used by $S\cap T$. There are enough since
+$|T|\le kr$. A slot may hold one element from each of
+$S\setminus T$ and $T\setminus S$. The assignment is injective
+on each domain separately, so the images of the two families
+satisfy \eqref{eq:size}.
+
+Use Lemma~\ref{lem:partition} to partition the slots and take
+each part as one color. On $S$ each color class has size at most
+$r$. If dependent, it has size $r$ and lies in a maximal subset
+containing no independent $r$-set. Its image fills its whole part,
+contradicting goodness for the first family. The same argument
+applies on $T$. Each element of the overlap has a single slot
+and hence a single color.
+\end{proof}
+
+\subsection*{Formal verification}
+The Lean theorem \texttt{Independent.coloring} states all three
+results. The proof uses Mathlib matroids and works directly with
+sets of slots. All 35 named results occur in the dependency
+closure of that theorem. Leanchecker replayed the ten modules,
+and Nanoda checked two byte-identical exports from separate builds.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BCKS} K. B\'erczi, K. Chandrasekaran, T. Kir\'aly and D. P. Szabo,
+\emph{Coherent colorings of matroids},
+\href{https://arxiv.org/abs/2612.26857v1}{arXiv:2612.26857v1} (2026).
+\bibitem{Lin} Y.-C. Lin, \emph{Common colourings of two matroids when one is paving},
+\href{https://hexagonmath.org/2612.01763v1}{Hexagon 2612.01763v1} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
