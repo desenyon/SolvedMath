@@ -127,6 +127,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 39](papers/39-lorentzian-ratios/) uses Lean 4.35.0. The [main theorem](papers/39-lorentzian-ratios/lean/Ratio.lean) proves unboundedness of the infimal constants. The [statement audit](papers/39-lorentzian-ratios/lean/Fidelity.lean) counts positive eigenvalues and spells out the product and normalization over strictly ordered pairs. The [verification record](papers/39-lorentzian-ratios/#verification) covers 78 named results, all 14 project modules and two byte-identical exports accepted by Nanoda.
 
+## Fixed-rank manuscript 40
+
+[Paper 40](papers/40-fixed-rank/) uses Lean 4.35.0. The [two bounds](papers/40-fixed-rank/lean/FixedRank.lean) require only the rank-two boundedness test. The [independent restatement](papers/40-fixed-rank/lean/Fidelity.lean) quantifies the uniform constant before the order, exponents and matrix. The [verification record](papers/40-fixed-rank/#verification) covers all 94 named results from one proof root, all 19 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
