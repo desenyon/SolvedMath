@@ -1,0 +1,145 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\set}[1]{\{#1\}}
+\date{28 December 2026. Research draft.}
+\title[Incompatible forest colorings]{Two vertex deletions with incompatible forest colorings}
+\hypersetup{pdftitle={Two vertex deletions with incompatible forest colorings}}
+\begin{document}
+\begin{abstract}
+We give a simple graph on 47 vertices in which deleting either of two specified
+vertices leaves the union of two edge-disjoint spanning trees. No two-coloring
+of the original edge set restricts to two forests after both deletions.
+This answers the vertex question of B\'erczi, Chandrasekaran, Kir\'aly and
+Szabo. The obstruction comes from two rotations of a binary
+word that constrain the coloring of a pentagon.
+\end{abstract}
+\maketitle
+
+\section{The graph}
+
+For vertices $s,t$ of a graph $G$, call an edge coloring \emph{coherent} if
+every color class becomes a forest upon deletion of $s$ and also upon deletion
+of $t$. Equivalently, the coloring is coherent in the cycle matroid of $G$
+with respect to the two vertex stars. B\'erczi, Chandrasekaran, Kir\'aly and
+Szabo ask in \cite[Section 7, Problem 4]{B} whether decompositions into two
+spanning trees in the two graphs suffice for a coherent two-coloring.
+
+\begin{theorem}
+There is a simple graph $G$ with 47 vertices, 100 edges and distinct vertices
+$s,t$ such that $G-s$ and $G-t$ each admit a partition into two spanning
+trees, but $G$ has no coherent two-coloring with respect to $s,t$.
+\end{theorem}
+
+Use indices in $\mathbb Z/5\mathbb Z$. Start with a pentagon whose rim
+edges are $e_i=v_iv_{i+1}$. Add two vertices $s,t$ and ten disjoint copies
+$U_i,W_i$ of $K_4$, all disjoint from the pentagon and from $s,t$. Label
+the vertices within each copy by $0,1,2,3$. Add the three edges
+\[
+ L_i=v_i U_i(0),\qquad M_i=U_i(0)W_i(0),\qquad R_i=W_i(0)v_{i+2}.
+\]
+Finally, join $s$ to vertices $0,1$ of every $U_i$ and $t$ to vertices
+$0,1$ of every $W_i$. This gives the claimed counts and no repeated edges.
+
+\subsection*{Separate decompositions}
+Color $e_0$ with $1$ and the other rim edges with $0$. Write $r_i$ for
+the color of $e_i$. Give both $L_i$ and $R_i$ color $b_i$ and give $M_i$
+color $1-b_i$, where
+\[
+ b_i=\begin{cases}
+ 1-r_i &\text{in } G-t,\\
+ 1-r_{i+2} &\text{in } G-s.
+ \end{cases}
+\]
+In each copy of $K_4$ give the path $0,1,2,3$ color $1$ and its
+complementary path color $0$. Color the two edges from the surviving
+vertex of $\{s,t\}$ to each adjacent copy by the local labels of their
+endpoints in that copy.
+
+Fix a color and contract its tree in each copy. In $G-t$ each $W_i$ is
+now a leaf since exactly one of $M_i,R_i$ has that color. Remove these
+leaves and contract the edges of the chosen color from $s$ to the $U_i$.
+In $G-s$ instead remove the leaves $U_i$ and contract the edges of that
+color from $t$ to the $W_i$. In each case the remaining graph consists of
+the rim edges of the chosen color and a spoke to $v_i$ whenever $1-r_i$
+is that color. Each component of the chosen color on the rim, including
+each isolated vertex, has exactly one spoke, at its last vertex in cyclic
+order. Thus the graph is a tree. Reversing the contractions and leaf
+removals gives a spanning tree for each color.
+
+\section{The obstruction}
+
+Suppose now that a coherent two-coloring exists, and let $r_i$ denote
+its rim colors. Each deletion leaves 90 edges on 46 vertices. Both
+forests must therefore have 45 edges and be spanning trees. In $G-s$ the
+only edges leaving $U_i$ are $L_i,M_i$, so these have different colors.
+In $G-t$ the same argument at $W_i$ gives different colors on $M_i,R_i$.
+Consequently $L_i,R_i$ have a common color $b_i$.
+
+In $G-t$ the vertex set consisting of $s$ and all five $U_i$ induces
+40 edges on 21 vertices. Each forest uses exactly 20 of them. The analogous
+set in $G-s$ consists of $t$ and all five $W_i$. The edges from $v_i$ to
+these two sets have respective colors
+\[
+ p_i=b_i \qquad\text{and}\qquad p_i=b_{i-2}.
+\]
+For \emph{each} choice of $p$, a rim path of length one or two cannot have
+all its edges and both its end spokes of the same color. Indeed, adjoining
+the vertices of a path of length $d$ to the corresponding set would add
+$d+2$ edges of that color on just $d+1$ new vertices, violating the
+forest bound.
+
+Up to rotation and interchange of colors there are four possibilities for
+the word $b_0b_1b_2b_3b_4$.
+\begin{itemize}
+\item For $00000$ or $10000$, every rim edge has two end spokes of color
+$0$ in at least one of the two choices. Hence all rim edges have color $1$,
+giving a cycle.
+\item For $11000$, the spokes at $v_0,v_1$ are both $1$ in the first
+choice and both $0$ in the second. Neither color is possible for $e_0$.
+\item For $10100$, the pair of zeros in positions $3,4$ forces
+$r_3=r_0=1$ by the two choices. The pair of ones in positions $0,2$
+then forces $r_1=r_2=0$ by the length-two paths starting at $v_0$ and
+$v_2$, respectively. But the path from $v_1$ through $v_2$ to $v_3$
+now has color $0$ and two end spokes of color $0$ in the first choice.
+\end{itemize}
+This exhausts the possibilities and proves the theorem. \hfill$\square$
+
+\subsection*{Formal verification}
+The Lean theorem \texttt{Independent.stars} checks simplicity and both
+tree partitions, and excludes every common coloring. The proof certifies
+the separate trees by orientations with decreasing heights and checks
+connectivity on the remaining vertices. For the last case analysis the
+kernel checks all $2^{10}$ pairs of rim and spoke words. Leanchecker
+replayed all project modules and Nanoda checked identical exports from
+two builds.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{B} K. B\'erczi, K. Chandrasekaran, T. Kir\'aly and D. P. Szabo,
+\href{https://arxiv.org/abs/2612.26857v1}{\emph{Coherent colorings of matroids}},
+arXiv:2612.26857v1 (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

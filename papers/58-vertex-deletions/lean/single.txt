@@ -1,0 +1,5 @@
+Independent.stars as the sole export root
+2969 theorems in the dependency closure
+28 of 28 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 9cd57eae1390ee209e6837e9f37775d9bf51b828679760a2768bad7c0eda7cd5

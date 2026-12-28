@@ -1,0 +1,17 @@
+name = "starpair"
+version = "1.0.0"
+defaultTargets = ["StarPair"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "N"
+
+[[lean_lib]]
+name = "StarPair"
+
+[[lean_lib]]
+name = "Fidelity"
