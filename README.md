@@ -79,7 +79,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 | **48** | [The probability of deficient permanental rank over finite fields](papers/48-sharp-order/main.pdf)<br>[Notes](papers/48-sharp-order/) · [Source](papers/48-sharp-order/source.zip) | [Sharp order](papers/48-sharp-order/#proof-guide) |
 | **49** | [A threshold for perfect matching counts modulo odd primes](papers/49-sparse-permanent/main.pdf)<br>[Notes](papers/49-sparse-permanent/) · [Source](papers/49-sparse-permanent/source.zip) | [Sparse permanents](papers/49-sparse-permanent/#proof-guide) |
 | **50** | [A sharp threshold for permanent universality over prime fields](papers/50-sharp-threshold/main.pdf)<br>[Notes](papers/50-sharp-threshold/) · [Source](papers/50-sharp-threshold/source.zip) | [Sharp threshold](papers/50-sharp-threshold/#proof-guide) |
-| **51** | [Covering binary projective geometries by bases without broken circuits](papers/51-broken-circuits/main.pdf)<br>[Notes](papers/51-broken-circuits/) · [Source](papers/51-broken-circuits/source.zip) | [Broken circuits](papers/51-broken-circuits/#proof-guide) |
+| **51** | [Sharp bounds for covering matroids by bases without broken circuits](papers/51-broken-circuits/main.pdf)<br>[Notes](papers/51-broken-circuits/) · [Source](papers/51-broken-circuits/source.zip) | [Broken circuits](papers/51-broken-circuits/#proof-guide) |
 
 <details>
 <summary><strong>Scope, assumptions and prior work</strong></summary>
@@ -125,7 +125,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **48** determines the order of the probability that all maximal permanents vanish in a uniform $n$ by $m$ matrix over a fixed finite field of odd order $q$. It is $\Theta_q(mq^{-n})$ for every $1\le m<n$. The error at each value of the square permanent has order $nq^{-n}$.
 - **49** gives the threshold scale $\log n/n$ for the count of perfect matchings modulo a fixed odd prime in a sparse random balanced bipartite graph. The proof bounds the error for permanent values over finite fields of odd order with independent entries whose laws can vary with the matrix size.
 - **50** proves that the permanent over a fixed odd prime field approaches uniformity if the entries are independent and no atom exceeds $1-(1+\varepsilon)\log n/n$ for fixed $\varepsilon>0$. A sparse bipartite graph shows that the leading constant one is sharp.
-- **51** answers both parts of Jafari and Moghaddamzadeh’s Question 7 in the negative. A binary geometry of rank seven needs at least 25 bases without broken circuits in any common order. The proposed bounds give at most 21 and 23. In growing rank $d$, both cover numbers are asymptotic to $2^{d+1}/d$.
+- **51** answers both parts of Jafari and Moghaddamzadeh’s Question 7 in the negative. For simple matroids of rank $s+1$, the sharp multiplier for each proposed covering bound is $s$. For binary projective geometry of growing rank $d$, both cover numbers are asymptotic to $2^{d+1}/d$.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 
