@@ -1,0 +1,5 @@
+Independent.broken_circuit as the sole export root
+10409 theorems in the dependency closure
+72 of 72 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 cf40b3bb25a925329f81f0a01a254d3e5b53abdb745eb886229ffdb6d5691590

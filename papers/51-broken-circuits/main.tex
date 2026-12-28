@@ -1,0 +1,283 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\bc}{bcdec}
+\DeclareMathOperator{\rbc}{rbcdec}
+\DeclareMathOperator{\dec}{dec}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\F}{\mathbb F_2}
+\date{28 December 2026. Research draft.}
+\title[Covering binary projective geometries]{Covering binary projective geometries\\ by bases without broken circuits}
+\hypersetup{pdftitle={Covering binary projective geometries by bases without broken circuits},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+The 127 points of binary projective geometry of rank seven require
+at least 25 bases without broken circuits in any common order.
+The density bound of Jafari and Moghaddamzadeh is 21, and 22 ordinary
+independent sets suffice. This answers both parts of their Question~7
+in the negative. In growing rank the ratio of the required number of
+bases to the larger of the proposed bounds eventually exceeds any
+fixed number below two. The proof counts the points that can occur early in
+a basis. Indicators of subspaces starting at distinct points give
+linearly independent functions of low degree.
+\end{abstract}
+\maketitle
+
+\section{Two covering questions}
+
+Let $M$ be a finite simple matroid of rank at least two on $E$.
+Fix a linear order on $E$. Deleting the least element of a circuit
+leaves a \emph{broken circuit}. A basis is NBC if it contains no broken
+circuit. Write $\bc(M)$ for the minimum number of NBC bases covering
+$E$, where we may choose the order but must use it for all the bases.
+Write $\rbc(M\mid B)$ for the same minimum when all elements of a
+given basis $B$ must precede all elements outside it. The covering
+sets may overlap.
+
+Following Jafari and Moghaddamzadeh \cite[\S10.1]{JM}, let $\dec(M)$
+be the least number of independent sets covering $E$ and put
+\[
+ \lambda(M)=\max_{\substack{S\subseteq E\\ \rk S\ge 2}}
+ \left\lceil\frac{|S|-1}{\rk S-1}\right\rceil,\qquad
+ D(M)=\max\{\lambda(M),\dec(M)+1\}.
+\]
+Every NBC basis contains the first point of the order. Otherwise
+its fundamental circuit with that point gives a broken circuit
+inside the basis. This observation on restrictions yields the lower
+bound $\lambda(M)\le\bc(M)$ in \cite[Proposition~10.1]{JM}.
+The authors ask in \cite[Question~7, p.~48]{JM} whether
+\[
+  \bc(M)=\lambda(M)
+  \qquad\text{and whether}\qquad
+  \rbc(M\mid B)\le D(M)
+\]
+for every such matroid and every basis $B$.
+Their Example~10.4 shows that prescribing $B$ can increase the
+minimum. We give a matroid for which even the free choice of order
+cannot bring the minimum down to $D(M)$.
+
+Let $P_d$ be the vector matroid of all nonzero elements of $\F^d$.
+Over $\F$ there is a single nonzero vector on each line, so this is
+the simple projective geometry $\mathrm{PG}(d-1,2)$ of rank $d$.
+
+\begin{theorem}\label{main}
+For the rank-seven matroid $P_7$ and every basis $B$,
+\[
+ \lambda(P_7)=21,\quad \dec(P_7)\le22,\quad
+ 25\le\bc(P_7)\le\rbc(P_7\mid B).
+\]
+In particular both proposed bounds fail.
+\end{theorem}
+
+\begin{theorem}\label{large}
+For integers $m\ge2$ and $d\ge4m^3$,
+\begin{equation}\label{gap}
+ 2(m-1)^2 D(P_d)\le(m+1)^2\bc(P_d).
+\end{equation}
+Consequently for every integer $r\ge1$ and all $d\ge2048r^3$,
+\[
+ \bc(P_d)\ge (2-1/r)D(P_d).
+\]
+\end{theorem}
+
+The second theorem concerns a lower bound. It leaves open the optimal
+asymptotic ratio. The issue here is which points the bases can cover
+together. A related question occurs in Yuzvinsky's study of basic
+pairs \cite[\S4.3]{Y}, where a basis and a disjoint set must both
+avoid broken circuits in a common order. In our setting the number
+of bases can be large. We control all their initial segments at once.
+
+For completeness the minima over NBC covers are attained. In any
+order, assign increasing integer labels to the points. For each
+$x\in E$, take a basis $T$ of minimum label sum among those containing
+$x$. If $C\setminus\{y\}\subseteq T$ for a circuit $C$ with least
+element $y$, then $y\notin T$ and $C$ is its fundamental circuit
+with $T$. Simplicity gives a $z\in C\setminus\{x,y\}$. Replacing
+$z$ by $y$ gives a basis containing $x$ with smaller label sum.
+Thus $T$ is NBC. Taking one such basis per point works even in
+an order with $B$ first. Forgetting that requirement gives
+$\bc(M)\le\rbc(M\mid B)$.
+
+\section{Points in the first positions}
+
+Set $V(d,t)=\sum_{j=0}^t\binom dj$. The case $t=0$ of the next
+bound counts the obligatory first point. Larger values of $t$
+give further restrictions even though the bases may have different
+second points.
+
+\begin{lemma}\label{positions}
+In any order on $P_d$, the first $t+1$ positions of all NBC bases
+together contain at most $V(d,t)$ distinct points, for $0\le t<d$.
+Hence a cover by $k$ NBC bases satisfies
+\begin{equation}\label{profile}
+  2^d-1\le V(d,t)+k(d-t-1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $H$ for the union of these initial segments. For $x\in H$,
+choose an NBC basis $T$ witnessing its membership and let
+$A=\{a\in T:a<x\}$. Then $|A|\le t$. No nonzero $y<x$ lies in the
+span of $T\setminus A$. Indeed, adjoining such a $y$ to this
+independent suffix would create a circuit with least point $y$
+and all other points in $T$.
+
+Let $\ell_a$ be the coordinate along $a$ in the basis $T$. The
+function on $\F^d$ given by
+\[
+        p_x(v)=\prod_{a\in A}\bigl(1-\ell_a(v)\bigr)
+\]
+is the indicator of the span of $T\setminus A$. In particular
+$p_x(x)=1$ and $p_x(y)=0$ at every earlier point. Although the
+basis used to construct $p_x$ can vary with $x$, evaluation on $H$
+in the common order gives a triangular matrix with diagonal entries
+one. Thus the functions $p_x$ are linearly independent over $\F$.
+
+In fixed coordinates each function has degree at most $t$.
+Since $v_i^2=v_i$ on the binary cube, the squarefree monomials
+of degrees at most $t$ span all these functions, as in the usual
+description of Reed--Muller codes \cite[pp.~4--5]{ASY}.
+There are $V(d,t)$ such monomials. This proves the bound on $|H|$.
+Each of the $k$ bases covers at most $d-t-1$ points outside $H$,
+which gives \eqref{profile}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $d=7$ and $t=2$. The first three positions use at most
+$1+7+21=29$ distinct points. Thus $127\le29+4k$ and $k\ge25$.
+
+A subset of rank $j$ has at most $2^j-1$ points, by counting the
+nonzero vectors in its span. For $j=2,\ldots,7$, the bounds
+$3,7,15,31,63,127$ are each at most $1+21(j-1)$, with equality
+for the full ground set at $j=7$. Hence $\lambda(P_7)=21$.
+
+We give a direct independent-set cover estimate so that we do
+not need the matroid partition theorem of Edmonds \cite{E}.
+Repeatedly remove a basis of the remaining points. A nonempty
+remainder of size $u$ has rank at least the unique $b$ for which
+$2^{b-1}\le u<2^b$. The upper bound $u-b$ on the next size is
+nondecreasing in $u$, since $b$ increases by at most one per step.
+Taking the bound at zero to be zero, iteration gives the successive
+upper bounds
+\[
+\begin{aligned}
+ &127,\ 120,\ 113,\ 106,\ 99,\ 92,\ 85,\ 78,\ 71,\ 64,\ 57,\\
+ &51,\ 45,\ 39,\ 33,\ 27,\ 22,\ 17,\ 12,\ 8,\ 4,\ 1,\ 0.
+\end{aligned}
+\]
+Thus 22 independent sets suffice. In particular $D(P_7)\le23$,
+strictly below the lower bound for every order.
+\end{proof}
+
+\section{The gap in growing rank}
+
+\begin{proof}[Proof of Theorem~\ref{large}]
+Put $N=2^d$, $g=\lfloor d/m\rfloor$ and $b=d-g$. We have $b>0$,
+$g\ge4m^2$ and $mg\le d<m(g+1)$. In particular
+\begin{equation}\label{scale}
+  2md\le 4m^2g\le g^2,\qquad 3g^2\le 2^g.
+\end{equation}
+The latter inequality holds at $g=8$ and follows by induction
+since $(g+1)^2\le2g^2$ for $g\ge8$.
+
+\smallskip
+\noindent\emph{The proposed bounds.}
+Let $a=\lfloor N/b\rfloor+1$ and $p=a+2^b+1$. We claim that
+$D(P_d)\le p$. For a set $S$ of rank $j\ge2$, if $j\le b$ then
+$|S|<2^b$. If $j>b$ then $|S|<N<ab\le a(j-1)$.
+Both give $|S|\le1+p(j-1)$.
+
+To bound $\dec(P_d)$, any set of size at most $h(b+1)+2^b$
+can be covered by at most $h+2^b$ independent sets, for integers
+$h\ge0$. Use singletons for at most $2^b$ points. For a larger
+set, $h\ge1$ and the rank is at least $b+1$. Remove a basis and
+apply the assertion with $h-1$. Taking $h=a$ covers the whole
+geometry in at most $p-1$ sets, proving the claim.
+
+Since $(m-1)d\le mb$, the term $\lfloor N/b\rfloor$ in $p$ costs
+at most $mN$ after multiplication by $(m-1)d$. The remaining terms
+satisfy
+\[
+ (m-1)d(2^b+2)\le 3g^2\,2^b\le N
+\]
+by \eqref{scale}. We have proved
+\begin{equation}\label{budget}
+  (m-1)d D(P_d)\le (m+1)N.
+\end{equation}
+
+\smallskip
+\noindent\emph{The common order.}
+Take $t=\lfloor b/2\rfloor$. The binomial second moment gives
+\[
+ g^2 V(d,t)\le \sum_{j=0}^d\binom dj(d-2j)^2=d\,2^d.
+\]
+Indeed $d-2j\ge g$ for $j\le t$. For the equality, denote the
+sum by $S_d$. Pascal's rule and $(u+1)^2+(u-1)^2=2u^2+2$
+give $S_{d+1}=2S_d+2\cdot2^d$, starting at $S_0=0$.
+By \eqref{scale}, $2mV(d,t)\le N$. As $V(d,t)\ge1$, this implies
+$m(1+V(d,t))\le N$. Also
+\[
+  2m(d-t-1)\le m(d+g)\le(m+1)d.
+\]
+Multiplying \eqref{profile} by $2m$ therefore gives
+\[
+ 2(m-1)N\le(m+1)d\,k.
+\]
+Combining this with \eqref{budget} and taking $k=\bc(P_d)$ proves
+\eqref{gap}. Finally put $m=8r$ and use
+\[
+  2r(8r-1)^2-(2r-1)(8r+1)^2=16r+1>0.
+\]
+\end{proof}
+
+\newpage
+\section*{Formal verification}
+The accompanying Lean 4.35.0 development proves both theorems and
+\eqref{profile}. The statement \texttt{Independent.broken\_circuit}
+specifies the ground set and linear independence and expands the
+covering conditions using Mathlib circuits and bases. The same
+injective labels order the ground set for every basis in a cover.
+All 72 named results occur in the dependency closure of this
+statement. Leanchecker replayed all 14 project modules. Nanoda
+checked two byte-identical exports from separate project builds,
+each containing 10,409 theorems with dependencies. The only axioms
+are propositional extensionality, classical choice and quotient
+soundness.
+
+\begin{thebibliography}{9}
+\bibitem{ASY} E. Abbe, A. Shpilka and M. Ye,
+\emph{Reed--Muller codes: Theory and algorithms},
+\href{https://arxiv.org/abs/2002.03317v2}{arXiv:2002.03317v2} (2020).
+\bibitem{E} J. Edmonds,
+\emph{Minimum partition of a matroid into independent subsets},
+\href{https://doi.org/10.6028/jres.069B.004}{J. Res. Nat. Bur. Standards
+Sect. B \textbf{69B} (1965), 67--72}.
+\bibitem{JM} A. Jafari and M. J. Moghaddamzadeh,
+\emph{On the support of a product of linear forms, weighted permanents
+and additive bases},
+\href{https://hexagonmath.org/2612.05078v1}{Hexagon 2612.05078v1} (2026).
+\bibitem{Y} S. Yuzvinsky,
+\emph{Higher topological complexity of Artin type groups},
+\href{https://arxiv.org/abs/1411.1778v1}{arXiv:1411.1778v1} (2014).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
