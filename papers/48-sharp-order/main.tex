@@ -1,0 +1,659 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Low}{Low}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Ker}{\operatorname{ker}}
+\date{28 December 2026. Research draft.}
+\title[Deficient permanental rank over finite fields]{The probability of deficient permanental rank over finite fields}
+\hypersetup{pdftitle={The probability of deficient permanental rank over finite fields},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+An $n$ by $m$ matrix with a zero column has vanishing maximal
+permanents. We prove that this obstruction gives the correct order
+of the failure probability for a uniform matrix over a fixed finite
+field of odd order $q$, even when $m=n-1$. The probability is
+$\Theta_q(mq^{-n})$ uniformly for $1\le m<n$. Consequently the error
+from uniformity at every value of the permanent of a square matrix
+is of order $nq^{-n}$. Near the square case we study a family
+of bilinear forms obtained by deleting columns. A common linear
+factor in this family forces a sparse linear combination of rows.
+For taller matrices we use a quadratic constraint on two new rows.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fix a finite field $\F$ of odd order $q$. For an $n$ by $m$ matrix $W$
+with $m\le n$, write $Z(W)$ for the event that all its $m$ by $m$
+submatrices have zero permanent. This means that the permanental
+rank, the largest order of a square submatrix with nonzero permanent,
+is less than $m$. Put
+\[
+ B(n,m)=\Pr(Z(W)),\qquad P_n(a)=\Pr(\per X=a),
+ \qquad \per X=\sum_{\sigma\in S_n}\prod_{i=1}^n X_{i,\sigma(i)},
+\]
+where $X$ is square of order $n$. Throughout, random matrices and fresh
+rows or columns have independent uniform entries unless specified
+otherwise. The empty permanent is one.
+
+\begin{theorem}\label{main}
+There is a constant $C>0$ depending only on the field such that
+\begin{align}
+ \frac{m}{2q^n}\le B(n,m)&\le C\frac{m}{q^n}
+       &&(0\le m<n),\label{rect}\\
+ \frac{n}{4q^{n+1}}\le |P_n(a)-1/q|&\le C\frac{n}{q^n}
+       &&(n\ge2,\ a\in\F).\label{square}
+\end{align}
+\end{theorem}
+
+Ghasemi, Gross and Kopparty~\cite[Theorem 2.1]{G} proved the more
+precise estimate $B(n,m)=mq^{-n}+O(q^{-1.1n})$ for
+$m\le0.1\sqrt n$. They raised the issue of extending the range of
+widths. Theorem~\ref{main} reaches every rectangular width at the
+level of order of magnitude. It leaves the leading constants open.
+
+Kopparty~\cite[Problem 9]{O} asked for the zero probability over
+$\mathbb F_3$. Scheinerman~\cite[Conjecture 4.1]{Sc} proposed the
+uniform limit there. Ghasemi, Gross and Kopparty~\cite{G} conjectured
+the zero-mass limit over every fixed odd field, and Hunter, Kwan and
+Sauermann~\cite[Conjecture 1.2]{H} stated the equivalent distributional
+form. Sun, Yang and Zeng~\cite{S} proved convergence with error
+$O((\log n)/n)$ uniform in $q$. Khodabandeh and Shinkar~\cite{K}
+obtained exponential decay and asked for the sharp exponent.
+The companion manuscript~\cite{E} gives exponential base $1/q$.
+Here we determine the polynomial factor up to constants.
+
+Write $b_d(n)=B(n,n-d)$. Expanding a square permanent in its last
+column gives either the zero form or a nonzero linear form.
+Consequently
+\begin{equation}\label{law}
+ P_n(a)-1/q=b_1(n)(\one_{\{a=0\}}-1/q).
+\end{equation}
+To see the lower bound in \eqref{rect}, appending a column preserves
+$Z$ by expansion. A new zero column also forces $Z$. Hence
+\[
+ q^n B(n,m+1)\ge 1+(q^n-1)B(n,m).
+\]
+Monotonicity in $m$ now gives $(q^n+m)B(n,m)\ge m$ by induction.
+Use $m\le q^n$. Since the absolute value of the last factor
+in~\eqref{law} lies between $1/q$ and one, it suffices to prove
+the upper bound in~\eqref{rect}.
+
+The difficulty lies in the coefficient of $b_1(n)$ in the estimate for
+$b_1(n+1)$. The three-coordinate argument of~\cite{K} gives $1/q$,
+which becomes one after normalization by $q^n$. We obtain a strict
+saving by showing that a bilinear form obtained by deleting
+one column must often have three independent rows. We bound the
+exceptions using $b_2$ and sparse linear combinations of rows. At the other end of the range, adding two
+rows at once gives a second strict saving. Between these two regimes
+we use the deletion estimates from~\cite{E}.
+
+\section{Column deletions}
+
+We recall the estimates needed from~\cite{E}, with proofs to specify
+their constants. Put
+\[
+ c(d)=\frac{1+d(q-1)}{q^d}.
+\]
+If $A$ has $n-d$ columns and $n$ rows and $Z(A)$ fails, then
+\begin{equation}\label{ext}
+ \Pr(Z([A,x]))\le q^{-d},\qquad \Pr(Z([A,x,x]))\le c(d)
+\end{equation}
+when respectively $d\ge1$ and $d\ge2$. Indeed fix a nonzero
+permanent $p$ on $n-d$ rows and expose $x$ there. Each remaining
+entry is determined by a linear equation with coefficient $p$ in
+the first case. In the second case, each pair outside the chosen
+rows gives an equation with leading term $2p x_i x_j$. After
+division we have $x_i x_j=a_{ij}x_i+b_{ij}x_j+c_{ij}$.
+There are at most $1+d(q-1)$ solutions. For $x_1=t$ all other
+entries are fixed except those in $J_t=\{j>1:b_{1j}=t\}$.
+Induction on $d$, starting with $d=0$, gives at most
+$1+|J_t|(q-1)$ choices. Sum over $t$ and use $\sum_t|J_t|=d-1$.
+
+For $W$ of size $n$ by $m$, let $v_i$ list all permanents on
+$m-1$ rows after deleting column $i$, in a common order. Call $i$
+active if $v_i\ne0$. Write $E$ for the event of no active columns.
+For $1\le m\le n$ we have
+\begin{equation}\label{empty}
+ \Pr(E)\le 2q^{-(n-m+1)}B(n,m-1).
+\end{equation}
+For $m=1$ the empty permanent rules out $E$. Otherwise remove the
+last column to obtain $A$. We need $Z(A)$. If $A$ has an active
+column, delete it and reinsert the last column. By~\eqref{ext}
+the conditional cost is at most $q^{-(n-m+2)}$. If $A$ has no
+active column, use induction. Monotonicity of $B$ in the width
+gives the claim since $3\le 2q$.
+
+For $m\ge1$ let $p$ be the probability that a uniform row $s$ satisfies
+$\sum_i s_i v_i=0$. For independent uniform indices $i,j$ write
+\[
+ D=\Pr(v_i=v_j),\quad D_0=\Pr(v_i=v_j=0),\quad
+ D_+=D-D_0,\qquad z=\Pr(v_i=0).
+\]
+These numbers depend on $W$. The span of the vectors has size
+$1/p$, so Cauchy--Schwarz on their multiplicities gives
+$p\le D$ and $p(1-z)^2\le D_+$. Expansion in a new row gives
+$B(n+1,m)\le\E[\one_Z p]$.
+
+\begin{lemma}\label{coll}
+For $2\le m\le n$ and $d=n-m+2$, put
+$U=c(d)B(n,m-1)+B(n,m)/m$. Then
+\[
+ \E[\one_Z D]\le B(n,m-2)+U,\qquad
+ \E[\one_Z D_+]\le U .
+\]
+\end{lemma}
+\begin{proof}
+The diagonal contributes at most $B(n,m)/m$. For a distinct pair
+write $W=[A,x,y]$. Equality of the deletion vectors implies
+$Z([A,x-y])$. Appending $y$ preserves this vanishing. Subtracting
+the corresponding minors from those of $W$ gives $Z([A,y,y])$.
+The columns $x-y$ and $y$ are independent and uniform. Off $Z(A)$,
+use~\eqref{ext} for the repeated column, then average the cost of
+$Z([A,x-y])$. On $Z(A)$ both vectors vanish, so only the first
+bound has an extra term.
+\end{proof}
+
+In particular for $m=n-d\ge2$ and $d\ge2$ we obtain
+\begin{equation}\label{mid}
+ b_d(n)\le b_{d+1}(n-1)+c(d+1)b_d(n-1)+b_{d-1}(n-1)/m .
+\end{equation}
+Here $q c(d+1)\le 7/9$ by monotonicity in $d$ and $q\ge3$.
+For later use we recall how to get a preliminary bound on $b_1$.
+For $0<t<1$, splitting at $1-z=t$ gives
+$(1-t)p\le z/q+\one_E+D_+/t$, since $p\le1/q$ off $E$.
+Using $\E z=B(n-1,m-1)$ for the old matrix, \eqref{empty} and
+Lemma~\ref{coll} give, with the same indices as~\eqref{mid},
+\begin{equation}\label{old}
+ (1-t)b_d(n)\le
+ \big(q^{-1}+2q^{-d}+c(d+1)/t\big)b_d(n-1)
+ + b_{d-1}(n-1)/(tm).
+\end{equation}
+
+\section{A saving in the three-coordinate argument}
+
+Use the centered function
+$\psi(a)=(q\one_{\{a=0\}}-1)/(q-1)$. For any linear form $L$
+and uniform vector $u$,
+\[
+ \E_u\psi(b+L(u))=\one_{\{L=0\}}\psi(b).
+\]
+By~\eqref{law}, $\E\psi(\per X)=b_1(n)$. With one row fixed,
+setting any entry of that row to zero can only increase the mean.
+Indeed, condition on all the other columns and average over the
+remaining entries of the affected column. The fixed entry contributes
+only the constant $b$ above. In particular a fixed nonzero row costs
+at most $b_1(n-1)$ in mean, by retaining just one nonzero entry
+and expanding. The same holds for a column.
+
+For $A$ of size $n$ by $n-2$ define the symmetric bilinear form
+$H_A(u,v)=\per[A,u,v]$. It is hollow, meaning
+$H_A(e_i,e_i)=0$ on each coordinate vector. Testing on coordinate
+vectors shows that $H_A=0$ exactly on $Z(A)$, and that
+$v\in\Ker H_A$ exactly on $Z([A,v])$. Write
+$\kappa(H)=\Pr(v\in\Ker H)$. For an $n$ by $n-1$ matrix $W$ put
+$H_j=H_{W\setminus j}$, where the subscript deletes column $j$.
+For a hollow symmetric form $H$, write $\Low(H)$ if the
+following pivot identity holds for every pair of coordinate vectors
+$i,j$ with $H(i,j)\ne0$ and every $v,w$,
+\begin{equation}\label{pivot}
+ H(i,j)H(v,w)=H(i,v)H(j,w)+H(i,w)H(j,v).
+\end{equation}
+A failure of this identity forces $\kappa(H)\le q^{-3}$.
+Indeed $H(i,\cdot),H(j,\cdot),H(w,\cdot)$ are independent.
+In a relation between them, evaluation at $i,j$ determines
+the first two coefficients from the third. Evaluation at $v$
+then forces the third to vanish by the failed identity.
+Thus at most one translate by $\alpha i+\beta j+\gamma w$ of
+any given vector belongs to the kernel. Define
+\[
+ h_n=\Pr(Z(W),\ \neg\Low(H_1)).
+\]
+Every fixed column gives the same probability.
+
+\begin{lemma}\label{first}
+For $n\ge2$,
+\begin{equation}\label{firsteq}
+ b_1(n+1)\le q^{-1}b_1(n)+b_2(n)-(4q)^{-1}h_n+R_n ,
+\end{equation}
+where $R_n$ is the contribution from first rows of support at most
+two to the mean of $\psi$ for order $n+1$. In particular
+$R_n\le(n+1)^2 q^{1-n}$.
+\end{lemma}
+\begin{proof}
+The bound on $R_n$ follows by covering the support with a pair.
+On other rows retain just three nonzero entries $a,b,c$, as in
+\cite[Lemma 3.2]{K}. Let $x,y,z$ be the corresponding columns
+below that row and $A$ the other columns below it. Writing
+$H=H_A$, the permanent after erasure is
+\[
+ a H(y,z)+b H(x,z)+c H(x,y).
+\]
+Averaging first in $x$ imposes $bz+cy\in\Ker H$. On this event
+$H(y,z)=-(c/b)H(y,y)$. Since $bz+cy$ is uniform and independent
+of $y$, the resulting average for fixed $A$ is
+\begin{equation}\label{triangle}
+ \kappa(H)\,\E_y\psi(H(y,y)).
+\end{equation}
+For $H\ne0$, \eqref{ext} with $d=2$ bounds the second factor
+by $1/q$. If the pivot identity fails we can do better.
+
+In fact for $f(y)=H(y,y)+L(y)$ with $L$ linear,
+\begin{equation}\label{quad}
+ (\E\psi(f(y)))^2\le \E_{u,y}\psi(f(y+u)-f(y))\le \kappa(H).
+\end{equation}
+For the first inequality let $\mu$ be the distribution of $f$.
+The middle expression is $q\sum_a(\mu(a)-1/q)^2/(q-1)$.
+Apply Cauchy--Schwarz to the deviations at the $q-1$ nonzero
+values, whose sum is $1/q-\mu(0)$. For the second inequality
+average in $y$ using $f(y+u)-f(y)=f(u)+2H(u,y)$.
+Thus if $\Low(H)$ fails, the second factor in~\eqref{triangle}
+is at most $q^{-3/2}\le3/(4q)$. Average over $A$, using
+$\E\kappa(H)=b_1(n)$ and
+$\E[\kappa(H)\one_{\{\neg\Low(H)\}}]=h_n$. The zero form costs at
+most $b_2(n)$, giving~\eqref{firsteq}.
+\end{proof}
+
+We record explicitly the preliminary decay from~\cite{E} used
+below. Take $\lambda=2/5$, then $0<r,t<1$ with
+$1/q+3r\le\lambda$ and $\lambda t\le r$. Choose $J\ge2$ so that
+$2q^{-J}+c(J+1)/t\le r$. For all sufficiently large $n$,
+$1/(n-J)\le tr^2$ and $R_{n-1}\le r\lambda^{n-1}$.
+For a large fixed $M\ge1$, induction gives
+$b_d(n)\le M\lambda^n r^{d-1}$ for $1\le d\le J$.
+Indeed choose $M$ to start the induction and divide each estimate
+by $M\lambda^{n-1}r^{d-1}$. At $d=1$ Lemma~\ref{first} gives
+at most $1/q+2r$. For $1<d<J$, \eqref{mid} gives at most
+$r+1/q+tr$. At $d=J$, \eqref{old} gives at most
+$(1/q+2r)/(1-t)\le\lambda$. In particular
+\begin{equation}\label{dec}
+ b_1(n)\le 2^{-(n-1)}\qquad\text{for all sufficiently large }n .
+\end{equation}
+
+\section{Sparse relations}
+
+Write $\wt(v)$ for the fraction of nonzero coordinates of $v$.
+Fix $0<\delta<1/6$ so that the number of vectors of length $l$
+with $\wt(v)<\delta$ is at most $s^{2l}$, where $s=1.01$.
+Indeed take $\delta=1/M$ with $M>6$ an integer and
+$q s^{-M}\le s-1$. Give each nonzero coordinate weight $s^{-M}$
+and each zero weight one. The sum of product weights is at most
+$s^l$ and each vector in question has weight at least $s^{-l}$.
+Call such vectors sparse.
+
+\begin{lemma}\label{sparse}
+For all sufficiently large $n$ the following bounds hold.
+\begin{enumerate}
+\item $R_{n-1}\le 2q^{-n}$. For $m<n$, the probability of $Z$
+and a sparse column is at most $2m q^{-n}$.
+\item For $W$ of size $n$ by $n-1$,
+\[
+ \Pr\big(Z(W),\ \exists a\ne0:\ \wt(a)<\delta,\
+              \wt(a^\top W)<\delta\big)\le(n+1)q^{-(n-1)}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion a zero vector costs $q^{-n}$, and the
+other sparse vectors together cost at most
+$q^{-n}s^{2n}b_1(n-1)$ by erasure and~\eqref{dec}. For a fixed
+nonzero column of a rectangle, first pad to width $n-1$, which
+preserves $Z$, then average the centered function over a final
+uniform column. A union bound gives the column estimate.
+
+For the second assertion discard matrices with a zero row at cost
+at most $nq^{-(n-1)}$. Fix $a\ne0$ and $z$ and condition on
+$a^\top W=z$, at cost $q^{-(n-1)}$. If $a$ has a single nonzero
+coordinate this fixes a row. On the retained event the row is
+nonzero, so the conditional probability is at most $b_1(n-1)$
+by completing the square and applying erasure.
+
+Otherwise permute rows so the first two have nonzero coefficients.
+Given the other $n-2$ rows $C$, the two rows have the form
+$w(C)+cx,x$ with $c\ne0$ and $x$ uniform. The matrix $C$ is
+still uniform. Complete the square with a column $(0,0,t)^\top$
+where $t$ is uniform of length $n-2$. Averaging the centered
+function over $t$ gives the indicator that a linear form vanishes
+identically, an event containing $Z$. For fixed $C,t$ write
+$H(u,v)$ for this completed permanent with first two rows
+$(u,0),(v,0)$. It is symmetric bilinear. By Jensen's inequality
+and~\eqref{quad} applied to $H(w(C)+cx,x)$, the square of the
+conditional probability of $Z$ is bounded by
+\[
+ \E_{C,t}\kappa(H)=\E_{C,t,u,v}\psi(H(u,v))
+ \le q^{-(n-2)}+b_1(n-1).
+\]
+The last inequality separates $t=0$ and applies erasure to the
+fixed last column for each other $t$.
+
+The number of sparse pairs $a,z$ is at most $s^{4n-2}$.
+By~\eqref{dec}, for large $n$ this times
+$b_1(n-1)+\sqrt{q^{-(n-2)}+b_1(n-1)}$ is at most one.
+Summing the conditional estimates proves the result.
+\end{proof}
+
+\section{A family of bilinear forms}\label{family}
+
+We now show that the saving $h_n$ in Lemma~\ref{first} controls
+$b_1(n)$ up to errors involving $b_2$ and sparse relations.
+Suppose $\Low(H)$ holds and choose coordinate vectors
+$i,j$ with $H(i,j)\ne0$. The rows $H(i,\cdot)$ and $H(j,\cdot)$
+have disjoint supports, since~\eqref{pivot} on $v=w=e_r$ gives
+$2H(i,e_r)H(j,e_r)=0$. Taking just $v=e_r$ in~\eqref{pivot}
+then makes every nonzero row proportional to one of these two.
+
+Let $T$ be symmetric trilinear on $\F^n$ with
+$T(u,e_r,e_r)=0$ for every $u,r$. Write $T_u(v,w)=T(u,v,w)$.
+For independent uniform coordinate vectors $e_r,e_s$ call $T$
+spread if
+\begin{equation}\label{spread}
+ \Pr(T_{e_r}=T_{e_s})<\delta^2/q^3 .
+\end{equation}
+Thus any set of coordinates on which at most $q^3$ distinct forms
+occur has density less than $\delta$, by Cauchy--Schwarz.
+Call a bilinear form heavy if some row has weight at least $\delta$.
+
+\begin{lemma}\label{familyresult}
+Suppose $T$ is spread and $H=T_x\ne0$. Assume $\Low(H)$
+and $\Low(T_y)$ for every $y\in K=\Ker H$. Then a nonzero sparse row
+of $H$ annihilates $x$. For uniform $y\in K$, the probability
+that $T_y$ is heavy is at least $1/4$.
+\end{lemma}
+\begin{proof}
+Choose coordinate vectors $i,j$ with $H(i,j)\ne0$. Every vector
+can be adjusted into $K$ by subtracting a combination of $i,j$.
+Adjusting $x$ gives $z\in K$ with $T_z(i,j)=T_x(i,j)\ne0$,
+since $T_i(i,j)=T_j(i,j)=0$.
+
+We first find a linear form $a$ common to all $T_y$, $y\in K$.
+For $y\in K$ with $T_y(i,j)=0$, add~\eqref{pivot} for $T_{z+y}$
+and $T_{z-y}$ and subtract twice the identity for $T_z$. This gives
+\[
+ T_y(i,v)T_y(j,w)+T_y(i,w)T_y(j,v)=0
+\]
+for every $v,w$. One of the two rows is zero. Indeed if the
+first is nonzero, take $v$ where it is nonzero, first set $w=v$
+and then vary $w$. A vector space cannot be covered by two proper
+subspaces, so after interchanging $i,j$ we have
+$T_y(i,\cdot)=0$ for all these $y$. Set
+\[
+ a=T_z(i,\cdot)/T_z(i,j),\qquad b_y=T_y(j,\cdot).
+\]
+By linearity $T_y(i,\cdot)=T_y(i,j)a$ throughout $K$.
+Using~\eqref{pivot} when $T_y(i,j)\ne0$ and subtracting the
+identities for $z+y$ and $z$ otherwise yields
+\begin{equation}\label{common}
+ T_y(v,w)=a(v)b_y(w)+a(w)b_y(v)\qquad (y\in K).
+\end{equation}
+
+To identify $a$, assign to a coordinate vector $u$ the triple
+\[
+ \big(H(i,u),H(j,u),T(i,j,u)\big).
+\]
+If two triples agree, their vector difference $d$ belongs to $K$
+and $T_d(i,j)=0$. Hence $a(d)=0$ by $T_z(i,d)=T_d(i,z)=0$.
+Also $b_d$ vanishes at $i,j$. For every $y\in K$, compare
+$T_y(d,v)$ and $T_d(y,v)$ using~\eqref{common}. Since
+$b_y(d)=b_d(y)$ this gives $a(y)b_d(v)=0$ for every $v$.
+If $a$ is nonzero on $K$, all such differences satisfy $T_d=0$,
+so at most $q^3$ different coordinate forms occur. This contradicts
+\eqref{spread}. Thus $a$ vanishes on $K$. Its values at $i,j$
+are zero and one, so $a=H(i,\cdot)/H(i,j)$. Moreover
+$T_z(i,x)=H(i,z)=0$, giving $a(x)=0$.
+
+Consider the set $S$ of coordinates $u$ where $b_y(u)=0$ for
+all $y\in K$. For two members with equal triples we now have
+$b_d(y)=b_y(d)=0$ on $K$. As $b_d$ vanishes also at $i,j$,
+it is zero everywhere and $T_d=0$. Thus $S$ has density less
+than $\delta$. Hollowness in~\eqref{common} shows that the support
+of $a$ lies in $S$, proving sparsity. Outside $S$ the value
+$b_y(u)$ is nonzero with probability $1-1/q$ for uniform $y\in K$.
+Consequently $\E\wt(b_y)\ge(1-\delta)/2$. Since
+$\wt(b_y)\le\delta+\one_{\{T_y\text{ heavy}\}}$, the assertion
+follows from $\delta<1/6$.
+\end{proof}
+
+\begin{lemma}\label{control}
+There is $D\ge1$ such that for all sufficiently large $n$,
+\[
+ b_1(n)\le D\big(h_n+b_2(n-1)+b_2(n)+(n+1)q^{-(n-1)}\big).
+\]
+\end{lemma}
+\begin{proof}
+Write $W=[A,x,y]$, with $A$ of size $n$ by $n-3$, and set
+$T(u,v,w)=\per[A,u,v,w]$. Then $T_x$ is the form obtained
+by deleting $y$, and $Z(W)$ is equivalent to $y\in\Ker T_x$.
+
+First, $T$ fails~\eqref{spread} with probability at most
+$2q^3 b_2(n-1)/\delta^2$ for large $n$. To see this, equality of
+two distinct coordinate forms forces $Z$ after replacing the
+corresponding two rows of $A$ by their difference. Indeed, evaluate
+the forms on two further distinct coordinate vectors away from the
+pair. The resulting maximal minors agree, so the minors containing
+the difference vanish. Evaluating on the second vector of the
+original pair and one further coordinate gives zero by hollowness
+on one side, accounting for the minors that omit the difference.
+The resulting matrix is uniform of size $n-1$ by $n-3$.
+The diagonal contributes $1/n$ to the collision probability,
+less than $\delta^2/(2q^3)$ for large $n$. Markov's inequality
+on the off-diagonal contribution gives the bound.
+
+Let $I$ be the probability of $Z(W)$ together with failure of
+any hypothesis of Lemma~\ref{familyresult} for $T,x$. We claim
+\begin{equation}\label{irreg}
+ I\le 2q^3\delta^{-2} b_2(n-1)+b_2(n)+(1+q^6)h_n.
+\end{equation}
+The event $T_x=0$ has probability $b_2(n)$, and $Z(W)$ together
+with failure of $\Low(T_x)$ has probability $h_n$.
+If $\Low(T_u)$ fails for some $u\in\Ker T_x$,
+choose a failed identity~\eqref{pivot} at $i,j,v,w$ for $T_u$.
+Its failure, including the nonzero pivot, is witnessed by six
+linear evaluations in $u$. A uniform vector in $\Ker T_x$ matches
+all six with probability at least $q^{-6}$, since the map has at
+most $q^6$ values and equal-sized nonempty fibers. The probability
+of $Z(W)$ and $\neg\Low(T_y)$ is again $h_n$, by exchangeability
+of $x,y$. This proves~\eqref{irreg}.
+
+For a fixed deleted column $j$, say a column $v$ passes if
+$\Low(H_j)$ and some nonzero sparse row of $H_j$ annihilates $v$.
+By Lemma~\ref{familyresult} the probability of $Z$ and failure
+to pass for a fixed other column is at most $I$. This also holds
+for column $j$ itself, which lies in $\Ker H_j$ on $Z$.
+Thus the probability of $Z$ and a fraction at least $\delta$
+of failures is at most $I/\delta$.
+
+Let $L$ be the probability of $Z$ and $H_j$ heavy. If fewer
+than a fraction $\delta$ of columns fail, at least one passes.
+By the two row classes in~\eqref{pivot}, all nonzero sparse rows
+of this heavy form are proportional. Any such row annihilates
+every passing column. Lemma~\ref{sparse} therefore gives
+$L\le I/\delta+(n+1)q^{-(n-1)}$. On the other hand, conditional
+on $A,x$ satisfying Lemma~\ref{familyresult} and on $Z$, the column
+$y$ is uniform on $\Ker T_x$. The lemma makes $T_y$ heavy with
+probability at least $1/4$. Interchanging the two columns gives
+$b_1(n)\le I+4L$. Substitute~\eqref{irreg}.
+\end{proof}
+
+Put $c=1/(4D)$. Combining Lemmas~\ref{first}, \ref{sparse}
+and~\ref{control} gives, for all large $n$,
+\begin{equation}\label{gain}
+ q b_1(n+1)\le(1-c)b_1(n)+(q+1)b_2(n)+b_2(n-1)
+                    +(n+3)q^{-(n-1)} .
+\end{equation}
+
+\section{Adding two rows}
+
+Let $d=n-m\ge3$, $m\ge2$, and write $W$ for the old matrix
+of size $n-2$ by $m$. Let $p_2$ be the conditional probability
+of $Z$ after adjoining two rows $x,y$. We use the quantities
+$p,D_0,D_+$ of Section 2 for $W$.
+
+\begin{lemma}\label{two}
+If at least two columns of $W$ are active, then
+\[
+ p_2\le 2q^{-3},\qquad
+ p_2\le \frac{4}{5q^2}D_0+144D_+ .
+\]
+\end{lemma}
+\begin{proof}
+Choose active indices $i,j$. There is a linear functional on the
+space of deletion vectors nonzero on both $v_i,v_j$, since the
+dual space is not the union of two proper subspaces. Applying it
+to the row constraint yields $L(x)=L(y)=0$ with
+$L_i L_j\ne0$. Some minor on $m-2$ rows omitting columns $i,j$
+is nonzero, by expanding a nonzero minor witnessing activity of
+$i$ along column $j$. These rows together with $x,y$ impose
+$H(x,y)=0$ for a hollow symmetric form with $H(e_i,e_j)\ne0$.
+For $w=L_j e_i-L_i e_j$ we have $L(w)=0$ and
+$H(w,w)=-2L_iL_j H(e_i,e_j)\ne0$. Conditional on the two linear
+equations, $x,y$ are independent uniform vectors in $\Ker L$.
+The probability of $H(x,w)=0$ is $1/q$. Otherwise $H(x,y)=0$
+has conditional probability $1/q$. Including the two linear
+equations gives the first bound.
+
+If at least $1/12$ of the columns are active, use
+$p_2\le p\le144D_+$. Otherwise $D_0\ge5/6$, and
+$2q^{-3}\le 4D_0/(5q^2)$ since $q\ge3$.
+\end{proof}
+
+It remains to bound the cost when at most one column is active.
+If $Z(W)$ holds and no column is sparse, deleting a random row
+leaves no active column with probability at least $\delta$.
+Indeed inactivity persists on deleting a row. If $j$ alone is
+active, choose a row with nonzero entry at $j$ and expand the
+maximal minors containing that row. All terms except the one
+at $j$ vanish, so the remaining deletion vector vanishes too.
+Using~\eqref{empty} on the shortened matrix gives the bound
+\[
+ \frac{2}{\delta q^{d-2}}B(n-3,m-1)
+\]
+for this case. The event of $Z(W)$ and a sparse column costs
+at most $2m q^{-(n-2)}$ by Lemma~\ref{sparse} for large $n$.
+
+Write $N(n,m)=q^n B(n,m)$, and set
+\[
+ A_q=4/5+144q^2,\qquad F_d=2q^3/(\delta q^{d-2}).
+\]
+Averaging Lemma~\ref{two} with the preceding exceptions and
+applying Lemma~\ref{coll} to $W$ gives
+\begin{align}
+ N(n,m)\le{}& 2q^2m+F_d N(n-3,m-1)+\tfrac45 N(n-2,m-2)
+       \notag\\
+ &+ A_q\left(c(d)N(n-2,m-1)+N(n-2,m)/m\right).
+ \label{tail}
+\end{align}
+Indeed $p_2$ vanishes off $Z(W)$, and $D_0\le D$. The factor
+$4/5$ on the term of unchanged excess $d$ is the reason for
+using both new rows.
+
+\section{The uniform induction}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $0<r\le1$ with $(2q+1)r\le c/2$ and $qr\le1/18$.
+Choose $K\ge3$ so that
+\[
+ F_d+A_q c(d)\le r^2/20\qquad(d\ge K).
+\]
+Fix $L\ge3$ large enough that $m>L$ implies
+$A_q/m\le r^2/20$ and all the preceding eventual estimates apply
+at the required heights. Choose $M$ such that
+\[
+ Mr^K\ge\max\{q^L,4q/c,40q^2\}.
+\]
+We prove by strong induction on $n$ that
+\begin{equation}\label{induction}
+ N(n,m)\le W(m,d):=M m r^{\min(K,d)}\qquad(d=n-m\ge1).
+\end{equation}
+For $m\le L$, successive column addition using~\eqref{ext}
+gives $N(n,m)\le m q^m$, which suffices.
+
+Suppose $m>L$. Write $W=W(m,d)$. For $d=1$, multiply
+\eqref{gain} at height $n-1$ by $q^{n-1}$. The induction
+hypothesis bounds the result by
+\[
+ (1-c)W+(2q+1)rW+q(m+3)\le W,
+\]
+since $m\ge3$ and $Mr^K\ge4q/c$.
+
+For $2\le d<K$, multiply~\eqref{mid} by $q^n$. The three
+terms are at most
+\[
+ qrW,\qquad (7/9)W,\qquad qW/(mr^2)
+\]
+respectively. Here a decrease of at most two in the excess can
+increase the weight by at most $r^{-2}$, and the width never
+increases. The sum is at most $W$ since $q\le A_q$.
+
+For $d\ge K$, apply~\eqref{tail}. The first term is at most
+$W/20$. The terms with coefficients $F_d$ and $A_q c(d)$
+together are at most $W/20$. The term of unchanged excess is
+at most $4W/5$, and the last term is at most $W/20$.
+This proves~\eqref{induction}, including the transition $d=K$.
+Taking $C=M$ proves~\eqref{rect}, and~\eqref{law} gives
+\eqref{square}.
+\end{proof}
+
+\section{Formal verification}
+
+The accompanying Lean 4 proof culminates in
+\texttt{Independent.sharp\_order}. Its statement counts matrices
+directly, expands both permanents as permutation sums and selects
+rows by injections. One constant works for all heights, widths and
+target values over the given field. The proof map indexes 283 named
+results, all in the dependency closure of this theorem. Leanchecker
+replayed all 48 project modules. Nanoda accepted two byte-identical
+exports, one from a fresh project build, with 11,929 theorems
+including dependencies. The only axioms used were propositional
+extensionality, classical choice and quotient soundness.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{E} \emph{The sharp exponent for permanent equidistribution over finite fields}, SolvedMath, manuscript 45, research draft (2026).
+\bibitem{G} F. Ghasemi, G. Gross and S. Kopparty,
+\emph{Permanental rank versus determinantal rank of random matrices
+over finite fields},
+\href{https://arxiv.org/abs/2512.03221v1}{arXiv:2512.03221v1} (2025).
+\bibitem{H} Z. Hunter, M. Kwan and L. Sauermann,
+\emph{Permanents of random matrices over finite fields},
+\href{https://arxiv.org/abs/2603.15856v1}{arXiv:2603.15856v1} (2026).
+\bibitem{K} M. M. Khodabandeh and I. Shinkar,
+\emph{Exponential equidistribution of the permanent in odd characteristic},
+\href{https://arxiv.org/abs/2612.20484v1}{arXiv:2612.20484v1} (2026).
+\bibitem{O} S. Kopparty, Problem 9 in the problem session of
+\emph{Combinatorics}, Oberwolfach Rep. \textbf{14} (2017), no.~1,
+\href{https://doi.org/10.4171/OWR/2017/1}{p.~76}.
+\bibitem{Sc} D. Scheinerman,
+\emph{Fast computation of permanents over $\mathbb F_3$ via
+$\mathbb F_2$ arithmetic},
+\href{https://arxiv.org/abs/2407.20205v2}{arXiv:2407.20205v2} (2024).
+\bibitem{S} S. Sun, Y. Yang and J. Zeng,
+\emph{Asymptotic uniformity of permanents of random matrices over
+finite fields of odd characteristic},
+\href{https://arxiv.org/abs/2608.06391v2}{arXiv:2608.06391v2} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

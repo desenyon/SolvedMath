@@ -1,0 +1,5 @@
+Independent.sharp_order as the sole export root
+11929 theorems in the dependency closure
+283 of 283 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 997b9b3863c111883988ece422ebedb340c362fecfdfd92a9a1079aad592b91e
