@@ -1,0 +1,17 @@
+name = "zeroRank"
+version = "1.0.0"
+defaultTargets = ["ZeroRank"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Z"
+
+[[lean_lib]]
+name = "ZeroRank"
+
+[[lean_lib]]
+name = "Fidelity"

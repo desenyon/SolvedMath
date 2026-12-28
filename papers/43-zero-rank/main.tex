@@ -1,0 +1,355 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\date{28 December 2026. Research draft.}
+\title[Rank and vanishing of the permanent]{A sharp rank threshold for sign matrices with zero permanent}
+\hypersetup{pdftitle={A sharp rank threshold for sign matrices with zero permanent},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Write $n+1=mq$, where $m$ is a power of two and $q$ is odd.
+For $q\ge 3$ we construct sign matrices of order $n$ with zero
+permanent at every rank from $m+1$ to $n$. This threshold is sharp
+for every fixed $m$. In fact, when the binary expansion of $n$
+has exactly one zero, these are precisely the possible ranks.
+In particular, requiring nonsingularity leaves Teichert's criterion
+for vanishing unchanged. The construction pairs opposite columns
+in a set of upper rows. A rotation determined by the matching
+cancels the permanent while allowing the lower rows to control
+the rank. All results are formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{The rank question}
+
+For a positive integer $n$ put
+\[
+  \mathcal R_n=\{\rk A : A\in\{-1,1\}^{n\times n},\quad
+  \per A=0\},\qquad
+  \per A=\sum_{\sigma\in S_n}\prod_{j=1}^n A_{\sigma(j),j}.
+\]
+Rank is the ordinary column rank over $\Q$. Wang~\cite{W}
+asked when $\mathcal R_n$ is nonempty. The criterion of Teichert,
+reproduced by Wanless~\cite[Theorem 1]{I}, is that $n+1$ have
+an odd factor greater than one. In Teichert's construction for
+odd $n$, a block of identical rows supplies a symmetry used to
+cancel the permanent. The same block limits the rank.
+
+We ask how far down from full rank one can guarantee every rank,
+uniformly over orders with the same power of two dividing $n+1$.
+
+\begin{theorem}\label{main}
+Fix $m=2^a$ with $a\ge 0$. The least nonnegative integer $R$ such
+that
+\[
+    [R,n]\cap\mathbb Z\ \subseteq\ \mathcal R_n
+    \qquad\text{whenever } n+1=mq,\quad q\ge 3\text{ odd},
+\]
+is $m+1$. Moreover, for every $k\ge a+2$ one has
+\[
+   \mathcal R_{2^k-m-1}=\{m+1,m+2,\ldots,2^k-m-1\}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{full}
+There is a nonsingular sign matrix of order $n$ with zero
+permanent if and only if $n+1$ is not a power of two.
+\end{corollary}
+
+The second assertion of Theorem~\ref{main} concerns exactly the
+orders with one zero in their binary expansion. Taking $k=a+2$
+already establishes sharpness for each $m$. For a general odd
+factor $q$, the theorem specifies a guaranteed interval and makes
+no assertion about the ranks below it.
+
+The opposite extremum, the maximum of the absolute permanent at
+fixed rank, was determined by Budrevich and Guterman~\cite{BG}.
+Rank also occurs in the classification of order four matrices
+with zero permanent by Kiem, Kye and Na~\cite[Theorem 3.6]{K}.
+Our question concerns the values of this invariant across orders.
+
+\section{A rotation determined by a matching}
+
+Write $q=3+2h$ and $l=n-m$. Use indices starting at zero.
+We build the matrix from $m$ upper rows and $l$ lower rows.
+The upper part uses the following columns, periodic in $b$
+with period $2m$. For $0\le b<2m$ and $0\le i<m$ put
+\[
+ T_b(i)=
+ \begin{cases}
+ -1& i<b\le i+m,\\
+  1& \text{otherwise}.
+ \end{cases}
+\]
+In particular $T_{j+m}=-T_j$ for $0\le j<m$.
+
+Index both axes of an auxiliary sign matrix $C$ of order $l$ by
+the labels in the last column below. The lower part of a column
+of $A$ is the indicated column of $C$. Only the first group
+repeats a label.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Columns of $A$ & Indices & Upper part & Label in $C$\\
+\midrule
+Pair & $0\le j<m$ & $T_j, T_{j+m}$ & $B_j$ for both\\
+Singleton & $1\le j<m$ & $T_j$ & $D_j$\\
+Extra block $u$ & $0\le u<h$, $0\le b<2m$ & $T_b$ & $E_{u,b}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{frame}
+For every $C$ the resulting rank is $m+\rk C$.
+\end{lemma}
+\begin{proof}
+Subtract the second column of each pair from the first.
+The differences have lower part zero and upper parts $2T_j$.
+The matrix with columns $T_0,\ldots,T_{m-1}$ is invertible.
+Indeed, row $i$ minus row $i-1$ is twice the $i$th coordinate
+row for $1\le i<m$, and the first column is constant one.
+The differences therefore span the whole upper coordinate space.
+Projection onto the lower rows gives precisely the column space
+of $C$.
+\end{proof}
+
+For $1\le s\le m$ let $g_s$ permute the labels of $C$. Subtract
+$s$ from $B$ indices modulo $m$ and from each block of $E$
+indices modulo $2m$. On the $D$ indices use
+\[
+ d_s(j)=
+ \begin{cases}
+   m-s+j & j<s,\\
+   m-s & j=s,\\
+   j-s & j>s .
+ \end{cases}
+\]
+The middle case occurs only for $s<m$. The three image ranges
+partition the indices $1,\ldots,m-1$.
+
+\begin{lemma}\label{turn}
+Suppose $C_{g_s(i),g_s(j)}=C_{ij}$ for every $s$ and all labels
+$i,j$. Then $\per A=0$.
+\end{lemma}
+\begin{proof}
+View a permutation as a matching of columns to rows.
+Choose $s$ to be the first singleton index matched to a lower
+row. If there is none, set $s=m$. Rotate upper row indices
+by $-s$ modulo $m$ and lower row labels by $g_s$.
+Treat the paired columns together as a list indexed by
+$b=0,\ldots,2m-1$ according to their upper parts.
+Rotate this list and each extra block by $-s$ modulo $2m$.
+Move singleton $j$ to $d_s(j)$.
+
+In the image, the last singleton matched to a lower row has
+index $m-s$, where zero denotes the absence of such a singleton.
+Indeed, all indices before $s$ move above $m-s$ and still use
+upper rows. All indices after $s$ move below $m-s$. Thus the
+image recovers $s$, and the fixed row and column permutations
+can be undone. The map is injective and hence bijective.
+
+Every factor from a lower row is preserved, since the two
+members of a pair use the same label. For the upper rows,
+directly from the definition of $T$,
+\[
+ T_{b-s\bmod 2m}(i-s\bmod m)=
+   \begin{cases}
+    -T_b(i)&i<s,\\
+    T_b(i)&i\ge s .
+   \end{cases}
+\]
+This gives $s$ sign changes, one for each upper row that wraps.
+For a singleton with $j<s$ the actual column index is
+$m-s+j$ instead of $2m-s+j$. The difference of $m$ gives one
+further sign change for each of these $s-1$ columns. Singleton
+$s$, when present, uses a lower row. The net sign is therefore
+$(-1)^s(-1)^{s-1}=-1$. Summing over the bijection proves the
+lemma.
+\end{proof}
+
+\section{Choosing the rank}
+
+Write $J$ for a matrix of ones of the indicated size. We first
+construct a binary circulant whose rank can be set one unit
+at a time.
+
+\begin{lemma}\label{circ}
+For $m=2^a$ and $0\le b\le m$ there is a zero-one circulant $H$
+of order $m$ and rank $b$. For $b>0$ it can have every diagonal
+entry equal to one.
+\end{lemma}
+\begin{proof}
+Take $H=0$ for $b=0$. Otherwise set $p=m-b$ and $v=b-1$.
+There are sets $S\subseteq[0,p]$ and $U\subseteq[0,v]$ of
+integers, both containing zero, for which every integer from
+zero to $m-1$ has a unique representation $x+y$ with
+$x\in S$ and $y\in U$. To see this, start with two copies of
+$\{0\}$ when $m=1$. In the induction step $p+v=m-1$, so
+exactly one of $p,v$ is at least $m/2$. Reduce that bound by
+$m/2$, apply the construction at order $m/2$, and adjoin to
+the corresponding set its translate by $m/2$. The two halves
+of the sum interval are disjoint.
+
+Let $H_{ij}=1$ when $i-j\bmod m$ belongs to $S$, and zero
+otherwise. Form $G$ in the same way from $U$. Uniqueness
+gives $HG=J$. The leading $b$ by $b$ submatrix of $H$ is
+lower triangular with diagonal one, since every wrapped
+difference there exceeds $p$. The same argument gives
+$\rk G\ge m-b+1$. Sylvester's inequality now yields
+\[
+  m+1\le \rk H+\rk G\le m+\rk(HG)=m+1.\qedhere
+\]
+\end{proof}
+
+Choose a set $P$ of labels outside the $B$ group by taking
+$t$ whole extra blocks and either all or none of the $D$ labels.
+Let $d=|P|$. On the $B$ group put the matrix $H$ of
+Lemma~\ref{circ}. On the remaining labels put a diagonal matrix
+with ones on $P$. Denote the resulting block diagonal matrix by
+$K$. Set
+\[
+                     C=J-2K.
+\]
+This sign matrix has the simultaneous symmetries required by
+Lemma~\ref{turn}. Put $L=l-m=m-1+2mh$, the number of
+labels outside the $B$ group.
+
+If $b=0$ or $d<L$, a zero row and the corresponding zero column
+of $K$ give
+\[
+                       \rk C=b+d+1.
+\]
+Indeed, the column of $C$ at that index is $\one$. Subtracting
+it from each column recovers the columns of $-2K$, which all
+vanish at the chosen row.
+
+When $b>0$ and $d=L\ge2$, one has $\rk C=b+d$.
+Let $c>0$ be the common row sum of $H$, and take $x$ equal
+to $1/c$ on the $B$ coordinates and one elsewhere. Then
+$Kx=\one$ and $Cx=(m/c+d-2)\one$. The coefficient is positive.
+Both column spaces contain $\one$ and hence coincide.
+
+To realize any prescribed lower rank $1\le u\le l$, write
+$u=2mt+w$ with $1\le w\le 2m$ and $0\le t\le h$. Thus
+$w\le 2m-1$ if $t=h$. Use the following choices.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & $D$ labels in $P$ & $b$\\
+\midrule
+$w\le m+1$ & none & $w-1$\\
+$w>m+1$, $t<h$ & all & $w-m$\\
+$w>m+1$, $t=h$ & all & $w-m+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is one adjustment in the first line. If $m=1$ and
+$t=h>0$, then $w=1$ and we take $b=1$, so $d=L=2h$.
+For $m=1$ and $t=h=0$ the first line gives $b=0$ as required.
+In every other instance of the first line some label is unused
+outside the $B$ group. In the second line an extra block is
+unused. In the third line $w\le 2m-1$ forces $m\ge3$, so
+$d=L\ge2$. Thus the two rank formulas give $\rk C=u$
+throughout. Lemmas~\ref{frame} and~\ref{turn} give the required
+matrices of ranks $m+1$ through $n$.
+
+\section{The obstruction}
+
+Put $V(t)=\nu_2(t!)$ for $t\ge0$. For $t+x+1=2^k$ we use
+\begin{equation}\label{comp}
+                    V(t)+V(x)+k=t+x .
+\end{equation}
+In fact $V(t)=\lfloor t/2\rfloor+V(\lfloor t/2\rfloor)$ by
+counting factors of two. When $k>0$, $t$ and $x$ have opposite
+parity, so the recursion proves~\eqref{comp} by induction.
+It also gives $V(x)<x$ for $x>0$ and $V(m)=m-1$ for powers
+of two. For $0<i<m=2^a$ we need the stronger bound
+\[
+                      V(m+i)\le m+i-2.
+\]
+Apply the recursion at $m+i$. If $i=1$, use $V(m/2)=m/2-1$.
+Otherwise use induction at $m/2+\lfloor i/2\rfloor$.
+
+Suppose $n+1+m=2^k$, with $m=2^a$ and $k\ge a+2$.
+For $1\le j\le n$, applying~\eqref{comp} at $t=n$ and
+$t=n-j$ gives
+\[
+       V(n-j)+j-V(n)=m+j-V(m+j)-1.
+\]
+This is nonnegative, and positive for $j<m$.
+
+Assume a sign matrix $A$ has rank at most $m$. Row and column
+sign changes preserve rank and vanishing of the permanent.
+Normalize the first row and column to ones and write the
+result as $J-2B$. Then $B$ is binary with zero first row and
+column. The column space argument above gives $\rk B<m$.
+Expanding in columns gives
+\begin{equation}\label{expansion}
+ \per(J-2B)=n!+\sum_{j=1}^n (-2)^j(n-j)!
+       \sum_{|S|=|T|=j}\per B[T,S].
+\end{equation}
+Here $S$ selects the columns using $B$ and $T$ their matched
+rows. The remaining columns allow $(n-j)!$ bijections.
+
+For $j<m$ the prefactor in~\eqref{expansion} is divisible by
+$2^{V(n)+1}$. For $j\ge m$ it is divisible by $2^{V(n)}$,
+and every minor in the inner sum has zero determinant.
+Its permanent is therefore even, since signs disappear modulo
+two. Consequently the entire expression is congruent to $n!$
+modulo $2^{V(n)+1}$ and cannot vanish.
+
+For $n+1=2^k$ the same calculation using $x=0$ in
+\eqref{comp} gives $V(n-j)+j-V(n)=j-V(j)>0$ for every
+$j\ge1$. No rank hypothesis is needed. This recovers the
+classical Mersenne exclusion~\cite{I}. Together with the
+construction this proves Theorem~\ref{main} and
+Corollary~\ref{full}.
+
+\section{Formal verification}
+The Lean theorem \texttt{Independent.sharp} in
+\texttt{Fidelity.lean} gives the threshold, the exact spectra
+and the determinant criterion. Its statement spells out the
+permutation sum using rows, specifies signs by squaring each
+entry and computes rank as the dimension of the column span.
+The proof includes the matching bijection, the choice of each
+rank, the factorial multiplicity and the divisibility argument.
+
+\begin{thebibliography}{9}
+\bibitem{BG} M. V. Budrevich and A. E. Guterman,
+\emph{Kr\"auter conjecture on permanents is true},
+J. Combin. Theory Ser. A \textbf{162} (2019), 306--343.
+\bibitem{K} Y.-H. Kiem, S.-H. Kye and J. Na,
+\emph{Product vectors in the ranges of multi-partite states with
+positive partial transposes and permanents of matrices},
+\href{https://arxiv.org/abs/1401.3181v2}{arXiv:1401.3181v2} (2015).
+\bibitem{I} I. M. Wanless,
+\emph{Permanents of matrices of signed ones},
+Linear Multilinear Algebra \textbf{53} (2005), 427--433.
+\bibitem{W} E. T. H. Wang,
+\emph{On permanents of $(1,-1)$-matrices},
+Israel J. Math. \textbf{18} (1974), 353--361.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
