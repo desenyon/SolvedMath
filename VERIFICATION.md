@@ -155,6 +155,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 46](papers/46-permanent-universality/) uses Lean 4.35.0. The [proof](papers/46-permanent-universality/lean/Universality.lean) treats nonconstant iid entries over odd prime fields and a wider class of independent entries. The [independent statement](papers/46-permanent-universality/lean/Fidelity.lean) gives the product weights, permutation sum, support hypotheses and strict comparison with the limiting product in the question. The [verification record](papers/46-permanent-universality/#verification) covers 157 named results from one root, 24 module replays and two byte-identical exports accepted by Nanoda.
 
+## Perfect matching manuscript 47
+
+[Paper 47](papers/47-modular-matchings/) uses Lean 4.35.0. The [proof](papers/47-modular-matchings/lean/Matchings.lean) gives a common order threshold for all permitted factorizations, inclusion probabilities and residues. The [independent statement](papers/47-modular-matchings/lean/Fidelity.lean) counts exact covers by present edges and sums the probability of each qualifying hypergraph. The [verification record](papers/47-modular-matchings/#verification) covers 146 named results from one root, 27 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
