@@ -187,6 +187,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 54](papers/54-base-orderability/) uses Lean 4.35.0. The [proof](papers/54-base-orderability/lean/Rainbow.lean) computes both individual minima and the common minimum. The [independent statement](papers/54-base-orderability/lean/Fidelity.lean) specifies both families of bases and the symmetric exchange requirement. The [verification record](papers/54-base-orderability/#verification) covers 72 named results, 41 module replays and two byte-identical exports checked by Nanoda.
 
+## Circuit covers manuscript 55
+
+[Paper 55](papers/55-circuit-paths/) uses Lean 4.35.0. The [proof](papers/55-circuit-paths/lean/CircuitPaths.lean) rules out every cyclic ordering. The [independent statement](papers/55-circuit-paths/lean/Fidelity.lean) specifies binary representations, complementary bases, and a missed circuit for each ordering. The [verification record](papers/55-circuit-paths/#verification) covers 30 named results, seven module replays and two byte-identical exports checked by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
