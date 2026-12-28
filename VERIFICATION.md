@@ -159,6 +159,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 47](papers/47-modular-matchings/) uses Lean 4.35.0. The [proof](papers/47-modular-matchings/lean/Matchings.lean) gives a common order threshold for all permitted factorizations, inclusion probabilities and residues. The [independent statement](papers/47-modular-matchings/lean/Fidelity.lean) counts exact covers by present edges and sums the probability of each qualifying hypergraph. The [verification record](papers/47-modular-matchings/#verification) covers 146 named results from one root, 27 module replays and two byte-identical exports accepted by Nanoda.
 
+## Permanental rank manuscript 48
+
+[Paper 48](papers/48-sharp-order/) uses Lean 4.35.0. The [proof](papers/48-sharp-order/lean/SharpOrder.lean) bounds the normalized rank failure probability and error at each permanent value. The [independent statement](papers/48-sharp-order/lean/Fidelity.lean) uses explicit matrix counts and permutation sums with a common upper constant for all sizes and targets over each fixed field. The [verification record](papers/48-sharp-order/#verification) covers 283 named results from one root, 48 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
