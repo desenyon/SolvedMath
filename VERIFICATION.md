@@ -167,6 +167,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 49](papers/49-sparse-permanent/) uses Lean 4.35.0. The [proof](papers/49-sparse-permanent/lean/SparsePermanent.lean) gives a quantitative estimate for independent entries over odd finite fields and both limits for perfect matching counts modulo odd primes. The [independent statement](papers/49-sparse-permanent/lean/Fidelity.lean) expands the matrix and graph laws and counts matchings by permutations. The [verification record](papers/49-sparse-permanent/#verification) covers 149 named results from one root, 25 module replays and two byte-identical exports accepted by Nanoda.
 
+## Sharp threshold manuscript 50
+
+[Paper 50](papers/50-sharp-threshold/) uses Lean 4.35.0. The [proof](papers/50-sharp-threshold/lean/SharpThreshold.lean) gives the sharp leading constant for permanent universality over odd prime fields and both limits for perfect matching counts modulo odd primes. The [independent statement](papers/50-sharp-threshold/lean/Fidelity.lean) expands the matrix and graph laws and counts matchings by permutations. The [verification record](papers/50-sharp-threshold/#verification) covers 274 named results from one root, 48 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

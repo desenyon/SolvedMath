@@ -57,6 +57,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/62de1af8a1b509d6a62d1283f8887399d55338c5) | **47** [Perfect matching counts modulo integers in random hypergraphs](papers/47-modular-matchings/main.pdf) | [Matchings](papers/47-modular-matchings/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/ad2dd5cf82c016378a5c1eeb3aaa937436a13d8e) | **48** [The probability of deficient permanental rank over finite fields](papers/48-sharp-order/main.pdf) | [Sharp order](papers/48-sharp-order/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/a27e2fb3f81a237af84e2d1ec4815fae096311ac) | **49** [A threshold for perfect matching counts modulo odd primes](papers/49-sparse-permanent/main.pdf) | [Sparse permanents](papers/49-sparse-permanent/#proof-guide) |
+| [2026-12-28](https://github.com/desenyon/SolvedMath/commit/2648d7f71000cb0c37c73b293e7a7571e254f271) | **50** [A sharp threshold for permanent universality over prime fields](papers/50-sharp-threshold/main.pdf) | [Sharp threshold](papers/50-sharp-threshold/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -113,5 +114,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **47** [Perfect matching counts modulo integers in random hypergraphs](papers/47-modular-matchings/main.pdf) | Uniform residue limits for perfect matching counts with independent edges of possibly different probabilities. |
 | Pending review | **48** [The probability of deficient permanental rank over finite fields](papers/48-sharp-order/main.pdf) | Sharp order of rank failure at every rectangular width and of each pointwise error for square permanents. |
 | Pending review | **49** [A threshold for perfect matching counts modulo odd primes](papers/49-sparse-permanent/main.pdf) | Threshold scale for residues in the independent bipartite model and a quantitative bound for permanent values. |
+| Pending review | **50** [A sharp threshold for permanent universality over prime fields](papers/50-sharp-threshold/main.pdf) | Sharp constant one for the largest atom under independent entry laws, with matching graph limits. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48 and 49 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49 and 50 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
