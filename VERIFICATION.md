@@ -199,6 +199,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 57](papers/57-coherent-forests/) uses Lean 4.35.0. The [proof](papers/57-coherent-forests/lean/Coherent.lean) shortens a walk of exchanges by recoloring two classes. The [independent statement](papers/57-coherent-forests/lean/Fidelity.lean) derives a single coloring for both deletions with a leaf in every nonempty monochromatic subgraph. The [verification record](papers/57-coherent-forests/#verification) covers 61 named results, 18 module replays and two byte-identical exports checked by Nanoda.
 
+## Vertex deletions manuscript 58
+
+[Paper 58](papers/58-vertex-deletions/) uses Lean 4.35.0. The [proof](papers/58-vertex-deletions/lean/StarPair.lean) rules out a common coloring. The [independent statement](papers/58-vertex-deletions/lean/Fidelity.lean) requires simplicity, two spanning trees for each deletion and failure of every coherent two-coloring. The [verification record](papers/58-vertex-deletions/#verification) covers 28 named results, 12 module replays and two byte-identical exports checked by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
