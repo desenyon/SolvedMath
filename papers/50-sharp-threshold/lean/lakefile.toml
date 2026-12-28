@@ -1,0 +1,17 @@
+name = "sharpThreshold"
+version = "1.0.0"
+defaultTargets = ["SharpThreshold"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "E"
+
+[[lean_lib]]
+name = "SharpThreshold"
+
+[[lean_lib]]
+name = "Fidelity"

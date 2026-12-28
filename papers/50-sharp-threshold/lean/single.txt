@@ -1,0 +1,5 @@
+Independent.sharp_threshold as the sole export root
+25759 theorems in the dependency closure
+274 of 274 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 1b32c3283550cad320175580c8d87ea94c4f4dfa5b5ffaa36f0442bce8cacdc0

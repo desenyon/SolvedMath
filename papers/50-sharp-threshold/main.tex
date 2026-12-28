@@ -1,0 +1,635 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\E}{\mathbb E}
+\date{28 December 2026. Research draft.}
+\title[The threshold for permanent universality]{A sharp threshold for permanent universality\\ over prime fields}
+\hypersetup{pdftitle={A sharp threshold for permanent universality over prime fields},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Fix an odd prime $q$. We prove that the permanent of an $n$ by $n$
+matrix with independent entries in $\F$ approaches the uniform law
+if every entry takes each value with probability at most
+$1-(1+\varepsilon)\log n/n$, for any fixed $\varepsilon>0$.
+The convergence is uniform over the entry laws. The constant one is
+sharp. For a balanced bipartite graph with independent edges of
+probability $p\le 1/2$, the number of perfect matchings becomes
+uniform modulo $q$ when $np\ge(1+\varepsilon)\log n$, whereas the residue is zero
+with high probability if $\log n-np$ tends to infinity.
+The proof tracks atom bounds through row differences and uses a
+fourth moment to remove the diagonal contribution in a collision count.
+\end{abstract}
+\maketitle
+
+\section{The threshold}
+
+Let $X$ be an $n$ by $n$ matrix over $\F$, with $q$ an odd prime.
+Write
+\[
+ \per X=\sum_{\sigma\in S_n}\prod_{i=1}^n X_{i,\sigma(i)}.
+\]
+How large can a single atom of an entry law be before the
+distribution of the permanent starts to depend on the entry laws?
+We allow a separate law at every position and every size. All
+logarithms are natural.
+
+\begin{theorem}\label{main}
+Fix $\varepsilon>0$. Suppose that the entries are independent and
+\begin{equation}\label{cap}
+ \Pr(X_{ij}=x)\le 1-(1+\varepsilon)\frac{\log n}{n}
+ \qquad (1\le i,j\le n,\ x\in\F).
+\end{equation}
+For every $\delta>0$, once $n$ is sufficiently large in terms of
+$q,\varepsilon,\delta$, every such matrix satisfies
+\[
+ \left|\Pr(\per X=z)-\frac1q\right|<\delta\qquad(z\in\F).
+\]
+\end{theorem}
+
+The obstruction below the threshold occurs already for zero-one
+matrices. Let $M_n$ count perfect matchings in a bipartite graph
+with $n$ vertices on each side and independent edges of probability
+$p=p_n$.
+
+\begin{corollary}\label{graph}
+If $n\min(p,1-p)\ge(1+\varepsilon)\log n$ eventually for some fixed
+$\varepsilon>0$, then for every sequence $z_n\in\F$,
+\[
+ \Pr(M_n\equiv z_n\bmod q)\longrightarrow 1/q.
+\]
+If $\log n-np\to+\infty$, then $\Pr(M_n\equiv0\bmod q)\to1$.
+In particular the second conclusion holds if
+$np\le (1-\varepsilon)\log n$ eventually.
+\end{corollary}
+
+Thus a fixed factor below one in place of $1+\varepsilon$
+in~\eqref{cap} cannot suffice. We leave open whether a gap of
+$(\log n+s_n)/n$ suffices for every $s_n\to+\infty$, and the law
+in the critical window.
+
+\subsection*{Related work}
+Kopparty~\cite{O} asked about the probability of a zero permanent
+over the field of order three. Ghasemi, Gross and Kopparty~\cite{G}
+related the uniform model to the simultaneous vanishing of maximal
+permanents in a rectangle. Sun, Yang and Zeng~\cite{S} established
+asymptotic uniformity for uniform entries over odd finite fields.
+Khodabandeh and Shinkar~\cite{K} obtained exponential decay in this
+model. For a fixed nonconstant common law on an odd prime field,
+Hunter, Kwan and Sauermann~\cite[Theorem 1.4]{H} put the limiting
+upper and lower point probabilities within $O(q^{-3})$ of $1/q$.
+
+We build on the quotient argument in~\cite{S} and the row
+differences and translation estimates of~\cite{U,P}. The estimate
+in~\cite{P} gives convergence for Bernoulli entries when
+$n\min(p,1-p)/\log n\to\infty$. At a fixed multiple of the threshold
+its error bound stays bounded away from zero. For cokernels, Lee
+\cite[Theorem 1.3]{L} proved universality under~\eqref{cap}.
+Shen~\cite[Theorem 1.1]{Sh} reached the additive endpoint for
+rational canonical forms. These results concern invariants of linear
+maps. The permanent requires a separate argument. The independent
+edge model also leaves open the random regular question of
+Esperet~\cite[Conjecture 4]{Es}.
+
+\subsection*{Proof outline}
+Expose all but one column. To control a point probability we count
+pairs of equal coefficient vectors in a permanent expansion. Each
+distinct pair allows us to replace two rows by their difference.
+This reduces the number of rows while retaining much of the
+randomness in both. Row weights will measure how much survives.
+
+There are two obstacles to obtaining the constant one. First, a
+uniformly sampled pair coincides with probability $1/n$. Paying
+this at each of order $n$ steps would prevent convergence. We
+use a fourth moment to charge most of this cost to a smaller
+rectangle. Second, the gain from having many more rows than
+columns must have nearly the right coefficient. We use distinct
+coordinates of the expansion to estimate an exponential moment
+over the characters. Only close to the square do we use a weaker
+translation estimate.
+
+\section{A family of entry laws closed under row differences}
+
+Reserve $N$ for the final dimension. During the proof there are $n$
+rows and $m\le n$ columns, with excess $k=n-m$. Write $Z(X)$ for the
+event that every permanent on $m$ rows vanishes. We bound the quantity
+\[
+ \beta(X)=
+ \begin{cases}
+ \Pr(Z(X)),& k\ge1,\\
+ |\Pr(\per X=z)-1/q|,& k=0,
+ \end{cases}
+\]
+uniformly in the target $z$ in the second case. The empty permanent
+is one.
+
+Choose $0<\eta=\min(1/1000,\varepsilon/200)$ and put
+\[
+ B=\log N,\qquad \lambda=(1+100\eta)\frac{\log N}{N},
+ \qquad t=(1+\eta)\lambda,\qquad p(w)=\frac{1-e^{-2tw}}2.
+\]
+Give row $i$ a real weight $w_i\in[1,B]$, with $M=\sum_i w_i\le N$.
+Every entry in this row has largest atom at most $1-p(w_i)$, and
+all entries are independent. Initially all weights are one. This is
+allowed by~\eqref{cap} since $p(1)\le t\le(1+\varepsilon)\log N/N$.
+Take $N$ large enough that $4tB\le\eta/2$. Then
+\begin{equation}\label{edge}
+ p(w)(1-p(w))=(1-e^{-4tw})/4\ge (1-\eta/2)tw\ge\lambda w.
+\end{equation}
+Here $1-e^{-x}\ge x/(1+x)$ for $x\ge0$.
+
+\begin{lemma}\label{two}
+Replacing two rows of weights $x,y$ by their difference gives a
+matrix in the family with new weight $\min(B,x+y)$. To bound
+$\beta$ for $m\ge1$, it suffices to allow the first column entries
+to be translates of independent Bernoulli variables with parameters
+$p(w_i)$, keeping the same atom requirements on the remaining columns.
+\end{lemma}
+\begin{proof}
+For any real test function on $\F$, let $a,b$ be distinct points
+giving the largest and second largest values. Its expectation under
+a law with atoms at most $1-u$ is bounded above by its expectation
+on $a,b$ with masses $1-u,u$. Indeed, bound all values off $a$ by
+the value at $b$.
+
+For a point probability of a difference, the test function of one
+variable is a translate of the other mass function. Its two largest
+values sum to at most one. Taking $u=p(x)$ and $v=p(y)$, the
+bound is therefore at most
+\[
+ (1-2u)(1-v)+u=(1-u)(1-v)+uv=1-p(x+y).
+\]
+The cap at $B$ only weakens the requirement. Disjoint sets of
+independent entries supply all the new entries.
+
+Apply the same test function argument to one first-column entry
+at a time, averaging over the others before choosing the two points.
+Use the indicator of $Z$ for rectangles and each sign of the target
+indicator separately for squares. These choices precede the
+realization of all other columns. Now divide each row by the
+difference $b-a$ for its chosen pair. This preserves $Z$, permutes
+the possible targets for a square, and preserves every remaining
+atom bound. The first column has the required form.
+\end{proof}
+
+\section{Column expansion and additive relations}
+
+Write $X=[y,A]$. For fixed $A$, let $v_i$ list the permanents of
+$[e_i,A]$ on all choices of $m$ distinct rows. The ambient vector
+space is denoted by $G$. For a square use the single coordinate
+$G=\F$. On a set $R$ of $m$ rows, $v_i(R)$ is zero if $i\notin R$,
+and otherwise equals the permanent of $A$ on $R\setminus\{i\}$.
+The vector for $X$ is $\sum_i y_i v_i$. All $v_i$ vanish if $Z(A)$
+holds. Otherwise choose $m-1$ rows $T$ with nonzero permanent in
+$A$, and write $S$ for their complement. For each $i\in S$ the
+coordinate $T\cup\{i\}$ separates $v_i$ from the other vectors
+indexed by $S$. Put $s=|S|=k+1$.
+
+If $i\ne j$ and $v_i=v_j$, then $Z$ holds for the matrix obtained
+by merging rows $i,j$ of $A$ by subtraction. Indeed, any permanent
+on $m-1$ rows avoiding both is zero by adjoining $i$ and comparing
+the two coordinates. A permanent using the merged row is the
+difference of two permanents, equal by comparing coordinates on the
+set containing both $i,j$ and the $m-2$ other rows. For $m=1$
+the vectors for distinct rows cannot coincide.
+
+\begin{lemma}\label{block}
+For any set $R$ of $m+1$ rows let $B_{ij}$ be the permanent of
+$[e_i,e_j,A]$ on $R$. Then
+\[
+ v_a+v_b=v_c+v_d\ \Longrightarrow\ B_{ab}=B_{cd},
+ \qquad v_a+v_b=v_c\ \Longrightarrow\ B_{ab}=0.
+\]
+Consequently, if the first relation holds and $a,b,c$ are distinct,
+deleting those three rows from $A$ leaves no nonzero permanent
+on $m-1$ rows.
+\end{lemma}
+\begin{proof}
+The array is symmetric with zero diagonal. Expansion along the
+first column shows that every relation among the $v_i$ also holds
+among the corresponding columns of this array. In the first case,
+summing the equations on rows $a,b$ gives $2B_{ab}$ as the sum
+of the four cross terms. Rows $c,d$ give $2B_{cd}$ as the same sum.
+The second case follows by evaluating the relation on rows $a,b,c$,
+which gives $2B_{ab}=0$. The field has odd characteristic.
+For the last assertion adjoin $a,b$ to any $m-1$ remaining rows.
+Then $B_{ab}$ is the chosen permanent, while $B_{cd}=0$ since
+$c$ lies outside this set.
+\end{proof}
+
+For a probability vector $b$ on the rows put
+\[
+ R_b(\chi)=\left|\sum_i b_i\chi(v_i)\right|^2,\qquad
+ D_b=\sum_{i,j}b_i b_j\one_{v_i=v_j}.
+\]
+Here $\chi$ is a uniformly random complex additive character of $G$.
+Orthogonality gives $\E_\chi R_b=D_b$. Omit the subscript for
+uniform row weights. Let $h(x)=\#\{i:v_i=x\}$ and $H=\sum_x h(x)^2=n^2D$.
+Let $Q$ count ordered triples $(a,b,c)$ for which $v_a+v_b=v_c+v_d$
+for some $d$, allowing repetitions.
+
+\begin{lemma}\label{four}
+For $n\ge1$ we have
+\[
+ \E_\chi R^2\le D-\frac1n+\frac{16Q}{n^4}.
+\]
+\end{lemma}
+\begin{proof}
+The left side is $n^{-4}$ times the number of ordered quadruples in
+the relation. It is at most $D$ since $0\le R\le1$, which suffices
+when $16Q\ge n^3$. Otherwise put $j=h(v_a+v_b-v_c)$ for each triple.
+Then
+\[
+ 4Hnj\le16H^2\one_{j>0}+n^2(j^2-j).
+\]
+For $j>0$ this follows by completing the square, since $H\ge n$ and
+$(4H+n)^2\le 25H^2$. For fixed $c$ each value of $v_a+v_b-v_c$
+arises at most $H$ times by Cauchy--Schwarz applied to
+$\sum_x h(x)h(z+v_c-x)$. Since $h(z)^2-h(z)\ge0$, the sum of
+$j^2-j$ over all triples is at most $nH(H-n)$. Summing gives
+\[
+ \sum j\le 4HQ/n+n^2(H-n)/4
+ \le 16Q+n^2(H-n).
+\]
+The sum counts the quadruples, proving the claim.
+\end{proof}
+
+\section{The Fourier estimate}
+
+We work in the range
+\begin{equation}\label{interior}
+ n\ge\eta N,\qquad M\ge(1-\eta)N.
+\end{equation}
+For $\chi$ as above put $L_i=1-\Re\chi(v_i)$. By
+Lemma~\ref{two} we may use the translated Bernoulli column. Given
+$A$, the squared modulus of its $i$th character factor is
+$1-2p(w_i)(1-p(w_i))L_i$. Thus by~\eqref{edge} the modulus of the
+product is at most
+\[
+ \exp\left(-\lambda\sum_i w_i L_i\right).
+\]
+The probability of $Z(X)$ given $A$ is bounded by the character
+average of this expression. For a square we bound the absolute
+deviation from $1/q$ by the same average with the trivial character
+set to zero, since it contributes exactly $1/q$ in Fourier inversion.
+
+\subsection*{Splitting the row weights}
+Put
+\[
+ W=M-\eta n,\quad b_i=\frac{w_i-\eta}{W},\quad
+ f=e^{-(1-\eta)\lambda\eta n},\quad
+ \omega=N^{-\eta^2/2},\quad u=N^{-\eta}.
+\]
+Then $W\ge N/2$, $b_i\le 2B/N$ and $f\le\omega$. For any set $S$
+of rows, put $U=\exp(-\lambda(1-\eta)\sum_{i\in S}L_i)$. We claim
+\begin{equation}\label{split}
+ \exp\left(-\lambda\sum_i w_i L_i\right)
+ \le (1-f) R^2 U+f R_b+u/N.
+\end{equation}
+Indeed, for $x\ge4/\eta$ and $-1\le r\le1$,
+\[
+ e^{-x(1-r)}\le (1-e^{-(1-\eta)x})r^4+e^{-(1-\eta)x}.
+\]
+For $r\le\eta$ the last term suffices. Otherwise
+$\log r\ge-(1-r)/r$ gives the bound $r^4$. Apply the inequality
+first with $x=\lambda\eta n$ and $r$ the real part of the uniform
+average of $\chi(v_i)$. Both this $x$ and $\lambda W$ exceed
+$4/\eta$ for large $N$. In the first term the remaining factor is
+at most $U$ since $w_i-\eta\ge1-\eta$. In the second term apply the
+inequality with $x=\lambda W$ and the average using $b$. Use
+$R_b^2\le R_b$ and
+\[
+ f e^{-(1-\eta)\lambda W}=e^{-(1-\eta)\lambda M}
+ \le N^{-(1-\eta)^2(1+100\eta)}\le u/N.
+\]
+This proves~\eqref{split}. The small coefficient $f$ will allow
+a coarser bound on the weight lost by merging rows sampled from $b$.
+
+\subsection*{Few excess rows}
+Fix $0<c\le1$ so small that $1-\Re\psi(1)\ge256c$ for every
+nontrivial character $\psi$ of $\F$. This is possible since $1$
+generates its additive group. Put
+\[
+ K=\frac{16}{\eta^2}\log N,\qquad
+ r_k=\begin{cases}
+ 1-c\lambda(k+1),&k+1\le K,\\
+ \exp(-\lambda(1-\eta)^2(k+1)),&k+1>K.
+ \end{cases}
+\]
+We may assume $2\lambda K\le1$, $K\ge4$ and $\eta K\ge1$.
+Suppose $Z(A)$ fails and take $T,S$ as in the preceding section.
+Write $s=k+1$.
+
+For $2\le s\le K$ we show
+\begin{equation}\label{short}
+ \E_\chi R^2 U\le r_k D.
+\end{equation}
+For $i,j$ distinct in $S$, the support of $h$ cannot contain
+\[
+ x,\quad x+v_i,\quad x+v_j,\quad x+v_i+v_j.
+\]
+Indeed, for the block on $T\cup\{i,j\}$ take $x=v_a$ and
+$x+v_i=v_b$. Lemma~\ref{block} gives $B_{aj}=B_{bj}=0$, yet
+$B_{bj}=B_{aj}+B_{ij}$ with $B_{ij}\ne0$.
+
+Put $J_i'=\sum_x(h(x)-h(x+v_i))^2$ and
+$C_i=\E_\chi R\one_{\chi(v_i)\ne1}$. For each $x$, a missing value
+in the four positions gives
+\[
+ h(x)^2\le2\bigl((h(x)-h(x+v_i))^2+(h(x)-h(x+v_j))^2
+ +(h(x+v_i)-h(x+v_i+v_j))^2\bigr).
+\]
+For the last missing position use the two steps through $x+v_i$.
+Summing gives $H\le2(J_i'+2J_j')$. By orthogonality,
+$J_i'=n^2\E_\chi R|1-\chi(v_i)|^2\le4n^2C_i$.
+It follows that $D\le16(C_i+C_j)$, so summing over distinct pairs
+gives $kD\le32\sum_{i\in S}C_i$.
+
+The exponent in $U$ has magnitude at most $2\lambda s\le1$.
+If $\chi(v_i)\ne1$, the character $a\mapsto\chi(av_i)$ gives
+$L_i\ge256c$. Therefore $e^{-x}\le1-x/2$ on $[0,1]$ yields
+\[
+ \E_\chi R^2 U\le \E_\chi R U
+ \le D-64c\lambda\sum_{i\in S}C_i\le (1-c\lambda s)D.
+\]
+For $s=1$ the single vector indexed by $S$ is a nonzero scalar.
+Every nontrivial character detects it, so $R^2 U\le r_0 R$ for
+these characters. The centered average is thus bounded by
+$r_0(D-1/q)$.
+
+\subsection*{Many excess rows}
+For $s>K$, the separating coordinates imply that for all real
+$A_0,A_1$,
+\[
+ \E_\chi\prod_{i\in S}(A_0+A_1\Re\chi(v_i))=A_0^s.
+\]
+To see this, expand each real part using the characters at $v_i$
+and $-v_i$. Every nonconstant product uses a nonempty signed sum
+of distinct vectors, which has a nonzero separating coordinate.
+Orthogonality kills that term.
+
+Write $d=\eta/4$. For $|x|\le1$,
+$e^{dx}\le1+dx+2d^2$, by $e^{dx}\le(1-dx)^{-1}$.
+Consequently
+\[
+ \Pr_\chi\left(\sum_{i\in S}\Re\chi(v_i)>\eta s\right)
+ \le e^{-d\eta s}(1+2d^2)^s\le e^{-\eta^2 s/8}\le N^{-2}.
+\]
+Outside this event $U\le r_k$. Since $R^2 U\le1$,
+Lemma~\ref{four} gives
+\begin{equation}\label{long}
+ \E_\chi R^2 U\le r_k(D-1/n)+16Q/n^4+N^{-2}.
+\end{equation}
+
+\section{The recursion}
+
+Write $\alpha=(1-f)(1-r_k)$ and $\rho=\one_{k=0}/q$. For a fixed
+$A$, let $\beta_A$ denote the conditional version of $\beta$ using
+only the randomness of $y$. We have $\beta(X)\le\E_A\beta_A$.
+Combining~\eqref{split}--\eqref{long} gives
+\begin{align}
+ \beta_A\le{}&(1-f)r_k(D-\rho-\one_{s>K}/n)+f(D_b-\rho)
+   +\alpha\one_{Z(A)}\notag\\
+ &+u/N+\one_{s>K}(16Q/n^4+N^{-2}).\label{conditional}
+\end{align}
+For squares the two subtractions of $1/q$ remove the trivial
+character with its respective coefficients. If $Z(A)$ holds then
+$D=D_b=1$ and $Q=n^3$. In this case the right side is at least one
+for rectangles and at least $1-1/q$ for squares, as required.
+
+Suppose the following nonnegative bounds hold for the smaller
+matrices, always with $m-1$ columns.
+\begin{itemize}
+\item After a merger of any two distinct rows $i,j$ of $A$, the
+bound on $\beta$ is $A_*+t_*\,\ell(w_i,w_j)$ with $t_*\ge0$ and
+$\ell(x,y)=x+y-\min(B,x+y)$.
+\item For $A$ itself the bound is $C_*$.
+\item When $s>K$, after removing any three distinct rows of $A$
+the bound is $T_*$. In this case the excess $k-2$ is positive.
+\end{itemize}
+
+For any distribution $b'$ on the rows, the merger implication gives
+\[
+ \E_A D_{b'}-\rho\le A_*+t_*\sum_{i,j}b'_i b'_j\ell(w_i,w_j)
+                      +\sum_i(b'_i)^2.
+\]
+In the square case we applied the smaller square estimate at zero.
+The inequality $(B-x)(B-y)\ge0$ gives $\ell(x,y)\le xy/B$.
+Thus uniform sampling costs at most $1/(\eta^2B)$ in expected lost
+weight by~\eqref{interior}. Sampling from $b$ costs at most $B$,
+and its diagonal probability is at most $2B/N$.
+By Lemma~\ref{block}, for $s>K$ we have $\E_A Q\le3n^2+n^3T_*$,
+counting triples with repeated indices separately.
+
+With $F_k=\one_{s\le K}/n$, averaging~\eqref{conditional} now gives
+\begin{align}
+ \beta(X)\le{}&(1-\alpha)A_*+\alpha C_*+F_k
+     +\frac{t_*}{\eta^2B}+\omega(t_*B+2B/N)\notag\\
+ &+\frac uN+\frac{16}{n}T_*+\frac{48}{n^2}+\frac1{N^2}.\label{step}
+\end{align}
+For $s\le K$ one may choose any nonnegative $T_*$. The term $F_k$
+is absent for $s>K$ because the subtraction in~\eqref{long} pays
+for the whole uniform diagonal.
+
+\section{Closing the induction}
+
+We construct a bound that is valid down to zero columns. Put
+\[
+ \tau=\frac1{\eta N},\qquad J=\frac{100}{c},\qquad
+ a=\frac{\eta}{4(J+4)},\qquad
+ V_k=\max\left(0,\log\frac{K+1}{k+1}\right).
+\]
+Define
+\begin{align*}
+ H(n,k)&=\eta\lambda N-\lambda n+\eta\lambda(N-k)
+    +(1+20\eta)\log\frac{N+1}{k+1}+JV_k,\\
+ Y(n,k)&=e^{aH(n,k)},\qquad L_k=\frac{JV_k}{\eta N\lambda}.
+\end{align*}
+The logarithm in $H$ compensates for a loss of one row in a merger.
+The additional term $JV_k$ handles the weaker estimate near a square.
+We use $L_k$ to pay for $F_k$.
+
+\begin{lemma}\label{drift}
+In the range~\eqref{interior}, for all sufficiently large $N$,
+\begin{align*}
+ (1-\alpha)Y(n-1,k)+\alpha Y(n,k+1)&\le Y(n,k),\\
+ (1-\alpha)L_k+\alpha L_{k+1}+F_k&\le L_k.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Write $d_k=\log((k+2)/(k+1))$ and
+\[
+ \Delta=H(n,k)-H(n,k+1)
+ =\eta\lambda+(1+20\eta)d_k+J(V_k-V_{k+1}).
+\]
+We have $1/(s+1)\le d_k\le1/s$ and $0\le V_k-V_{k+1}\le d_k$,
+with equality in the upper bound for $s\le K$. We shall use
+\begin{equation}\label{dr}
+ (1-\alpha)(1+\eta)\lambda\le\alpha(1-\eta)\Delta.
+\end{equation}
+When $s\le K$, we have $f\le\omega\le\eta/4$ for large $N$, whence
+\[
+ \alpha J(V_k-V_{k+1})=(1-f)c\lambda sJd_k\ge20\lambda.
+\]
+This gives~\eqref{dr} and
+$\alpha(L_k-L_{k+1})\ge1/n$. For $s>K$ the latter claim with
+right side $F_k=0$ follows from monotonicity.
+
+For $s>K$ write $r=r_k$. From $e^x\ge1+x$ we have
+$r\lambda(1-\eta)^2s\le1-r$. Since $s+1\le(1+\eta)s$ and
+$(1+\eta)^2\le(1-\eta)^4(1+20\eta)$ for $\eta\le1/1000$, this gives
+\[
+ r(1+\eta)\lambda\le(1-r)(1-\eta)^2(1+20\eta)d_k.
+\]
+Use $1-\alpha=r+f(1-r)$ and
+$f(1+\eta)\le (1-f)(1-\eta)\eta$ to obtain~\eqref{dr}.
+
+Finally $0\le\Delta\le J+4$, so $a\Delta,a\lambda\le\eta/4$.
+On this interval $e^x\le1+(1+\eta)x$ and
+$e^{-x}\le1-(1-\eta)x$, by comparison with $(1-x)^{-1}$ and
+$(1+x)^{-1}$ respectively. The two ratios in the first inequality
+of the lemma are $e^{a\lambda}$ and $e^{-a\Delta}$. Thus
+\eqref{dr} proves the required bound.
+\end{proof}
+
+To cover all remaining terms put
+\begin{align*}
+ b_0&=\frac1{\eta^3 B}+\omega(B/\eta+2B)+u+
+           \frac{48}{\eta^2N}+\frac1N,\\
+ b_1&=b_0+3B\tau+\frac{2J}{\eta N\lambda},\\
+ P(n,k,M)&=Y(n,k)+L_k+\tau(N-M)+b_1,\qquad E_m=e^{100\tau m}.
+\end{align*}
+We claim that throughout the family,
+\begin{equation}\label{bound}
+ \beta(X)\le E_m P(n,k,M).
+\end{equation}
+If $n\le\eta N$, then $H(n,k)\ge0$ since $k\le n\le N$.
+If $M\le(1-\eta)N$, then $\tau(N-M)\ge1$. Either case gives a
+trivial bound. At $m=0$ the rectangular event is impossible and
+the empty square is already covered.
+
+Proceed by induction on $m$ in the remaining range. Apply
+Lemma~\ref{two} before exposing the column. Set $E=E_{m-1}$ and use
+\[
+ A_*=E P(n-1,k,M),\qquad t_*=E\tau,\qquad
+ C_*=E P(n,k+1,M),\qquad T_*=2E P(n,k,M).
+\]
+Merging decreases $M$ by exactly $\ell(w_i,w_j)$, so the first
+two bounds follow from induction. For the third, deleting three
+rows removes at most $3B$ weight. We have
+\[
+ Y(n-3,k-2)\le2Y(n,k),\qquad
+ L_{k-2}\le L_k+\frac{2J}{\eta N\lambda}
+ \quad (k\ge2).
+\]
+Indeed the increase of $aH$ is at most $a(3\lambda+2(J+4))\le
+5\eta/4$, and each step changes $V_k$ by at most one. The last
+two terms of $b_1$ cover the extra cost in $L$ and the lost weight.
+This proves the claimed bound $T_*$.
+
+Write $P=P(n,k,M)$. By Lemma~\ref{drift} and $E\ge1$, the first
+three terms of~\eqref{step} total at most $EP$. The term involving
+$T_*$ is at most $32\tau EP$. All other terms together are at most
+$Eb_0/N\le\tau EP$ by~\eqref{interior}. Since
+$1+33\tau\le e^{100\tau}$, this proves~\eqref{bound}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At $m=n=M=N$ and $k=0$, the bound is
+\[
+ e^{100/\eta}\bigl(Y(N,0)+L_0+b_1\bigr).
+\]
+Here $V_0=\log(K+1)=o(\log N)$, so $L_0\to0$. Also $b_1\to0$
+since $B=\log N$, $\omega B\to0$ and $N\lambda\to\infty$. For large $N$, both $JV_0$ and $1$ are at
+most $\eta\log N$. Using $\log(N+1)\le\log N+1$ gives
+\[
+ H(N,0)\le\bigl((2\eta-1)(1+100\eta)+(1+20\eta)(1+\eta)+\eta\bigr)
+ \log N\le-\eta\log N.
+\]
+Thus $Y(N,0)\to0$. These estimates are independent of the entry
+laws and the target.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{graph}]
+Each perfect matching contributes a single product equal to one in
+the permanent of the incidence matrix, and every other permutation
+contributes zero. Reduction to $\F$ gives the count modulo $q$.
+The upper limit follows from Theorem~\ref{main} since the largest
+entry atom is $1-\min(p,1-p)$.
+
+For the lower limit, a nonzero residue requires every vertex on the
+first side to have a neighbor. These events are independent, so
+\[
+ 1-\Pr(M_n\equiv0\bmod q)
+ \le (1-(1-p)^n)^n\le\exp(-n(1-p)^n).
+\]
+Eventually $np\le\log n$, $p\le1/2$ and $2np^2\le1$.
+Since $\log(1-p)\ge-p-2p^2$ in this range, we have
+$n(1-p)^n\ge\exp(\log n-np-1)\to\infty$.
+\end{proof}
+
+\section{Formal verification}
+The Lean theorem \texttt{Independent.sharp\_threshold} states the
+uniform estimate and the graph limits using explicit product weights,
+an unsigned permutation sum and a count of permutations of a Boolean
+array. Its dependency closure contains all 274 named results in the
+proof map. Leanchecker replayed the 48 project modules. Nanoda
+checked two byte-identical exports containing 25,759 theorems,
+including dependencies, one from a fresh project build. The only
+axioms are propositional extensionality, classical choice and
+quotient soundness.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Es} L. Esperet, \emph{Antifactors in bipartite multigraphs},
+\href{https://arxiv.org/abs/2205.14904v2}{arXiv:2205.14904v2} (2026).
+\bibitem{G} F. Ghasemi, G. Gross and S. Kopparty,
+\emph{Permanental rank versus determinantal rank of random matrices
+over finite fields},
+\href{https://arxiv.org/abs/2512.03221v1}{arXiv:2512.03221v1} (2025).
+\bibitem{H} Z. Hunter, M. Kwan and L. Sauermann,
+\emph{Permanents of random matrices over finite fields},
+\href{https://arxiv.org/abs/2603.15856v1}{arXiv:2603.15856v1} (2026).
+\bibitem{K} M. M. Khodabandeh and I. Shinkar,
+\emph{Exponential equidistribution of the permanent in odd characteristic},
+\href{https://arxiv.org/abs/2612.20484v1}{arXiv:2612.20484v1} (2026).
+\bibitem{L} J. Lee, \emph{Sharp threshold for universality of cokernels
+of random matrices over finite fields},
+\href{https://arxiv.org/abs/2511.13070v2}{arXiv:2511.13070v2} (2026).
+\bibitem{O} S. Kopparty, Problem 9 in the problem session of
+\emph{Combinatorics}, Oberwolfach Rep. \textbf{14} (2017), no.~1,
+\href{https://doi.org/10.4171/OWR/2017/1}{p.~76}.
+\bibitem{S} S. Sun, Y. Yang and J. Zeng,
+\emph{Asymptotic uniformity of permanents of random matrices over
+finite fields of odd characteristic},
+\href{https://arxiv.org/abs/2608.06391v2}{arXiv:2608.06391v2} (2026).
+\bibitem{Sh} J. Shen, \emph{Sharp threshold for universality of
+rational canonical forms over a finite field},
+\href{https://arxiv.org/abs/2609.01413v2}{arXiv:2609.01413v2} (2026).
+\bibitem{P} \emph{A threshold for perfect matching counts modulo odd
+primes}, SolvedMath, manuscript 49, research draft (2026).
+\bibitem{U} \emph{Universality of the permanent over finite fields of
+odd order}, SolvedMath, manuscript 46, research draft (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
