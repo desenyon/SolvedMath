@@ -1,0 +1,235 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\set}[1]{\{#1\}}
+\date{28 December 2026. Research draft.}
+\title[Common list colorings]{An additive list bound for intersections of matroids}
+\hypersetup{pdftitle={An additive list bound for intersections of matroids}}
+\newcommand{\cl}{\operatorname{cl}}
+\begin{document}
+\begin{abstract}
+Suppose that $k$ matroids on the same finite set admit separate colorings
+with $q_1,\ldots,q_k$ colors. We prove that lists of size
+$1+\sum_i(q_i-1)$ suffice for a common coloring. This confirms the list
+bound suggested by Aharoni, Berger, Guo and Kotlar and extends the recent
+ordinary coloring theorem of Aharoni, Berger, Jo\'o, Kotlar and Ziv.
+Given the separate colorings, a polynomial number of independence queries
+suffices. A monochromatic circuit forces a simultaneous exchange in one
+matroid. The exchange changes the positions of elements in their own
+lists while preserving the sum of the positions. A discrete convex
+potential then gives strict progress.
+\end{abstract}
+\maketitle
+
+\section{The list bound}
+
+Let $M_1,\ldots,M_k$ be matroids on $E$, where $|E|=n$ and $k\ge 1$.
+A common coloring assigns a color to each element so that every color
+class is independent in every $M_i$. Write $\chi_\ell(\bigcap_i M_i)$
+for the least list size that guarantees such a coloring from arbitrary
+lists. A list is a finite set of distinct colors. The colors may be
+named in any fixed linear order.
+
+\begin{theorem}\label{main}
+For each $i$, suppose $E$ has a partition into $q_i\ge 1$ independent
+sets of $M_i$, allowing empty parts. Set
+\[
+ D=\sum_{i=1}^k(q_i-1),\qquad B=n(D+1),\qquad T=nD(2B+1).
+\]
+If $|L_x|\ge D+1$ for each $x\in E$, there is a common coloring
+$c$ with $c(x)\in L_x$ for every $x$. Given the separate partitions,
+one can obtain the coloring in $T$ rounds of $kn^2$ independence
+queries each.
+\end{theorem}
+
+Taking the $q_i$ to be the individual chromatic numbers for nonempty
+$E$ gives
+\[
+ \chi_\ell\Bigl(\bigcap_i M_i\Bigr)
+ \le 1+\sum_i\bigl(\chi(M_i)-1\bigr)
+ \le k\max_i\chi(M_i).
+\]
+Aharoni, Berger, Guo and Kotlar \cite[\S2]{ABGK} suggested the last
+bound for lists after proving it for partition matroids. Their
+Corollary~7.2 gives the factor $2k-1$ in general. Their numbered
+Conjecture~7.4 concerns ordinary coloring. For two matroids our bound
+is $q_1+q_2-1$, improving the list bound $q_1+q_2$ of Berger and
+Guo \cite[Theorem~1.5]{BG}. Garami \cite[Theorem~1.1]{G} exhibits a
+pair with common chromatic number two and list chromatic number three.
+
+Aharoni, Berger, Jo\'o, Kotlar and Ziv \cite[Theorem~2.1]{ABJKZ}
+proved the additive bound for ordinary coloring. We use their idea of
+adding the indices of parts. For lists, two elements with different
+index sums can receive the same color. We exploit equality of the
+colors by choosing a separate convex function for each list.
+Arndt, Geelen and Swamy \cite[Theorems~1.1 and~1.3]{AGS} give algorithms
+for ordinary coloring under tensor product hypotheses. Our query bound
+uses only independence in the original matroids.
+
+\section{Exchanges within a single color}
+
+Number the parts of partition $i$ by $0,\ldots,q_i-1$. Let $p_i(x)$
+be the part containing $x$. During an exchange we change one partition
+and keep its parts independent. For now fix that partition, suppress
+its index, and write $M$ for its matroid and $p$ for its part function.
+Define
+\[
+ I_x=\{z:p(z)=p(x)\}, \qquad J_x=I_x\setminus\{x\}.
+\]
+Fix a class $A$ of a tentative coloring. Draw the arc $x\to y$ on $A$
+if $p(x)\ne p(y)$ and $J_x\cup\{y\}$ is independent. In particular,
+for distinct $x,y\in A$,
+\begin{equation}\label{block}
+ x\not\to y\quad\Longrightarrow\quad y\in\cl_M(J_x).
+\end{equation}
+Indeed, if the two parts coincide then $y\in J_x$. Otherwise the
+failed insertion puts $y$ in the closure of the independent set $J_x$.
+
+A move consists of a nonempty $S\subseteq A$ and a permutation $f$ of
+$S$ such that for every $y\in S$, the only out-neighbor of $f(y)$
+in $S$ is $y$. We extend $f$ by the identity off $S$.
+
+\begin{lemma}\label{move}
+If $A$ is dependent, there is a move. For every move the new part
+function $p'=p\circ f$ has independent parts.
+\end{lemma}
+
+\begin{proof}
+Take a circuit $C\subseteq A$. Each $x\in C$ has an out-neighbor in
+$C$. Otherwise \eqref{block} gives
+$C\setminus\{x\}\subseteq\cl_M(J_x)$, so $x\in\cl_M(J_x)$ by the
+circuit property. This contradicts independence of $I_x$.
+
+Choose an inclusion-minimal nonempty subset $S$ of $A$ in which every
+vertex has an out-neighbor. For $y\in S$, the set $S\setminus\{y\}$ is
+nonempty since there are no loops. By minimality some vertex $f(y)$
+in that set has no out-neighbor there. It must point to $y$ and to
+no other vertex of $S$. Distinct $y$ require distinct $f(y)$, giving
+a permutation by finiteness.
+
+Now take any move. If a new part contains a circuit $C'$, then $C'$
+contains some $y\in S$, since the elements outside $S$ retained their
+parts. Put $x=f(y)$. The arc $x\to y$ puts $y$ outside $\cl_M(J_x)$.
+We claim that every other member $z$ of $C'$ belongs to $\cl_M(J_x)$.
+If $z\notin S$, then $z\in I_x$ and $z\ne x$, as $x\in S$.
+If $z\in S$, then $p(f(z))=p(x)$ and the arc $f(z)\to z$ gives
+$p(z)\ne p(x)$. Thus $z\ne x$. The only out-neighbor of $x$ in $S$
+is $y$, so \eqref{block} applies to $z$. This proves the claim.
+The circuit $C'$ now puts $y$ in $\cl_M(J_x)$, a contradiction.
+\end{proof}
+
+\section{A potential for unequal lists}
+
+Retain the first $D+1$ colors of each list. Replace each retained
+color by the number of distinct smaller colors in the union of the
+retained lists. The same color gets the same number everywhere.
+Write $\ell_x(0)<\cdots<\ell_x(D)$ for the resulting ranks, each
+bounded by $B$. With the current partitions set
+\[
+ t_x=\sum_i p_i(x),\qquad c_x=\ell_x(t_x).
+\]
+The tentative rank $c_x$ always specifies an entry of the original
+list since $0\le t_x\le D$.
+
+\begin{lemma}\label{tangent}
+For $0\le t\le D$ put
+\[
+ F_x(t)=\sum_{0\le j<t}\bigl(2\ell_x(j)+1\bigr).
+\]
+For any two distinct positions $t,u$,
+\[
+ F_x(u)-F_x(t)>2\ell_x(t)(u-t).
+\]
+\end{lemma}
+\begin{proof}
+When $u>t$, every increment from $t$ to $u$ is at least
+$2\ell_x(t)+1$. When $u<t$, every increment from $u$ to $t$ is at
+most $2\ell_x(t)-1$. Subtracting those increments gives the strict
+inequality in the other direction of travel as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In each round ask whether
+\[
+ \{z:p_i(z)=p_i(x),\ z\ne x\}\cup\{y\}
+ \quad\text{is independent in }M_i
+\]
+for every triple $(i,x,y)$. The answers determine all the arcs in
+each rank class for each matroid. If a move exists, perform any one
+of them. Otherwise leave all partitions unchanged. The choices can
+be fixed as functions of the current partitions and the table of
+answers. No circuit oracle is needed.
+
+By Lemma~\ref{move} the partitions remain valid. Consider a move on
+$S$ in partition $i$, and denote the new positions by $t'_x$. For
+$x\in S$,
+\[
+ t'_x-t_x=p_i(f(x))-p_i(x)\ne 0.
+\]
+These differences sum to zero on $S$, and positions off $S$ stay
+fixed. All the old ranks on $S$ have a common value $a$. Consequently
+Lemma~\ref{tangent} gives
+\[
+ \sum_x F_x(t'_x)-\sum_x F_x(t_x)
+ > 2a\sum_{x\in S}(t'_x-t_x)=0.
+\]
+The potential is an integer between $0$ and $nD(2B+1)=T$. If a move
+were available after $T$ rounds, every previous round would also have
+made a move, since a state without a move stays fixed. One more move
+would exceed the bound. Thus after $T$ rounds every rank class is
+independent in every matroid by Lemma~\ref{move}. Reading the selected
+entries in the original lists gives the required common coloring.
+\end{proof}
+
+\subsection*{Formal verification}
+The accompanying Lean development proves the list statement and the
+oracle protocol. In \texttt{Independent.protocol} the transition and
+output functions are chosen before the matroids. Each transition has
+access to the current partitions and one table of independence answers.
+The bound counts queries given the initial partitions. It excludes
+the cost of finding those partitions and makes no running-time claim
+for computation between queries.
+
+\begin{thebibliography}{5}
+\raggedright
+\bibitem{ABGK} R. Aharoni, E. Berger, H. Guo and D. Kotlar,
+\href{https://doi.org/10.1007/s00493-025-00178-8}{\emph{Coloring, list
+coloring, and fractional coloring in intersections of matroids}},
+Combinatorica \textbf{45} (2025), article 46.
+\bibitem{ABJKZ} R. Aharoni, E. Berger, A. Jo\'o, D. Kotlar and R. Ziv,
+\href{https://arxiv.org/abs/2612.35205v1}{\emph{The chromatic number
+of the intersection of matroids}}, arXiv:2612.35205v1 (2026).
+\bibitem{AGS} S. Arndt, J. Geelen and C. Swamy,
+\href{https://arxiv.org/abs/2612.37264v1}{\emph{Improved guarantees for
+matroid-intersection coloring using tensor products}},
+arXiv:2612.37264v1 (2026).
+\bibitem{BG} E. Berger and H. Guo,
+\href{https://arxiv.org/abs/2407.09160v2}{\emph{Coloring the intersection
+of two matroids}}, arXiv:2407.09160v2 (2025).
+\bibitem{G} B. Garami,
+\href{https://arxiv.org/abs/2610.07318v1}{\emph{A note on the list
+chromatic number of two matroids}}, arXiv:2610.07318v1 (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

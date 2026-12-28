@@ -1,0 +1,21 @@
+import Fidelity
+#print axioms Paint.common
+#print axioms Independent.protocol
+#print axioms Independent.list_coloring
+#print axioms Independent.resolution
+#print axioms Paint.tangent
+#print axioms Paint.limit
+#print axioms Paint.upper
+#print axioms Paint.ground
+#print axioms Paint.blocked
+#print axioms Paint.no_move
+#print axioms Paint.transfer
+#print axioms Paint.balance
+#print axioms Paint.conserve
+#print axioms Paint.gain
+#print axioms Paint.live_move
+#print axioms Paint.ordered
+#print axioms Paint.compress
+#print axioms Paint.policy
+#print axioms Paint.progress
+#print axioms Paint.finish

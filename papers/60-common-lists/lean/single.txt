@@ -1,0 +1,5 @@
+Independent.resolution as the sole export root
+4369 theorems in the dependency closure
+20 of 20 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 37cb302ca405452ff4daf32386040eaee95a90a0e531064071570b757751a009
