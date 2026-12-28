@@ -151,6 +151,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 45](papers/45-sharp-exponent/) uses Lean 4.35.0. The [proof](papers/45-sharp-exponent/lean/SharpExponent.lean) gives the exact exponential rate of convergence to uniformity over every fixed finite field of odd order. The [independent statement](papers/45-sharp-exponent/lean/Fidelity.lean) spells out the permutation sum, normalized counts, finite lower bound, eventual upper bound and root limit for every sequence of targets. The [verification record](papers/45-sharp-exponent/#verification) covers all 132 named results from one root, 19 module replays and two byte-identical exports accepted by Nanoda.
 
+## Permanent universality manuscript 46
+
+[Paper 46](papers/46-permanent-universality/) uses Lean 4.35.0. The [proof](papers/46-permanent-universality/lean/Universality.lean) treats nonconstant iid entries over odd prime fields and a wider class of independent entries. The [independent statement](papers/46-permanent-universality/lean/Fidelity.lean) gives the product weights, permutation sum, support hypotheses and strict comparison with the limiting product in the question. The [verification record](papers/46-permanent-universality/#verification) covers 157 named results from one root, 24 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

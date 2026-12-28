@@ -53,6 +53,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/98fcdb84b2a82e76b383985257b54e3aed4349ae) | **43** [A sharp rank threshold for sign matrices with zero permanent](papers/43-zero-rank/main.pdf) | [Rank and vanishing](papers/43-zero-rank/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/2ce6c0658ac419983e05322d4f729db493b3790b) | **44** [A dyadic local limit theorem for the permanent of a random sign matrix](papers/44-dyadic-law/main.pdf) | [Dyadic residues](papers/44-dyadic-law/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/a3b3b30b62c08736ddccd0157fcf664f03c47748) | **45** [The sharp exponent for permanent equidistribution over finite fields](papers/45-sharp-exponent/main.pdf) | [Sharp exponent](papers/45-sharp-exponent/#proof-guide) |
+| [2026-12-28](https://github.com/desenyon/SolvedMath/commit/fa88e5b1381df6be24f18ab50250a34587164afd) | **46** [Universality of the permanent over finite fields of odd order](papers/46-permanent-universality/main.pdf) | [Universality](papers/46-permanent-universality/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -105,5 +106,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **43** [A sharp rank threshold for sign matrices with zero permanent](papers/43-zero-rank/main.pdf) | Sharp uniform threshold, exact ranks at orders with one missing binary digit and the nonsingular criterion. |
 | Pending review | **44** [A dyadic local limit theorem for the permanent of a random sign matrix](papers/44-dyadic-law/main.pdf) | Explicit bound for every residue and a relative local limit for growing powers of two. |
 | Pending review | **45** [The sharp exponent for permanent equidistribution over finite fields](papers/45-sharp-exponent/main.pdf) | Exact exponential rate for all point probabilities of the permanent over each fixed odd finite field. |
+| Pending review | **46** [Universality of the permanent over finite fields of odd order](papers/46-permanent-universality/main.pdf) | Asymptotic uniformity for nonuniform entries over odd finite fields under a common overlap condition. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 and 45 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45 and 46 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
