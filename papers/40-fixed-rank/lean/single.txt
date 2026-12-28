@@ -1,0 +1,5 @@
+Independent.fixed_rank as the sole export root
+39307 theorems in the dependency closure
+94 of 94 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 64452f5cca8aa755c2e5a55782835f7a9518f8bdbb1735b6c118c30c9171762e

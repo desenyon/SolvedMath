@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p .lake
+file=.lake/full-closure.ndjson
+lake env "$(lean --print-prefix)/bin/leanexport" Fidelity -- Fixed.shift_log Fixed.cost_le Fixed.harmonic_bound Fixed.rank_bound Independent.domain_iff Independent.fixed_rank Fixed.Test.integrate Fixed.val_scale Fixed.Test.average Fixed.mix_pos Fixed.mix_const Fixed.mix_zero Fixed.normal_int Fixed.normal_total Fixed.normal_pos Fixed.J_range Fixed.gaussian_shift Fixed.J_blur Fixed.block_range Fixed.block_blur Fixed.mix_blur Fixed.radius_scale Fixed.Test.integrated_bound Fixed.Test.bound Fixed.across_ok Fixed.across_rank Fixed.exponent_sum Fixed.product_eq Fixed.BoundedAtTwo.test Fixed.damp_range Fixed.acts_closed Fixed.acts_convex Fixed.projected_eq Fixed.projected_pos Fixed.projected_mul Fixed.acts_dist Fixed.frame Fixed.halfspace Fixed.shape_pos Fixed.g_meas Fixed.g_nonneg Fixed.g_alt Fixed.g_int Fixed.g_total Fixed.g_zero Fixed.g_weight Fixed.e_range Fixed.icc_mul Fixed.integrated Fixed.Test.mass_ineq Fixed.diff_le Fixed.diff_int Fixed.diff_eval Fixed.mass_log Fixed.base_eq Fixed.base_deriv Fixed.damp_deriv Fixed.base_damp_lim Fixed.base_zero Fixed.base_inf Fixed.heat_range Fixed.mass_step Fixed.bell_int Fixed.bell_sub Fixed.bell_swap Fixed.bell_square Fixed.bell_eval Fixed.g_laplace Fixed.offset Fixed.g_succ Fixed.shifted_range Fixed.shifted_int Fixed.shifted_inner Fixed.shifted_point Fixed.shifted_outer Fixed.subordination Fixed.Test.start Fixed.Test.step Fixed.Test.all Fixed.radial_eq Fixed.inc_eq Fixed.inc_prod Fixed.step Fixed.val_mixed Fixed.Test.one Fixed.Good.split Fixed.acts_zero Fixed.Acts.add Fixed.Acts.smul Fixed.acts_sep Fixed.acts_abs Ratios.decomp Ratios.plane_spectral Ratios.normalized_of_plane > "$file"
+sha256sum "$file"
+python3 traceExport.py "$file"
+bash nanoda.sh "$file"

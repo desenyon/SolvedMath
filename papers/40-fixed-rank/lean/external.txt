@@ -1,0 +1,4 @@
+f34fac65fbb29fe668796b320b73987d85644d08a8646d5e4208fc047e48dd48  .lake/full-closure.ndjson
+94 requested 39307 theorems in closure 0 missing [] {'Quot.sound', 'Classical.choice', 'propext'}
+Checking all exported declarations with nanoda
+nanoda accepted the export

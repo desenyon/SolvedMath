@@ -1,0 +1,20 @@
+name = "fixedRank"
+version = "1.0.0"
+defaultTargets = ["FixedRank"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "R"
+
+[[lean_lib]]
+name = "FixedRank"
+
+[[lean_lib]]
+name = "F"
+
+[[lean_lib]]
+name = "Fidelity"

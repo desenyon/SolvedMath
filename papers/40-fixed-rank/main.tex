@@ -1,0 +1,358 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pair}[1]{\langle\alpha,#1\rangle}
+\date{28 December 2026. Research draft.}
+\title[Rank bounds for Lorentzian ratios]{Rank bounds for normalized ratios of Lorentzian matrices}
+\hypersetup{pdftitle={Rank bounds for normalized ratios of Lorentzian matrices},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+For a positive Lorentzian matrix of rank at most $r\ge3$ with unit
+diagonal, every normalized reduced bounded ratio is at most
+$\e^2(r-1)$, independently of the matrix order. This answers a question
+of Jung. More precisely, for rank at most $2l+2$ the bound is
+$2\exp(2\sum_{j=0}^{l-1}(2j+1)^{-1})$. The proof starts from binary
+cut inequalities. Gaussian averaging smooths the points separately,
+and a common gamma variable determines the scale. A change of variables
+then gives an exponential kernel whose logarithmic integral accounts
+for the odd harmonic sum. Both bounds are formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{The rank parameter}
+
+Write $\cL_n$ for the real symmetric matrices of order $n$ with
+strictly positive entries, diagonal one and at most one positive
+eigenvalue, counted with multiplicity. For real exponents
+$\alpha=(\alpha_{ij})_{i<j}$ put
+\[
+ R_\alpha(P)=\prod_{i<j}P_{ij}^{\alpha_{ij}},\qquad
+ \pair D=\sum_{i<j}\alpha_{ij}D_{ij}.
+\]
+A reduced bounded ratio has $R_\alpha$ bounded above on $\cL_n$.
+The normalization of Huang, Huh, Soskin and Wang \cite{H} is
+$\sum_{i<j}\alpha_{ij}=-1$.
+
+At rank two, Vaseghi \cite{V} obtained the upper bound two.
+Zhou \cite{Z} found a rank-three example above two. The order-seven
+examples of Baldi and Kummer \cite{BK} and Tang and Wang \cite{TW}
+also bear on the failure of the proposed value two. The question
+of an absolute constant across ranks and orders \cite[footnote 3]{H}
+has a negative answer in the companion draft \cite{U}.
+Jung \cite[question (b)]{J} asks whether the supremum remains finite
+at each fixed rank, in particular at rank three.
+
+\begin{theorem}\label{main}
+Suppose $\sum_{i<j}\alpha_{ij}=-1$ and $R_\alpha$ is bounded above on
+the matrices of rank at most two in $\cL_n$. For $P\in\cL_n$ and
+any integer $l\ge0$,
+\begin{equation}\label{harm}
+ \operatorname{rank}P\le2l+2
+ \quad\Longrightarrow\quad
+ R_\alpha(P)\le 2\exp\left(2\sum_{j=0}^{l-1}\frac1{2j+1}\right).
+\end{equation}
+In particular, for every integer $r\ge3$ and $\operatorname{rank}P\le r$,
+\begin{equation}\label{linear}
+ R_\alpha(P)\le\e^2(r-1).
+\end{equation}
+\end{theorem}
+
+All normalized reduced bounded ratios meet the hypothesis. Formula
+\eqref{harm} recovers the known bound at $l=0$ and gives $2\e^2$
+at ranks three and four. We do not claim sharpness in higher ranks.
+
+The key step is a cut inequality for an exponential of a Euclidean
+distance with two additional terms under the square root. Integrating
+that inequality gives the entrywise logarithm of $P$ plus a constant.
+The normalization makes this constant exactly the price of our bound
+on $\log R_\alpha$.
+
+\section{Coordinates and the cut inequalities}
+
+\begin{lemma}\label{coords}
+If $P\in\cL_n$ has rank at most $p+2$ and $n\ge1$, there are
+$x_i\in\R^p$ and $y_i>0$ such that
+\begin{equation}\label{coord}
+  2P_{ij}y_i y_j=y_i^2+y_j^2+\|x_i-x_j\|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The unit diagonal guarantees a positive eigenvalue. By spectral
+decomposition, padding by zeros if necessary, we can write
+\[
+ P_{ij}=w_i w_j-z_i z_j-u_i\cdot u_j,\qquad u_i\in\R^p.
+\]
+Put $b_i=w_i+z_i$, $c_i=w_i-z_i$. Then
+$b_i c_i=1+\|u_i\|^2$, so $b_i\ne0$. Substitution in
+$2P_{ij}=b_i c_j+c_i b_j-2u_i\cdot u_j$ gives
+\[
+ \frac{2P_{ij}}{b_i b_j}=
+ \frac1{b_i^2}+\frac1{b_j^2}+
+ \left\|\frac{u_i}{b_i}-\frac{u_j}{b_j}\right\|^2.
+\]
+Thus $b_i b_j>0$. Take $x_i=u_i/b_i$ and $y_i=1/|b_i|$.
+\end{proof}
+
+For $S\subseteq\{1,\ldots,n\}$ let $\delta_S(i,j)$ be one if exactly
+one index belongs to $S$ and zero otherwise. Boundedness in rank at
+most two implies
+\begin{equation}\label{cut}
+ \pair{\delta_S}\le0\qquad\text{for every }S.
+\end{equation}
+Indeed the matrix with entries $\exp(t\delta_S(i,j))$, $t\ge0$, has
+at most two distinct rows. For the sign vector $z$ of the partition,
+the matrix is
+\[
+ \tfrac12(1+\e^t)\one\one^\top-\tfrac12(\e^t-1)zz^\top.
+\]
+It is nonpositive on $\one^\perp$ and belongs to $\cL_n$. Taking $t$
+arbitrarily large proves \eqref{cut}. This direction of the cut
+criterion in \cite{H} suffices.
+
+For a kernel $H$ on the indices consider the condition
+\begin{equation}\label{test}
+ \sum_{i<j}\alpha_{ij}
+   (w_i+w_j-2w_iw_jH_{ij})\le0
+   \qquad(0\le w_i\le1).
+\end{equation}
+
+\begin{lemma}\label{euclid}
+Under \eqref{cut}, the kernel $H_{ij}=\exp(-2\|x_i-x_j\|)$ satisfies
+\eqref{test} for arbitrary $x_i\in\R^p$.
+\end{lemma}
+\begin{proof}
+The all-ones kernel satisfies \eqref{test}. For binary $w$ this is
+\eqref{cut}, and the expression is affine in each coordinate separately.
+Whenever $H$ satisfies \eqref{test}, replacing its entries across a cut
+by zero preserves the condition. Apply \eqref{test} twice, restricting
+$w$ first to $S$ and then to its complement, and add. By interpolation
+one may therefore multiply the entries across a cut by any number
+in $[0,1]$.
+
+Consider all arrays $D$ for which entrywise multiplication by
+$\exp(-tD)$ preserves \eqref{test} for every $t\ge0$ and every
+admissible $H$. They form a closed convex cone. Composition gives
+addition, rescaling $t$ gives positive homogeneity, and each defining
+inequality is closed in $D$. The preceding argument puts every
+$\delta_S$ in the cone. The distances $|a_i-a_j|$ for real numbers
+$a_i$ are sums of cuts weighted by the gaps between consecutive
+distinct values.
+
+Now average $|\langle z,x_i-x_j\rangle|$ over $z$ in the Euclidean
+ball of radius two about the origin. The average belongs to the cone.
+Rotation invariance and homogeneity give a common multiple of
+$\|x_i-x_j\|$, with positive multiplier in positive dimension since a
+nonzero projection is nonzero on an open subset of the ball.
+In dimension zero all distances vanish. Applying the resulting
+multiplier with $t=2$ to the all-ones kernel proves the lemma.
+\end{proof}
+
+\section{Independent smoothing and a common scale}
+
+Write
+\[
+ \theta_p=(p+1)/2,\qquad
+ g_p(v)=\frac{\e^{-v}v^{\theta_p-1}}{\Gamma(\theta_p)}
+ \quad(v>0),\qquad
+ m_p(a)=\int_0^\infty g_p(v)\e^{-a^2/v}\,\dd v .
+\]
+We will use the identity
+\begin{equation}\label{laplace}
+ \int_0^\infty g_0(w)\e^{-D/w}\,\dd w=\e^{-2\sqrt D}
+ \qquad(D\ge0).
+\end{equation}
+For $D=b^2>0$ put $w=u^2$. In the integral of
+$\exp(-u^2-b^2/u^2)$ over $u>0$, substitution of $b/u$ for $u$
+leaves the value unchanged and inserts the factor $b/u^2$.
+Adding the two expressions allows the substitution $z=u-b/u$,
+whose derivative is $1+b/u^2$. The Gaussian integral gives
+\eqref{laplace}. At $D=0$ it is normalization.
+
+\begin{lemma}\label{smooth}
+For any $x_i\in\R^p$ and any nonnegative numbers $B_{ik}$, the kernel
+\begin{equation}\label{smoothker}
+ \int_0^\infty g_0(w)
+ \prod_{k=1}^p\left[
+ \sqrt{\frac{w}{w+B_{ik}+B_{jk}}}
+ \exp\left(-\frac{(x_{ik}-x_{jk})^2}{w+B_{ik}+B_{jk}}\right)
+ \right]\dd w
+\end{equation}
+satisfies \eqref{test}, assuming \eqref{cut}.
+\end{lemma}
+\begin{proof}
+Start with $B=0$ and use \eqref{laplace} and Lemma~\ref{euclid}.
+Average one coordinate of one point by replacing $x_{ik}$ by
+$x_{ik}+cZ$, where $Z$ has density $\e^{-z^2}/\sqrt\pi$.
+Completing the square gives, for $A>0$,
+\[
+ \E\exp\left(-\frac{(u+cZ)^2}{A}\right)
+   =\sqrt{\frac A{A+c^2}}\exp\left(-\frac{u^2}{A+c^2}\right).
+\]
+For a pair containing $i$, the coefficient of $Z$ in the difference
+is $c$ or $-c$. The average adds $c^2$ to $B_{ik}$ in both cases.
+For pairs avoiding $i$ it changes nothing. The diagonal is unused in
+\eqref{test}. The factors lie in $[0,1]$, so the averages commute with
+integration. Repeating for each entry produces \eqref{smoothker}.
+\end{proof}
+
+\begin{lemma}\label{core}
+Assume \eqref{cut}. If $y_i>0$ and $x_i\in\R^p$, set
+$d_{ij}=\sqrt{y_i^2+y_j^2+\|x_i-x_j\|^2}$. Then
+\begin{equation}\label{coreineq}
+ \sum_{i<j}\alpha_{ij}\big(m_p(y_i)+m_p(y_j)-2\e^{-2d_{ij}}\big)\le0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $v>0$. In Lemma~\ref{smooth} use $B_{ik}=y_i^2/v$ for all $k$,
+and in \eqref{test} use $w_i=\exp(-y_i^2/v)$. Integrate with density
+$g_p(v)$. The first two terms give the indicated $m_p$ terms. For the
+product term write $s=y_i^2+y_j^2$ and $D=\|x_i-x_j\|^2$. We must
+evaluate
+\begin{equation}\label{double}
+ \int_0^\infty\!\!\int_0^\infty
+ g_p(v)g_0(w)\e^{-s/v}
+ \left(\frac w{w+s/v}\right)^{p/2}
+ \exp\left(-\frac D{w+s/v}\right)\dd w\,\dd v .
+\end{equation}
+Set $u=w+s/v$. The region becomes $u>0$, $v>s/u$.
+Reverse the order of integration and put $q=v-s/u$. These are two
+translations in the respective inner variables. The cancellations are
+\[
+ wv=uq,\qquad w+v+s/v=u+q+s/u,
+ \qquad
+ v^{(p-1)/2}w^{-1/2}(w/u)^{p/2}
+   =q^{(p-1)/2}u^{-1/2}.
+\]
+All integrands are nonnegative and \eqref{double} is finite.
+The new integrand is $g_p(q)g_0(u)\exp(-(s+D)/u)$. Integrating in
+$q$ gives a factor one, and \eqref{laplace} gives $\e^{-2d_{ij}}$.
+For $p=0$ one can also apply \eqref{laplace} directly since $D=0$.
+\end{proof}
+
+\section{The logarithmic integral}
+
+Write $S_l=\sum_{j=0}^{l-1}1/(2j+1)$, with $S_0=0$.
+
+\begin{lemma}\label{frul}
+For $a,b>0$ and $l\ge0$ the following integral converges absolutely and has value
+\begin{equation}\label{int}
+ \int_0^\infty\left(m_{2l}(at)-\e^{-2bt}\right)\frac{\dd t}{t}
+   =\log(b/a)+S_l.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{laplace}, $m_0(at)=\e^{-2at}$. The difference of the two
+exponentials is $O(t)$ at zero and decays exponentially at infinity.
+Frullani's integral gives \eqref{int} for $l=0$.
+
+To increase the dimension by two, use the identities
+\[
+ g_{p+2}(v)=v g_p(v)/\theta_p,\qquad
+ g_{p+2}'(v)=g_p(v)-g_{p+2}(v).
+\]
+Integrating by parts gives
+\[
+ m_{p+2}(x)-m_p(x)=
+ \frac1{\theta_p}\int_0^\infty g_p(v)\e^{-x^2/v}\frac{x^2}{v}\,\dd v .
+\]
+Indeed $g_{p+2}(v)\e^{-x^2/v}$ vanishes at both ends and
+$q\e^{-q}\le1$ for $q\ge0$ bounds the integral by $1/\theta_p$.
+Put $x=at$ and integrate with respect to $\dd t/t$. By nonnegativity
+we may integrate first in $t$. The substitution $z=a^2t^2/v$ gives
+\[
+ \int_0^\infty (m_{p+2}(at)-m_p(at))\frac{\dd t}{t}
+ =\frac1{2\theta_p}\int_0^\infty g_p(v)\,\dd v
+   \int_0^\infty \e^{-z}\,\dd z
+ =\frac1{p+1}.
+\]
+Adding these integrable increments for $p=0,2,\ldots,2l-2$
+proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The normalization forces $n\ge2$. Put $p=2l$ and take the coordinates
+of Lemma~\ref{coords}. Apply Lemma~\ref{core} to $tx_i,ty_i$ for
+$t>0$, so that $d_{ij}$ becomes $td_{ij}$. Integrate \eqref{coreineq}
+with respect to $\dd t/t$. For each pair, Lemma~\ref{frul} applies
+twice, once with $a=y_i$ and once with $a=y_j$, both with $b=d_{ij}$.
+The resulting coefficient of $\alpha_{ij}$ is
+\[
+ \log(d_{ij}/y_i)+\log(d_{ij}/y_j)+2S_l
+   =\log P_{ij}+\log 2+2S_l
+\]
+by \eqref{coord}. The finite sum therefore gives
+$\log R_\alpha(P)-\log 2-2S_l\le0$, proving \eqref{harm}.
+
+For $r\ge3$ take $l=\lfloor(r-1)/2\rfloor$. Then $l\ge1$ and
+$r\le2l+2$. For $j\ge1$, substituting $u=1/(2j+1)$ in
+$\log((1+u)/(1-u))\ge2u$ gives
+\[
+ \frac{2}{2j+1}\le\log(j+1)-\log j .
+\]
+Summation yields $2S_l\le2+\log l$. Thus \eqref{harm} bounds the
+ratio by $2\e^2 l\le\e^2(r-1)$, as claimed.
+\end{proof}
+
+
+\newpage
+\section{Formal verification}
+
+The Lean theorems \texttt{Fixed.harmonic\_bound} and
+\texttt{Fixed.rank\_bound} prove \eqref{harm} and \eqref{linear}
+under the rank-two test. The statement \texttt{Independent.fixed\_rank}
+uses boundedness on all of $\cL_n$. It counts the positive eigenvalues
+with multiplicity and writes out the products of real powers over
+strictly ordered pairs. Its constant is quantified before the matrix
+order and the exponent array. The integrals and bounds are exact.
+
+\begin{thebibliography}{9}
+\bibitem{BK} L. Baldi and M. Kummer, \emph{A note on bounded ratios},
+\href{https://arxiv.org/abs/2609.03934v1}{arXiv:2609.03934v1} (2026).
+\bibitem{H} D. Huang, J. Huh, D. Soskin and B. Wang,
+\emph{Bounded ratios for Lorentzian matrices},
+\href{https://arxiv.org/abs/2510.25030v3}{arXiv:2510.25030v3} (2026).
+\bibitem{J} H. C. Jung, \emph{The Catalan-constant limit of the Tang--Wang
+polygon lower bound for Lorentzian matrices},
+\href{https://doi.org/10.5281/zenodo.25646351}{Zenodo 25646351} (2026),
+\href{https://www.transoperability.com/research/1403/}{public abstract}.
+\bibitem{TW} H. Tang and L. X. W. Wang,
+\emph{Sharp optimal bounding constants of bounded ratios for
+Lorentzian matrices},
+\href{https://arxiv.org/abs/2612.38194v1}{arXiv:2612.38194v1} (2026).
+\bibitem{U} \emph{Unbounded optimal constants for normalized ratios of
+Lorentzian matrices}, SolvedMath research draft 39 (2026).
+\bibitem{V} S. Vaseghi, \emph{Sharp constants for bounded ratios of
+rank-two Lorentzian matrices},
+\href{https://doi.org/10.5281/zenodo.24346396}{Zenodo 24346396} (2026).
+\bibitem{Z} Q. Zhou, \emph{A rank-three counterexample to the uniform
+bound conjecture for bounded ratios of Lorentzian matrices},
+\href{https://doi.org/10.5281/zenodo.22030976}{Zenodo 22030976} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

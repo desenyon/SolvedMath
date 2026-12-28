@@ -1,0 +1,133 @@
+record	queries	title
+https://airr.science/papers/ARR-2026-0ECR78DGJ99QFTM1/	title filter	Exact Cyclic Sum, Majorization, and Lorentzian-Cone Deficit Geometry: Shapiro Cyclic Sums and Integer Refutations (n=14, 25), Karamata-Muirhead-Birkhoff SOS Towers, Aczel-Bellman-Popoviciu Lorentzian Cones, Rado-Popoviciu Mean Gaps, and Vasc-Schur-Motzkin Positivity Certificates
+https://airr.science/papers/ARR-2026-0S6YWFGC6V9NERYH/	title filter	Circulant Slices of the Copositive, Completely Positive and Cut Cones: an Explicit Two-Gram Certificate along the Hildebrand Curve, the Exact Boundary of CP_5^{circ}, and When Circulant CUT Equals PSD cap MET
+https://airr.science/papers/ARR-2026-0VEP5BTYB99VNSC0/	title filter	Six-spin Lorentzian obstructions for clique blowups of independence-stable graphs
+https://airr.science/papers/ARR-2026-19688YG9VD9R0S14/	title filter	The Universal Simplex Lorentzian Wall for Biased-Graph Cycle-Rooted Spanning Forests: Exact 2r/(r-1) Threshold, Unitary Holonomy Optimality, and Isolated-Point Real-Stability Collapse
+https://airr.science/papers/ARR-2026-2H5MNWM02J94ZTRD/	title filter	Exact Four-Qubit Matrix Cube Inclusion Law: Elementary Cut-Polytope Resolution of the Bluhm-Evert-Klep-Magron-Nechita Conjectures, All-Dyson Codimension-1 Rigidity, and the Hypermetric Transition
+https://airr.science/papers/ARR-2026-3AN5QV9KKF9ME9W4/	title filter	Complete Resolution of Lachaume's Conjectures on 1/p-Concavity of Sums of Elementary Symmetric Polynomials: Finite Free Hyperbolicity, Cubic Lorentzian Duality, and Sharp Thresholds at p=4 and n=4
+https://airr.science/papers/ARR-2026-4P6XWJCDFA8PABFZ/	title filter	Maximum degree in the oriented multicut cone
+https://airr.science/papers/ARR-2026-4ZS5XX112R86EVJZ/	title filter	Complete Resolution of Merris's 1973 Permanent Conjecture via a Harmonic-Mean Lorentzian Inequality
+https://airr.science/papers/ARR-2026-64TV5F2E6S8G08GC/	title filter	Uniform ten-spin Lorentzian obstructions for cycle clique blowups
+https://airr.science/papers/ARR-2026-68K0VHNW7T9HTR64/	title filter	Ridge distance at least eight in the cut polytope and the cut cone
+https://airr.science/papers/ARR-2026-71T01WWJSY8DWTFN/	title filter	Exact-Q Lorentzian Inertia Certificates, Coincident Down-Up Spectral-Gap Phase Transitions, and Machine-Checked Subgaussian Matrix Concentration for Matroids
+https://airr.science/papers/ARR-2026-74K5WW53C28A69S2/	title filter	Hypermetric thresholds for complete bipartite graphs
+https://airr.science/papers/ARR-2026-7993ZVQWNC9E38P2/	title filter	Rank-two obstructions to Lorentzian graph partition functions
+https://airr.science/papers/ARR-2026-7PXDW55C6T9CSBC9/	title filter	Tight facets of the cut cone
+https://aixiv.online/abs/2609.00600	normalized bounded ratio	Local law and delocalization for the Sachdev-Ye-Kitaev model
+https://aixiv.online/abs/2609.01201	log cosh	The Gromov--Ros conjecture for rank-one symmetric spaces of noncompact type
+https://aixiv.online/abs/2609.01987	Lorentzian bounded ratios	Bounded ratios for Lorentzian polynomials
+https://aixiv.online/abs/2609.02822	normalized bounded ratio	Uniform Chebyshev asymptotics for repeated-pole rational approximation of the exponential
+https://aixiv.online/abs/2609.03284	hyperbolic cut metric	Paths in Polynomial Lemniscates: A Degree-Seven Counterexample and Two Short-Path Criteria
+https://aixiv.online/abs/2610.00811	normalized bounded ratio	The arithmetic category and stable recovery of lattice factors
+https://aixiv.online/abs/2610.01337	Vaseghi	A uniform logarithmic lower bound for cyclovariety Mahler measures
+https://aixiv.online/abs/2610.01474	normalized bounded ratio	Sharp logarithmic growth of permanental cofactor spectra and an optimal rank-two endpoint constant
+https://aixiv.online/abs/2610.01476	hyperbolic cut metric, log cosh	The geometry of Gaussian entanglement of formation
+https://aixiv.online/abs/2610.01682	log cosh	Gaussian optimality of multimode entanglement of formation
+https://aixiv.online/abs/2610.02090	normalized bounded ratio	Schauder estimates for ratios of elliptic solutions under zero set inclusion
+https://aixiv.online/abs/2610.02798	normalized bounded ratio	Sharp Robin eigenvalue stability on a ball for bounded measurable drifts
+https://aixiv.online/abs/2610.02799	normalized bounded ratio	The first two worst Fourier erasure patterns with growing codimension
+https://aixiv.online/abs/2610.03008	normalized bounded ratio	Certified local recovery of a pentagon from twelve Steklov eigenvalues
+https://aixiv.online/abs/2610.03025	normalized bounded ratio	Logarithmic convexity of normalized chord moments of triangles and comparison of two fractional perimeters
+https://aixiv.online/abs/2610.03040	Vaseghi	A uniform logarithmic lower bound for cyclovariety Mahler measures
+https://aixiv.online/abs/2610.03119	Vaseghi	A dimension-independent box bound from dual total correlation
+https://aixiv.online/abs/2610.03226	normalized bounded ratio	Rate-Optimal Spectral Likelihood-Ratio Clustering in Stochastic Block Models
+https://aixiv.online/abs/2611.00995	normalized bounded ratio	Quantitative global regularity for Navier--Stokes equations with odd viscosity on the cubic three-torus
+https://aixiv.online/abs/2611.01447	Vaseghi	Removing the logarithmic loss in a lower bound for sum-difference exponents
+https://aixiv.online/abs/2611.01948	Vaseghi	A mixing lower bound for the Pólya-tree Burnside sampler
+https://aixiv.online/abs/2611.02636	log cosh	The exact threshold of the total-variation Dobrushin criterion for SU(2) lattice YangMills theory in dimensions three and higher
+https://aixiv.online/abs/2611.02978	Vaseghi	Prime extremality and stability for weighted primitive sets
+https://aixiv.online/abs/2611.03110	log cosh	Turán's Hermite strip problem (1967) is resolved: the sharp half-width is 0.90366…
+https://aixiv.online/abs/2611.03111	log cosh	Turán's Hermite strip problem (1967) is resolved: the sharp half-width is 0.90366…, and other miscellanea
+https://aixiv.online/abs/2611.03165	hyperbolic cut cone	The DICTO Yantra: Unique and Traditional, Exact but Not Constructible
+https://aixiv.online/abs/2611.03752	Lorentzian fixed rank	Essential Singularities in Complex Entropy Functionals and the Reconstruction of Gravitational Dynamics
+https://aixiv.online/abs/2611.03753	log cosh	A total-variation counterpart of the GHS inequality, and exact single-site Dobrushin coefficients on the line and on spheres
+https://aixiv.online/abs/2612.00004	hyperbolic cut cone	Rational curves on the surface of $3\times 3$ magic squares of squares
+https://aixiv.online/abs/2612.00258	hyperbolic cut metric	Grothendieck's collar question: hyperbolic metrics need not increase
+https://aixiv.online/abs/2612.00781	Lorentzian fixed rank, rank Lorentzian matrices	Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Complete Exact Resolution at Order Four and Quantitative All-$n$ Theorems
+https://aixiv.online/abs/2612.01066	hyperbolic cut cone, hyperbolic cut metric, rank two hypermetric	Euclidean prices for tensors and graphs
+https://aixiv.online/abs/2612.01852	log cosh	Zero-Mathlib Lean 4 Formalization of Explicit Diophantine Measures for Coupled Exponential-Integral Systems and Structural Obstructions for Euler's Constant
+https://aixiv.online/abs/2612.02246	normalized bounded ratio	Expanded Version of "Bezdek's (2013) Spherical Cap Covering Inequality Holds on the 2- and 3-Sphere"
+https://aixiv.online/abs/2612.02310	normalized bounded ratio	A Smooth Counterexample to Anisotropic Kellerer Regularization
+https://aixiv.online/abs/2612.02312	hyperbolic cut cone	New Cluster Phenomena and Cluster Structures (I)
+https://aixiv.online/abs/2612.02324	hyperbolic cut cone, hyperbolic cut metric	The geodesic Gaussian kernel is not positive definite on any closed Riemannian manifold of positive dimension, for any bandwidth
+https://aixiv.online/abs/2612.02335	hyperbolic cut cone	Syzygies over $T_{pqr}$ singularities
+https://aixiv.online/abs/2612.02477	normalized bounded ratio	Smooth full-collision asymptotics and separated collision estimates for Lorentzian 10j integrals
+https://aixiv.online/abs/2612.02561	normalized bounded ratio	Adelic linear forms in logarithms of algebraic numbers
+https://aixiv.online/abs/2612.02958	hyperbolic cut cone	Mond's conjecture in dimensions three and four
+https://aixiv.online/abs/2612.03475	Lorentzian bounded ratios, Lorentzian fixed rank, rank Lorentzian matrices	Complex Singularities and the Yang--Mills Mass Gap Exact Flux Correlations and Strong-Coupling Examples
+https://aixiv.online/abs/2612.03507	Lorentzian fixed rank, rank Lorentzian matrices	Local geometry of the realizable set, variational stability of the Einstein volume, and the DeWitt cone on three-manifolds
+https://aixiv.online/abs/2612.03508	Lorentzian fixed rank, log cosh	Three-manifolds as hypersurfaces of four-dimensional space forms: the shifted Einstein adjugate, unimodular Lie groups, and the eight Thurston geometries
+https://aixiv.online/abs/2612.03510	Lorentzian fixed rank, hyperbolic cut metric, rank Lorentzian matrices	Riemannian three-manifolds as hypersurfaces of Euclidean four-space: the realizability operator, its symbol, and its linearisation at the round sphere
+https://aixiv.online/abs/2612.03955	Vaseghi	A mixing lower bound for the Pólya-tree Burnside sampler
+https://aixiv.online/abs/2612.04402	Lorentzian fixed rank	Convex surfaces in de Sitter space with prescribed metric
+https://aixiv.online/abs/2612.04423	hyperbolic cut metric	How regular are invariant tiles of piecewise affine lattice maps? An answer to a question of Güntürk and Thao
+https://aixiv.online/abs/2612.04467	log cosh	Hemisphere rigidity for odd spherical transforms and the Grothendieck constant of order three
+https://aixiv.online/abs/2612.04738	log cosh	The Weyl problems for convex co-compact and geometrically finite hyperbolic 3-manifolds, and regularity of convex surfaces in de Sitter space
+https://aixiv.online/abs/2612.04755	hyperbolic cut cone	The arithmetic of five square cells in a magic square
+https://aixiv.online/abs/2612.04758	hyperbolic cut cone	Integral Picard lattices, Brauer–Manin obstructions, and orbifold covers of magic square surfaces
+https://aixiv.online/abs/2612.04760	hyperbolic cut cone	Carlson's theorem, effective hyperbolicity, and jet differentials on eight- and nine-square magic surfaces
+https://aixiv.online/abs/2612.04767	normalized bounded ratio	Domains of attraction for self-normalized dependent sums
+https://aixiv.online/abs/2612.05343	log cosh	An $n^{3/5}$ localization-delocalization transition at the upper spectral edge of band random graphs
+https://aixiv.online/abs/2612.05968	normalized bounded ratio	Normalized volumes and reduction modulo primes
+https://aixiv.online/abs/2612.06083	hyperbolic cut cone, hyperbolic cut metric	Infinite entropy with a single quadratic curvature zero
+https://aixiv.online/abs/2612.06085	Lorentzian fixed rank	The price of a shared bit is the energy of a hypersurface: Euclidean tensor prices and the Steiner ladder in four dimensions
+https://aixiv.online/abs/2612.06095	normalized bounded ratio	Symmetry breaking in complex mod correlations: Fixed-angle cubic counterexamples and a power-of-two dichotomy
+https://aixiv.online/abs/2612.06100	Lorentzian fixed rank	One sphere in thirteen fields: Branson's operators, three involutions, and the coincidences of three dimensions in four
+https://aixiv.online/abs/2612.06501	hyperbolic cut metric	Berger masses, Cayley–Menger determinants and cross-ratios in the geometry of tensor prices
+https://aixiv.online/abs/2612.06589	log cosh	Detection orders under shared binary coarsening
+https://aixiv.online/abs/2612.07099	log cosh	Latała's Sudakov Minoration Conjecture and the Convex Hull Problem for Log-Concave Vectors
+https://aixiv.online/abs/2612.07493	log cosh	Uniqueness of Equilibrium with Many Goods and One Highly Curved Good
+https://aixiv.online/abs/2612.07501	hyperbolic cut cone, hyperbolic cut metric	Rigidity of compact Fuchsian manifolds with convex boundary for general dual metrics
+https://aixiv.online/abs/2612.07705	log cosh	The Exact Minimax Resolution Curve for a Known Spectral Line Merging into a Continuum
+https://aixiv.online/abs/2612.07822	Lorentzian fixed rank, rank Lorentzian matrices	What the octonion associator can do in a geometry of frames and connections, with a place for gravity inside $E_8\times\omega E_8$
+https://aixiv.online/abs/2612.07841	hyperbolic cut cone, hyperbolic cut metric	Rigidity of hyperbolic cusps with convex boundary for general dual metrics
+https://aixiv.online/abs/2612.07853	Lorentzian fixed rank, hyperbolic cut cone, hyperbolic cut metric, rank Lorentzian matrices	Rigidity of Fuchsian convex surfaces in Minkowski and anti-de Sitter 3-space for general metrics
+https://aixiv.online/abs/2612.07922	Lorentzian fixed rank, rank Lorentzian matrices	A recursive characterization of Rayleigh matrices
+https://aixiv.online/abs/2612.08122	normalized bounded ratio	Ptolemaic and CAT(0) Metric Relaxations of Clique-Decomposed Graphs: Aspect-Ratio Thresholds, Sharp Phase Transition, Uniform Stability, and Johnson Graphs
+https://aixiv.online/abs/2612.08217	log cosh	Simultaneous uniformization and rigidity of CAT(0) Cauchy surfaces in flat (2+1)-spacetimes
+https://aixiv.online/abs/2612.08224	Lorentzian bounded ratios, Lorentzian fixed rank, rank Lorentzian matrices	Selection and Reconstruction in Random Constraint Systems
+https://aixiv.online/abs/2612.08227	normalized bounded ratio	Phase Transitions and Fourier Mode Selection on the Torus
+https://aixiv.online/abs/2612.08228	Lorentzian fixed rank	Posterior Prediction under Empirical Distortion Constraints
+https://aixiv.online/abs/2612.08245	normalized bounded ratio	From Adiabatic Work to Thermodynamic State Functions in Lean 4
+https://aixiv.online/abs/2612.08517	Lorentzian fixed rank, hyperbolic cut cone, hyperbolic cut metric, rank Lorentzian matrices	Realization and global rigidity of CAT(-1) Cauchy surfaces in anti-de Sitter (2+1)-spacetimes with massive particles
+https://aixiv.online/abs/2612.08528	hyperbolic cut cone	Fourteen problems of Cameron and collaborators
+https://aixiv.online/abs/2612.08532	normalized bounded ratio	The Invisible Hand's Coordination Trap
+https://aixiv.online/abs/2612.08534	Lorentzian fixed rank, hyperbolic cut cone, hyperbolic cut metric, rank Lorentzian matrices	Compact convex anti-de Sitter spacetimes are determined by the hyperbolic cone metrics on their boundary
+https://aixiv.online/abs/2612.08535	hyperbolic cut cone, hyperbolic cut metric, log cosh	Prescribed metrics on convex Cauchy surfaces in flat (2+1)-spacetimes with massive particles
+https://aixiv.online/abs/2612.09076	Lorentzian fixed rank, rank Lorentzian matrices	Non-Gaussian moments of the Narain ensemble at the square torus: the shortest connected terms for every number of boundaries
+https://aixiv.online/abs/2612.09332	normalized bounded ratio	The critical excitation ratio for arbitrarily fast stabilization
+https://aixiv.online/abs/2612.09658	Lorentzian fixed rank, rank Lorentzian matrices	One positivity on a stack of three-spheres: the Riemann hypothesis read in flat four-space
+https://aixiv.online/abs/2612.09663	hyperbolic cut cone, hyperbolic cut metric	Mixed boundary data for convex cores of hyperbolic 3-manifolds
+https://aixiv.online/abs/2612.09676	hyperbolic cut cone, hyperbolic cut metric	Geometrically finite hyperbolic 3-manifolds are determined by the metric on the boundary of their convex core
+https://aixiv.online/abs/2612.09698	Lorentzian bounded ratios, Lorentzian fixed rank, rank Lorentzian matrices	The Fancher-Horowitz Nonequilibrium Response Conjecture System: Sharp Thresholds, Adjoint Duality, Conjecture C, and Machine-Checked Verification
+https://aixiv.online/abs/2612.09706	hyperbolic cut cone, hyperbolic cut metric	Quasi-Fuchsian manifolds with particles are determined by the metric or by the bending of their convex core
+https://aixiv.online/abs/2612.09930	Huh Soskin Wang, Lorentzian bounded ratios, Tang Wang Lorentzian	Sharp optimal bounding constants of bounded ratios for Lorentzian matrices
+https://aixiv.online/abs/2612.10199	Lorentzian fixed rank, hyperbolic cut cone, hyperbolic cut metric	The Weyl problem for convex domains in quasi-Fuchsian manifolds with particles
+https://aixiv.online/abs/2612.10200	hyperbolic cut metric, log cosh	Optimal bounds on corner entanglement from conformal concavity and strong subadditivity
+https://aixiv.online/abs/2612.10210	hyperbolic cut cone, hyperbolic cut metric	Convex co-compact hyperbolic manifolds with particles
+https://aixiv.online/abs/2612.10262	hyperbolic cut metric, log cosh	Does low-frequency absorption determine the metric of a spherical black hole?
+https://aixiv.online/abs/2612.10297	log cosh	Exponential growth of peak curvature for $C^2$ isometric immersions of hyperbolic disks
+https://aixiv.online/abs/2612.10714	log cosh	Black holes with the same static Love numbers
+https://aixiv.online/abs/2612.10758	normalized bounded ratio	Distinct Prime Divisors of Normalized Cyclotomic Values at Two
+https://aixiv.online/abs/2612.10771	hyperbolic cut metric, log cosh	Complete surfaces in hyperbolic space with prescribed third fundamental form and a circle or a point at infinity
+https://aixiv.online/abs/2612.10836	log cosh	Monotone approximation of the permanent near the all-ones matrix: a sharp threshold, the partition principle and random formulas
+https://aixiv.online/abs/2612.11037	Lorentzian fixed rank, hyperbolic cut cone, hyperbolic cut metric	Hyperbolic 3-manifolds with convex boundary are determined by the metric on their boundary
+https://aixiv.online/abs/2612.11040	log cosh	When do static Love numbers determine a black hole?
+https://aixiv.online/abs/2612.11044	hyperbolic cut cone, hyperbolic cut metric	Rigidity of hyperbolic 3-manifolds with convex boundary for dual metrics of curvature bounded below
+https://aixiv.online/abs/2612.11470	normalized bounded ratio	Eldan's conjecture on Brunn–Minkowski stability
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-27-000001	log cosh	BrandonMYates/tempered-xi-comparator
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-08-27-000020	Lorentzian fixed rank	BrandonMYates/schwarzschild-comparator
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-03-000004	normalized bounded ratio	Radial harmonic functions on a real inner product space: the classification, the Laplacian of radial functions, and the stability of circular orbits for power-law central forces; Ehrenfest's dimensionality argument (1917) as the application
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-10-000001	log cosh	Full replica symmetry breaking in the Sherrington–Kirkpatrick model
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000001	log cosh	Discontinuity of the phase transition for the planar random-cluster and Potts models with q > 4 (Theorems 1.1 and 1.2)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-22-000030	Lorentzian fixed rank, rank Lorentzian matrices	The least physical dimension of an inflation-symmetric model set, with the cubic, quartic and degree-12 inflations of x^3 - x - 1 and x^4 - x - 1
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000016	normalized bounded ratio	Tensor stability and flat orthogonal optimization
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000030	log cosh	Hellinger distance <= total variation for truncated Gaussians (MathOverflow 184460)
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000042	normalized bounded ratio	A quantitative lower bound for the full Carneiro–Milinovich–Ramos EP1 problem
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000008	normalized bounded ratio	A certified CGL Schwartz witness for the strict EP1 upper bound
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000077	normalized bounded ratio	Sign patterns in Knuth's Gould triangle
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000006	normalized bounded ratio	The van Trees inequality, and local asymptotic normality of replicated Poisson counts with observed exposure
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000056	log cosh	LockedPhase: the constants of the argument law of a pinned quartic L-value
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000027	normalized bounded ratio	A quadratic criterion for the quantum capacity, CHSH violations and the depolarizing channel
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000030	normalized bounded ratio	The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis
+https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000036	normalized bounded ratio	TowerLchShardEc
