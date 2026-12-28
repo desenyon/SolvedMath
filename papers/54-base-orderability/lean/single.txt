@@ -1,0 +1,5 @@
+Independent.counterexample as the sole export root
+4511 theorems in the dependency closure
+72 of 72 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 c1232639201aea24812a29e064ea8e91ab92f30837306681aca790b18ba64add

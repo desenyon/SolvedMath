@@ -1,0 +1,196 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\set}[1]{\{#1\}}
+\date{28 December 2026. Research draft.}
+\title[Base orderability and common covers]{Base orderability and the common covering\\ problem of Davies and McDiarmid}
+\hypersetup{pdftitle={Base orderability and the common covering problem of Davies and McDiarmid},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+We construct two base orderable matroids of rank six on twelve
+elements. Each admits a partition into two bases, but their common
+independent sets require three members to cover the ground set.
+One matroid is the partition matroid of six pairs. This answers
+the question of Davies and McDiarmid on weakening strong base
+orderability in their common covering theorem.
+\end{abstract}
+\maketitle
+
+\section{The question}
+Write $\beta(M)$ for the minimum number of independent sets covering
+the ground set of a matroid $M$. For two matroids $M,N$ on the same
+set, write $\beta(M\cap N)$ for the minimum number of sets in a cover
+whose members are independent in both.
+
+A matroid is \emph{base orderable} if for every two bases $X,Y$ there
+is a bijection $f:X\setminus Y\to Y\setminus X$ such that
+\begin{equation}\label{swap}
+             X-i+f(i)\quad\text{and}\quad Y-f(i)+i
+\end{equation}
+are bases for every $i\in X\setminus Y$. Strong base orderability
+requires a single bijection that works for simultaneous exchanges of
+arbitrary subsets. Davies and McDiarmid \cite{DM} proved that
+\[
+              \beta(M\cap N)=\max\{\beta(M),\beta(N)\}
+\]
+when both matroids are strongly base orderable. They asked whether
+base orderability suffices, as recorded in \cite[p.~3]{BS}.
+
+\begin{theorem}\label{main}
+There are base orderable matroids $M,N$ of rank six on twelve
+elements with
+\[
+           \beta(M)=\beta(N)=2,\qquad \beta(M\cap N)=3.
+\]
+One may take $N$ to be a partition matroid with six classes of size
+two and capacity one in each class.
+\end{theorem}
+
+The partition matroid makes the obstruction particularly simple to
+test. A common cover of size two would have to consist of complementary
+bases of $M$ that each take one element of every pair. B\'erczi and
+Schwarcz \cite[Remark~2]{BS} use this obstruction for a matroid
+excluding the cycle matroid of $K_4$ as a minor. Here we verify the
+exchange bijections themselves.
+
+\section{The example}
+Label the ground set by the letters $A$ through $L$, numbered from
+$0$ to $11$. The pairs defining $N$ are
+\[
+                     AB,\quad CD,\quad EF,\quad GH,\quad IJ,\quad KL.
+\]
+Encode a subset $X$ by $x=\sum_{i\in X}2^i$. For the first matroid
+we specify the family $\B$ of proposed bases by one integer $T$.
+Read the following lines from top to bottom as a single hexadecimal
+numeral, most significant digit first.
+\begin{center}
+\small
+\begin{verbatim}
+0000000000000001000000010001001200000000000101160001011601161248
+0000000100010112000101100112122000010116011616680116166014686880
+0000000000010012000100120000000000000000011612480116124800000000
+0001001201121220011212200000000001161248146868801468688000000000
+0000000000010100000101000112120000000000011616000116160004484800
+0001010001121200001010001020200001161600146868001060600040808000
+0000000001121200011212000000000000000000044848000448480000000000
+0112120010202000102020000000000004484800408080004080800000000000
+0000000100010016000100040016004800010116011616480116044816484800
+0001011401161668011404401668488001161668162868801668488068808000
+0001001200160048001600480000000001161248164848001648480000000000
+0116126816684880166848800000000016686880688080006880800000000000
+0001010001161600010404001648480001161600164848001648480048000000
+0114140016686800104040006080800016686800688080006080800080000000
+0112120016484800164848000000000004484800480000004800000000000000
+1668680060808000608080000000000048808000800000008000000000000000
+\end{verbatim}
+\end{center}
+The set $X$ belongs to $\B$ if and only if bit $x$ of $T$ is one,
+with bit zero the least significant bit. For instance $ABCDEF$
+has code $63$, so its membership is read from bit $63$ of $T$.
+The table was found with a satisfiability search. All the data needed
+to check the result are displayed above.
+
+\begin{lemma}\label{table}
+Every member of $\B$ has size six. Every two members admit a bijection
+satisfying \eqref{swap}, with membership in $\B$ as the basis test.
+Whenever $X$ and its complement both belong to $\B$, some pair of
+$N$ lies entirely on one side.
+\end{lemma}
+\begin{proof}
+Here is the full finite check in Python, with $T$ set to the integer
+above and assertions enabled. The function \texttt{bits} returns
+one-bit masks. As the two differences have equal size, permutations
+of the second list enumerate every bijection from the first.
+The two exclusive-or operations remove one element and insert the
+other. Interchanging the two sets inverts the bijection, and equal
+sets have empty differences. Thus unordered distinct pairs suffice.
+The complement has code $4095$ exclusive-or $x$. Each two-bit field
+has value zero or three exactly when the corresponding pair is on
+one side.
+\small
+\begin{verbatim}
+from itertools import combinations, permutations
+B = {x for x in range(4096) if (T >> x) & 1}
+def bits(x):
+    return [1 << i for i in range(12) if (x >> i) & 1]
+for x in B:
+    assert len(bits(x)) == 6
+    if (4095 ^ x) in B:
+        assert any(((x >> i) & 3) in (0, 3)
+                   for i in range(0, 12, 2))
+for x, y in combinations(B, 2):
+    I, J = bits(x & ~y), bits(y & ~x)
+    assert any(all((x ^ i ^ j) in B and (y ^ i ^ j) in B
+                   for i, j in zip(I, p))
+               for p in permutations(J))
+\end{verbatim}
+\end{proof}
+
+\newpage
+\section{The covering numbers}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The sets $ABCDEF$ and $GHIJKL$, with codes $63$ and $4032$, both
+belong to $\B$. By Lemma~\ref{table} the family is nonempty and
+satisfies the basis exchange axiom, so defines a base orderable
+matroid $M$. For $N$, match each element in the first difference
+to its mate. Both exchanges preserve the transversal property.
+
+The two displayed bases cover $M$. The two choices of all first
+or all second elements of the pairs cover $N$. Both ranks are six,
+so neither ground set is independent. In a common cover by two sets,
+each set would have size at most six. Covering twelve elements forces
+both sizes to be six and the sets to be complementary. They would
+then be bases of $M$ and transversals of the pairs, contrary to
+Lemma~\ref{table}. Finally the three sets
+\[
+         BCEGIK\ (1366),\qquad ADFGIK\ (1385),\qquad ACEHJL\ (2709)
+\]
+are transversals, have their indicated bits set in $T$ and cover all
+twelve elements.
+\end{proof}
+
+\subsection*{Formal verification}
+The Lean proof checks exchange witnesses directly. For a fixed basis
+it stores, for each possible exchange, a bit mask of earlier bases
+using that exchange. Disjoint row and column decompositions give
+the bijection for each pair. Shifts of $T$ check the reverse swaps.
+The theorem \texttt{Independent.counterexample} specifies both basis
+families and all three minima. All 72 named results occur in its
+dependency closure. Leanchecker replayed 41 modules and Nanoda
+checked byte-identical exports from two builds.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BS} K. B\'erczi and T. Schwarcz,
+\emph{Partitioning into common independent sets via relaxing strongly
+base orderability}, J. Combin. Theory Ser. A \textbf{202} (2024), 105817.
+Page and remark references follow
+\href{https://arxiv.org/abs/2302.01445v1}{arXiv:2302.01445v1}.
+\bibitem{DM} J. Davies and C. McDiarmid,
+\href{https://doi.org/10.1112/jlms/s2-14.1.55}{\emph{Disjoint common
+transversals and exchange structures}}, J. London Math. Soc. (2)
+\textbf{14} (1976), 55--62.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
