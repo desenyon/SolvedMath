@@ -1,0 +1,5 @@
+Independent.criterion as the sole export root
+5192 theorems in the dependency closure
+33 of 33 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 47403a4bcd0d179c841e0b4e95615277fa65a88a6266e09fc88c8a2533dd902f

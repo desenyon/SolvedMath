@@ -1,0 +1,162 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\set}[1]{\{#1\}}
+\date{28 December 2026. Research draft.}
+\title[Selections in wheel arrays]{An exact selection criterion for wheel arrays}
+\hypersetup{pdftitle={An exact selection criterion for wheel arrays}}
+\newcommand{\Zm}{\mathbb Z_m}
+\begin{document}
+\begin{abstract}
+A wheel with $2m$ rim vertices supplies four spanning trees by pairing
+either alternating rim matching with either alternating set of spokes.
+Use the rows of a square array to prescribe the matching and the columns
+to prescribe the spokes. We prove that one can select an edge in each
+cell to form spanning trees along every row and column exactly when
+$m\mid rc$, where $r$ and $c$ count the rows and columns of the first
+type. A construction in two cyclic coordinates proves sufficiency for
+all $m\ge2$.
+\end{abstract}
+\maketitle
+
+\section{The selection problem}
+
+Kahn's basis conjecture asks whether one can select a representative
+from each entry of an $n\times n$ array of bases of a rank-$n$ matroid
+so that every row and column gives a basis \cite[Conjecture 1.1]{B}.
+Harvey \cite[Sections 2 and 3]{H} disproved this on wheels. In his
+even-rank examples a single exceptional row and a single exceptional
+column prevent a selection. Jung \cite[abstract]{J} considered arbitrary
+numbers $r,c$ of exceptional rows and columns. He reported the necessary
+condition $m\mid rc$, sufficiency for $c=m$ and exact tests for $m=2,3$.
+We give a construction for the full converse.
+
+Write $\mathbb Z_k=\mathbb Z/k\mathbb Z$. Label the rim vertices by
+$(a,t)$ with $a\in\{0,1\}$ and $t\in\Zm$. Let $X_{a,t}$ be the rim
+edge joining $(0,t)$ to $(1,t+a)$, and $Y_{b,t}$ the spoke joining the
+hub to $(b,t)$. Write $X_a$ and $Y_b$ for the respective sets obtained
+as $t$ varies. Each $X_a\cup Y_b$ is a spanning tree since each matching
+edge has exactly one endpoint joined to the hub by a chosen spoke.
+
+\begin{theorem}
+Give the $2m$ rows binary flags $a_i$ and the $2m$ columns binary flags
+$b_j$, where $m\ge2$. Put $r=\sum_i a_i$ and $c=\sum_j b_j$. From each
+cell $X_{a_i}\cup Y_{b_j}$ one can choose an edge so that every row and
+column is a spanning tree if and only if $m\mid rc$.
+\end{theorem}
+
+\subsection*{What a tree requires}
+As in Harvey's argument, a row has at most $m$ distinct rim edges
+available and a column at most $m$ distinct spokes. A spanning tree has
+$2m$ edges, so repetitions within a line are impossible. The two bounds
+together account for exactly $4m^2$ cells. Hence row $i$ uses all of
+$X_{a_i}$, and column $j$ uses all of $Y_{b_j}$.
+
+In a row of type $a$, each matching edge needs one spoke. In a column
+of type $b$, each vertex on the unspoked side needs one rim edge. The
+indices to cover in the two cases are therefore
+\[
+ \begin{array}{lll}
+ \text{row}    &Y_{b,t}\text{ meets matching edge number}&t-ab,\\
+ \text{column} &X_{a,t}\text{ meets unspoked vertex number}&t+a(1-b).
+ \end{array}
+\]
+Each index must appear once in the indicated line. These conditions
+together with the forced edges suffice, since they attach every matching
+pair or every unspoked vertex to the component of the hub.
+
+\subsection*{Necessity}
+Give each cell two scores in $\Zm$ according to its chosen edge.
+\[
+\begin{array}{c|cc}
+ &\text{row score}&\text{column score}\\ \hline
+ X_{a,t} & t+a & -(t+a(1-b))\\
+ Y_{b,t} & -(t-ab) & t
+\end{array}
+\]
+In each row the row scores consist of a copy of $\Zm$ and a negated
+copy, and the same holds for column scores in each column. Their total
+is zero. Yet the scores in cell $(i,j)$ add to $a_i b_j$, so $rc=0$
+in $\Zm$.
+
+\section{A construction in two coordinates}
+
+Suppose $m\mid rc$. Put $g=\gcd(m,c)$ and $h=m/g$. Then $g\mid c$ and
+$h\mid r$ since $h$ and $c/g$ are coprime. Index the rows and columns
+separately by
+\[
+ i=(e,x,y),\qquad j=(f,z,w)
+ \quad\text{in }\{0,1\}\times\mathbb Z_h\times\mathbb Z_g.
+\]
+Arrange the rows so $a_i$ depends only on $(e,y)$ and the columns so
+$b_j$ depends only on $(f,z)$. This is possible by assigning the $r$
+marked rows to $r/h$ whole groups of size $h$ and the $c$ marked
+columns to $c/g$ whole groups of size $g$.
+
+Use the bijection $P(x,y)=gx+y$ from $\mathbb Z_h\times\mathbb Z_g$ to
+$\Zm$, with standard representatives. For either choice $d_j=b_j$ or
+$d_j=1-b_j$, set $s=a_i d_j$ and
+\[
+ L_d(i,j)=P(x,y)+P(z,w-s).
+\]
+The subtraction inside $P$ takes place in $\mathbb Z_g$. Two permutation
+properties explain the formula.
+\begin{itemize}
+\item Fix a row and $f$. As $(z,w)$ varies, $L_d$ runs through $\Zm$
+once. For each $z$ the shift $s$ is independent of $w$.
+\item Fix a column and $e$. As $(x,y)$ varies, $L_d+s$ runs through
+$\Zm$ once. Its residue modulo $g$ is $y+w$, so it determines $y$.
+This fixes $s$, after which the value determines $x$.
+\end{itemize}
+For $e=f$ choose the spoke of type $b_j$ with index $L_b+a_i b_j$.
+For $e\ne f$ choose the rim edge of type $a_i$ with index $L_{1-b}$.
+In a row, the matching indices reached by the spokes and the indices of
+the rim edges are respectively $L_b$ and $L_{1-b}$. In a column, the spoke
+indices and the unspoked vertices reached are $L_b+a_i b_j$ and
+$L_{1-b}+a_i(1-b_j)$. Each ranges over the required half of a line and
+takes every value once. This proves sufficiency. \hfill$\square$
+
+\subsection*{Formal verification}
+The Lean theorem \texttt{Independent.criterion} uses edge counts and
+nontrivial cuts to specify spanning trees. It checks the input trees
+and both implications for arbitrary sets of marked rows and columns.
+Leanchecker replayed the eight modules. Nanoda checked identical exports
+from two builds.
+
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{B} M. Buci\'c, M. Kwan, A. Pokrovskiy and B. Sudakov,
+\href{https://arxiv.org/abs/1810.07464}{\emph{On Kahn's basis conjecture}},
+arXiv:1810.07464 (2018).
+\bibitem{H} N. J. A. Harvey,
+\href{https://arxiv.org/abs/2612.37886v1}{\emph{A counterexample to Kahn's
+conjecture on matroid bases}}, arXiv:2612.37886v1 (2026).
+\bibitem{J} H. C. Jung,
+\href{https://www.transoperability.com/research/1298/}{\emph{Kahn's Basis
+Conjecture Fails for Sparse Paving Matroids ($P_8''$ and $P_8$), with a
+Divisibility Law for Harvey's Wheel Arrays}}, version 1.0.0 (2026),
+\href{https://doi.org/10.5281/zenodo.25618370}{doi:10.5281/zenodo.25618370}.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
