@@ -171,6 +171,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 50](papers/50-sharp-threshold/) uses Lean 4.35.0. The [proof](papers/50-sharp-threshold/lean/SharpThreshold.lean) gives the sharp leading constant for permanent universality over odd prime fields and both limits for perfect matching counts modulo odd primes. The [independent statement](papers/50-sharp-threshold/lean/Fidelity.lean) expands the matrix and graph laws and counts matchings by permutations. The [verification record](papers/50-sharp-threshold/#verification) covers 274 named results from one root, 48 module replays and two byte-identical exports accepted by Nanoda.
 
+## Broken-circuit manuscript 51
+
+[Paper 51](papers/51-broken-circuits/) uses Lean 4.35.0. The [proof](papers/51-broken-circuits/lean/BrokenCircuit.lean) gives a rank-seven counterexample to both proposed cover bounds and a quantitative separation in growing rank. The [independent statement](papers/51-broken-circuits/lean/Fidelity.lean) uses Mathlib matroids and spells out the order, circuit, cover and density conditions. The [verification record](papers/51-broken-circuits/#verification) covers 72 named results from one root, 14 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
