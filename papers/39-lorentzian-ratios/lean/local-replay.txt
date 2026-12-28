@@ -1,0 +1,14 @@
+replaying R.Geometry
+replaying R.Estimate
+replaying R.Exponent
+replaying R.Overlap
+replaying R.Bound
+replaying R.Noise
+replaying R.Stability
+replaying R.Scalar
+replaying R.Functional
+replaying R.Witness
+replaying R.Layer
+replaying R.Signature
+replaying Ratio
+replaying Fidelity

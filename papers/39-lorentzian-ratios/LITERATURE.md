@@ -1,0 +1,19 @@
+# Literature and statement audit
+
+Screened 27–28 December 2026. This concerns the absolute bound across all orders. Priority remains subject to the limits of the search.
+
+## Primary statements
+
+* [Huang, Huh, Soskin and Wang, arXiv:2510.25030v3](https://arxiv.org/pdf/2510.25030v3). Page 1 defines Lorentzian matrices by entry signs and inertia. The reduced cone before Theorem B uses strictly positive matrices scaled to diagonal one and real exponents indexed by unordered pairs. The infimum runs over positive bounding constants. Definition 1.9 on p. 8 requires exponent sum −1. Footnote 3 starts on p. 8 and ends on p. 9. The first question asks about a universal constant after the failure of the proposed value 2. The second, broader problem asks for optimal constants for Lorentzian polynomials. The present theorem answers the first question.
+* [Tang and Wang, arXiv:2612.38194v1](https://arxiv.org/pdf/2612.38194v1). See the statement immediately before Theorem 1.9 on p. 5 concerning an absolute upper bound independent of order. Their Theorems 1.9–1.10 concern a sharp seven-index result and polygon lower bounds for pure clique-web ratios. Conjecture 1.6 treats hypermetric ratios. The present construction allows general real exponent arrays. It does not decide that conjecture.
+* [Baldi and Kummer, arXiv:2609.03934v1](https://arxiv.org/pdf/2609.03934v1), §3. The seven-index clique-web example disproves the upper bound 2. Huang et al. also credit Qiping Zhou with a rank-three counterexample. The Zhou manuscript was not independently located. The distinction between a fixed example above 2 and arbitrarily large optima is essential.
+
+## Other comparisons
+
+* [Bathija, Rohatgi and Soskin, arXiv:2609.05341v3](https://arxiv.org/pdf/2609.05341v3), in particular the quadratic discussion after Proposition 3.9 and Theorem B. [Chen, Gan, Liu, Wang and Wu, arXiv:2609.06145v4](https://arxiv.org/pdf/2609.06145v4), introduction and ternary variational theory. The cut cone characterization is prior work. The sharp ternary problems fix the number of variables.
+* The public abstracts for [Jung, 1224](https://www.transoperability.com/research/1224/) and [Jung, 1403](https://www.transoperability.com/research/1403/) give a circulant optimization, rank-two comparisons, finite examples and an asymptotic maximum for the normalized polygon lower bound. The latter abstract separately asks about each fixed rank. The proof here allows both dimension and order to grow. The linked Zenodo PDFs were inaccessible.
+* Small-set expansion on the Boolean cube is classical. See [Bonami (1970)](https://www.numdam.org/item/AIF_1970__20_2_335_0/) and [O'Donnell, Analysis of Boolean Functions, p. 264](https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf#page=264) for the stronger exponent. The proof uses only an elementary estimate proved inside the formal development. Its role is to certify the sign of a linear functional on binary outer products. The auxiliary copy of the cube keeps the coefficient sum under control even when the penalty for mismatched means is large.
+
+## Search coverage
+
+The [discovery table](citation-screen.tsv) has 328 distinct record URLs from aiXiv, Palomar, Hexagon and AIRR. It includes mirrors and false matches. It records result pages and title filters, not full-text review of every entry. The AIRR title and abstract check covered a 4,369-record catalog. Searches included the source identifiers and authors, bounded ratios, clique-web, hypermetric, optimal bounding constant, normalized reduced, Lorentzian matrices and cut cone. Further web and academic searches paired those terms with universal, unbounded, absolute, noise stability, hypercube and hyperbolic metric embeddings. ArXiv versions were rechecked. Citation searches were limited by OpenAlex and Semantic Scholar rate limits. I found no prior proof of unboundedness in the material reviewed.

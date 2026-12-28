@@ -1,0 +1,4 @@
+78 named results in the proof and fidelity check. All names matched the axiom reports and the export.
+14 project modules replayed with leanchecker. Fresh build and original project sources agree.
+Two nanoda acceptances, each with 25,136 theorems including dependencies. Byte-identical exports.
+Only propext, Classical.choice and Quot.sound.

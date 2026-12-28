@@ -1,0 +1,329 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\St}{\operatorname{Stab}}
+\date{28 December 2026. Research draft.}
+\title[Normalized ratios of Lorentzian matrices]{Unbounded optimal constants for normalized ratios of Lorentzian matrices}
+\hypersetup{pdftitle={Unbounded optimal constants for normalized ratios of Lorentzian matrices},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+For each $C>0$ we construct a monomial in the off-diagonal entries
+of a positive Lorentzian matrix, with real exponents summing to $-1$.
+On matrices of its order with unit diagonal the monomial is bounded,
+and it takes a value greater than $C$. This answers a question of
+Huang, Huh, Soskin and Wang. The exponents compare two sampling laws
+on a discrete cube. Small sets have low noise stability, while a second
+copy of the cube controls large sets at bounded cost in the normalization.
+A matrix built from the inner products of the cube vertices gives the
+large value. The proof is formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Let $\cL_n$ consist of the real symmetric matrices $P$ of order $n$
+with strictly positive entries, unit diagonal and at most one positive
+eigenvalue, counted with multiplicity. For a real array
+$\alpha=(\alpha_{ij})_{i<j}$ set
+\[
+ R_\alpha(P)=\prod_{i<j} P_{ij}^{\alpha_{ij}},\qquad
+ \cB_\alpha=\{b>0:R_\alpha(P)\le b\ \text{for every }P\in\cL_n\}.
+\]
+Following Huang, Huh, Soskin and Wang \cite{H}, we call $\alpha$ a
+\emph{reduced bounded ratio} if $\cB_\alpha$ is nonempty. Its optimal
+bounding constant is $\inf\cB_\alpha$. The ratio is \emph{normalized}
+if $\sum_{i<j}\alpha_{ij}=-1$.
+
+The conjectured upper bound $2$ fails, as shown by Baldi and Kummer
+\cite[\S3]{BK} and by Zhou, cited in \cite[footnote 3]{H}.
+The same footnote asks whether any universal constant works.
+Tang and Wang \cite[p.~5]{TW} repeat this question just before their
+sharp evaluation for a seven-index clique-web ratio.
+
+\begin{theorem}\label{thm}
+For every $C\in\R$ there are an order $n\ge1$ and a normalized
+reduced bounded ratio $\alpha$ with $\inf\cB_\alpha>C$.
+\end{theorem}
+
+We use one distinguished index $o$. An array of logarithms $D_{ij}$
+with zero diagonal determines a kernel on the remaining indices by
+\begin{equation}\label{root}
+ Q_{ij}=D_{io}+D_{jo}-D_{ij}.
+\end{equation}
+For $D_{ij}=\log P_{ij}$ our construction makes $Q$ large on pairs
+of correlated cube vertices and small on average for independent
+vertices. The issue is to extract this difference by a linear
+functional that stays bounded above on \emph{all} matrices of the
+chosen order. We first give a sufficient condition for boundedness.
+
+\section{A test on binary vectors}
+
+Let $I$ be the index set with $o$ removed. All kernels below include
+their diagonal. For a vector $f$ on $I$, write $ff^\top$ for the
+kernel with entries $f_i f_j$.
+
+\begin{lemma}\label{bounded}
+Suppose a linear functional $L$ on real kernels on $I$ satisfies
+\begin{equation}\label{binary}
+ L(ff^\top)\le0\qquad(f\in\{0,1\}^I).
+\end{equation}
+Then $L(Q)$ for $D_{ij}=\log P_{ij}$ is bounded above uniformly over
+$P\in\cL_{|I|+1}$.
+\end{lemma}
+
+This implication also follows from the cut cone description
+\cite[Theorem B]{H}. We give a direct proof to include boundedness
+in the formal argument.
+
+\begin{proof}
+Write $[u,v]=u^\top Pv$. The spectral theorem supplies a vector $w$
+such that $[v,v]\le0$ whenever $w^\top v=0$. Since $[e_o,e_o]=1$,
+we have $w^\top e_o\ne0$. For $[v,e_o]=0$, applying the inequality
+to $(w^\top e_o)v-(w^\top v)e_o$ gives
+\[
+ (w^\top e_o)^2[v,v]+(w^\top v)^2\le0.
+\]
+Put $u_i=e_i/P_{io}$ and $W_{ij}=[u_i,u_j]$, allowing $i,j=o$ as
+well. Each $[u_i,e_o]=1$, so $u_i+u_j-2u_k$ is orthogonal to $e_o$
+for this form. Expanding its square gives
+\[
+ W_{ii}+W_{jj}+4W_{kk}+2W_{ij}\le4W_{ik}+4W_{jk}.
+\]
+All entries are positive. Thus $W_{ij}\le4\max(W_{ik},W_{jk})$,
+and taking $k=o$ yields $W_{ij}\le4$.
+
+On $I$ we have $Q_{ij}=-\log W_{ij}$. With $h=\log4$, the symmetric
+kernel $Z_{ij}=Q_{ij}+h$ therefore satisfies
+\begin{equation}\label{quasi}
+ Z_{ij}\ge0,\qquad \min(Z_{ik},Z_{jk})\le Z_{ij}+h.
+\end{equation}
+For $t>0$ let $S_t(X)_{ij}=\one_{\{X_{ij}\ge t\}}$ and put
+$Y_{ij}=\max(Z_{ij}-h,0)$. If $S_t(Z)=S_t(Y)$, two entries
+$Z_{ik},Z_{jk}\ge t$ must both be at least $t+h$, whence $Z_{ij}\ge t$.
+The relation defined by $S_t(Z)$ is symmetric and transitive.
+Each index appearing in a related pair is related to itself.
+Consequently $S_t(Z)$ is a sum of outer products of class indicators
+and $L(S_t(Z))\le0$.
+
+Choose $B\ge0$ bounding $L$ from above on the finite set of binary
+kernels. If the two levels differ, $S_t(Z)-S_t(Y)$ has nonnegative
+entries with at least one equal to one. In either case,
+\[
+ L(S_t(Z))\le B\sum_{i,j}\big(S_t(Z)_{ij}-S_t(Y)_{ij}\big).
+\]
+Multiply by the widths between consecutive distinct values among
+zero and the entries of $Z,Y$, taking $t$ to be the right endpoint
+of each interval. Summing recovers each entry from its levels, giving
+$L(Z)\le B\sum_{i,j}(Z_{ij}-Y_{ij})\le B|I|^2h$.
+The shift from $Q$ to $Z$ is fixed.
+\end{proof}
+
+\section{A functional on two cubes}
+
+Let $X=\{-1,1\}^d$. Under $\E_r$ the coordinate pairs of $x,y\in X$
+are independent across coordinates. Each equal sign pair has
+probability $(1+r)/4$ and each unequal sign pair has probability
+$(1-r)/4$, where $0\le r<1$. Thus $\E_0$ samples two independent
+vertices. Write $\E$ for the uniform average on one cube, and put
+$\St_r(f)=\E_r f(x)f(y)$.
+
+\begin{lemma}\label{small}
+For $f:X\to\{0,1\}$ of mean $p$ and $\delta=(1-r)/4$,
+\[
+ \St_r(f)\le p^{1+\delta}.
+\]
+\end{lemma}
+
+The classical small-set expansion inequality gives a stronger
+exponent \cite[p.~264]{OD}. We include an elementary argument
+for the estimate used here.
+
+\begin{proof}
+For real $f$ the form $\St_r$ is nonnegative by induction from
+dimension zero. Indeed, for the restrictions $f_-,f_+$ in one
+coordinate,
+\[
+ 4\St_r(f)=\St_r(f_-+f_+)+r\St_r(f_--f_+).
+\]
+Set $s=1+\delta$. For indicators we induct again, starting with
+$f^2=f^s$ on a single point. Let $a,b$ be the respective means of
+the restrictions and $c$ the average of the two mixed terms
+$\E_r f_-(x)f_+(y)$ and $\E_r f_+(x)f_-(y)$. By nonnegativity of
+$\St_r(t f_-+f_+)$ for every real $t$ and the induction hypothesis,
+\[
+ c^2\le\St_r(f_-)\St_r(f_+)\le a^s b^s,\qquad
+ 4\St_r(f)\le(1+r)(a^s+b^s)+2(1-r)c.
+\]
+If $a+b=0$ the result follows at once. Otherwise divide $a,b$ by their
+average and $c$ by its $s$th power. It suffices to bound the last
+right side by $4$ when $a+b=2$.
+The inequality $x^\delta\le1-\delta+\delta x$ gives
+\[
+ a^s+b^s\le2+2\delta(1-ab).
+\]
+Since $0\le ab\le1$, we have $c^2\le(ab)^s\le ab$ and
+$2c\le1+ab$. The resulting upper bound is
+$4+(2\delta(1+r)-(1-r))(1-ab)\le4$.
+\end{proof}
+
+Take $I$ to be two disjoint copies of $X$, with indices $Lx$ and
+$Gx$. Put
+\[
+ b=2^{-1/\delta},\qquad K=4/b.
+\]
+For a kernel $H$ on $I$, define
+\begin{align}
+ \Phi(H)={}&\E_r H_{Lx,Ly}-\tfrac12\E H_{Lx,Lx}-2\E H_{Gx,Gx}
+ \notag\\
+ &-K\E_0\big(H_{Lx,Ly}+H_{Gx,Gy}-2H_{Lx,Gy}\big).
+ \label{phi}
+\end{align}
+The second copy lets the last line penalize a difference of two
+densities. This matters because $K$ grows rapidly as $r$ tends to one.
+
+\begin{lemma}\label{cost}
+The functional $\Phi$ satisfies \eqref{binary}. For the kernel
+$U_{ij}=1+\one_{\{i=j\}}$, the number $A=-\Phi(U)$ satisfies
+$0<A\le6$ whenever $2^d\ge K$.
+\end{lemma}
+\begin{proof}
+For a binary vector $f$ let $p,g$ be its means on the two copies
+and $f_L(x)=f_{Lx}$. Then
+\[
+ \Phi(ff^\top)=\St_r(f_L)-p/2-2g-K(p-g)^2.
+\]
+If $p\le b$, Lemma~\ref{small} gives $\St_r(f_L)\le p/2$.
+Otherwise use $\St_r(f_L)\le p$. For $p\le2g$ this suffices, and
+for $p>2g$ we have $K(p-g)^2\ge p^2/b\ge p$.
+
+On $U$, the constant parts in the last line of \eqref{phi} cancel.
+Two independent vertices coincide with probability $2^{-d}$.
+Thus
+\begin{equation}\label{eqcost}
+ A=4-\Pr_r[x=y]+2K\,2^{-d},
+\end{equation}
+which gives the stated bounds.
+\end{proof}
+
+\section{The exponents and a large value}
+
+Assume $2^d\ge K$. For symmetric $D$ with zero diagonal define
+$F(D)=\Phi(Q)/A$ using \eqref{root}. Order all the indices including
+$o$ and set
+\[
+ \alpha_{ij}=F(E_{ij}+E_{ji})\quad(i<j),
+\]
+where $E_{ij}$ is a matrix unit. Linearity gives
+$F(D)=\sum_{i<j}\alpha_{ij}D_{ij}$. When $D$ is one off the diagonal,
+\eqref{root} gives $Q=U$. Hence $\sum_{i<j}\alpha_{ij}=-1$.
+For $P\in\cL_n$ with $n=1+2|X|$, entrywise logarithms give
+\begin{equation}\label{ratio}
+ \log R_\alpha(P)=F(\log P)=\Phi(Q)/A.
+\end{equation}
+Lemmas~\ref{bounded} and~\ref{cost} show that this quantity is bounded
+above for fixed $r,d$. In particular $\cB_\alpha$ is nonempty.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Let $T=\max(1,C)$ and take
+\[
+ M=2(6T+\log2+2),\qquad r=1-\e^{-M}.
+\]
+Choose a positive integer $d>\max(K,K/(1-r))$. This also guarantees
+$2^d\ge K$. We use the preceding exponents at these parameters.
+
+Assign to each index $i$ a vector $z_i\in\R^d$ and a weight $w_i$ by
+\[
+ z_{Lx}=x,\quad w_{Lx}=(1-r)^{-1/2},\qquad
+ z_{Gx}=z_o=0,\quad w_{Gx}=w_o=1.
+\]
+Consider the matrix
+\begin{equation}\label{mat}
+ P_{ij}=w_i w_j\left(1-\frac rd\,z_i\cdot z_j\right).
+\end{equation}
+It is symmetric with diagonal one and strictly positive entries since
+$z_i\cdot z_j\le d$. Its quadratic form is
+\[
+ v^\top Pv=(w^\top v)^2-\frac rd
+       \sum_{k=1}^d\left(\sum_i w_i v_i z_{i,k}\right)^2 .
+\]
+It is nonpositive on $w^\perp$. Two positive eigenvalues would give
+a positive plane meeting $w^\perp$ in a nonzero vector, so $P\in\cL_n$.
+
+We have $P_{io}=w_i$. Thus $Q$ vanishes whenever either index lies
+in the second copy, and on the first copy it equals
+\[
+ Q_{Lx,Ly}=-\log(1-u),\qquad u=\frac rd\,x\cdot y.
+\]
+In particular $Q_{Lx,Lx}=M$. Under the correlated law $\E_r u=r^2$.
+The tangent bound for the logarithm at $1-r^2$ gives
+\[
+ \E_r Q_{Lx,Ly}\ge-\log(1-r^2)\ge M-\log2 .
+\]
+Under the independent law $\E_0 u=0$ and $\E_0 u^2=r^2/d$, since
+the coordinate products are independent unbiased signs. For $u\le r$,
+\[
+ -\log(1-u)\le\frac1{1-u}-1
+   =u+\frac{u^2}{1-u}\le u+\frac{u^2}{1-r}.
+\]
+Hence $K\E_0 Q_{Lx,Ly}\le K/(d(1-r))\le1$.
+Substituting in \eqref{phi} yields
+\[
+ \Phi(Q)\ge M-\log2-M/2-1=6T+1>AT.
+\]
+By \eqref{ratio}, $R_\alpha(P)>\e^T>C$. This one value is a lower
+bound for every member of $\cB_\alpha$, so $\inf\cB_\alpha>C$.
+\end{proof}
+
+\section{Formal verification}
+
+The accompanying Lean development proves Theorem~\ref{thm} as
+\texttt{Ratios.unbounded\_optima}. The file \texttt{Fidelity.lean}
+restates the result using an explicit count of positive eigenvalues,
+products of real powers over strictly ordered pairs and the infimum
+of the nonempty set of admissible constants. The finite sums in the
+proof of Lemma~\ref{bounded} are implemented by removing the smallest
+positive level at each step. The cube averages are recursive finite
+sums. The proof uses no numerical approximation.
+
+\begin{thebibliography}{9}
+\bibitem{BK} L. Baldi and M. Kummer, \emph{A note on bounded ratios},
+\href{https://arxiv.org/abs/2609.03934v1}{arXiv:2609.03934v1} (2026).
+\bibitem{H} D. Huang, J. Huh, D. Soskin and B. Wang,
+\emph{Bounded ratios for Lorentzian matrices},
+\href{https://arxiv.org/abs/2510.25030v3}{arXiv:2510.25030v3} (2026).
+\bibitem{OD} R. O'Donnell, \emph{Analysis of Boolean Functions},
+Cambridge University Press, 2014,
+\href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{revised edition} (2021).
+\bibitem{TW} H. Tang and L. X. W. Wang,
+\emph{Sharp optimal bounding constants of bounded ratios for
+Lorentzian matrices},
+\href{https://arxiv.org/abs/2612.38194v1}{arXiv:2612.38194v1} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
