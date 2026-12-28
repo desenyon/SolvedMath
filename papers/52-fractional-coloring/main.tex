@@ -1,0 +1,223 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Hh}{\mathcal H}
+\date{28 December 2026. Research draft.}
+\title[A fractional bound for matroid intersection]{A counterexample to the fractional coloring bound\\ for the intersection of two matroids}
+\hypersetup{pdftitle={A counterexample to the fractional coloring bound for the intersection of two matroids},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+We disprove Conjecture~1.16 of Aharoni, Berger, Jo\'o, Kotlar
+and Ziv. Two binary matroids on thirteen elements have common
+covering number $3$ and fractional common covering number $13/7$.
+The construction couples two six-element blocks through a single
+coordinate. A two-color cover forces the same nonzero vector to
+be a sum of columns of the second color in both blocks. A fractional
+cover can use the extra coordinate in either block.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+
+For matroids $M,N$ on a finite set $E$, let $\Hh=M\cap N$ be the
+family of sets independent in both. Write $\rho(\Hh)$ for the
+smallest number of members whose union is $E$. Its fractional
+version is
+\[
+ \rho^*(\Hh)=\min\left\{\sum_{S\in\Hh} w_S :
+  w_S\ge 0,\quad \sum_{S\ni x} w_S\ge 1\ \text{for every }x\in E\right\}.
+\]
+Aharoni, Berger, Jo\'o, Kotlar and Ziv ask in
+\cite[Conjecture~1.16]{ABJKZ} whether
+\begin{equation}\label{eq:bound}
+ \rho(\Hh)\le \rho^*(\Hh)+1.
+\end{equation}
+The distinction between rounding up and rounding down matters
+already below two. By \cite[Observation~1.18]{ABJKZ}, a fractional
+cover of cost at most two guarantees a cover by three sets. If
+the cost is strictly below two, \eqref{eq:bound} would guarantee
+a cover by two.
+
+\begin{theorem}\label{thm:main}
+There are binary matroids $M,N$ on the same thirteen elements with
+\[
+ \rho(M\cap N)=3,\qquad \rho^*(M\cap N)=\frac{13}{7}.
+\]
+\end{theorem}
+
+Thus $3>13/7+1$. The example leaves open the Aharoni--Berger
+conjecture \cite[Conjecture~1.10]{ABJKZ}, which uses the maximum
+of the two individual integral covering numbers in place of the
+fractional term.
+
+Our starting point is the example on the six edges of $K_4$
+in \cite[Example~1.9]{ABJKZ}. One matroid requires a forest,
+the other at most one edge of each opposite pair. A three-edge
+set meeting both conditions is a star, whose complement is a
+triangle. We use the same choice between stars and triangles
+twice, with one additional element shared between the copies.
+
+The key choice is to give the two blocks a common last coordinate.
+It serves two purposes. It lets a star accept a fourth element,
+which reduces the cost of a fractional cover. It also ties the
+two blocks together when a cover has only two colors.
+
+\newpage
+\section{The two representations}
+
+Let $e$ span the last summand of
+$V=\F^3\oplus\F^3\oplus\F$. In block $b\in\{0,1\}$ let
+$u_{b,0},u_{b,1},u_{b,2}$ be the three coordinate vectors and put
+$h_b=\sum_i u_{b,i}$. The ground set consists of a point $p$ and
+the twelve triples $(b,i,s)$ with $0\le i\le 2$ and $s\in\F$.
+Represent the matroids by the following columns.
+\[
+\begin{array}{c|cc}
+      &p &(b,i,s)\\ \hline
+ M    &e &u_{b,i}+s h_b+e\\
+ N    &e &u_{b,i}+s e
+\end{array}
+\]
+Call the two elements for fixed $b,i$ a pair. A transversal
+in block $b$ has the form
+\[
+ T_b(t)=\{(b,i,t_i):0\le i\le 2\},\qquad t\in\F^3.
+\]
+Its parity is $\sum_i t_i$. We call an even transversal a star.
+The two columns of a pair in $N$ sum to $e$. In $M$ the sum
+over $T_b(t)$ is $(1+\sum_i t_i)h_b+e$, so every odd transversal
+also gives $e$.
+
+\begin{lemma}\label{lem:two}
+No two members of $M\cap N$ cover the ground set.
+\end{lemma}
+\begin{proof}
+Suppose that red and blue sets cover $E$ and that red contains
+$p$. We allow overlaps. No pair is entirely red by independence
+in $N$, and no odd transversal is entirely red by independence
+in $M$.
+
+Fix a block. Choose a blue element in each pair. If the resulting
+transversal is even, its complement is odd, since there are three
+pairs. Some element of the complement lies outside red and hence
+in blue. Switching to that element in its pair makes the blue
+transversal odd.
+
+We have found one odd blue transversal in each block. They are
+disjoint, and their column sums in $M$ both equal $e$. Their union
+is dependent, a contradiction.
+\end{proof}
+
+\section{Common independent sets of size seven}
+
+\begin{lemma}\label{lem:lift}
+Fix an even pattern $t$. To $T_0(t)\cup T_1(t)$ add either $p$
+or any one of the six unchosen triples. Every resulting set is
+independent in both matroids.
+\end{lemma}
+\begin{proof}
+Consider a linear relation on the selected columns. Within one
+block, write $a_{i,s}$ for the coefficients, taking zero on absent
+elements. Put
+\[
+ d_i=a_{i,0}+a_{i,1},\qquad z=\sum_i a_{i,1}.
+\]
+The three coordinates in this block must vanish. The equations
+and the contribution to the last coordinate are
+\[
+\begin{array}{c|cc}
+ &\text{block equations}&\text{last coordinate}\\ \hline
+ M &d_i=z \text{ for all }i &\sum_i d_i=z\\
+ N &d_i=0 \text{ for all }i &z .
+\end{array}
+\]
+In a block supported on a star, all $d_i$ have a common value $d$
+and $a_{i,1}=t_i d$. Thus $z=d\sum_i t_i=0$. All $d_i$ vanish
+and so does every coefficient in that block.
+
+If the added point is $p$, both blocks vanish and the coefficient
+at $p$ is zero as well. Otherwise only the block with the extra
+triple remains. Its last coordinate must vanish, so $z=0$ and
+all $d_i=0$. Coefficients can survive only in the doubled pair,
+where they are equal. The equation $z=0$ forces the coefficient
+with $s=1$ in that pair to vanish, and hence both vanish.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the three patterns $000,101,011$, adding $p$ each time.
+Both bits occur in each position. Lemma~\ref{lem:lift} thus gives
+a cover by three common independent sets, and Lemma~\ref{lem:two}
+shows that three are necessary.
+
+For the fractional cover use all four even patterns. For each
+pattern use the set with $p$ seven times, and each set with an
+extra triple once. These are the thirteen choices counted with
+multiplicity for that pattern. The point $p$ occurs $4\cdot7=28$
+times. Each triple belongs to the stars for two patterns and
+occurs once as the extra element for each other pattern. Its total
+multiplicity is therefore $2\cdot13+2=28$ as well. Dividing all
+multiplicities by $28$ gives a fractional cover of cost
+$52/28=13/7$.
+
+Conversely, the ambient space has dimension seven. Every feasible
+weight function therefore satisfies
+\[
+ 13\le \sum_{x\in E}\sum_{S\ni x}w_S
+ =\sum_{S\in\Hh}|S|w_S\le 7\sum_{S\in\Hh}w_S.\qedhere
+\]
+\end{proof}
+
+\section{Related examples and verification}
+
+Garamia \cite[Theorem~1.1]{G} also uses several copies of $K_4$
+in a separation between ordinary and list coloring. His example
+admits an ordinary two-coloring. B\'erczi, Chandrasekaran,
+Kir\'aly and Szabo \cite[Appendix~A]{BCKS} give a binary obstruction
+for coherent coloring with two singleton exceptions. Their
+construction uses two bases after each deletion. Here the shared
+coordinate lets the fractional cost fall strictly below two while
+preserving the obstruction to an ordinary two-coloring.
+
+The accompanying Lean proof constructs the two vector matroids.
+The statement \texttt{Independent.counterexample} uses the entire
+family of common independent sets and proves both minima, including
+attainment. Its dependency closure contains all 52 named results
+in the project. Leanchecker replayed all ten modules. Nanoda checked
+the full export twice, with byte-identical exports from separate
+builds.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ABJKZ} R. Aharoni, E. Berger, A. Jo\'o, D. Kotlar and R. Ziv,
+\emph{The chromatic number of the intersection of matroids},
+\href{https://arxiv.org/abs/2612.35205v1}{arXiv:2612.35205v1} (2026).
+\bibitem{BCKS} K. B\'erczi, K. Chandrasekaran, T. Kir\'aly and D. P. Szabo,
+\emph{Coherent colorings of matroids},
+\href{https://arxiv.org/abs/2612.26857v1}{arXiv:2612.26857v1} (2026).
+\bibitem{G} B. Garamia,
+\emph{A note on the list chromatic number of two matroids},
+\href{https://arxiv.org/abs/2610.07318v1}{arXiv:2610.07318v1} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

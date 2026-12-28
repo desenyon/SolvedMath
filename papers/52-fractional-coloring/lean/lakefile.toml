@@ -1,0 +1,17 @@
+name = "fractional"
+version = "1.0.0"
+defaultTargets = ["Fractional"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "N"
+
+[[lean_lib]]
+name = "Fractional"
+
+[[lean_lib]]
+name = "Fidelity"
