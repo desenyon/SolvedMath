@@ -1,0 +1,15 @@
+# Dyadic residues of random sign permanents
+
+The question here is whether the low bits left free by divisibility are asymptotically uniform, with relative error tending to zero even as the number of bits grows. This is an independently formulated question in the literature on random permanents. We found no named conjecture with this exact statement.
+
+## Comparisons
+
+* [Hunter, Kwan and Sauermann, Theorem 1.1](https://arxiv.org/pdf/2509.22577v1) bound the probability of any single real value exponentially. A congruence class can contain many possible values. Our result concerns the mass of that whole class and does not settle Vu's superexponential anticoncentration question.
+* [Hunter, Kwan and Sauermann, Theorem 1.4 and the remark on page 3](https://arxiv.org/pdf/2603.15856v1) treat nonconstant entry distributions over odd prime fields, including signs. Their bounds compare the limiting probabilities with the uniform and determinant laws. At two, both signs have the same reduction. The integer division in our statistic takes place before reduction.
+* [Ghasemi, Gross and Kopparty](https://arxiv.org/pdf/2512.03221v1) pose a uniformity problem for uniform entries over finite fields of odd characteristic. [Sun, Yang and Zeng](https://arxiv.org/pdf/2608.06391v2) establish asymptotic uniformity. [Khodabandeh and Shinkar](https://arxiv.org/pdf/2612.20484v1) give exponential estimates. Their discussion of the vanishing of cofactors in §1.2 is particularly close in motivation. Here we need a large set of cofactors with odd quotient under a common normalization.
+* [Wang](https://doi.org/10.1007/BF02760844), [Wanless](https://users.monash.edu.au/~iwanless/papers/wangconjLAMA.pdf) and [work on the Kräuter–Seifter divisibility theorem](https://journals.rcsi.science/1072-3374/article/view/237915) give context for the powers of two. [Ingram and Razborov](https://arxiv.org/pdf/2507.09433v1) study the range. The minimum positive absolute permanent in their Problem 3 is a separate question. We reprove the necessary congruences. The elementary factorial lemmas draw on the preceding rank manuscript in this collection.
+* [Eriksson, §2 and Theorem 1](https://airr.science/papers/ARR-2026-659STBEEN1845SNQ/) studies exact lattice spacing for rectangular matrices with a normalized first row. The matching expansion there is closely related to the one we use. Our argument uses the joint parities of the cofactors and a probabilistic bound for the resulting alternating walks.
+
+## Scope of the search
+
+Through 28 December 2026 we checked web and paper indexes for work on random sign permanents, dyadic laws and valuations, permanent congruences, matching counts over the binary field and random walk matrices. We also screened records from Palomar, AIRR, aiXiv and DataCite and followed available references and citations. Some catalog queries failed or hit rate limits, including citation lookups. Title screening can miss relevant results. We found no earlier proof of the stated law. This is a provisional literature assessment and priority awaits independent review.

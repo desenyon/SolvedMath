@@ -1,0 +1,385 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\date{28 December 2026. Research draft.}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\E}{\mathbb E}
+\title[Dyadic residues of sign permanents]{A dyadic local limit theorem for the permanent of a random sign matrix}
+\hypersetup{pdftitle={A dyadic local limit theorem for the permanent of a random sign matrix},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+For the permanent of a uniform random sign matrix, divisibility fixes
+a long initial string of low binary digits. We prove that the next
+$k$ digits are asymptotically uniform with vanishing relative error
+whenever $4^k=o(n)$, where the matrix has order $n+1$. We give
+an explicit bound with exponential decay at fixed precision.
+The proof converts the parities of normalized cofactors into
+counts of walks on a random bipartite graph. Rank-one changes of
+its adjacency block reveal constraints on a possible short linear
+relation among the walk vectors. These constraints give enough
+odd coefficients for Fourier inversion on the last column.
+\end{abstract}
+\maketitle
+
+\section{The free binary digits}
+
+Let $X$ be a uniform random sign matrix of order $N=n+1$. Its entries
+are independent and take each of the values $1,-1$ with probability
+$1/2$. We use the integer permanent
+\[
+ \per X=\sum_{\sigma\in S_N}\prod_{j=1}^N X_{\sigma(j),j}.
+\]
+Reducing the entries modulo two erases all randomness. Even over the
+integers, many binary digits of $\per X$ are forced. How close to
+uniform are the digits immediately above them?
+
+Set
+\[
+ L=\lfloor\log_2 N\rfloor,\qquad h=n-L,\qquad
+ r=\begin{cases}1&N+1=2^{L+1},\\0&\text{otherwise}.\end{cases}
+\]
+The offset $r$ allows one statement for all orders, including those
+one below a power of two.
+
+\begin{theorem}\label{main}
+For every $n\ge0$ there is an integer-valued $Y$ given by
+\begin{equation}\label{lattice}
+ \per X=2^h(r+2Y).
+\end{equation}
+For $q=2^k$, $k\ge0$, every $a\in\Z$ and every positive integer $b$
+with $32b\le n$,
+\begin{equation}\label{estimate}
+ \left|q\Pr(Y\equiv a\bmod q)-1\right|
+ \le \frac{2}{\exp(2b/q^2)-1}+\frac{qn}{2^b}.
+\end{equation}
+In particular, for any sequence of powers of two $q=q(n)$ with
+$q^2/n\to0$ and any sequence of integers $a=a(n)$,
+\[
+ q\Pr(Y\equiv a\bmod q)\longrightarrow 1.
+\]
+\end{theorem}
+
+The event in the theorem is the single congruence
+$\per X\equiv 2^h(r+2a)\pmod{2^{h+1}q}$. Taking $b=\lfloor n/32\rfloor$
+in \eqref{estimate} gives exponential decay of the relative error for
+each fixed $q$.
+
+\subsection*{Context}
+Divisibility and the possible values of sign permanents have been
+studied since Wang~\cite{W}. See also Wanless~\cite{Wa}, Budrevich,
+Guterman and Taranin~\cite{BGT} and Ingram and Razborov~\cite{IR}.
+Eriksson~\cite[\S2]{E} uses a related expansion by placements of
+nonattacking rooks to study the spacing of values on rectangular
+boards. We need the parities of many overlapping minors at once.
+
+Hunter, Kwan and Sauermann~\cite[Theorem 1.1]{H} bound the probability
+of each real value of the permanent exponentially. A residue class
+can contain many such values. For a fixed odd prime their
+Theorem~1.4 in~\cite{F} bounds the limiting residue probabilities
+for a wide range of input distributions, including signs.
+For uniform entries over a finite field of odd characteristic, the
+uniformity question of Ghasemi, Gross and Kopparty~\cite{G} was
+answered by Sun, Yang and Zeng~\cite{S}, with exponential bounds
+given by Khodabandeh and Shinkar~\cite{K}. The role of cofactors in
+\cite[\S1.2]{K} is particularly relevant. In our setting a useful
+cofactor is one which becomes a unit after an integer division
+depending on the order.
+
+\section{From cofactors to walks}
+
+Write the first $n$ columns of $X$ as $1-2A_{ij}$ entrywise and the
+last as $1-2x_i$. We use $A$ and $x$ both as arrays of bits and as
+arrays over $\F$. Let $C_i$ denote the permanent of the first $n$
+columns with row $i$ omitted. Regard the ones in $A$ as edges between
+the row and column sets. Write $M_j$ for the number of matchings of
+size $j$ and $M_j^{(i)}$ for the number avoiding row $i$. Then
+\begin{equation}\label{rook}
+ C_i=\sum_{j=0}^n(-2)^j(n-j)!\,M_j^{(i)} .
+\end{equation}
+Indeed, expand each product in the permanent, marking every position
+where the term $-2A_{ij}$ is taken. The marked edges form a matching.
+After fixing the marked positions there are $(n-j)!$ bijections
+between the remaining columns and rows.
+
+\begin{lemma}\label{valuation}
+Set $d=N-2^L$. Each $D_i=C_i/2^h$ is an integer. Over $\F$ the
+vector $D$ is a linear combination of the vectors
+$V_j=(M_j^{(i)}\bmod 2)_i$ for $0\le j\le d$, with coefficient one
+on $V_d$. Moreover $\sum_i D_i\equiv r\pmod2$.
+\end{lemma}
+\begin{proof}
+Write $\lambda(t)=\nu_2(t!)$. Counting the even factors gives
+$\lambda(t)=\lfloor t/2\rfloor+\lambda(\lfloor t/2\rfloor)$.
+Consequently $t-\lambda(t)$ counts the ones in the binary expansion
+of $t$. In particular, for $u+z+1=2^p$ we have
+$\lambda(u)+\lambda(z)+p=u+z$, by complementary digits.
+For $0\le j\le n$ put $z=2^{L+1}-(N-j)=2^L-d+j$. This is positive
+and strictly less than $2^{L+1}$. Applying the identity with $u=n-j$
+gives
+\[
+ j+\lambda(n-j)=h+z-1-\lambda(z).
+\]
+This equals $h$ precisely when $z$ is a power of two, and otherwise
+exceeds $h$. The largest index giving equality is $d$.
+This proves the first two claims by \eqref{rook}.
+
+Each matching misses $N-j$ rows, so $\sum_i M_j^{(i)}=(N-j)M_j$.
+For a term to contribute modulo two after division, $z$ must be a
+power of two and $N-j$ odd. Thus $z=1$, which occurs exactly at
+$j=0$ when $r=1$. Since $M_0=1$, the parity follows.
+\end{proof}
+
+Expansion along the last column now proves \eqref{lattice} with
+\begin{equation}\label{draw}
+ Y=\frac{\sum_i D_i-r}{2}-\sum_i x_i D_i .
+\end{equation}
+The remaining task is to find enough odd $D_i$ with high probability.
+
+Let $U_j$ denote the analogue of $V_j$ for omitted columns.
+All vector calculations until Section~\ref{fourier} take place
+over $\F$. We have $V_0=U_0=\one$ in their respective spaces and
+\begin{equation}\label{rec}
+ V_{j+1}=M_{j+1}\one+A U_j,\qquad
+ U_{j+1}=M_{j+1}\one+A^\top V_j.
+\end{equation}
+To see the first formula, choose an edge at row $i$ and a $j$-matching
+avoiding its column. If the matching avoids row $i$, this counts a
+matching of size $j+1$ meeting that row exactly once. Otherwise exchange
+the chosen edge with the matching edge in row $i$. This pairs off the
+extra terms without fixed points. Subtracting the count of matchings
+meeting $i$ from the total gives the formula in characteristic two.
+Transposition gives the second formula.
+
+Define walk vectors on the two sides by
+\[
+ v_0=u_0=\one,\qquad v_{j+1}=A u_j,\qquad u_{j+1}=A^\top v_j .
+\]
+Their entries count walks of length $j$ modulo two starting at the
+specified vertex. Induction in \eqref{rec} shows that $V_j$ equals
+$v_j$ plus a linear combination of the earlier $v_i$, and likewise
+for $U_j$ and $u_j$. Thus
+\begin{equation}\label{leading}
+ D\bmod 2=v_d+\sum_{i<d}c_i v_i .
+\end{equation}
+The coefficients can depend on the entire board. The next argument
+allows all choices of the coefficients simultaneously.
+
+\section{Controlling linear relations among walks}
+
+Consider a uniform binary $m$ by $\ell$ matrix $A$ and its two walk
+sequences. The history through $s$ consists of $v_i,u_i$ for $i\le s$.
+Let $G_s$ mean that $v_0,\ldots,v_s$ are linearly independent and
+$u_0,\ldots,u_s$ are linearly independent. On $G_s$ choose vectors
+$p_s,t_s$ deterministically from the history such that
+\[
+ p_s\cdot v_i=t_s\cdot u_i=0\quad(i<s),\qquad
+ p_s\cdot v_s=t_s\cdot u_s=1 .
+\]
+Such vectors represent linear functionals that extract the last
+coordinate on the respective spans.
+
+\begin{lemma}\label{hit}
+Fix $k\ge0$, $w\in\F^m$ and $c_0,\ldots,c_k\in\F$. With
+$T=w+\sum_{i=0}^k c_i v_i$, we have
+\[
+ \Pr(G_k\text{ and }v_{k+1}=T)
+ \le 2^{k-m-\lfloor k/2\rfloor}.
+\]
+\end{lemma}
+\begin{proof}
+We first obtain the factor $2^{-\lfloor k/2\rfloor}$ by testing
+necessary scalar equations before the final step. The identity
+\begin{equation}\label{slide}
+ v_{a+1}\cdot v_b=u_a\cdot u_{b+1}
+\end{equation}
+and its transpose transfer one unit of length from a longer walk
+to a shorter one. Hence every $v_i\cdot v_j$ with $i+j\le2s$ is
+determined by the history through $s$. If $i+j=2s+1$, the same
+operation gives $v_{s+1}\cdot v_s$ or $u_{s+1}\cdot u_s$, which
+are equal by \eqref{slide}.
+
+For every $\lceil k/2\rceil\le s<k$, taking the dot product of
+the proposed equality with $v_{2s-k}$ therefore requires
+\begin{equation}\label{test}
+ v_{s+1}\cdot v_s=T\cdot v_{2s-k}.
+\end{equation}
+The right side is determined by the history through $s$, even
+though $T$ itself may involve later vectors.
+
+On $G_s$, for any $z$ orthogonal to $v_0,\ldots,v_{s-1}$, the change
+\[
+ A\longmapsto A+z t_s^\top
+\]
+preserves the history through $s$. Indeed both recursions are
+unchanged up to that point by the two orthogonality conditions.
+The next row-side vector becomes $v_{s+1}+z$.
+Taking $z=p_s$ thus reverses the truth of \eqref{test}. This
+change is an involution since the history determines $p_s,t_s$.
+
+Process the indices $s$ in increasing order, requiring $G_s$ and
+\eqref{test} at each. The earlier requirements are determined by
+the history through $s$. Among matrices passing them, those also
+satisfying $G_s$ are paired by the involution, with one of each
+pair passing \eqref{test}. At most a fraction
+$2^{-\lfloor k/2\rfloor}$ of all matrices passes every requirement.
+
+Finally, for each matrix in the event of the lemma, apply the change
+at $s=k$ with all $z$ orthogonal to $v_0,\ldots,v_{k-1}$. There are
+$2^{m-k}$ choices. Every image passes the earlier requirements.
+From the image we know the history through $k$, hence $T$ and $t_k$.
+Subtracting $T$ from its next row-side vector recovers $z$, and
+adding $z t_k^\top$ recovers the original matrix. All images are
+therefore distinct, proving the bound.
+\end{proof}
+
+The final change alone would give $2^{k-m}$. At $k$ close to $m/2$,
+summing this over the $2^{k+1}$ coefficient lists would leave little
+room to vary $w$. The intermediate equations supply that room.
+
+\begin{lemma}\label{many}
+For the $(n+1)$ by $n$ board and $1\le b\le n/32$,
+\[
+ \Pr\bigl(\#\{i:D_i\text{ odd}\}\le b\bigr)\le n2^{-b}.
+\]
+\end{lemma}
+\begin{proof}
+First work on a side of size $m$ with $32b\le m$ and $2(k+1)\le m$.
+Write $B$ for the number of vectors in $\F^m$ of Hamming weight
+at most $b$. Weighting each zero coordinate by $32$ and each one
+by $1$ gives
+\[
+ B\,32^{m-b}\le33^m,\qquad B\le 2^{5b+m/16},
+\]
+using $(33/32)^{16}\le2$. By Lemma~\ref{hit}, the probability of
+$G_k$ and a relation $v_{k+1}=w+\sum_{i=0}^k c_i v_i$ with
+$\wt(w)\le b$ is at most
+\[
+ 2^{k+1} B\,2^{k-m-\lfloor k/2\rfloor}\le 2^{-b}.
+\]
+Indeed $2k+1-\lfloor k/2\rfloor\le3(k+1)/2\le3m/4$ and
+$6b+m/16\le m/4$. This argument applies on either side.
+
+Now $2d\le n$ since $N\le2^{L+1}-1$. If $d=0$, \eqref{leading}
+is the all-ones vector. Otherwise $G_0$ holds and any first failure
+of independence at step $k+1<d$ gives one of the relations just
+counted with $w=0$ on one of the two sides. If $G_{d-1}$ holds,
+weight at most $b$ in \eqref{leading} gives such a relation on the
+row side with $k=d-1$. The union bound gives at most
+$(2d-1)2^{-b}\le n2^{-b}$.
+\end{proof}
+
+\section{Fourier inversion on the last column}\label{fourier}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix the board $A$. The $x_i$ in \eqref{draw} remain independent
+uniform bits. Put $f(t)=|\cos(\pi t/q)|$, a function of $t\bmod q$.
+Summing the nonconstant characters of $\Z/q\Z$ gives
+\begin{align*}
+ \left|q\Pr(Y\equiv a\bmod q\mid A)-1\right|
+ &\le\sum_{t=1}^{q-1}
+ \left|\E\left[\exp(2\pi\mathrm i t(Y-a)/q)\mid A\right]\right|\\
+ &=\sum_{t=1}^{q-1}\prod_{i=1}^N f(tD_i).
+\end{align*}
+The identity follows by averaging each bit separately.
+When at least $b$ of the $D_i$ are odd, select a set $S$ of $b$
+such indices. Dropping the other factors and using the arithmetic
+and geometric mean inequality bounds the last sum by
+\[
+ \frac1b\sum_{i\in S}\sum_{t=1}^{q-1} f(tD_i)^b
+ =\sum_{t=1}^{q-1} f(t)^b.
+\]
+Here each selected multiplier permutes the nonzero residues since
+$q$ is a power of two. This step permits different odd weights at
+every index.
+
+For $1\le t<q$ write $j=\min(t,q-t)$. The inequality
+$\cos y\le1-2y^2/\pi^2$ for $0\le y\le\pi/2$ gives
+\[
+ f(t)=\cos(\pi j/q)\le1-2j^2/q^2\le\exp(-2j/q^2).
+\]
+There are at most two terms for each $j$, so the sum is bounded by
+$2\sum_{j\ge1}\exp(-2bj/q^2)=2/(\exp(2b/q^2)-1)$.
+For the remaining boards use the trivial relative error bound $q$.
+Averaging and applying Lemma~\ref{many} proves \eqref{estimate}.
+
+Finally take $b=\lfloor n/32\rfloor$. Eventually $n\le64b$ and
+$q\le n$ under the stated hypothesis. As $\exp(x)-1\ge x$ for $x>0$,
+the two terms in \eqref{estimate} are bounded respectively by
+$64q^2/n$ and $4096b^2/2^b$. Both tend to zero.
+\end{proof}
+
+\subsection*{Formal verification}
+The Lean statement \texttt{Independent.equidistribution} specifies
+the sample by the two allowed integer entries and proves its size
+$2^{(n+1)^2}$. It uses the integer matrix permanent, expresses the
+event by divisibility and includes both the finite estimate and
+the limit for varying moduli and targets. The accompanying proof
+map locates the matching counts, walk estimates and character sums.
+All 135 named results occur in the dependency closure of that
+statement.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BGT} M. V. Budrevich, A. E. Guterman and K. A. Taranin,
+\emph{On the Kr\"auter--Seifter theorem on permanent divisibility},
+J. Math. Sci. \textbf{232} (2018), no.~6.
+\bibitem{E} L. Eriksson,
+\emph{Exact rectangular 2-adic lattice theorem, near-optimal cubic
+density bounds and non-monotonicity of $r_{4,n}$, and
+$\Theta(k)$-factor upper-bound collapse in $(\pm1)$-matrix permanents},
+\href{https://airr.science/papers/ARR-2026-659STBEEN1845SNQ/}{AIRR,
+ARR-2026-659STBEEN1845SNQ}, v1 (2026).
+\bibitem{G} F. Ghasemi, G. Gross and S. Kopparty,
+\emph{Permanental rank versus determinantal rank of random matrices
+over finite fields},
+\href{https://arxiv.org/abs/2512.03221v1}{arXiv:2512.03221v1} (2025).
+\bibitem{H} Z. Hunter, M. Kwan and L. Sauermann,
+\emph{Exponential anticoncentration of the permanent},
+\href{https://arxiv.org/abs/2509.22577v1}{arXiv:2509.22577v1} (2025).
+\bibitem{F} Z. Hunter, M. Kwan and L. Sauermann,
+\emph{Permanents of random matrices over finite fields},
+\href{https://arxiv.org/abs/2603.15856v1}{arXiv:2603.15856v1} (2026).
+\bibitem{IR} D. Ingram and A. Razborov,
+\emph{On the range of the permanent of $(\pm1)$-matrices},
+\href{https://arxiv.org/abs/2507.09433v1}{arXiv:2507.09433v1} (2025).
+\bibitem{K} M. M. Khodabandeh and I. Shinkar,
+\emph{Exponential equidistribution of the permanent in odd characteristic},
+\href{https://arxiv.org/abs/2612.20484v1}{arXiv:2612.20484v1} (2026).
+\bibitem{S} S. Sun, Y. Yang and J. Zeng,
+\emph{Asymptotic uniformity of permanents of random matrices over
+finite fields of odd characteristic},
+\href{https://arxiv.org/abs/2608.06391v2}{arXiv:2608.06391v2} (2026).
+\bibitem{Wa} I. M. Wanless,
+\emph{Permanents of matrices of signed ones},
+Linear Multilinear Algebra \textbf{53} (2005), 427--433.
+\bibitem{W} E. T. H. Wang,
+\emph{On permanents of $(1,-1)$-matrices},
+Israel J. Math. \textbf{18} (1974), 353--361.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

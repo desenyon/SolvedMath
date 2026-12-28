@@ -1,0 +1,5 @@
+Independent.equidistribution as the sole export root
+21073 theorems in the dependency closure
+135 of 135 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 9bb28b328301e337f01614088650a120b0c1d979b6408d7ceab5215df60d82af

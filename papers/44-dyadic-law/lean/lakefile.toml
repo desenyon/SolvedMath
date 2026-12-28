@@ -1,0 +1,17 @@
+name = "dyadicLaw"
+version = "1.0.0"
+defaultTargets = ["DyadicLaw"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "D"
+
+[[lean_lib]]
+name = "DyadicLaw"
+
+[[lean_lib]]
+name = "Fidelity"
