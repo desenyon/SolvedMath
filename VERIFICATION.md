@@ -191,6 +191,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 55](papers/55-circuit-paths/) uses Lean 4.35.0. The [proof](papers/55-circuit-paths/lean/CircuitPaths.lean) rules out every cyclic ordering. The [independent statement](papers/55-circuit-paths/lean/Fidelity.lean) specifies binary representations, complementary bases, and a missed circuit for each ordering. The [verification record](papers/55-circuit-paths/#verification) covers 30 named results, seven module replays and two byte-identical exports checked by Nanoda.
 
+## Affine lines and circuit covers manuscript 56
+
+[Paper 56](papers/56-affine-circuit-covers/) uses Lean 4.35.0. The [proof](papers/56-affine-circuit-covers/lean/LineCovers.lean) constructs the matroids from affine lines. The [independent statement](papers/56-affine-circuit-covers/lean/Fidelity.lean) specifies binary representability, covering number two, the edge and class bounds and the obstruction for pairs of bases. The [verification record](papers/56-affine-circuit-covers/#verification) covers 54 named results, 11 module replays and two byte-identical exports checked by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

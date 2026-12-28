@@ -63,6 +63,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/a4b79bb3d31405064dde801f67c614bb6652522e) | **53** [Common and coherent colorings of paving matroids](papers/53-paving-colorings/main.pdf) | [Paving matroids](papers/53-paving-colorings/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/25ae1af840ff7af059faf17d20352377072d9728) | **54** [Base orderability and the common covering problem of Davies and McDiarmid](papers/54-base-orderability/main.pdf) | [Base orderability](papers/54-base-orderability/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/04ca20b8271d08d8e9b132b23706e7653d054a5d) | **55** [Binary matroids whose circuits cannot be covered by a path](papers/55-circuit-paths/main.pdf) | [Circuit covers](papers/55-circuit-paths/#proof-guide) |
+| [2026-12-28](https://github.com/desenyon/SolvedMath/commit/ce3f44ae315c840ff4b4e1d1b756abd581aadf6e) | **56** [Nearly quadratic circuit covers in binary matroids of covering number two](papers/56-affine-circuit-covers/main.pdf) | [Affine lines](papers/56-affine-circuit-covers/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -125,5 +126,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **53** [Common and coherent colorings of paving matroids](papers/53-paving-colorings/main.pdf) | Common colorings for two paving matroids and coherent colorings for arbitrary exception sets. |
 | Pending review | **54** [Base orderability and the common covering problem of Davies and McDiarmid](papers/54-base-orderability/main.pdf) | A twelve-element counterexample with one partition matroid. |
 | Pending review | **55** [Binary matroids whose circuits cannot be covered by a path](papers/55-circuit-paths/main.pdf) | Binary counterexamples to the alternating path conjecture in unbounded rank. |
+| Pending review | **56** [Nearly quadratic circuit covers in binary matroids of covering number two](papers/56-affine-circuit-covers/main.pdf) | No bound on partition reductions in terms of covering number alone, even for binary matroids. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54 and 55 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55 and 56 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
