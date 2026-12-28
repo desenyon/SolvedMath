@@ -1,0 +1,15 @@
+# A finite question about two different quantities
+
+Checked 28 December 2026. The question is recent. This is one separation result.
+
+[Henry Chan Jung, 1403](https://www.transoperability.com/research/1403/) determines the asymptotic maximum of the normalized regular polygon bound. See also the [versioned record](https://doi.org/10.5281/zenodo.25646351). The public abstract reports a finite scan to 4,000 and poses question (a). The suggested scan specifically concerns the polygon. The abstract also discusses the optimal constants. The two comparisons have opposite answers. Every finite normalized polygon product is strictly smaller than the limit. Actual matrices of rank at most three exceed that limit with both integer parameters arbitrarily large. No claim is made about the sharp supremum for the whole class.
+
+## Primary comparisons
+
+* [Tang and Wang, arXiv:2612.38194v1](https://arxiv.org/pdf/2612.38194v1), (1.7), (5.1)–(5.7) and Proposition 5.4. The regular polygon with all other vectors zero is their lower construction. The product in [Fidelity.lean](lean/Fidelity.lean) uses their individual polygon factors before they simplify the product by roots of unity. Each of the p vertices sees the same q offsets from r+1 to p−r−1. The power p/2 counts the undirected edges once. The improved construction moves the extra vertices to an octagon, keeping one at the center.
+* [Huang, Huh, Soskin and Wang](https://arxiv.org/pdf/2510.25030v3), Definition 1.9 and Conjecture 1.10, concern normalization and a proposed bound of two. [Baldi and Kummer](https://arxiv.org/pdf/2609.03934v1), §3, and [Zhou](https://doi.org/10.5281/zenodo.22030976) give counterexamples at order seven. [Jung, 1224](https://www.transoperability.com/research/1224/) optimizes over a circulant family at that order. Tang and Wang, Theorem 1.9, give the sharp value there. None of these examples reaches the larger Catalan threshold.
+* [Vaseghi](https://doi.org/10.5281/zenodo.24346396) covers rank two. [Paper 40](../40-fixed-rank/) gives a uniform bound for each rank. [Paper 41](../41-long-cycles/) treats the exact optimum at q equal to two for the longer cycles. The present comparison requires growing q. The eigenvalue argument in J/Sig.lean is adapted from paper 41.
+
+## Search and limits
+
+The [index search](citation-screen.tsv) contains 79 records including unrelated hits from searches across aiXiv, Palomar, Hexagon and the AIRR catalog. The [DOI list](datacite.tsv) combines relevant title matches from this and the preceding cycle search, including version duplicates. Two DataCite queries returned no usable response on the repeat search. The direct clique-web query returned the Jung records. Web and alphaXiv searches included the authors, title phrases, the arXiv identifier, Catalan constant, finite bounds, normalized ratios, rank and alternative constructions. The arXiv comparisons use primary texts. For the Zenodo items I used deposited abstracts and public author pages. I found no prior resolution of the finite question or a construction crossing this threshold in the material checked. Priority remains subject to independent review.

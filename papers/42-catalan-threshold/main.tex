@@ -1,0 +1,270 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\cL}{\mathcal L}
+\date{28 December 2026. Research draft.}
+\title[The Catalan threshold for clique-web ratios]{The Catalan threshold for Lorentzian clique-web ratios}
+\hypersetup{pdftitle={The Catalan threshold for Lorentzian clique-web ratios},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+The normalized regular polygon bound of Tang and Wang has
+asymptotic maximum $\e^{8G/\pi}/4$, where $G$ is Catalan's
+constant. We prove that every finite polygon product lies strictly
+below this value, answering a question of Jung. The same threshold
+fails for the underlying clique-web ratios. We construct strictly
+positive Lorentzian matrices of rank at most three that exceed it
+with both parameters arbitrarily large. The construction places the
+clique vertices on a small regular octagon and at its center.
+Both inequalities are formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{The two comparisons}
+
+Let $q\ge2$ and $r\ge1$ be integers, and set $p=q+2r+1$.
+On $A=\{0,\ldots,p-1\}$ let $W$ consist of the unordered pairs
+at cyclic distance greater than $r$. Let $B$ be a disjoint set of
+$q$ vertices. We use the positive Lorentzian matrices of
+Huang, Huh, Soskin and Wang~\cite{H}, that is, real symmetric
+matrices with strictly positive entries and at most one positive
+eigenvalue, counted with multiplicity. For such a matrix $P$ on
+$A\cup B$ write
+\[
+ R(P)=\frac{\displaystyle\prod_{ij\in W}P_{ij}
+    \prod_{\{u,v\}\subset B}P_{uv}
+    \prod_{u\in B}P_{uu}^{r+1}}
+    {\displaystyle\prod_{i\in A,\,u\in B}P_{iu}},
+ \qquad F(P)=R(P)^{1/[q(r+1)]}.
+\]
+The middle product runs over two-element sets. In the regular
+polygon construction of Tang and Wang~\cite[Proposition 5.4]{TW}
+each vertex sees the offsets $r+1,\ldots,p-r-1$.
+Counting each edge once gives the normalized polygon value
+\[
+ L_{p,r}=\left(\prod_{k=0}^{q-1}
+ \left(1-\cos\frac{2\pi(r+1+k)}p\right)\right)^{p/[2q(r+1)]}.
+\]
+Jung~\cite{J} identifies the asymptotic maximum of this expression
+and asks in question (a) about strict inequality at finite parameters.
+We use the log-cosine integral convention for Catalan's constant,
+\[
+ G=2\int_0^{\pi/4}\log(2\cos t)\,dt,\qquad T=\tfrac14\e^{8G/\pi}.
+\]
+
+\begin{theorem}\label{thm}
+For every admissible pair, $L_{p,r}<T$. For every integer $N\ge0$
+there are admissible $q,r\ge N$ and a positive Lorentzian matrix $P$
+of rank at most three for which $F(P)>T$.
+\end{theorem}
+
+The first inequality concerns the finite scan proposed in~\cite{J}.
+The second shows why even an exact bound on that scan cannot
+bound the optimal constants by $T$. We do not determine the
+supremum of the optimal constants.
+
+\section{The polygon product}
+
+On $|x|<1/2$ put
+\[
+ f(x)=\log 2+2\log\cos(\pi x),\qquad H(x)=\int_0^x f(t)\,dt,
+ \qquad c=8H(1/4)=\log T .
+\]
+The last equality follows by the substitution $t\mapsto\pi t$ in
+the integral. The derivative $f'(x)=-2\pi\tan(\pi x)$ is strictly
+decreasing.
+
+\begin{lemma}\label{env}
+For $0<b<1/2$ one has $H(b)\le cb(1-2b)$.
+\end{lemma}
+\begin{proof}
+The quadratic $Q(x)=cx(1-2x)$ agrees with $H$ at $0$ and at
+$1/4$, and both derivatives vanish at $1/4$. If $H(b)>Q(b)$,
+choose $\lambda>0$ so that
+\[
+ U(x)=H(x)-Q(x)-\lambda x(x-1/4)^2
+\]
+vanishes at $b$. Among the three distinct zeros $0,1/4,b$, the
+zero at $1/4$ is also a zero of $U'$. Rolle's theorem gives two
+further zeros of $U'$ between consecutive zeros of $U$. Hence
+$U''$ has at least two zeros. This contradicts strict decrease of
+$f'(x)+4c-\lambda(6x-1)$.
+\end{proof}
+
+Set $n=q-1$, $b=n/(2p)$ and $x_k=k/p-b$ for $0\le k\le n$.
+In these coordinates the polygon log product is
+\[
+ q(r+1)\log L_{p,r}=\frac p2 S,\qquad S=\sum_{k=0}^n f(x_k).
+\]
+Both endpoints have value $f(b)$, the minimum on this interval.
+The strict trapezoid inequality on each cell gives
+\[
+ \frac{q-1}{q}S\le S-f(b)<2pH(b).
+\]
+Indeed, the straight segment joining the endpoint values lies
+strictly below $f$ inside each cell by strict concavity.
+Now $2pb=q-1$ and $p(1-2b)=2(r+1)$. Lemma~\ref{env} therefore
+gives $S<qc(1-2b)$, proving the first assertion of Theorem~\ref{thm}.
+
+\section{An enlargement of the interval}
+
+We record explicit lower estimates for the opposite comparison.
+All terminating decimals below are exact. Set $b_0=0.2501$.
+\begin{lemma}\label{lower}
+One has $c>0.92$ and $H(b_0)\ge c/8-3.15\cdot10^{-8}$.
+When $n=2pb_0$ is an integer, the sum on the preceding grid with
+$b=b_0$ satisfies
+\[
+ S\ge 2p(c/8-3.15\cdot10^{-8})-12 .
+\]
+\end{lemma}
+\begin{proof}
+For $0\le y\le\pi/4$ we have $\sin y\le y$ and
+$\cos^2 y\ge1/2$. Thus $(\tan y)'\le1+2y^2$, giving
+$\tan y\le y+2y^3/3$. Integrating once more yields
+$f(x)\ge\log 2-\pi^2x^2-\pi^4x^4/3$ on $[0,1/4]$.
+Consequently
+\[
+ c\ge 2\log 2-\frac{\pi^2}{24}-\frac{\pi^4}{1920}>0.92
+\]
+by $\pi<3.1416$ and $\log 2>0.6931471803$.
+
+On $[\pi/4,\pi b_0]$ the estimate $\cos y\ge1-y^2/2\ge1/2$
+gives $(\tan y)'\le4$, hence $\tan(\pi b_0)\le1.0013$.
+It follows that $|f'|\le6.3$ on $[-b_0,b_0]$.
+Since $f(1/4)=0$, this proves the asserted lower bound for
+$H(b_0)$ and gives $f(b_0)\ge-1$.
+The mean of $f$ on a grid cell is at most its endpoint average
+plus $7/p$, by the mean value theorem. Summing,
+$2pH(b_0)\le S-f(b_0)+7n/p$, as required.
+\end{proof}
+
+\section{Moving the clique vertices}
+
+Fix $N\ge0$ and take
+\[
+ p=10^{13}(N+1),\qquad r+1=0.2499p,\qquad n=q-1=0.5002p.
+\]
+The resulting parameters are admissible with $q,r\ge N$, and $8$ divides $n$.
+Put $a=1-10^{-13}$ and $s=1/1875$.
+For $i\in A$ take $X_i=\sqrt a\,(\cos(2\pi i/p),\sin(2\pi i/p))$.
+For $B$ use one zero vector and $n/8$ copies of each vertex of
+the regular octagon of radius $\sqrt s$ centered at zero, with
+one vertex on the positive horizontal axis. Define
+\[
+ P_{ij}=1-X_i\cdot X_j .
+\]
+The vectors lie in the open disk, so all entries are positive.
+This matrix is the all-ones matrix minus two rank-one outer
+products. Its rank is at most three and its quadratic form is
+nonpositive on the hyperplane of coordinate sum zero. Thus $P$
+has the required signature.
+
+\subsection*{Web edges}
+For any angle $\theta$ we have $1-a\cos\theta\ge a(1-\cos\theta)$,
+and $\log a\ge-10^{-12}$. Summing over the offsets at each
+vertex and using Lemma~\ref{lower} shows that the web contribution
+to $\log R(P)$ is at least
+\[
+ \frac p2\left(2p(c/8-3.15\cdot10^{-8})-12-q\,10^{-12}\right).
+ \tag{1}
+\]
+
+\subsection*{Octagon averages}
+Take one vector $v_i$ from each opposite pair of octagon vertices,
+$1\le i\le4$. The two coordinate directions and the two diagonals
+give, by expansion,
+\[
+ \sum_i(x\cdot v_i)^2=2s|x|^2,\qquad
+ \sum_i(x\cdot v_i)^4=\tfrac32s^2|x|^4.
+\]
+Opposite points give the combined log $\log(1-(x\cdot v_i)^2)$.
+For $0\le t<1$ we use
+\[
+ -t-\frac{t^2}{2(1-t)}\le\log(1-t)\le-t-\frac{t^2}2 ,
+\]
+obtained by differentiating the differences from the value at zero.
+For $|x|^2=a$ the upper estimate on the four combined logs,
+repeated $n/8$ times, gives
+\[
+ \sum_{u\in B}\log(1-x\cdot X_u)\le -nD,\qquad
+ D=\frac{sa}4+\frac{3(sa)^2}{32}.
+\]
+These terms enter with a minus sign, so the gain is at least $pnD$.
+
+For $|x|^2=s$ we have $(x\cdot v_i)^2\le s^2$.
+Using $\log(1-t)\ge-t/(1-s^2)$ for $0\le t\le s^2$ and the
+second moment, we obtain
+\[
+ \frac12\sum_{u,v\in B}\log P_{uv}\ge -n^2 E,\qquad
+ E=\frac{s^2}{8(1-s^2)} .
+\]
+This sum already includes half of the diagonal. The remaining
+diagonal contribution is $(r+1/2)n\log(1-s)$, bounded below by
+$-(r+1)nK$ with $K=s+s^2/(2(1-s))$.
+
+\subsection*{Comparison}
+Combining these estimates with (1), subtracting $cq(r+1)$
+and dividing by $p^2$ gives
+\begin{multline*}
+ \frac{\log R(P)-cq(r+1)}{p^2}\ge
+ c\left(\frac18-0.2499\,(0.5002+1/p)\right) -3.15\cdot10^{-8}\\
+ {}-\frac6p-\frac{0.5002+1/p}{2\cdot10^{12}}
+ +0.5002\left(D-0.5002 E-0.2499 K\right).
+\end{multline*}
+The coefficient of $c$ is positive for $p\ge10^{13}$. Replacing
+$c$ by $0.92$ and $1/p$ by $10^{-13}$ gives a strictly positive
+rational number by direct substitution. This proves $F(P)>T$ and
+completes Theorem~\ref{thm}.
+
+The small difference between $0.2499$ and $1/4$ serves a
+specific purpose. In the gain $D$ the term linear in $s$ is
+$as/4$, whereas the corresponding cost in $0.2499 K$ is
+$0.2499s$. The clique term $E$ starts at second order. This
+leaves room for a small octagon. The choice of eight directions
+also makes the fourth moment independent of the angle of $x$,
+so the estimate holds for each vertex separately.
+
+\section{Formal verification}
+The theorem \texttt{Independent.separation} in \texttt{Fidelity.lean}
+combines both strict inequalities. Its statement uses the cyclic
+distance between increasing indices, the diagonal powers, the
+ordinary matrix rank and the count of positive eigenvalues.
+The proof includes the integral estimates, the multiplicities of
+the octagon vertices and the final rational comparison.
+
+\begin{thebibliography}{9}
+\bibitem{H} D. Huang, J. Huh, D. Soskin and B. Wang,
+\emph{Bounded ratios for Lorentzian matrices},
+\href{https://arxiv.org/abs/2510.25030v3}{arXiv:2510.25030v3} (2026).
+\bibitem{J} H. C. Jung,
+\emph{The Catalan-constant limit of the Tang--Wang polygon lower
+bound for Lorentzian matrices}, public abstract, question (a),
+\href{https://doi.org/10.5281/zenodo.25646351}{Zenodo 25646351} (2026).
+\bibitem{TW} H. Tang and L. X. W. Wang,
+\emph{Sharp optimal bounding constants of bounded ratios for
+Lorentzian matrices},
+\href{https://arxiv.org/abs/2612.38194v1}{arXiv:2612.38194v1} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

@@ -1,0 +1,5 @@
+Independent.separation as the sole export root
+34026 theorems in the dependency closure
+84 of 84 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 fb803a4c758f01cc1d7dd1c2a9f88b708115b19e8b8d3bf14968669f3991f7b2
