@@ -123,6 +123,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 38](papers/38-laguerre-moments/) uses Lean 4.35.0. The [formal statements](papers/38-laguerre-moments/lean/Laguerre.lean) cover the signed shift interval, both families in Open Problem 7.3 and the common law for Laguerre squares. An [entrywise restatement](papers/38-laguerre-moments/lean/Fidelity.lean) expands the Kronecker product and permanent. The [verification record](papers/38-laguerre-moments/#verification) covers all 2,096 named theorems in 246 modules. The two builds produced byte-identical exports. Nanoda accepted the full dependency closure.
 
+## Lorentzian ratios manuscript 39
+
+[Paper 39](papers/39-lorentzian-ratios/) uses Lean 4.35.0. The [main theorem](papers/39-lorentzian-ratios/lean/Ratio.lean) proves unboundedness of the infimal constants. The [statement audit](papers/39-lorentzian-ratios/lean/Fidelity.lean) counts positive eigenvalues and spells out the product and normalization over strictly ordered pairs. The [verification record](papers/39-lorentzian-ratios/#verification) covers 78 named results, all 14 project modules and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
