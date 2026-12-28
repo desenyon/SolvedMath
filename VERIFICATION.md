@@ -179,6 +179,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 52](papers/52-fractional-coloring/) uses Lean 4.35.0. The [proof](papers/52-fractional-coloring/lean/Fractional.lean) computes both covering numbers. The [independent statement](papers/52-fractional-coloring/lean/Fidelity.lean) quantifies over binary matroids and uses nonnegative real weights on all common independent sets. The [verification record](papers/52-fractional-coloring/#verification) covers 52 named results from one root, ten module replays and two byte-identical exports accepted by Nanoda.
 
+## Paving matroid manuscript 53
+
+[Paper 53](papers/53-paving-colorings/) uses Lean 4.35.0. The [proof](papers/53-paving-colorings/lean/Joint.lean) constructs a common coloring on overlapping domains. The [independent statement](papers/53-paving-colorings/lean/Fidelity.lean) includes all positive color counts and arbitrary exception sets in a paving matroid. The [verification record](papers/53-paving-colorings/#verification) covers 35 named results from one root, ten module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
