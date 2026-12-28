@@ -1,0 +1,416 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\date{28 December 2026. Research draft.}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ck}{c_k}
+\title[The sharp exponent for permanent equidistribution]{The sharp exponent for permanent equidistribution over finite fields}
+\hypersetup{pdftitle={The sharp exponent for permanent equidistribution over finite fields},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Let $X_n$ be a uniformly random square matrix of order $n$ over a
+fixed finite field of odd order $q$. We prove that the $n$th root
+of the absolute difference between $\Pr(\per X_n=a)$ and $1/q$
+tends to $1/q$, even if $a$ varies with $n$. This determines the
+exponent asked for by Khodabandeh and Shinkar. The main step uses
+vectors of permanental minors obtained by deleting a column of a
+rectangular matrix. When all maximal minors vanish, equality of
+two such vectors imposes a quadratic condition on a repeated column.
+Counting its solutions and separating collisions at the zero vector
+give two recurrences that we iterate together.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fix an odd prime power $q$. Let $X_n$ have independent uniform entries
+in $\F$, and put
+\[
+ \per X_n=\sum_{\sigma\in S_n}\prod_{i=1}^n (X_n)_{i,\sigma(i)},
+ \qquad P_n(a)=\Pr(\per X_n=a).
+\]
+Kopparty~\cite[Problem 9]{O} asked for the probability of a zero
+permanent over $\mathbb F_3$. Scheinerman~\cite[Conjecture 4.1]{Sc}
+conjectured convergence to uniformity in this case. Ghasemi, Gross
+and Kopparty~\cite{G} proposed the zero-mass limit for every fixed
+odd field. Hunter, Kwan and Sauermann~\cite[Conjecture 1.2]{H}
+stated the equivalent full-distribution conjecture and obtained a
+separation from the determinant distribution.
+
+Sun, Yang and Zeng~\cite{S} proved the conjecture with a total
+variation bound of order $(\log n)/n$ uniform in $q$. Khodabandeh
+and Shinkar~\cite{K} proved an exponential upper bound with base
+$q^{-1/2}+(2q)^{-1}$. They noted the obstruction from a zero row
+and asked for the correct constant in the exponent
+\cite[p.~2]{K}. The following theorem gives that constant.
+
+\begin{theorem}\label{main}
+For every sequence $a_n\in\F$,
+\begin{equation}\label{root}
+ \lim_{n\to\infty}\left|P_n(a_n)-1/q\right|^{1/n}=1/q .
+\end{equation}
+More precisely, for every $a\in\F$ and $n\ge2$,
+$|P_n(a)-1/q|\ge q^{-n-1}$. For each real $L>1/q$ there is a
+constant $C>0$ such that, for all sufficiently large $n$,
+\[
+ |P_n(a)-1/q|\le C L^n\qquad\text{for every }a\in\F.
+\]
+\end{theorem}
+
+Thus the exponent in base $q$ is one. The constant and starting
+order in the upper bound may depend on $q$ and $L$. The size of the
+subexponential factor remains undetermined.
+
+\subsection*{Reduction to rectangular matrices}
+For a matrix $W$ with $n$ rows and $m\le n$ columns, write $Z(W)$
+for the event that all $m$ by $m$ permanental minors vanish. We call
+these the maximal minors and use permanents throughout. The empty
+permanent is one. For uniformly random $W$ set
+\[
+ B(n,m)=\Pr(Z(W)),\qquad b_k(n)=B(n,n-k).
+\]
+Expansion along a column shows that $B(n,m)$ is nondecreasing in
+$m$ for fixed $n$. The last column of $X_n$ gives the familiar
+reduction~\cite{G,K}
+\begin{equation}\label{mass}
+ P_n(a)-1/q=b_1(n)\bigl(\one_{\{a=0\}}-1/q\bigr).
+\end{equation}
+Indeed, once the other columns are fixed, the permanent is either
+identically zero or a nonzero linear form in a uniform vector.
+For $n\ge2$ the first column vanishes with probability $q^{-n}$,
+so $b_1(n)\ge q^{-n}$. This gives the lower bound of
+Theorem~\ref{main}.
+
+The main issue in the upper bound is how to handle matrices with
+two more rows than columns. The three-coordinate argument
+of~\cite{K} bounds $b_1(n+1)$ by $b_1(n)/q$ plus an error involving
+$b_2(n)$. Estimating the latter by returning immediately to a
+matrix with one excess row loses a factor in the exponent.
+We instead keep a finite list $b_1,\ldots,b_{K+1}$. We derive a
+recurrence that moves from $b_{k+1}$ to $b_{k+2}$ with a coefficient
+of at most $1/q$ on $b_{k+1}$ itself. A second estimate ends the
+list at a fixed $K$ chosen in terms of $q$ and $L$.
+
+\section{Extension and repetition}
+
+We write $[A,x]$ for the result of appending a column $x$ to $A$.
+All new columns in this section are uniform and independent of
+the fixed matrix.
+
+\begin{lemma}\label{columns}
+Suppose $A$ has $n$ rows and $n-d$ columns and $Z(A)$ fails.
+For $d\ge1$,
+\[
+ \Pr(Z([A,x]))\le q^{-d}.
+\]
+For $d\ge2$,
+\begin{equation}\label{repeat}
+ \Pr(Z([A,x,x]))\le \frac{1+d(q-1)}{q^d}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a set $R$ of $n-d$ rows on which the permanent is $p\ne0$.
+Condition on the entries of $x$ on $R$. For each remaining row $i$,
+the minor of $[A,x]$ on $R\cup\{i\}$ has the form $p x_i+u_i$
+with $u_i$ fixed. Vanishing fixes all $d$ remaining entries.
+
+For the repeated column, each distinct pair $i,j$ outside $R$
+gives an equation on $R\cup\{i,j\}$ of the form
+\[
+ 2p x_i x_j + 2u_i x_j + 2u_j x_i + w_{ij}=0
+\]
+with $w_{ij}$ fixed. The two assignments of the repeated columns
+to $i,j$ give the coefficient $2p$, which is nonzero.
+
+More generally, a system on $d$ coordinates with one equation
+$x_i x_j=A_{ij}x_i+B_{ij}x_j+C_{ij}$ for every pair has at most
+$1+d(q-1)$ solutions. This holds for $d=0$. Fixing $x_1=t$
+determines each $x_j$, $j>1$, except possibly when $t=B_{1j}$.
+The exceptional indices $J_t$ still satisfy the equations on their
+pairs, so induction gives at most $1+|J_t|(q-1)$ solutions for
+that $t$. Summing over $t$ gives $q+(d-1)(q-1)$ since each index
+$j>1$ is exceptional once. Dividing by $q^d$ proves \eqref{repeat}.
+\end{proof}
+
+For an $n$ by $m$ matrix $W$, $m\ge1$, let $v_i$ be the vector of
+all minors of size $m-1$ obtained by deleting column $i$, indexed
+by sets of $m-1$ rows. The indices are the same for every $i$.
+Write $E(W)$ for the event that every $v_i$ is zero.
+
+\begin{lemma}\label{empty}
+If $1\le m\le n$ and $k=n-m$, then
+\[
+ \Pr(E(W))\le 2q^{-(k+1)} B(n,m-1).
+\]
+\end{lemma}
+\begin{proof}
+At $m=1$ the vector contains the empty permanent. Otherwise write
+$W=[A,x]$. The event $E(W)$ requires $Z(A)$. If $E(A)$ fails,
+delete a column of $A$ leaving a matrix with a nonzero maximal
+minor. Appending $x$ to that matrix must give vanishing maximal
+minors, which costs at most $q^{-(k+2)}$ by Lemma~\ref{columns}.
+Induction therefore bounds the probability by
+\[
+ 2q^{-(k+2)} B(n,m-2) + q^{-(k+2)} B(n,m-1).
+\]
+Use monotonicity and $3\le2q$.
+\end{proof}
+
+\section{Collisions of the deletion vectors}
+
+For the rest of this section $m=n-k\ge2$ and $k\ge1$. Define
+\[
+ p=p(W)=\Pr_s\left(\sum_{i=1}^m s_i v_i=0\right),\qquad
+ z=z(W)=\frac{\#\{i:v_i=0\}}{m},
+\]
+where $s$ is uniform in $\F^m$. Appending $s$ as a new row and
+expanding each minor containing that row gives
+\begin{equation}\label{row}
+ b_{k+1}(n+1)=\E[\one_{Z(W)}p],\qquad
+ \E z=b_{k+1}(n).
+\end{equation}
+For the second identity delete a uniformly chosen column.
+
+Choose $i,j$ independently and uniformly in $\{1,\ldots,m\}$,
+with $W$ fixed. Put
+\[
+ D=\Pr_{i,j}(v_i=v_j),\qquad D_+=\Pr_{i,j}(v_i=v_j\ne0).
+\]
+The distinction between the two probabilities will determine how
+we end the iteration.
+
+\begin{lemma}\label{collision}
+We have $p\le D$, and for $0<t<1$,
+\begin{equation}\label{point}
+ (1-t)p\le z/q+\one_{E(W)}+D_+/t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The image of $s\mapsto\sum_i s_i v_i$ has size $1/p$ since its
+fibres have equal size. Apply Cauchy--Schwarz to the frequencies
+of the $v_i$ on this image, first on the whole image and then
+away from zero. This gives $p\le D$ and $p(1-z)^2\le D_+$.
+Outside $E(W)$ we have $p\le1/q$, hence $pz\le z/q+\one_{E(W)}$
+always. If $1-z\le t$ then $p(1-z)\le tp$. Otherwise
+$p(1-z)\le D_+/t$. Adding the bounds proves \eqref{point}.
+\end{proof}
+
+Set
+\[
+ c_k=\frac{1+(k+2)(q-1)}{q^{k+2}} .
+\]
+In particular $c_k\le1/q$ for $k\ge1$, since $3q-2\le q^2$
+and the expression decreases with $k$.
+
+\begin{lemma}\label{pair}
+The two collision probabilities satisfy
+\begin{align}
+ \E[\one_{Z(W)}D]&\le b_{k+2}(n)+ c_k b_{k+1}(n)+ b_k(n)/m,\label{all}\\
+ \E[\one_{Z(W)}D_+]&\le c_k b_{k+1}(n)+ b_k(n)/m.\label{nonzero}
+\end{align}
+\end{lemma}
+\begin{proof}
+The diagonal $i=j$ contributes at most $b_k(n)/m$. For a fixed
+pair of distinct indices permute the columns to write $W=[A,x,y]$
+with $x,y$ the selected columns. Equality of the two vectors says
+exactly that $Z([A,x-y])$ holds, by linearity in a column.
+Appending $y$ preserves vanishing of all maximal minors. Subtracting
+the resulting identities from those for $[A,x,y]$ shows that
+$Z([A,y,y])$ holds as well.
+
+Given $A$, the vectors $x-y$ and $y$ are independent and uniform.
+If $Z(A)$ fails, the probability of the two necessary conditions
+is at most
+\[
+ c_k\Pr_u(Z([A,u]))
+\]
+by Lemma~\ref{columns} with $d=k+2$. Averaging this bound over all
+$A$ gives $c_k b_{k+1}(n)$. The event $Z(A)$ has probability
+$b_{k+2}(n)$ and forces both deletion vectors to be zero. It
+therefore contributes only to \eqref{all}.
+\end{proof}
+
+Coordinate collisions also occur in the proof of Sun, Yang and
+Zeng~\cite[\S3]{S}, where equal classes in a quotient algebra
+reduce the number of variables. Here we impose the collision
+together with $Z(W)$. The repeated column gives the factor $c_k$,
+and \eqref{nonzero} lets us remove the term with index $k+2$.
+
+\begin{lemma}\label{rec}
+Whenever $k\ge1$ and $n-k\ge2$,
+\begin{align}
+ b_{k+1}(n+1)
+ &\le b_{k+2}(n)+c_k b_{k+1}(n)+\frac{b_k(n)}{n-k},\label{short}\\
+ (1-t)b_{k+1}(n+1)
+ &\le \left(\frac1q+\frac{2}{q^{k+1}}+\frac{c_k}{t}\right)b_{k+1}(n)
+       +\frac{b_k(n)}{t(n-k)}
+       \quad(0<t<1).\label{long}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use $p\le D$ in \eqref{row} and apply \eqref{all}. For the second
+bound multiply \eqref{point} by $\one_{Z(W)}$ and average.
+Apply \eqref{row}, Lemma~\ref{empty} and \eqref{nonzero}.
+\end{proof}
+
+\section{The first recurrence}
+
+We include an elementary proof of the form of Khodabandeh and
+Shinkar's three-coordinate bound~\cite[Lemma 3.2]{K} used here.
+A centered indicator takes the place of the additive character.
+
+\begin{lemma}\label{first}
+For $n\ge2$,
+\begin{equation}\label{initial}
+ b_1(n+1)\le q^{-1}b_1(n)+b_2(n)+(n+1)^2q^{1-n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\delta(a)=(q\one_{\{a=0\}}-1)/(q-1)$. By \eqref{mass},
+$\E\delta(\per X_{n+1})=b_1(n+1)$. For a linear form $\ell$ and
+a uniform vector $x$,
+\[
+ \E_x\delta(b+\ell(x))=\one_{\{\ell=0\}}\delta(b).
+\]
+Fix the first column. Setting any one of its entries to zero can
+only increase the conditional mean of $\delta(\per X_{n+1})$.
+Indeed, fix all other rows and average over the rest of the
+affected row. The entry being set to zero contributes the constant
+$b$ in the last display, and $\delta(b)\le\delta(0)=1$.
+
+The probability that the first column has at most two nonzero
+entries is at most $(n+1)^2q^{1-n}$ by covering its support with
+a pair. Otherwise retain three nonzero entries $a,b,c$ and set the
+others to zero. Permute these rows to the top and denote their
+remaining parts by $x,y,z\in\F^n$. Condition on the other $n-2$
+rows outside the first column, transposed into an $n$ by $n-2$
+matrix $A$. The symmetric bilinear form
+\[
+ T(v,w)=\per[A,v,w]
+\]
+gives the new permanent as
+$aT(y,z)+bT(x,z)+cT(x,y)$.
+
+Averaging the centered indicator in $x$ gives
+\[
+ \one_{\{T(\cdot,bz+cy)=0\}}\,\delta(aT(y,z)).
+\]
+The vector $bz+cy$ is uniform and independent of $y$. On the event
+in the indicator, $aT(y,z)=-(ac/b)T(y,y)$, and multiplication by
+a nonzero scalar preserves $\delta$. The average over $y,z$ is
+therefore
+\[
+ \Pr_v(Z([A,v]))\,\E_y\delta(T(y,y)).
+\]
+Here $T(\cdot,v)=0$ is equivalent to the vanishing of all maximal
+minors of $[A,v]$ by expansion in the last column.
+
+When $Z(A)$ fails, Lemma~\ref{columns} with $d=2$ gives
+$\Pr_y(T(y,y)=0)\le(2q-1)/q^2$. Thus the second factor is at
+most $1/q$. On $Z(A)$ bound the whole product by one. Averaging
+over $A$ and adding the exceptional probability proves
+\eqref{initial}.
+\end{proof}
+
+\section{Closing the recurrences}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $L>1/q$. Choose $0<r,t<1$ so that
+\[
+ 1/q+3r\le L,\qquad Lt\le r.
+\]
+As $c_k\to0$, we can fix $K\ge1$ such that
+\[
+ 2q^{-(K+1)}+c_K/t\le r .
+\]
+Take $N\ge K+2$ large enough that for all $n\ge N$
+\begin{equation}\label{small}
+ \frac1{n-K}\le tr^2,\qquad (n+1)^2q^{1-n}\le r L^n .
+\end{equation}
+The latter is possible because $qL>1$.
+Choose $C\ge1$ with $C L^N r^K\ge1$.
+
+We prove simultaneously for $0\le j\le K$ that
+\begin{equation}\label{band}
+ b_{j+1}(n)\le C L^n r^j \qquad(n\ge N).
+\end{equation}
+At $n=N$ every right side is at least one. Suppose \eqref{band}
+holds at $n$ and put $M=C L^n$. For $j=0$, \eqref{initial}
+and \eqref{small} give $b_1(n+1)\le M(1/q+2r)\le ML$.
+For $1\le j<K$, use \eqref{short} and $c_j\le 1/q$ to obtain
+\[
+ b_{j+1}(n+1)\le M r^j\bigl(r+1/q+tr\bigr)\le ML r^j.
+\]
+At $j=K$, \eqref{long} and \eqref{small} instead give
+\[
+ (1-t)b_{K+1}(n+1)\le M r^K(1/q+r+r)
+ \le (1-t)ML r^K .
+\]
+The last inequality uses $Lt\le r$ and $1/q+3r\le L$.
+This proves the induction.
+
+Taking $j=0$ in \eqref{band} and using \eqref{mass} proves the
+upper bound. The lower bound from Section~1 gives a lower limit
+of at least $1/q$ in \eqref{root}. The upper limit is at most
+every $L>1/q$, which proves the claim.
+\end{proof}
+
+\subsection*{Formal verification}
+The accompanying Lean theorem \texttt{Independent.exact\_exponent}
+uses the permutation sum over rows and counts matrices in the
+full space of size $q^{n^2}$. Its three conclusions are the
+finite lower bound, the eventual upper bound simultaneous in the
+target, and the root limit for arbitrary target sequences. All
+132 named results in the proof map occur in the dependency closure
+of this theorem.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{G} F. Ghasemi, G. Gross and S. Kopparty,
+\emph{Permanental rank versus determinantal rank of random matrices
+over finite fields},
+\href{https://arxiv.org/abs/2512.03221v1}{arXiv:2512.03221v1} (2025).
+\bibitem{H} Z. Hunter, M. Kwan and L. Sauermann,
+\emph{Permanents of random matrices over finite fields},
+\href{https://arxiv.org/abs/2603.15856v1}{arXiv:2603.15856v1} (2026).
+\bibitem{K} M. M. Khodabandeh and I. Shinkar,
+\emph{Exponential equidistribution of the permanent in odd characteristic},
+\href{https://arxiv.org/abs/2612.20484v1}{arXiv:2612.20484v1} (2026).
+\bibitem{O} S. Kopparty, Problem 9 in the problem session of
+\emph{Combinatorics}, Oberwolfach Rep. \textbf{14} (2017), no.~1,
+\href{https://doi.org/10.4171/OWR/2017/1}{p.~76}.
+\bibitem{Sc} D. Scheinerman,
+\emph{Fast computation of permanents over $\mathbb F_3$ via
+$\mathbb F_2$ arithmetic},
+\href{https://arxiv.org/abs/2407.20205v2}{arXiv:2407.20205v2} (2024).
+\bibitem{S} S. Sun, Y. Yang and J. Zeng,
+\emph{Asymptotic uniformity of permanents of random matrices over
+finite fields of odd characteristic},
+\href{https://arxiv.org/abs/2608.06391v2}{arXiv:2608.06391v2} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
