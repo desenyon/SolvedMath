@@ -175,6 +175,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 51](papers/51-broken-circuits/) uses Lean 4.35.0. The [proof](papers/51-broken-circuits/lean/BrokenCircuit.lean) gives a rank-seven counterexample to both proposed cover bounds and matching asymptotic bounds for both cover numbers in growing rank. The [independent statement](papers/51-broken-circuits/lean/Fidelity.lean) uses Mathlib matroids and spells out the order, circuit, cover and density conditions. The [verification record](papers/51-broken-circuits/#verification) covers 99 named results from one root, 21 module replays and two byte-identical exports accepted by Nanoda. The separate [extremal proof](papers/51-broken-circuits/extremal/) gives the universal upper bound and examples approaching it in every prime characteristic. Its 43 named results belong to one dependency closure, with 11 modules replayed and two matching exports checked by Nanoda.
 
+## Fractional coloring manuscript 52
+
+[Paper 52](papers/52-fractional-coloring/) uses Lean 4.35.0. The [proof](papers/52-fractional-coloring/lean/Fractional.lean) computes both covering numbers. The [independent statement](papers/52-fractional-coloring/lean/Fidelity.lean) quantifies over binary matroids and uses nonnegative real weights on all common independent sets. The [verification record](papers/52-fractional-coloring/#verification) covers 52 named results from one root, ten module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

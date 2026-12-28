@@ -59,6 +59,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/a27e2fb3f81a237af84e2d1ec4815fae096311ac) | **49** [A threshold for perfect matching counts modulo odd primes](papers/49-sparse-permanent/main.pdf) | [Sparse permanents](papers/49-sparse-permanent/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/2648d7f71000cb0c37c73b293e7a7571e254f271) | **50** [A sharp threshold for permanent universality over prime fields](papers/50-sharp-threshold/main.pdf) | [Sharp threshold](papers/50-sharp-threshold/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/04bdf520d613c41c0c4aa728523c580974889e30) | **51** [Sharp bounds for covering matroids by bases without broken circuits](papers/51-broken-circuits/main.pdf) | [Broken circuits](papers/51-broken-circuits/#proof-guide) |
+| [2026-12-28](https://github.com/desenyon/SolvedMath/commit/9c7ff53625be1c34e5dfdb27fc8d518fc37b9f9b) | **52** [A counterexample to the fractional coloring bound for the intersection of two matroids](papers/52-fractional-coloring/main.pdf) | [Fractional coloring](papers/52-fractional-coloring/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -117,5 +118,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **49** [A threshold for perfect matching counts modulo odd primes](papers/49-sparse-permanent/main.pdf) | Threshold scale for residues in the independent bipartite model and a quantitative bound for permanent values. |
 | Pending review | **50** [A sharp threshold for permanent universality over prime fields](papers/50-sharp-threshold/main.pdf) | Sharp constant one for the largest atom under independent entry laws, with matching graph limits. |
 | Pending review | **51** [Sharp bounds for covering matroids by bases without broken circuits](papers/51-broken-circuits/main.pdf) | Sharp factors at every rank, a binary counterexample and matching asymptotics for binary projective geometry. |
+| Pending review | **52** [A counterexample to the fractional coloring bound for the intersection of two matroids](papers/52-fractional-coloring/main.pdf) | Two binary matroids with common covering number 3 and fractional minimum 13/7. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50 and 51 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51 and 52 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
