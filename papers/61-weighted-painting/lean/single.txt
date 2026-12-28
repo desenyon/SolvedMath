@@ -1,0 +1,5 @@
+Independent.online as the sole export root
+5259 theorems in the dependency closure
+18 of 18 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 3c9974bdbeaef62f698e88875c9a4f4a36699a2570d8cf92bb08525338d535b5

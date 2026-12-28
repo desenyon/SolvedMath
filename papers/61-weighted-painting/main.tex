@@ -1,0 +1,223 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\set}[1]{\{#1\}}
+\date{28 December 2026. Research draft.}
+\title[Weighted painting]{Weighted painting for intersections of matroids}
+\hypersetup{pdftitle={Weighted painting for intersections of matroids}}
+\newcommand{\cl}{\operatorname{cl}}
+\begin{document}
+\begin{abstract}
+Let $M_1,\ldots,M_k$ be matroids on a common finite set. For each $i$
+suppose we have $q_i$ independent sets of $M_i$, of which $m_i(x)$
+contain $x$. If $x$ needs $w(x)\le\min_i m_i(x)$ colors, we show that
+$w(x)+\sum_i(q_i-m_i(x))$ tokens suffice in the painting game.
+The offers can depend on all preceding responses. We keep several
+possible completions of each cover available and reserve one occurrence
+per matroid whenever an element receives a color. Every missed offer
+raises a lower bound on the next available occurrence in some matroid.
+\end{abstract}
+\maketitle
+
+\section{The game and the bound}
+
+Let $E$ be finite and let $M_1,\ldots,M_k$ be matroids on $E$.
+Element $x$ starts with a demand $w(x)$ and a supply of $B(x)$
+tokens, both nonnegative integers. In each round Lister marks a
+nonempty set $A$ of elements with unmet demand. Painter immediately
+chooses a set $S\subseteq A$ independent in every $M_i$. Each marked
+element spends one token, and each chosen element receives the new
+color of this round, reducing its demand by one. Painter wins when
+all demands are met and loses if an element runs out of tokens with
+demand still unmet. In particular, receiving the last needed color
+on the last token is allowed.
+
+\begin{theorem}\label{weighted}
+For each $i$ let $I_{i,0},\ldots,I_{i,q_i-1}$ be independent sets
+of $M_i$, with repetitions allowed. Write
+\[
+ m_i(x)=|\{j:x\in I_{i,j}\}|.
+\]
+If $m_i(x)\ge w(x)$ for every $i,x$, then Painter has a winning
+strategy with
+\[
+ B(x)=w(x)+\sum_{i=1}^k\bigl(q_i-m_i(x)\bigr).
+\]
+\end{theorem}
+
+\begin{corollary}\label{single}
+If each $M_i$ admits a coloring with $q_i$ colors, then for unit
+demands Painter wins with $1+\sum_i(q_i-1)$ tokens per element.
+\end{corollary}
+\begin{proof}
+Use the color classes of each separate coloring. Each element occurs
+exactly once in each cover.
+\end{proof}
+
+Laso\'n and Lubawski \cite[Theorem~3]{LL} proved a weighted painting
+theorem for one matroid with variable list sizes. For intersections,
+Aharoni, Berger, Guo and Kotlar \cite[\S2]{ABGK} suggested a list bound
+of $k$ times the largest individual chromatic number. Aharoni, Berger,
+Jo\'o, Kotlar and Ziv \cite[Theorem~2.1]{ABJKZ} proved the additive
+bound in Corollary~\ref{single} for ordinary coloring. The companion
+manuscript \cite{L} treats fixed lists using a potential that depends
+on the future colors. Here Painter sees only the current offer and
+the play so far. We extend the exchange argument of \cite{L} to
+covers with repeated occurrences and fixed past choices.
+
+\section{The earliest available occurrences}
+
+Fix one matroid $M$ and write $q,m$ for its parameters. A plan
+assigns each $x$ a set $P(x)\subseteq\{0,\ldots,q-1\}$ of $m(x)$
+slots. It must contain a prescribed set $F(x)$ of frozen slots, and
+each part $I_j=\{x:j\in P(x)\}$ must be independent. A slot of $x$
+is free in the plan if it belongs to $P(x)\setminus F(x)$.
+The next lemma concerns one plan attaining several lower bounds
+simultaneously.
+
+\begin{lemma}\label{earliest}
+Let $S\subseteq E$ and let $u(x)$ be an integer for each $x\in S$.
+Suppose every free slot of $x$ in every plan has index at least $u(x)$.
+If a single plan gives each $x\in S$ the free slot $u(x)$, then $S$ is
+independent.
+\end{lemma}
+
+\begin{proof}
+Fix the witnessing plan. For $x\in S$ put
+$J_x=I_{u(x)}\setminus\{x\}$. Draw an arc $x\to y$ on $S$ when
+\[
+ u(x)\notin P(y) \quad\text{and}\quad J_x\cup\{y\}
+ \text{ is independent}.
+\]
+There are no loops. For distinct $x,y$ the absence of the arc implies
+$y\in\cl_M(J_x)$, since either $y$ already belongs to $J_x$ or its
+insertion fails.
+
+If $S$ contains a circuit $C$, every $x\in C$ points to some element
+of $C$. Otherwise $C\setminus\{x\}\subseteq\cl_M(J_x)$ would imply
+$x\in\cl_M(J_x)$, contradicting independence of $I_{u(x)}$.
+Choose a minimal nonempty $T\subseteq S$ within which each element
+has an out-neighbor. Removing any $y\in T$ leaves a nonempty set
+with a vertex $f(y)$ having no out-neighbor left. Hence $y$ is the
+unique out-neighbor of $f(y)$ in $T$. Distinct $y$ require distinct
+$f(y)$, so $f$ permutes $T$.
+
+For each $y\in T$ simultaneously replace its slot $u(y)$ by $u(f(y))$.
+The deleted slots are free and the incoming ones were absent. We
+check independence, allowing several replacements in the same part.
+If a new part contains a circuit $C'$, choose a newly arrived $y\in C'$
+and put $x=f(y)$. The part has index $u(x)$, and $y$ lies outside
+$\cl_M(J_x)$ by the arc $x\to y$. Every retained member belongs to
+$J_x$ since $x$ left. Any other arrival $z$ was absent from this
+part, so $z\ne x$. By uniqueness there is no arc $x\to z$.
+Thus $z\in\cl_M(J_x)$ as well. Now $C'\setminus\{y\}$ lies in this
+closure, which contradicts $y\notin\cl_M(J_x)$.
+
+We have another plan with the same frozen slots. Choose $y\in T$
+maximizing $u(y)$. Its incoming index $u(f(y))$ is strictly smaller
+because it differs from $u(y)$. It is free, contradicting the
+assumed lower bound.
+\end{proof}
+
+\section{The strategy}
+
+For each $x$ let $r(x)$ count colors received and $b(x)$ count marks
+on which Painter skipped $x$. For each $i$ keep frozen sets $F_i(x)$
+of size $r(x)$ and nonnegative integers $a_i(x)$. Require the following
+conditions throughout the game.
+\begin{enumerate}
+\item Each matroid admits at least one plan extending its frozen sets.
+\item Every free slot of $x$ in every plan for $M_i$ has index at least
+\[
+ u_i(x)=r(x)+a_i(x).
+\]
+\item The counters satisfy $b(x)\le\sum_i a_i(x)$.
+\end{enumerate}
+Initially all counters are zero and the frozen sets are empty. The
+given covers supply the initial plans.
+
+\begin{lemma}\label{round}
+Painter can preserve these conditions after every offer.
+\end{lemma}
+\begin{proof}
+Given $A$, take an inclusion-maximal $S\subseteq A$ such that for
+each $i$ some plan realizes $u_i(x)$ as a free slot for all $x\in S$
+at once. The empty set is eligible. Lemma~\ref{earliest} applied to
+each matroid allows Painter to color $S$. Freeze slot $u_i(x)$ in
+each matroid for each $x\in S$. All the witnessing plans remain
+feasible, and the frozen set sizes increase exactly where $r$ does.
+
+For $x\in S$ leave $a_i(x)$ unchanged. Every remaining free slot
+was free before and differs from the newly frozen one, so its index
+is at least the old $u_i(x)+1$. This covers the increase in $r(x)$.
+
+For $x\notin S$ increase $a_i(x)$ by one if no plan extending the new
+frozen sets gives $x$ the old free slot $u_i(x)$. Otherwise leave it
+unchanged. Restricting to these plans preserves every old lower bound,
+and the missing slot justifies each increase. Every $x\in A\setminus S$
+gets an increase in at least one matroid. Indeed, if each matroid still
+had a plan realizing its old threshold for $x$, those plans would
+have realized the old thresholds on $S\cup\{x\}$ before freezing.
+That contradicts maximality. This accounts for each increase of $b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+Suppose $r(x)<w(x)$. In any plan for $M_i$, the $m_i(x)-r(x)>0$
+free slots of $x$ all lie between $r(x)+a_i(x)$ and $q_i-1$.
+Counting gives $a_i(x)\le q_i-m_i(x)$. Hence
+\[
+ r(x)+b(x)\le r(x)+\sum_i a_i(x)
+ \le r(x)+\sum_i(q_i-m_i(x))<B(x).
+\]
+Thus every element with unmet demand has a token left. By
+Lemma~\ref{round} this remains true against any sequence of adaptive
+offers. Each round consumes at least one token, so all demands are
+met within $\sum_x B(x)$ rounds.
+\end{proof}
+
+\subsection*{Formal verification}
+The Lean proof constructs a winning response rule and checks it
+against a separate finite game recursion. In each round the universal
+quantifier over offers precedes the existential quantifier over
+responses. At the end of the prescribed horizon every remaining
+demand must be zero. The proof gives no bound on the time needed
+to search the family of plans.
+
+\begin{thebibliography}{4}
+\raggedright
+\bibitem{ABGK} R. Aharoni, E. Berger, H. Guo and D. Kotlar,
+\href{https://doi.org/10.1007/s00493-025-00178-8}{\emph{Coloring, list
+coloring, and fractional coloring in intersections of matroids}},
+Combinatorica \textbf{45} (2025), article 46.
+\bibitem{ABJKZ} R. Aharoni, E. Berger, A. Jo\'o, D. Kotlar and R. Ziv,
+\href{https://arxiv.org/abs/2612.35205v1}{\emph{The chromatic number
+of the intersection of matroids}}, arXiv:2612.35205v1 (2026).
+\bibitem{L} \emph{An additive list bound for intersections of matroids},
+companion manuscript, SolvedMath 60 (2026).
+\bibitem{LL} M. Laso\'n and W. Lubawski,
+\href{https://arxiv.org/abs/1302.2338v1}{\emph{On-line list coloring
+of matroids}}, arXiv:1302.2338v1 (2013).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

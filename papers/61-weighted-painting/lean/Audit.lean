@@ -1,0 +1,19 @@
+import Fidelity
+#print axioms Paint.painting
+#print axioms Independent.accounting
+#print axioms Independent.full
+#print axioms Independent.convert
+#print axioms Independent.weighted
+#print axioms Independent.online
+#print axioms Paint.strategy
+#print axioms Paint.live_move
+#print axioms Paint.room
+#print axioms Paint.select
+#print axioms Paint.independent
+#print axioms Paint.extends_plan
+#print axioms Paint.advance
+#print axioms Paint.respond
+#print axioms Paint.blocked
+#print axioms Paint.obstruction
+#print axioms Paint.shifted
+#print axioms Paint.minimum_indep
