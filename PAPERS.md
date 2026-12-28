@@ -48,6 +48,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-27](https://github.com/desenyon/SolvedMath/commit/ad9589d557c1380ddd0cc23be559216515983243) | **38** [Stieltjes moments of repeated permanents for a shifted identity and a regular simplex](papers/38-laguerre-moments/main.pdf) | [Laguerre moments](papers/38-laguerre-moments/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/8501953f0aba6544eee5833f53b51f71652f62dc) | **39** [Unbounded optimal constants for normalized ratios of Lorentzian matrices](papers/39-lorentzian-ratios/main.pdf) | [Lorentzian ratios](papers/39-lorentzian-ratios/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/e620ea37c0fcd2768790667bd6fc74f6fd64fa3e) | **40** [Rank bounds for normalized ratios of Lorentzian matrices](papers/40-fixed-rank/main.pdf) | [Fixed-rank bounds](papers/40-fixed-rank/#proof-guide) |
+| [2026-12-28](https://github.com/desenyon/SolvedMath/commit/642c23faf3aeaede418405453d108e598ee4bd81) | **41** [Sharp Lorentzian ratios for long odd cycles](papers/41-long-cycles/main.pdf) | [Odd cycles](papers/41-long-cycles/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -95,5 +96,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **38** [Stieltjes moments of repeated permanents for a shifted identity and a regular simplex](papers/38-laguerre-moments/main.pdf) | Stieltjes moment representations for the shifted identity and regular simplex at every replication order. |
 | Pending review | **39** [Unbounded optimal constants for normalized ratios of Lorentzian matrices](papers/39-lorentzian-ratios/main.pdf) | No universal upper bound across orders for normalized reduced bounded ratios. |
 | Pending review | **40** [Rank bounds for normalized ratios of Lorentzian matrices](papers/40-fixed-rank/main.pdf) | A uniform bound in each fixed rank for normalized reduced bounded ratios. |
+| Pending review | **41** [Sharp Lorentzian ratios for long odd cycles](papers/41-long-cycles/main.pdf) | Exact optimal constant for every odd cycle of length at least seven with two additional vertices. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39 and 40 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 and 41 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).

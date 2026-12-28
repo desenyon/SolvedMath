@@ -131,6 +131,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 40](papers/40-fixed-rank/) uses Lean 4.35.0. The [two bounds](papers/40-fixed-rank/lean/FixedRank.lean) require only the rank-two boundedness test. The [independent restatement](papers/40-fixed-rank/lean/Fidelity.lean) quantifies the uniform constant before the order, exponents and matrix. The [verification record](papers/40-fixed-rank/#verification) covers all 94 named results from one proof root, all 19 module replays and two byte-identical exports accepted by Nanoda.
 
+## Long odd cycles manuscript 41
+
+[Paper 41](papers/41-long-cycles/) uses Lean 4.35.0. The [cycle theorem](papers/41-long-cycles/lean/LongCycles.lean) gives the least upper bound including the limiting construction. The [independent statement](papers/41-long-cycles/lean/Fidelity.lean) defines the edge set by cyclic distance and counts positive eigenvalues. The [verification record](papers/41-long-cycles/#verification) covers all 52 named results from one proof root, all 13 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
