@@ -1,0 +1,5 @@
+Independent.sparse_permanent as the sole export root
+25217 theorems in the dependency closure
+149 of 149 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 41a533bdaea8a95b75fd5f92ededf14fd094bebbb1d820340a645177591b693b

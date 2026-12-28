@@ -1,0 +1,24 @@
+# When do perfect matching counts become uniform modulo an odd prime?
+
+Checked on 28 December 2026. In the balanced bipartite graph with independent edges, how sparse can the graph be while the count still approaches the uniform law? The scale here is $\log n/n$ in the sparse regime. We give the two limits when the ratio of the edge probability to that scale tends to zero or infinity, with $p\le 1/2$. The upper estimate also allows $p>1/2$ and uses $\min(p,1-p)$. We leave the critical constant and window open.
+
+## Primary comparisons
+
+* [Kopparty, Problem 9, Oberwolfach Report 1/2017, p. 76](https://publications.mfo.de/bitstream/handle/mfo/3565/OWR_2017_01.pdf?isAllowed=y&sequence=1#page=72) asked for the zero probability for random matrices over the field of order three. [Scheinerman, Conjecture 4.1](https://arxiv.org/pdf/2407.20205v2) proposed the uniform limit there. [Ghasemi, Gross and Kopparty, §1](https://arxiv.org/pdf/2512.03221v1) relate the zero probability over fixed odd fields to the probability of full permanental rank in a rectangle.
+* [Hunter, Kwan and Sauermann, Theorem 1.4 and §3](https://arxiv.org/pdf/2603.15856v1) consider a fixed nonconstant entry law on an odd prime field. They bound limiting point probabilities within $O(q^{-3})$ of $1/q$. Their proof uses mixing after exposing part of a matrix. A fixed-law conclusion alone gives no control of a sequence of Bernoulli parameters tending to zero.
+* [Sun, Yang and Zeng, Corollary 1.3 and §3](https://arxiv.org/pdf/2608.06391v2) prove an $O((\log n)/n)$ total variation estimate for uniform entries, with a constant independent of the field. Their quotient operation and the count of pairs of equal coordinate classes motivate the row difference in the proof here. [Khodabandeh and Shinkar](https://arxiv.org/pdf/2612.20484v1) prove exponential decay for uniform entries. Our estimate is pointwise and aims to control dependence on the entry distributions.
+* [Esperet, Conjecture 4](https://arxiv.org/pdf/2205.14904v2) asks for positive lower bounds for all residues in a random regular bipartite graph or multigraph, with odd degree equal to the modulus. Independence of edges is essential here. That conjecture remains outside the scope of this result.
+* [Glebov, Luria and Simkin](https://arxiv.org/abs/1805.06944v5) discuss the time of appearance of a perfect matching. [Bochi, Iommi and Ponce](https://arxiv.org/abs/1605.06137v2) study the expected number in random environments. These questions differ from point probabilities for residues. [DeMarco, Kahn and Redlich](https://arxiv.org/pdf/1402.2264v2) study modular counts of fixed graphs. Our matching spans the graph and grows with it.
+* Related sparse universality results concern [cokernels](https://arxiv.org/abs/2511.13070v2) and [rational canonical forms](https://arxiv.org/abs/2609.01413v2). The permanent does not enter those conclusions. These comparisons use the arXiv abstracts.
+
+## Relation to the collection
+
+[Manuscript 46](../46-permanent-universality/) treats fixed distributions under a more general algebraic condition on differences, and allows families with a common positive overlap bound. We reuse the finite probability and matrix identities, the geometric observation excluding four translates and the operation of replacing two rows by their difference, including corresponding Lean code. The new argument estimates how much of the Fourier average of the collision count must come from characters that detect a row outside a nonzero minor. This gives a gain that grows with the number of excess rows and permits the entry laws to degenerate with the size.
+
+[Manuscript 47](../47-modular-matchings/) treats independent edges on the full set of possible hyperedges with probabilities bounded away from zero and one. [Manuscript 48](../48-sharp-order/) gives a sharper rate for uniform field entries. Neither estimate handles sparse Bernoulli matrices.
+
+## Coverage and limitations
+
+We checked arXiv version records for the recent permanent papers and searched the web, a full-text literature index and alphaXiv for sparse permanents, equidistribution, perfect matching residues, threshold laws, Bernoulli matrices, the paper identifiers and authors. A title screen covered 220 distinct URLs across aiXiv, AIRR and Palomar. The AIRR entry on a sharp threshold for permanent rank in the plane concerns a deterministic problem. The Hexagon search yielded no additional usable titles. DataCite queries combined with same-day results for the overlapping searches in manuscript 48 yielded 379 distinct identifiers, including irrelevant matches. Five DataCite requests timed out or returned no data. OpenAlex and Semantic Scholar limited citation searches.
+
+We found no earlier result giving this sparse threshold for residues, and no source posing this exact formulation as a numbered conjecture. Independent assessment of priority remains open.
