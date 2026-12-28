@@ -1,0 +1,450 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\date{28 December 2026. Research draft.}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Set}{\mathcal S}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\del}[2]{#1\setminus\{#2\}}
+\title[Perfect matching counts modulo integers]{Perfect matching counts modulo integers\\ in random hypergraphs}
+\hypersetup{pdftitle={Perfect matching counts modulo integers in random hypergraphs},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+Choose the $d$-sets of an $n$-element set independently, with probabilities
+bounded away from zero and one. For $d\ge3$ the number of perfect
+matchings is asymptotically uniform modulo every fixed integer $q\ge2$.
+The convergence is uniform over all factorizations $n=kd$ with $k\ge2$,
+even when $k$ stays bounded. For graphs we obtain the same conclusion
+for every odd modulus. We control the simultaneous vanishing of matching
+sums on induced subhypergraphs by identifying pairs of vertices. When
+$d\ge3$, omitting a single common vertex gives a strict contraction
+that also works in characteristic two.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Can one predict whether the number of perfect matchings in a random
+triple system on $3k$ vertices is odd? Even if the inclusion probabilities of all triples
+are specified in advance, the two parities are asymptotically equally
+likely in the following model.
+
+\begin{theorem}\label{main}
+Fix an integer $q\ge2$ and $0<t\le1/2$. For every $a>0$ there is an
+$N$ such that the following holds whenever $n=kd\ge N$, $k,d\ge2$
+and either $d\ge3$ or $q$ is odd. On $[n]$, include each $d$-set $E$
+independently with probability $p_E\in[t,1-t]$. If $X$ counts perfect
+matchings of the resulting hypergraph, then for every residue $z$,
+\[
+ \left|\PP(X\equiv z\pmod q)-\frac1q\right|<a .
+\]
+\end{theorem}
+
+A perfect matching is a set of present edges covering each vertex
+exactly once. Both the edge size and the number of edges in such a
+matching may vary with the order. The probabilities may also vary
+with the order and need have no symmetries.
+
+Kolaitis and Kopparty \cite[Theorem 2.4]{KK} studied the modular
+distribution of bounded-size subgraph frequencies. See also DeMarco,
+Kahn and Redlich \cite{DKR} for connected graphs. Here the pattern
+spans the entire vertex set. Esperet \cite[Conjecture 4]{Es} asks
+about perfect matching counts modulo the degree in a random regular
+bipartite graph. That question remains separate, since conditioning
+on degrees removes the independence used below.
+
+The bipartite analogue leads to permanents. Our proof draws on
+the exposure argument of Hunter, Kwan and Sauermann \cite{H}, the
+collision method of Sun, Yang and Zeng \cite{S}, and the smoothing
+and subgroup arguments of the preceding manuscript \cite{U}.
+Khodabandeh and Shinkar \cite{K} obtain an exponential estimate
+for uniform matrix entries over odd finite fields. We seek a common
+limit across edge sizes and allow composite moduli.
+
+Two features of the proof are specific to the present problem. First,
+among edges through a new vertex we select those containing a common
+$(d-2)$-set. A coordinate omitting one of these common vertices detects
+a change invisible to every selected direction. This explains why
+the proof for $d\ge3$ works at even moduli. Second, complementation
+turns relations among single-vertex deletions into relations among
+induced subhypergraphs with $d-1$ extra vertices. We need control
+uniformly in that excess.
+
+\section{Exposure and smoothing}
+Write $R=\mathbb Z/q\mathbb Z$ and fix $d$ as in the theorem.
+For a finite vertex set $U$ and weights $A_E\in R$ put
+\[
+ F_A(U)=\sum_P\prod_{E\in P} A_E ,
+\]
+where $P$ ranges over partitions of $U$ into $d$-sets. In particular
+$F_A(\varnothing)=1$. A subscript is suppressed when the weights are
+clear. Sorting partitions by the edge at a new vertex $x$ gives
+\begin{equation}\label{expand}
+ F(S\cup\{x\})=\sum_{I\in\binom S{d-1}} A_{I\cup\{x\}} F(S\setminus I)
+ \qquad(x\notin S).
+\end{equation}
+We expose the weights away from $x$ first. The remaining variables
+are independent and the coefficients in \eqref{expand} are fixed.
+
+Set $\tau=t/q$ and $\rho=1-\tau$. Call a law $\mu$ on $R$ admissible if
+\begin{equation}\label{overlap}
+ \sum_{b\in R}\min\{\mu(b),\mu(b+1)\}\ge q\tau .
+\end{equation}
+Each Bernoulli law in the theorem qualifies by the term at zero.
+There is a pair $b,b+1$ with both masses at least $\tau$.
+Thus any event excluding at least one of these values for every
+fixing of the other variables has probability at most $\rho$.
+Also the law of $A-B$ is admissible if $A$ has an admissible law and
+$B$ is independent of $A$. Indeed the new law is a mixture of translates
+and the left side of \eqref{overlap} is concave and translation invariant.
+
+\begin{lemma}\label{smooth}
+Let $Y$ take values in a finite abelian group and be a function of
+independent admissible variables. For a specified collection of input indices
+suppose that increasing input $i$ by one translates $Y$ by a fixed
+$v_i$. Write $f(z)=\PP(Y=z)$. For $e>0$, outside at most
+$B(e)=\lceil 1/(\tau(e/2)^2)\rceil$ of these indices,
+\[
+ |f(z+v_i)-f(z)|\le e\qquad\text{for every }z .
+\]
+\end{lemma}
+\begin{proof}
+Write $f_i(b,z)$ for the mass at $z$ with input $i$ fixed to $b$
+and other inputs sampled as usual. For each $z$, the functions
+$f_i(A_i,z)-f(z)$ are pairwise orthogonal, with inner product
+against $\one_{\{Y=z\}}$ equal to their own squared norm. Expanding
+the squared norm after subtracting their sum from the indicator gives
+\[
+ \sum_i\sum_z\E\bigl(f_i(A_i,z)-f(z)\bigr)^2\le\sum_z f(z)=1 .
+\]
+Discard indices contributing more than $\tau(e/2)^2$. For each
+remaining index the two masses at the adjacent inputs from
+\eqref{overlap} differ from the unconditional mass by at most $e/2$
+at every output. Now $f_i(b+1,z+v_i)=f_i(b,z)$.
+\end{proof}
+
+\section{Vanishing on induced subhypergraphs}
+Let $W<R$ be a proper additive subgroup and denote passage to $R/W$
+by brackets. We only add classes in this quotient. In particular
+$[1]\ne0$ since $1$ generates $R$. If $q$ is odd, $2u=0$ implies $u=0$
+in the quotient, since $qu=0$.
+
+For $|U|=md+h$ let $\Z_m(U)$ be the event that $[F(T)]=0$ for
+every $md$-subset $T$ of $U$. Denote by $b_{m,h}$ the supremum
+of its probability over independent admissible laws, proper $W$
+and all permitted $d$. The parameters $q,t$ remain fixed.
+
+\begin{lemma}\label{tail}
+If $\rho^K\le 1/4$ for an integer $K\ge0$, then
+$b_{m,h}\le 2^{K-h}$ for all $m,h\ge0$.
+\end{lemma}
+\begin{proof}
+The case $m=0$ follows from the empty partition. At order $(m+1)d+h$
+remove a vertex $x$ and expose the remaining set $U$. For $h\ge1$
+the event in question requires $\Z_{m+1}(U)$. Unless $\Z_m(U)$ holds,
+choose an $md$-set $T$ with $[F(T)]\ne0$. Fix $d-2$ vertices outside
+$T$ in $U$ and form $h+1$ sets $I$ by adjoining each remaining vertex
+in turn. In \eqref{expand} with $S=T\cup I$, the variable indexed by
+$I\cup\{x\}$ changes the output class by $[F(T)]$ under a unit increase.
+None of the other selected variables occurs in that equation. Fixing
+the unselected inputs leaves $h+1$ independent restrictions, each of
+probability at most $\rho$.
+
+Hence the probability is at most $\rho^{h+1} b_{m+1,h-1}$ plus the
+probability of $\Z_m(U)$, where the latter has excess $h+d-1$.
+Induct first on $m$ and then on $h$. For $h\le K$ the bound is
+automatic. Otherwise the two terms are bounded respectively by
+$\tfrac14\,2^{K-h+1}$ and $2^{K-h-1}$, as required.
+\end{proof}
+
+We next give the operation that reduces the number of edges in a
+matching while preserving the excess. Put $s=md$. For $i\in D$
+and $T\in\binom D{s+1}$ set
+\[
+ w_i(T)=
+ \begin{cases}
+ [F(\del{T}{i})],& i\in T,\\
+ 0,&i\notin T.
+ \end{cases}
+\]
+\begin{lemma}\label{merge}
+For distinct $i,j\in D$ with $|D|=s+h+1$,
+$\PP(w_i=w_j)\le b_{m,h}$.
+\end{lemma}
+\begin{proof}
+Delete $i$. For every remaining edge $E$ containing $j$, replace
+$A_E$ by $A_E-A_{(E\setminus\{j\})\cup\{i\}}$. The new weights are
+independent and admissible, since all the pairs use disjoint inputs.
+For an $s$-set $L$ avoiding $i$, put $T=L\cup\{i\}$. Its new matching
+sum has class $w_i(T)-w_j(T)$. This is immediate when $j\notin L$,
+and otherwise follows by expanding at $j$. Equality of the two
+vectors therefore forces $\Z_m(\del{D}{i})$ for the new weights.
+\end{proof}
+
+\section{A strict bound for collisions}
+Fix $h\ge1$ and write the vertex set of size $(m+1)d+h$ as the
+disjoint union of $\{x\},C,D$, with $|C|=d-2$ and $|D|=l=s+h+1$.
+Expose all edges away from $x$. Consider the vector
+\[
+ Y=\bigl([F(S\cup\{x\})]\bigr)_{S\in\binom{C\cup D}{s+d-1}} .
+\]
+An increase by one at $I\cup\{x\}$, $|I|=d-1$, translates $Y$ by
+the vector $v_I$ with entry $[F(S\setminus I)]$ if $I\subseteq S$,
+and zero otherwise. Write $v_i=v_{C\cup\{i\}}$ for $i\in D$.
+On coordinates $S=C\cup T$ these vectors are exactly $w_i(T)$.
+In this section probabilities involving $Y$ are conditional on the
+exposed edges. Put $p=\PP(Y=0)$ and $c=\max\{\rho,3/4\}<1$.
+
+\begin{lemma}\label{strict}
+Suppose $\Z_m(D)$ fails. Apply Lemma~\ref{smooth} to the selected
+directions $v_i$, retaining a set $G\subseteq D$ of at least $l-B(e)$
+indices. With $\Set=\{v_i:i\in G\}$ one has
+\[
+ |\Set|(p-3e)\le c .
+\]
+\end{lemma}
+\begin{proof}
+If some coordinate vanishes on all of $\Set$ and is nonzero on some
+$v_I$, membership of $Y$ in $\Set$ has probability at most $\rho$.
+Indeed, one of the two adjacent input values for $I\cup\{x\}$ must
+fail. On the other hand each point of $\Set$ has mass at least $p-e$.
+
+For $d\ge3$ such a coordinate always exists. Choose $T\subset D$
+of size $s$ with $[F(T)]\ne0$. Omit one vertex of $C$ and take $I$
+to consist of the rest of $C$ and two vertices of $D\setminus T$.
+The coordinate $S=I\cup T$ misses the omitted vertex, so every
+$v_i$ vanishes there, while $v_I(S)=[F(T)]$.
+
+Now let $d=2$. For $U\in\binom D{s+2}$ form the symmetric array
+\[
+ Q_{ij}=\begin{cases}
+ [F(U\setminus\{i,j\})],&i,j\in U,\ i\ne j,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+For $i\in U$, $Q_{ij}=v_j(\del{U}{i})$. Thus any relation
+$v_a=v_b+v_f$ implies the same relation between the columns of $Q$.
+By symmetry and the zero diagonal,
+\[
+ 0=Q_{aa}=Q_{ab}+Q_{af}=2Q_{bf},
+\]
+so $Q_{bf}=0$ by oddness.
+
+Suppose first that every such array vanishes on $G\times G$.
+If there is an $s$-set $T$ with $[F(T)]\ne0$ missing an $i\in G$,
+choose $j\notin T\cup\{i\}$ and use $U=T\cup\{i,j\}$. The
+coordinate $T\cup\{j\}$ vanishes on $\Set$ by row $i$, and is
+nonzero on $v_j$. Otherwise all $s$-sets with nonzero class contain
+$G$. Take any such $T$ and $j\notin T$. Again $T\cup\{j\}$ works,
+since deleting a member of $G$ leaves a set missing that member.
+
+It remains to treat $Q_{ij}\ne0$ for some $i,j\in G$ and some $U$.
+Put $u=v_i$, $v=v_j$. No four points
+\[
+ y,\quad y+u,\quad y+v,\quad y+u+v
+\]
+can all belong to $\Set$. Otherwise write $y=v_a$ and $y+u=v_b$.
+The relations for $y+v$ and $(y+u)+v$ give $Q_{aj}=Q_{bj}=0$,
+contrary to $Q_{bj}=Q_{aj}+Q_{ij}$.
+For $w=0,u,v,u+v$, each point $z\in\Set$ satisfies
+$\PP(Y=z-w)\ge p-3e$ by at most three translations.
+Thus $\PP(Y+w\in\Set)\ge|\Set|(p-3e)$ in each of the four cases.
+The four probabilities sum to at most three.
+\end{proof}
+
+\begin{lemma}\label{decay}
+Uniformly for $h\ge1$, $b_{m,h}\to0$ as $m+h\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $H$ be the number of ordered pairs in $D^2$ with $v_i=v_j$.
+Cauchy--Schwarz on the multiplicities in $G$ gives
+\[
+ l^2\le |G|^2+2B(e)l\le|\Set|H+2B(e)l .
+\]
+When $\Z_m(D)$ fails, Lemma~\ref{strict} yields
+$l^2p\le cH+3el^2+2B(e)l$ by multiplying by $p-3e$ if positive.
+When $\Z_m(D)$ holds, every $v_i$ vanishes and $H=l^2$.
+Consequently in all cases
+\[
+ p\le cH/l^2+(1-c)\one_{\Z_m(D)}+3e+2B(e)/l .
+\]
+The larger vanishing event requires $Y=0$. Averaging, using
+Lemma~\ref{merge} for the off-diagonal pairs and $l\ge m+1$, gives
+\begin{equation}\label{rec}
+ b_{m+1,h}\le c b_{m,h}+(1-c)b_{m,h+1}
+                 +3e+\frac{c+2B(e)}{m+1}.
+\end{equation}
+
+To see how the strict inequality $c<1$ enters, suppose
+$b_{m,h+1}\le b$ eventually and fix $a>b\ge0$. Put
+$u=(a-b)/2$ and $e=(1-c)u/4$. Starting at some $M$ the last
+fraction in \eqref{rec} is at most $e$. Iteration gives
+$b_{M+j,h}\le b+u+c^j$, hence the eventual bound $a$.
+For any target $a>0$, Lemma~\ref{tail} gives the bound $a/2$
+uniformly in $m$ for all sufficiently large $h$. Descend through
+the finitely many smaller positive excesses, allowing a positive
+increase at each step with total at most $a/2$. This proves the
+claimed uniform limit.
+\end{proof}
+
+\clearpage
+\section{Simultaneous vertex deletions}
+Let $|D|=(m+1)d+1$, and write $a_i=F(\del{D}{i})$.
+These are the coefficients that will occur in the last exposure.
+\begin{lemma}\label{many}
+For a fixed integer $b\ge0$, the probability that some proper additive
+subgroup of $R$ contains all but at most $b$ of the $a_i$ tends
+to zero as $m+d\to\infty$, uniformly over admissible laws.
+\end{lemma}
+\begin{proof}
+Fix $W$ and an error parameter $\delta>0$. Set
+\[
+ L=q^{B(\delta/2)+\lceil 2/\delta\rceil}+1 ,
+\]
+where $B(\cdot)$ denotes the bound in Lemma~\ref{smooth}.
+Take any fixed set $J$ of $L$ indices in $D$ and a vertex
+$y\in D\setminus J$, possible for sufficiently large $m+d$.
+Expose the edges on $U=\del{D}{y}$. The vector
+$([a_i])_{i\in J}$ changes under a unit increase at
+$I\cup\{y\}$, $I\in\binom U{d-1}$, by a column with entries
+\[
+ h_I(i)=\begin{cases}
+ [F(U\setminus(I\cup\{i\}))],& i\notin I,\\
+ 0,&i\in I .
+ \end{cases}
+\]
+If the conditional mass at zero is at least $\delta$, then all but
+at most $B(\delta/2)$ columns are points of mass at least $\delta/2$
+by Lemma~\ref{smooth}. There are at most $\lceil 2/\delta\rceil$
+distinct such points. Retain one representative of every distinct
+column. Since the alphabet has size at most $q$, fewer than $L$
+different rows are possible. Some $i\ne j$ in $J$ agree in every
+column.
+
+Now $h_I(i)=w_i(U\setminus I)$, where $w_i$ is defined on $U$
+with $s=md$. The complements range over all $(s+1)$-sets.
+Lemma~\ref{merge} bounds the probability of an equal pair of specified
+rows by $b_{m,d-1}$, since $|U|=md+d$. The probability that
+$a_i\in W$ for every $i\in J$ is therefore at most
+\[
+ \delta+L^2 b_{m,d-1}.
+\]
+Use $b+1$ disjoint fixed choices of $J$. If at most $b$ coefficients
+lie outside $W$, at least one of these groups lies entirely in $W$.
+Take a union bound over the groups and the finitely many proper
+subgroups. First use Lemma~\ref{decay} with $\delta$ fixed, then
+let $\delta$ decrease to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $k=m+2$ and split the vertices into $\{x\},C,D$ with
+$|C|=d-2$ and $|D|=(m+1)d+1$. Expose all edges away from $x$.
+Let $f$ be the conditional mass function of the full matching sum
+in $R$. Increasing the weight on $\{x,i\}\cup C$ by one translates
+this sum by $a_i$. Set $\eta=a/2$ and $e=\eta/2^q$.
+For $j\ge0$ put
+\[
+ T_j=\{u\in R: |f(z+u)-f(z)|\le 2^j e\text{ for all }z\in R\}.
+\]
+These sets increase and contain zero, so $T_j=T_{j+1}$ for some
+$j\le q$. The triangle inequality gives $T_j+T_j\subseteq T_{j+1}$
+and changing the base point gives $-T_j=T_j$. Thus $T_j$ is a
+subgroup. Lemma~\ref{smooth} puts all but at most $B(e)$ of the
+$a_i$ in $T_0$.
+
+Outside the event of Lemma~\ref{many} with $b=B(e)$ this forces
+$T_j=R$. Every two masses then differ by at most $\eta$, so each
+differs from $1/q$ by at most $\eta$. On the exceptional event use
+the bound one. Its probability is less than $\eta$ for large $m+d$.
+Averaging gives the strict error bound $a$. This is uniform in $n$
+since $m+d$ tends to infinity with $(m+2)d$.
+
+Finally choose independent zero-one weights with the stated probabilities.
+Each partition contributes one precisely when all its edges are present,
+so the sum is $X$ reduced modulo $q$.
+\end{proof}
+
+\clearpage
+\section{Formal verification}
+The accompanying Lean theorem \texttt{Independent.matchings} sums
+the product probabilities over Boolean assignments to the $d$-sets.
+It counts unordered exact covers by present edges and places the
+order threshold before the choices of $d,k$, the probabilities and
+the residue. The proof includes the reduction from auxiliary weights
+to these assignments. In particular, the event in the probability sum uses the
+cardinality of a set of edge families, so neither orderings of blocks
+nor orderings within blocks contribute factors.
+
+The formalization writes $d=r+2$ throughout. In the last exposure
+$k=m+2$, so an eventual estimate starting at $m+r\ge L$ gives the
+order threshold $(L+2)^2$. This conversion keeps the bound uniform
+even when one of $d,k$ is small.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declarations in \texttt{Expo}\\
+\midrule
+Expansion and vertex differences & \texttt{star}, \texttt{merge\_at}, \texttt{clash\_bad}\\
+Orthogonality and smoothing & \texttt{sum\_energy}, \texttt{smooth}\\
+Large excess & \texttt{tail\_rec}, \texttt{tail\_bound}\\
+Strict loss & \texttt{isolated\_higher}, \texttt{avoid}, \texttt{local\_good}\\
+Uniform decay & \texttt{recurrence}, \texttt{descend}, \texttt{decay}\\
+Simultaneous deletions & \texttt{force\_pair}, \texttt{exceptional\_rare}\\
+Final exposure & \texttt{periods}, \texttt{uniform\_limit}\\
+Counting and probabilities & \texttt{count\_eq}, \texttt{distribution}, \texttt{mod\_match}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof map lists all 146 named results used by the theorem.
+Lean replayed the 27 project modules. Nanoda checked the exported
+proofs and dependencies twice, including a fresh project build.
+The two exports agree byte for byte. The underlying axioms are
+propositional extensionality, classical choice and quotient soundness.
+
+\begin{thebibliography}{9}
+\bibitem{DKR} B. DeMarco, J. Kahn and A. Redlich,
+\emph{Modular statistics for subgraph counts in sparse random graphs},
+\href{https://arxiv.org/abs/1402.2264v2}{arXiv:1402.2264v2}.
+\bibitem{Es} L. Esperet, \emph{Antifactors in bipartite multigraphs},
+\href{https://arxiv.org/abs/2205.14904v2}{arXiv:2205.14904v2}.
+\bibitem{H} Zach Hunter, Matthew Kwan and Lisa Sauermann,
+\emph{Permanents of random matrices over finite fields},
+\href{https://arxiv.org/abs/2603.15856v1}{arXiv:2603.15856v1}.
+\bibitem{K} M. M. Khodabandeh and I. Shinkar,
+\emph{Exponential equidistribution of the permanent in odd characteristic},
+\href{https://arxiv.org/abs/2612.20484v1}{arXiv:2612.20484v1}.
+\bibitem{KK} P. G. Kolaitis and S. Kopparty,
+\emph{Random graphs and the parity quantifier},
+\href{https://arxiv.org/abs/0904.2436v1}{arXiv:0904.2436v1}.
+\bibitem{S} S. Sun, Y. Yang and J. Zeng,
+\emph{Asymptotic uniformity of permanents of random matrices over
+finite fields of odd characteristic},
+\href{https://arxiv.org/abs/2608.06391v2}{arXiv:2608.06391v2}.
+\bibitem{U} \emph{Universality of the permanent over finite fields of
+odd order}, SolvedMath, manuscript 46, research draft (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

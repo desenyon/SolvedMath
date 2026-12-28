@@ -1,0 +1,5 @@
+Independent.matchings as the sole export root
+9466 theorems in the dependency closure
+146 of 146 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 9a56d34782c10d68e3ce79ddd791e57b93db07b1cb81b7e6cba126a1c2627ba1
