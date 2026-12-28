@@ -147,6 +147,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 44](papers/44-dyadic-law/) uses Lean 4.35.0. The [main theorems](papers/44-dyadic-law/lean/DyadicLaw.lean) give the divisibility, explicit relative error and limit for growing powers of two. The [independent statement](papers/44-dyadic-law/lean/Fidelity.lean) specifies the full sign ensemble, its cardinality and the congruence event for the integer permanent. The [verification record](papers/44-dyadic-law/#verification) covers all 135 named results from one root, 21 module replays and two byte-identical exports accepted by Nanoda.
 
+## Sharp exponent manuscript 45
+
+[Paper 45](papers/45-sharp-exponent/) uses Lean 4.35.0. The [proof](papers/45-sharp-exponent/lean/SharpExponent.lean) gives the exact exponential rate of convergence to uniformity over every fixed finite field of odd order. The [independent statement](papers/45-sharp-exponent/lean/Fidelity.lean) spells out the permutation sum, normalized counts, finite lower bound, eventual upper bound and root limit for every sequence of targets. The [verification record](papers/45-sharp-exponent/#verification) covers all 132 named results from one root, 19 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
