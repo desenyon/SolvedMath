@@ -125,7 +125,7 @@ These AI-generated manuscripts await independent human review of the arguments a
 - **48** determines the order of the probability that all maximal permanents vanish in a uniform $n$ by $m$ matrix over a fixed finite field of odd order $q$. It is $\Theta_q(mq^{-n})$ for every $1\le m<n$. The error at each value of the square permanent has order $nq^{-n}$.
 - **49** gives the threshold scale $\log n/n$ for the count of perfect matchings modulo a fixed odd prime in a sparse random balanced bipartite graph. The proof bounds the error for permanent values over finite fields of odd order with independent entries whose laws can vary with the matrix size.
 - **50** proves that the permanent over a fixed odd prime field approaches uniformity if the entries are independent and no atom exceeds $1-(1+\varepsilon)\log n/n$ for fixed $\varepsilon>0$. A sparse bipartite graph shows that the leading constant one is sharp.
-- **51** answers both parts of Jafari and Moghaddamzadeh’s Question 7 in the negative. A binary geometry of rank seven needs at least 25 bases without broken circuits in any common order. The proposed bounds give at most 21 and 23.
+- **51** answers both parts of Jafari and Moghaddamzadeh’s Question 7 in the negative. A binary geometry of rank seven needs at least 25 bases without broken circuits in any common order. The proposed bounds give at most 21 and 23. In growing rank $d$, both cover numbers are asymptotic to $2^{d+1}/d$.
 
 The [verification guide](VERIFICATION.md) lists the formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
 

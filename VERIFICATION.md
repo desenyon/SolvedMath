@@ -173,7 +173,7 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 ## Broken-circuit manuscript 51
 
-[Paper 51](papers/51-broken-circuits/) uses Lean 4.35.0. The [proof](papers/51-broken-circuits/lean/BrokenCircuit.lean) gives a rank-seven counterexample to both proposed cover bounds and a quantitative separation in growing rank. The [independent statement](papers/51-broken-circuits/lean/Fidelity.lean) uses Mathlib matroids and spells out the order, circuit, cover and density conditions. The [verification record](papers/51-broken-circuits/#verification) covers 72 named results from one root, 14 module replays and two byte-identical exports accepted by Nanoda.
+[Paper 51](papers/51-broken-circuits/) uses Lean 4.35.0. The [proof](papers/51-broken-circuits/lean/BrokenCircuit.lean) gives a rank-seven counterexample to both proposed cover bounds and matching asymptotic bounds for both cover numbers in growing rank. The [independent statement](papers/51-broken-circuits/lean/Fidelity.lean) uses Mathlib matroids and spells out the order, circuit, cover and density conditions. The [verification record](papers/51-broken-circuits/#verification) covers 99 named results from one root, 21 module replays and two byte-identical exports accepted by Nanoda.
 
 ## Standalone graph results
 
