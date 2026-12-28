@@ -135,6 +135,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 41](papers/41-long-cycles/) uses Lean 4.35.0. The [cycle theorem](papers/41-long-cycles/lean/LongCycles.lean) gives the least upper bound including the limiting construction. The [independent statement](papers/41-long-cycles/lean/Fidelity.lean) defines the edge set by cyclic distance and counts positive eigenvalues. The [verification record](papers/41-long-cycles/#verification) covers all 52 named results from one proof root, all 13 module replays and two byte-identical exports accepted by Nanoda.
 
+## Catalan threshold manuscript 42
+
+[Paper 42](papers/42-catalan-threshold/) uses Lean 4.35.0. The [main results](papers/42-catalan-threshold/lean/WebSeparation.lean) compare the normalized polygon product and clique-web ratios with the Catalan threshold. The [independent statement](papers/42-catalan-threshold/lean/Fidelity.lean) specifies the cyclic distance, diagonal exponents, normalization, positive eigenvalue count and matrix rank. The [verification record](papers/42-catalan-threshold/#verification) covers 84 named results from one root, 16 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |

@@ -49,6 +49,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/8501953f0aba6544eee5833f53b51f71652f62dc) | **39** [Unbounded optimal constants for normalized ratios of Lorentzian matrices](papers/39-lorentzian-ratios/main.pdf) | [Lorentzian ratios](papers/39-lorentzian-ratios/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/e620ea37c0fcd2768790667bd6fc74f6fd64fa3e) | **40** [Rank bounds for normalized ratios of Lorentzian matrices](papers/40-fixed-rank/main.pdf) | [Fixed-rank bounds](papers/40-fixed-rank/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/642c23faf3aeaede418405453d108e598ee4bd81) | **41** [Sharp Lorentzian ratios for long odd cycles](papers/41-long-cycles/main.pdf) | [Odd cycles](papers/41-long-cycles/#proof-guide) |
+| [2026-12-28](https://github.com/desenyon/SolvedMath/commit/b2393b8f72f2efe1c3c7d4af253d7857967adf30) | **42** [The Catalan threshold for Lorentzian clique-web ratios](papers/42-catalan-threshold/main.pdf) | [Clique-web ratios](papers/42-catalan-threshold/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -97,5 +98,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **39** [Unbounded optimal constants for normalized ratios of Lorentzian matrices](papers/39-lorentzian-ratios/main.pdf) | No universal upper bound across orders for normalized reduced bounded ratios. |
 | Pending review | **40** [Rank bounds for normalized ratios of Lorentzian matrices](papers/40-fixed-rank/main.pdf) | A uniform bound in each fixed rank for normalized reduced bounded ratios. |
 | Pending review | **41** [Sharp Lorentzian ratios for long odd cycles](papers/41-long-cycles/main.pdf) | Exact optimal constant for every odd cycle of length at least seven with two additional vertices. |
+| Pending review | **42** [The Catalan threshold for Lorentzian clique-web ratios](papers/42-catalan-threshold/main.pdf) | Strict finite polygon bound and a family crossing the threshold at rank at most three. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 and 41 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41 and 42 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
