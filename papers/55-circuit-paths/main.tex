@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\set}[1]{\{#1\}}
+\date{28 December 2026. Research draft.}
+\title[Circuits missed by paths]{Binary matroids whose circuits\\ cannot be covered by a path}
+\hypersetup{pdftitle={Binary matroids whose circuits cannot be covered by a path},pdfauthor={Research draft}}
+\begin{document}
+\begin{abstract}
+For each $n=2^{r+14}$ with $r\ge0$ an integer, there is a binary
+matroid of rank $n$ whose ground set is the disjoint union of two bases
+and in which every cyclic ordering misses a circuit. The missed circuit
+contains no consecutive elements. This disproves the alternating path
+conjecture of B\'erczi and Schwarcz, even with the alternation
+requirement removed. The proof counts representations. A successful
+ordering would exclude one of sixteen patterns in each of a quadratic
+number of disjoint blocks of four matrix entries.
+\end{abstract}
+\maketitle
+
+\section{The covering question}
+A graph \emph{covers} a circuit if the circuit contains both endpoints
+of some edge. B\'erczi and Schwarcz \cite[Conjecture~2]{BS} ask whether,
+for any bases $A,B$ of a matroid, there is a path on their symmetric
+difference alternating between $A\setminus B$ and $B\setminus A$ that
+covers every circuit contained in $A\cup B$. They prove the assertion
+for graphic matroids, paving matroids and spikes. For disjoint bases the
+question also appears as Conjecture~1 on the problem page \cite{problem}.
+
+\begin{theorem}\label{main}
+For every integer $r\ge0$, put $n=2^{r+14}$. There is a binary matroid
+of rank $n$ on a set $E=A\sqcup B$ with bases $A,B$ such that every
+cyclic order of $E$ has a circuit containing no consecutive pair.
+\end{theorem}
+
+A path order can be closed by joining its ends. Thus even a path
+allowed to mix the two bases arbitrarily fails in these examples.
+The theorem concerns all circuits together. The question on
+fundamental circuits alone \cite[Conjecture~2]{problem} is separate.
+
+\section{A restriction on four entries}
+Fix two labeled sets $A,B$ of size $n$. Take one ordered basis of
+$V=\mathbb F_2^n$ for each set and use the resulting $2n$ labeled
+vectors to represent a matroid. We count these assignments of vectors,
+keeping distinct assignments even when they represent the same
+matroid. Each ordered basis has $\prod_{i=0}^{n-1}(2^n-2^i)$ choices,
+since the first $i$ independent vectors span $2^i$ vectors. Each
+factor is at least $2^{n-1}$. The number of assignments is therefore
+at least
+\begin{equation}\label{lower}
+                    2^{2n(n-1)}.
+\end{equation}
+
+Suppose a cyclic order covers all circuits. Write it as
+\[
+       a_0,b_0,a_1,b_1,\ldots,a_{n-1},b_{n-1}.
+\]
+The symbols denote labels, and we also use them for their vectors.
+The parity classes of the order need have no relation to the original
+sets $A,B$. Any set with no consecutive labels must be independent,
+since a dependent set contains a circuit. In particular, the $a_i$
+form a basis. Write
+\[
+                  b_i=\sum_{\ell=0}^{n-1} c_{i\ell} a_\ell .
+\]
+Put $n=4k$ and select two sets of indices
+\[
+             I=\{4u:0\le u<k\},\qquad J=\{4v+2:0\le v<k\}.
+\]
+For $i\in I\cup J$ let $D_i=\{i,i+1\}$. These pairs are disjoint,
+and $i+1<n$ for every selected $i$. The two neighbors of $b_i$
+are precisely the labels $a_\ell$ with $\ell\in D_i$.
+
+\begin{lemma}\label{diff}
+For each $(i,j)\in I\times J$, rows $i$ and $j$ of $c$ differ
+somewhere on $D_i\cup D_j$.
+\end{lemma}
+\begin{proof}
+If they agreed there, $b_i-b_j$ would lie in the span of the
+$a_\ell$ with $\ell\notin D_i\cup D_j$. Those labels together with
+$b_i$ and $b_j$ would form a dependent set with no consecutive pair.
+\end{proof}
+
+\section{Counting the records}
+First record the order and the vectors at its even positions. This
+takes at most $(2n)^{2n}2^{n^2}$ choices. To record the coefficient
+matrix, set aside for each $(i,j)\in I\times J$ the four entries
+\[
+              c_{i,j},\quad c_{i,j+1},\quad c_{j,i},\quad c_{j,i+1}.
+\]
+Distinct pairs set aside disjoint entries. Indeed the row identifies
+one member of the pair, and the column lies in the unique two-element
+block of the other member. Store the remaining $n^2-4k^2$ bits verbatim.
+In particular these include the entries of each selected row $i$
+on its own block $D_i$.
+
+For each pair store the four differences of rows $i,j$ on
+$D_i\cup D_j$. By Lemma~\ref{diff} this word has at most $15$ choices.
+At each of the four positions we already know one of the two entries,
+so the difference recovers the other. Thus the record determines the
+coefficient matrix and hence the vector at every label. The total
+number of assignments admitting even one successful order is at most
+\begin{equation}\label{upper}
+              (2n)^{2n} 2^{n^2} 2^{n^2-4k^2} 15^{k^2}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It remains to check that \eqref{upper} is smaller than \eqref{lower}.
+Write $t=2^{r+8}$, so $k=16t$ and $2n=8k=2^{r+15}$.
+The inequality $8(r+16)<2^{r+8}$ holds at $r=0$ and persists when
+$r$ increases by one. Consequently
+\[
+          (2n)^{2n}2^{2n}=2^{8k(r+16)}<2^{tk}.
+\]
+Since $2\cdot15^{16}\le16^{16}$ and $k^2=16tk$, we get
+\[
+         (2n)^{2n}2^{2n}15^{k^2}<2^{tk}15^{16tk}\le 2^{4k^2}.
+\]
+This gives the strict comparison. An assignment outside the count
+in \eqref{upper} represents the required matroid.
+\end{proof}
+
+\subsection*{Formal verification}
+The Lean theorem \texttt{Independent.circuit\_paths} specifies the
+binary representation, complementary bases, rank and missed circuit
+for every order, including the last-to-first adjacency. Its dependency
+closure includes all 30 named results. Leanchecker replayed all seven
+modules. Nanoda checked byte-identical exports from two builds.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{problem} K. B\'erczi,
+\href{https://berkri.web.elte.hu/memmorg/index.php/open-problems/covering-the-circuits-of-block-matroids-by-paths/}{\emph{Covering the circuits of block matroids by paths}},
+MTA--ELTE Matroid Optimization Research Group, 15 August 2022.
+\bibitem{BS} K. B\'erczi and T. Schwarcz,
+\emph{Partitioning into common independent sets via relaxing strongly
+base orderability}, J. Combin. Theory Ser. A \textbf{202} (2024), 105817.
+Conjecture numbering follows
+\href{https://arxiv.org/abs/2302.01445v1}{arXiv:2302.01445v1}.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

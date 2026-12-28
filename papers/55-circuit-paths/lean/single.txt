@@ -1,0 +1,5 @@
+Independent.circuit_paths as the sole export root
+12179 theorems in the dependency closure
+30 of 30 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 0e4640d26566c7237b087b600bae2344958b95f40a62ad199fab3dd63f1d6722
