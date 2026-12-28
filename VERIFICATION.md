@@ -143,6 +143,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 43](papers/43-zero-rank/) uses Lean 4.35.0. The [main theorems](papers/43-zero-rank/lean/ZeroRank.lean) give the sharp uniform rank threshold, the exact spectra for one missing binary digit and the nonsingular criterion. The [independent statement](papers/43-zero-rank/lean/Fidelity.lean) expands the permutation sum, column span and sign condition. The [verification record](papers/43-zero-rank/#verification) covers all 70 named results from one root, 17 module replays and two byte-identical exports accepted by Nanoda.
 
+## Dyadic local limit manuscript 44
+
+[Paper 44](papers/44-dyadic-law/) uses Lean 4.35.0. The [main theorems](papers/44-dyadic-law/lean/DyadicLaw.lean) give the divisibility, explicit relative error and limit for growing powers of two. The [independent statement](papers/44-dyadic-law/lean/Fidelity.lean) specifies the full sign ensemble, its cardinality and the congruence event for the integer permanent. The [verification record](papers/44-dyadic-law/#verification) covers all 135 named results from one root, 21 module replays and two byte-identical exports accepted by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
