@@ -1,0 +1,5 @@
+Independent.lower_bounds as the sole export root
+15905 theorems in the dependency closure
+54 of 54 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 3766693c6bafd37adb679c18484037358312822f1df99a3bf990e440b9a7f0d8

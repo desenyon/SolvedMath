@@ -1,0 +1,271 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\set}[1]{\{#1\}}
+\date{28 December 2026. Research draft.}
+\title[Nearly quadratic circuit covers]{Nearly quadratic circuit covers in binary matroids\\
+of covering number two}
+\hypersetup{pdftitle={Nearly quadratic circuit covers in binary matroids of covering number two},pdfauthor={Research draft}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rk}}
+\begin{document}
+\begin{abstract}
+We construct binary matroids on $n$ elements that can be covered by two
+independent sets, yet every graph covering their circuits needs at least
+$n^{2-2/(d+1)}$ edges. Here $d\ge2$ is arbitrary and the construction
+gives unbounded $n$ for each $d$. Every reduction to a partition matroid
+with unit capacities has a class of size at least $n^{1-2/(d+1)}$.
+This answers a question of B\'erczi and Schwarcz and disproves two
+conjectures on partition reductions. The construction uses a family of
+affine lines whose indicators span a space of small dimension.
+Each line contains a circuit, and no edge can serve two lines.
+\end{abstract}
+\maketitle
+
+\section{Two covering problems}
+Write $\beta(M)$ for the least number of independent sets covering
+the ground set $E$ of a finite loopless matroid $M$. A graph on $E$
+\emph{covers the circuits} if each circuit contains both ends of some
+edge. Equivalently, each stable set is independent in $M$.
+B\'erczi and Schwarcz \cite[\S3.5 and Question~3]{BS} ask whether
+$O(f(\beta(M))\rk(M))$ edges always suffice for some function $f$.
+
+A partition of $E$ gives a \emph{partition reduction} if every set
+meeting each class at most once is independent in $M$. Thus the
+partition matroid has unit capacities, and its covering number is
+the largest class size. In graph terms the cliques on the classes
+must cover the circuits. B\'erczi \cite[Conjectures 2 and 3]{B}
+asks whether classes of size at most three suffice when $\beta(M)=2$, and
+whether some function of $\beta(M)$ bounds the necessary class size.
+
+The earlier conjecture of B\'erczi, Schwarcz and Yamaguchi \cite{BSY}
+proposed a bound of $2\beta(M)$. Abdolazimi et al.\ \cite{AKKO}
+and Leichter, Moseley and Pruhs \cite{LMP} ruled out constant
+factors using binary projective geometries. Van der Pol \cite{P}
+treated random restrictions over fixed finite fields. In those
+examples the covering number grows with the rank. We keep it equal
+to two throughout.
+
+\begin{theorem}\label{main}
+Fix integers $d\ge2$ and $s\ge 2IT$, where
+\[
+ B=2^{d+2},\qquad I=(d+1)^{d+1},\qquad T=B^{d+1}.
+\]
+Put $q=B^s$ and $n=q^{d+1}$. There is a binary matroid $M$ on $n$
+elements with $\beta(M)=2$ for which the following hold.
+\begin{enumerate}
+\item Every graph covering the circuits has at least
+$q^{d-1}n=q^{2d}$ edges.
+\item Every partition reduction has a class of size at least $q^{d-1}$.
+\item There are bases $A,D$ with $A\cup D=E$ such that every graph
+on $E$ with at most $sn$ edges misses a circuit in $A\cup D$.
+\end{enumerate}
+\end{theorem}
+
+For fixed $d$ the ratio $q^{d-1}\ge 2^s>s$ is unbounded as $s$ grows.
+Since $\rk(M)\le n$, the answers to all three questions are negative. The last assertion also rules out
+property (R) in \cite[\S3]{BS}. Even a disjoint union of cycles on
+$A\mathbin{\triangle}D$ uses at most $n$ edges. The bases in this
+assertion may intersect.
+
+\section{One edge for each line}
+Let $K=\F_q$ and $E=K^{d+1}$. Write a point as $(x,y)$ with $x\in K$
+and $y\in K^d$. Use the lines
+\[
+       L_{a,b}=\{(x,ax+b):x\in K\},\qquad a,b\in K^d .
+\]
+Two distinct points on one of these lines have distinct first coordinates.
+Subtracting their equations determines $a$, then $b$. Hence no pair of
+distinct points occurs on two of the $q^{2d}$ lines.
+
+Let $W\subset K^E$ be the span over $K$ of the line indicators.
+In the quotient $V=K^E/W$ write $v_p$ for the image of the coordinate
+vector at $p$. Define $M$ by taking linear independence of the $v_p$
+over $\F_2$, viewing $V$ as a vector space over the prime field.
+On every line $L$ we have
+\[
+                        \sum_{p\in L}v_p=0 .
+\]
+All coefficients are one, so the relation holds over $\F_2$.
+Thus $L$ contains a circuit. Any graph covering the circuits must
+supply one edge within each such line. These edges are distinct,
+proving the first bound.
+
+In a partition reduction with class map $f$, each circuit contains
+two distinct elements with equal images. Apply the same argument
+to the relation $R=\{(p,u): f(p)=f(u)\}$. Each line requires its own
+ordered pair of distinct points in $R$. If $m$ is the largest class
+size, then
+\[
+       q^{2d}\le |R|=\sum_{p\in E}|f^{-1}(f(p))|\le nm .
+\]
+This proves the second bound. It remains to show that two independent
+sets suffice. For this we estimate the dimension of $W$.
+
+\section{The span of the line indicators}
+Small ranks of incidence matrices in defining characteristic have
+a long history \cite{H}. The condition that a function sum to zero on
+every affine line is the lifted parity check condition of Guo, Kopparty
+and Sudan \cite[\S3.2]{GKS}. Their high rate estimate uses a missing
+pattern of digits. See also Holzbaur et al.\ \cite[Theorem~1]{HPPV}
+for more precise rate estimates for lifted Reed--Solomon codes.
+We give a direct count on the span of the indicators to make explicit
+the parameters needed here.
+
+\begin{lemma}\label{rank}
+With the parameters of Theorem~\ref{main},
+$\dim_K W\le I(T-1)^s\le n/2$.
+\end{lemma}
+\begin{proof}
+Write $z=(x,y_1,\ldots,y_d)$, $z^k=\prod_i z_i^{k_i}$ and
+$|k|=\sum_i k_i$ for a nonnegative integer vector $k$.
+A function of degree at most $u$ means a linear combination of
+monomials $z^k$ with $|k|\le u$. We work with functions on $E$.
+
+For every integer $t\ge0$ we construct a family of $I(T-1)^t$
+functions whose span contains all
+\begin{equation}\label{carry}
+           z^k h^{B^t-1},\qquad |k|\le d,\quad \deg h\le d .
+\end{equation}
+At $t=0$ take the $I$ monomials with every exponent at most $d$.
+Given a family at $t$, form the next one from its members $g$ by taking
+\[
+       z^r g^B,\qquad r\in\{0,\ldots,B-1\}^{d+1}
+                          \setminus\{(B-1,\ldots,B-1)\}.
+\]
+There are $T-1$ choices per member. To check the span, factor the
+expression at step $t+1$ as
+\[
+             (z^k h^{B-1})\big(h^{B^t-1}\big)^B .
+\]
+The first factor has degree at most $dB$. For each of its monomials
+$z^u$ write $u=Bj+r$ coordinatewise with $0\le r_i<B$.
+Then $|j|\le d$. The excluded vector cannot occur since
+$(d+1)(B-1)>dB$. The corresponding product is
+\[
+                 z^r\big(z^j h^{B^t-1}\big)^B .
+\]
+The function inside the parentheses belongs to the previous span.
+Taking $B$th powers distributes over sums in characteristic two,
+raising each scalar coefficient to its $B$th power. This gives
+\eqref{carry} by induction.
+
+Now put $\ell_i=y_i-a_ix-b_i$. The indicator of $L_{a,b}$ equals
+$\prod_{i=1}^d(1-\ell_i^{q-1})$. On expansion, each term up to sign
+is $h^{q-1}$ with $h$ a product of at most $d$ of the forms $\ell_i$,
+including the empty product. Use \eqref{carry} with $t=s$ and $k=0$.
+
+Finally $t(T-1)^t\le T^{t+1}$ for all $t\ge0$. For the induction
+step multiply by $T-1$ and add $(T-1)^{t+1}\le T^{t+1}$.
+Since $s\ge 2IT$, we obtain
+$2IT(T-1)^s\le T^{s+1}$, and $T^s=n$.
+\end{proof}
+
+\section{Two independent sets}
+Write $\rho(S)$ for the dimension over $K$ of the span of
+$\{v_p:p\in S\}$. The use of the larger field here suffices because
+every $K$-independent family remains independent over $\F_2$.
+The coordinate vectors span the quotient, so Lemma~\ref{rank}
+gives a $K$-independent set $J$ of size at least $n/2$.
+Translations permute the lines, hence preserve $W$ and induce
+invertible linear maps on the quotient. Every translate of $J$
+is therefore $K$-independent. Counting how often each point of
+$S$ belongs to such a translate gives
+\[
+           |S||J|=\sum_{t\in E}|S\cap(J-t)|\le n\rho(S).
+\]
+Thus $|S|\le 2\rho(S)$ for all $S$.
+
+This is the two-set case of Edmonds' partition criterion \cite{E}.
+We include the argument. Call a pair $X,Y\subseteq E$ admissible if
+\[
+        |S|\le \rho(S\cap X)+\rho(S\cap Y)\qquad(S\subseteq E).
+\]
+The pair $E,E$ is admissible. Choose an admissible pair minimizing
+$|X\cap Y|$. If $p\in X\cap Y$, deleting $p$ from $X$ must violate
+the inequality at some $S$, and deleting it from $Y$ must violate it
+at some $U$. Both contain $p$. The sum of the two failed right
+sides is at most $|S|+|U|-2$. Apply submodularity to the two
+arguments of $\rho$ involving $X$, and likewise for $Y$. Their
+unions are the intersections of $S\cup U$ with $X$ and $Y$,
+respectively. Their intersections are those of
+$(S\cap U)\setminus\{p\}$ with $X$ and $Y$. Admissibility now
+bounds the same sum below by
+\[
+          |S\cup U|+|(S\cap U)\setminus\{p\}|=|S|+|U|-1 ,
+\]
+a contradiction. Thus $X,Y$ are disjoint. The singleton inequalities
+give $X\cup Y=E$, and the inequalities for $X$ and $Y$ show that
+both are $K$-independent.
+
+The line relations exclude a cover by one independent set.
+Extend $X$ and $Y$ to bases $A$ and $D$ of the binary matroid.
+Their union is $E$, so the edge bound and $s<q^{d-1}$ give the last
+assertion of Theorem~\ref{main}. \hfill$\square$
+
+\subsection*{Formal verification}
+The Lean theorem \texttt{Independent.lower\_bounds} states the
+cardinality, binary representation, exact covering number, both
+lower bounds and the missed circuit assertion. It counts ordered
+pairs, so one can orient each graph edge once. All 54 named results
+occur in its dependency closure. Leanchecker replayed the 11
+modules. Nanoda checked byte-identical exports from two builds.
+
+\clearpage
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{AKKO} D. Abdolazimi, A. R. Karlin, N. Klein and S. Oveis Gharan,
+\href{https://arxiv.org/abs/2111.12436}{\emph{Matroid partition property and the secretary problem}},
+arXiv:2111.12436.
+\bibitem{B} K. B\'erczi,
+\href{https://berkri.web.elte.hu/memmorg/index.php/open-problems/reductions-to-partition-matroids/}{\emph{Reductions to partition matroids}},
+MTA--ELTE Matroid Optimization Research Group, 12 April 2022,
+updated 11 August 2022.
+\bibitem{BS} K. B\'erczi and T. Schwarcz,
+\emph{Partitioning into common independent sets via relaxing strongly
+base orderability}, J. Combin. Theory Ser. A \textbf{202} (2024), 105817.
+Numbering follows \href{https://arxiv.org/abs/2302.01445v1}{arXiv:2302.01445v1}.
+\bibitem{BSY} K. B\'erczi, T. Schwarcz and Y. Yamaguchi,
+\emph{List coloring of two matroids through reduction to partition matroids},
+SIAM J. Discrete Math. \textbf{35} (2021), 2192--2209.
+\bibitem{E} J. Edmonds, \emph{Minimum partition of a matroid into independent subsets},
+J. Res. Nat. Bur. Standards Sect. B \textbf{69B} (1965), 67--72.
+\bibitem{GKS} A. Guo, S. Kopparty and M. Sudan,
+\href{https://arxiv.org/abs/1208.5413v2}{\emph{New affine-invariant codes from lifting}},
+arXiv:1208.5413v2.
+\bibitem{H} N. Hamada, \emph{The rank of the incidence matrix of points
+and $d$-flats in finite geometries}, J. Sci. Hiroshima Univ. Ser. A-I
+\textbf{32} (1968), 381--396.
+\bibitem{HPPV} L. Holzbaur, R. Polyanskaya, N. Polyanskii and I. Vorobyev,
+\href{https://arxiv.org/abs/2001.11981v2}{\emph{Lifted Reed--Solomon codes with application to batch codes}},
+arXiv:2001.11981v2.
+\bibitem{LMP} M. Leichter, B. Moseley and K. Pruhs,
+\href{https://arxiv.org/abs/2206.12896}{\emph{On the impossibility of decomposing binary matroids}},
+arXiv:2206.12896.
+\bibitem{P} J. van der Pol,
+\href{https://arxiv.org/abs/2208.05464}{\emph{Random GF$(q)$-representable matroids are not $(b,c)$-decomposable}},
+arXiv:2208.05464.
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
