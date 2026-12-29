@@ -69,6 +69,7 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/e91cd60e25ad7446fc85706f125455c5a4430cc6) | **59** [An exact selection criterion for wheel arrays](papers/59-wheel-arrays/main.pdf) | [Wheel arrays](papers/59-wheel-arrays/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/12fa3e6f4b4268f8ecc17e40363c49c0bd600e70) | **60** [An additive list bound for intersections of matroids](papers/60-common-lists/main.pdf) | [List coloring](papers/60-common-lists/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/0890a2bedd985ac08095ae68149c2b2a1d0fed7f) | **61** [Weighted painting for intersections of matroids](papers/61-weighted-painting/main.pdf) | [Weighted painting](papers/61-weighted-painting/#proof-guide) |
+| [2026-12-29](https://github.com/desenyon/SolvedMath/commit/d14fff9c747d90fb8ec4bdb4817fafd8560ea023) | **62** [The additive threshold for permanent universality](papers/62-permanent-endpoint/main.pdf) | [Permanent universality](papers/62-permanent-endpoint/#proof-guide) |
 
 ## Ranked by mathematical significance
 
@@ -137,5 +138,6 @@ This subjective ranking gives most weight to the scope of the result, the sharpn
 | Pending review | **59** [An exact selection criterion for wheel arrays](papers/59-wheel-arrays/main.pdf) | A necessary and sufficient condition and a construction for all wheel sizes. |
 | Pending review | **60** [An additive list bound for intersections of matroids](papers/60-common-lists/main.pdf) | An additive bound for arbitrary lists and a polynomial query bound given the separate colorings. |
 | Pending review | **61** [Weighted painting for intersections of matroids](papers/61-weighted-painting/main.pdf) | A weighted token bound for adaptive offers and arbitrary matroids. |
+| Pending review | **62** [The additive threshold for permanent universality](papers/62-permanent-endpoint/main.pdf) | An exact criterion for all independent entry laws and a consequence for modular perfect matching counts. |
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60 and 61 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61 and 62 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).

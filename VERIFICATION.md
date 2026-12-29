@@ -215,6 +215,10 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 61](papers/61-weighted-painting/) uses Lean 4.35.0. The [strategy](papers/61-weighted-painting/lean/Painting.lean) preserves feasible covers as choices become irrevocable. The [independent game](papers/61-weighted-painting/lean/Fidelity.lean) checks every adaptive offer through the full token horizon. The [verification record](papers/61-weighted-painting/#verification) covers 18 named results, seven module replays and two byte-identical exports checked by Nanoda.
 
+## The additive threshold for permanents manuscript 62
+
+[Paper 62](papers/62-permanent-endpoint/) uses Lean 4.35.0. The [proof](papers/62-permanent-endpoint/lean/Endpoint.lean) proves sufficiency and constructs a family witnessing necessity. The [independent statement](papers/62-permanent-endpoint/lean/Fidelity.lean) expands the product laws, permutation sum and perfect matching counts. The [verification record](papers/62-permanent-endpoint/#verification) covers 389 named results, 86 module replays and two byte-identical exports checked by Nanoda.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
