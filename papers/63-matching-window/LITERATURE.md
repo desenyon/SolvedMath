@@ -1,0 +1,26 @@
+# Perfect matching residues at the threshold
+
+Search and comparison notes, 29 December 2026
+
+## Which problem?
+
+[Erdős and Rényi, *On random matrices*, pp. 459–460](https://static.renyi.hu/renyi_cikkek/1963_on_random_matrices.pdf#page=5) proved in Theorem 2 that the probability of a positive permanent tends to $r=\exp(-2\exp(-c))$ for a square matrix of independent indicators with $p=(\log n+c+o(1))/n$. In §3 they ask about the distribution of the value of the permanent, both for this model and for a prescribed number of ones. We take the independent model and ask for its entire distribution modulo each fixed odd prime. The modular question is narrower than their general question. In particular it leaves the size of the positive integer permanent undetermined.
+
+The difficulty at residue zero is that two mechanisms contribute. An isolated vertex forces the count to vanish, while a positive count can also be divisible by the prime. [Glebov, Luria and Simkin, Theorem 1.1](https://arxiv.org/pdf/1805.06944v5) show that in a random edge ordering the first perfect matching appears with high probability at the disappearance of the last isolated vertex. Their hosts include the complete bipartite graph. This locates the transition for existence. A hitting time gives no breakdown of positive counts by residue.
+
+[Esperet, Conjecture 4 and the paragraph following it](https://arxiv.org/pdf/2205.14904v2#page=3) ask for lower bounds and suggest uniformity in random regular bipartite graphs and multigraphs. Both the degree and the modulus there equal the same odd integer. Conditioning all degrees to be fixed would remove the independence we use. We make no claim on that conjecture.
+
+## Which earlier methods reach this scale?
+
+* [Ghasemi, Gross and Kopparty, §1](https://arxiv.org/pdf/2512.03221v1) relate uniformity over a finite field to nonvanishing of some maximal permanent of a rectangle. [Hunter, Kwan and Sauermann, Theorem 1.4 and §3](https://arxiv.org/pdf/2603.15856v1) handle a fixed nonconstant entry law over a prime field. Their equation (1.6) bounds the limiting upper and lower probabilities within $C/q^3$ of $1/q$. At the matching threshold the common entry law itself converges to a point mass.
+* [Sun, Yang and Zeng, Corollary 1.3 and §§3–4](https://arxiv.org/pdf/2608.06391v2) obtain total variation error $O((\log n)/n)$ for uniform entries over finite fields of odd characteristic. Their use of the quotient identifying two generators up to sign is closely related to row subtraction. [Khodabandeh and Shinkar, Main Theorem and p. 2](https://arxiv.org/pdf/2612.20484v1) prove exponential convergence for the uniform model and give a zero-row lower bound. The mixture arising from a final uniform linear form in that model does not directly apply to Bernoulli entries.
+* [Tao and Vu](https://arxiv.org/pdf/0804.2362v3) study the magnitude of the permanent of a matrix of independent uniform signs. Here Bernoulli means zero and one, and the target is a residue. For sparse linear algebra, [Lee, Theorem 1.3](https://arxiv.org/pdf/2511.13070v2) and [Shen, Theorem 1.1](https://arxiv.org/pdf/2609.01413v2) give useful comparisons on the scale of the entry probabilities. Shen assumes diverging additive slack and studies rational canonical forms. The permanent is sensitive to operations preserving rank.
+* [Manuscript 62](../62-permanent-endpoint/) in this collection characterizes uniform convergence over independent arrays subject to an atom bound. Its sparse graph conclusions cover slack tending to positive or negative infinity. Its obstruction at bounded slack uses one uniform row. It leaves the common Bernoulli law in this window open. We reuse its Fourier estimates, difference and deletion arguments, and a finite induction in the terminal regime. The [earlier comparison](../62-permanent-endpoint/LITERATURE.md) describes the relationship to manuscripts 46, 49 and 50.
+
+The test for overlap was whether an earlier result yields the centered probability on graphs without isolated vertices at **bounded** additive slack. A bound on the probability of isolation, a worst-case counterexample with nonidentical laws, or a theorem for fixed positive density would each leave this step open.
+
+## Search record
+
+We checked the original text and the linked preprint versions, searched the web, full-text literature search and alphaXiv, and followed up on authors and titles. Search combinations included “permanent” with “critical window”, “sparse”, “equidistribution”, “biased”, “finite fields”, “Bernoulli” and “odd characteristic”, and “perfect matchings” with “modulo”, “isolated vertices”, “residues”, “distribution” and “random bipartite graph”. We also searched for follow-ups to the question in §3 of the Erdős–Rényi paper.
+
+A DataCite search used 24 combinations with up to 100 results each. We screened 1,117 distinct identifiers, filtering titles and descriptions for relevant records. A separate search with 29 queries returned 138 distinct aiXiv links, five Palomar links and no Hexagon matches. A title filter on 4,595 AIRR records produced 74 links, with a further abstract check for random matrices or graphs. These sources include duplicates and imported papers. Neither search is exhaustive. We found no prior derivation of the stated modular law. Priority remains subject to independent review.

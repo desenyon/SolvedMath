@@ -1,0 +1,5 @@
+Independent.critical_window as the sole export root
+26890 theorems in the dependency closure
+816 of 816 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 52b5c8caf39b0a6b39c7b68ddfc15162f72d8d7dba542f4b3598533909e01a31

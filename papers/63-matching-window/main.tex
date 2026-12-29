@@ -1,0 +1,768 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cost}{\mathcal P}
+\date{29 December 2026. Research draft.}
+\title[Perfect matchings in the critical window]{Perfect matching counts modulo odd primes in the critical window}
+\hypersetup{pdftitle={Perfect matching counts modulo odd primes in the critical window}}
+\newcommand{\Bad}{\mathcal B}
+\newcommand{\row}{\mathcal R}
+\newcommand{\col}{\mathcal C}
+\newcommand{\covr}{\mathcal D}
+\newcommand{\sq}{\mathcal E}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\begin{document}
+\begin{abstract}
+Let $M_n$ count the perfect matchings in a random bipartite graph
+with $n$ vertices on each side and independent edges of probability
+$(\log n+c+o(1))/n$. For each fixed odd prime $q$ the distribution of
+$M_n$ modulo $q$ tends to the mixture of a point mass at zero and
+the uniform law, with uniform weight $\exp(-2e^{-c})$.
+We prove that the bias on graphs without isolated vertices vanishes.
+The argument records the original edge supports through row subtraction.
+Adding rows near the expected number of vacant rows then converts a
+conditional estimate into a rectangular one with enough surplus rows
+to continue the induction.
+\end{abstract}
+\maketitle
+
+\section{The two contributions at zero}
+
+A perfect matching of a bipartite graph selects a permutation supported
+by its incidence matrix. Thus the number of such permutations
+is the permanent of the zero-one matrix. An isolated vertex forces this
+integer to vanish. Even when there is a matching, many permutations may
+contribute and their number may be divisible by a given prime.
+
+\begin{theorem}\label{main}
+Fix a prime $q>2$. Let $G_n$ have two parts of size $n$ with each
+cross edge present independently with probability $p_n\in[0,1]$.
+Suppose that $np_n-\log n\to c\in\mathbb R$ and put
+$r=\exp(-2e^{-c})$. For any sequence $z_n\in\F$, the number $M_n$
+of perfect matchings satisfies
+\[
+ \Pr(M_n\bmod q=z_n)=(1-r)\one_{\{z_n=0\}}+r/q+o(1).
+\]
+\end{theorem}
+
+Erd\H os and R\'enyi \cite[Theorem 2 and \S3]{ER} found the limit $r$
+for the probability of a positive permanent and asked for the
+distribution of its value. Theorem~\ref{main} answers the question
+after reduction modulo each fixed odd prime in the independent model.
+It leaves open the distribution of the integer value and the case
+of a prescribed number of edges. Esperet's question \cite{Es}
+concerns a different model with fixed degrees.
+
+Recent work relates uniformity of permanents to nonvanishing of
+maximal permanents in a rectangle \cite{G,H}. For uniform entries
+over finite fields of odd characteristic see \cite{K,S}.
+The atom bound in \cite{E} yields uniformity for independent
+Bernoulli entries in the sparse range $np_n-\log n\to+\infty$.
+Its converse at bounded slack uses rows with different laws.
+At bounded slack even one blank column has to be accounted for
+accurately over the course of the induction.
+
+Write $\row$ for the event of no empty row, $\col$ for no empty column
+and $\covr=\row\cap\col$. For the moment write $p=p_n$.
+We will prove
+\begin{equation}\label{bias}
+ \sup_{z\in\F}\left|\E\one_{\covr}
+          (\one_{\{\per G_n=z\}}-1/q)\right|=o(1),
+\end{equation}
+where $\per G_n$ denotes the permanent of the bipartite incidence matrix over $\F$. This suffices without any
+estimate on the probability of Hall obstructions. In fact
+\begin{equation}\label{cov}
+ |\Pr(\covr)-(1-(1-p)^n)^{2n}|\le n^2p(1-p)^{2n-1}.
+\end{equation}
+To see this, impose nonemptiness on one more column while requiring
+$\row$ and nonemptiness of a specified set of other columns. Condition
+on all entries outside the new column. If all rows already have an
+edge, the factor is exactly $1-(1-p)^n$. Otherwise success on the
+rows forces the new column to be nonempty. The discrepancy is then
+$(1-p)^n$ times the probability of rescuing the rows, including
+the earlier requirements. Before conditioning, rescue has probability
+at most $np(1-p)^{n-1}$ by a union bound. Iterating gives \eqref{cov}.
+Since $np^2\to0$, we have $n(1-p)^n\to e^{-c}$ and
+$\Pr(\covr)\to r$. Off $\covr$ the count is zero, giving the asserted
+law from \eqref{bias}.
+
+\subsection*{Plan of the proof}
+Deleting a column normally leads to a merger of two rows. Occasionally
+one keeps all the rows and gains a unit of surplus. Initially we
+track the effect of conditioning on nonempty rows. After a fixed
+number of surplus rows has accumulated we add further independent
+rows and dispense with that conditioning. The next estimate subtracts
+the probability of a blank column exactly. Finally we concentrate
+mergers on rows that have already participated in at least one
+merger. This leaves sufficiently few light rows that we can discard
+them and use the finite rectangular bound of \cite{E}.
+
+\section{Rows, marks and one-column estimates}
+
+Denote the original order by $n_0$. From now on $p=p_{n_0}$ and
+$n,m$ are the current numbers of rows and columns. Put
+\[
+ \lambda=p(1-p),\quad N=n_0+U,\quad L=\lambda N,\quad
+ g=L-\log N,\quad x=\lambda n,\quad s=n-m+1 .
+\]
+The constant $U>0$ will be fixed before $n_0$ tends to infinity.
+Thus $g\to c$, $L\sim\log N$ and $p\le1/2$ eventually.
+Unless otherwise specified, all estimates hold for sufficiently
+large $n_0$ with the constants fixed.
+
+Each cell carries a field value and a Boolean mark. The initial cell
+is $(1,1)$ with probability $p$ and $(0,0)$ otherwise. On merging
+two rows use
+\[
+ (a,e),(b,f)\longmapsto(a-b,e\lor f).
+\]
+A row has weight $w_i$ equal to the number of original rows in it.
+New independent rows have weight one. Cells remain independent for
+each fixed sequence of operations. All probabilities after a merger
+refer to the full resulting product law, before testing any event
+that motivated the merger. Write
+\[
+ M=\sum_i w_i,\quad J=\#\{i:w_i=1\},\quad
+ V_j=\sum_i w_i^{-j},\qquad \sq=\frac{\sum_i w_i^2}{N^2\lambda}.
+\]
+We always have $M\le N$. Emptiness now refers to marks. We call the rows full if each has a mark. An unmarked
+cell has value zero and probability $(1-p)^{w_i}$. The reverse
+implication can fail after subtraction. A cell value $Y_i$ satisfies,
+for every additive character $\psi$,
+\begin{equation}\label{cell}
+ |\E\psi(Y_i)|\le e^{-\lambda w_i(1-\Re\psi(1))},\qquad
+ \max_z\Pr(Y_i=z)\le (1+e^{-2pw_i})/2 .
+\end{equation}
+The first bound follows by squaring the modulus for a single bit
+and multiplying. For the second, an atom of the difference of two
+independent variables with atom bounds $(1+a)/2,(1+b)/2$ is at most
+$(1+ab)/2$. Indeed, placing the allowed mass on the two largest
+atoms of the second law gives this bound since those atoms sum to
+at most one. Start with $1-2p\le e^{-2p}$.
+
+For a matrix $X$ let $\Bad(X)$ mean that all maximal permanents on
+$m$ rows vanish. We assign value one to the empty permanent.
+For $m\ge1$ write $X=[y,A]$ and let $v_i$ be the vector of maximal permanents
+of $[e_i,A]$. Then $\Bad(X)$ means $\sum_i y_i v_i=0$.
+If $\Bad(A)$ fails, fix $m-1$ rows with nonzero permanent.
+Their complement $S$ has size $s$, and the $v_i$ for $i\in S$
+are linearly independent by adjoining each such row to the fixed rows.
+
+A collision $v_i=v_j$ for distinct indices forces $\Bad$ after
+merging these rows in $A$. Indeed, test a minor avoiding both by
+adjoining $i$, and a minor using the merged row by adjoining both
+indices to the others. Also $v_i+v_j=v_b+v_d$ with $i,j,b$
+distinct forces $\Bad$ after deleting $i,j,b$ from $A$. On a set
+of $m+1$ rows form the symmetric matrix of permanents of
+$[e_i,e_j,A]$. Its diagonal is zero and its columns obey all
+relations among the $v_i$ by expansion. Evaluating its quadratic
+form on the two sides gives equal entries at $ij$ and $bd$ since
+two is invertible. Adjoin $i,j$ to any remaining minor. The entry
+at $bd$ is zero because row $b$ is absent.
+
+\subsection*{Estimates used from the finite argument}
+For a probability vector $\pi$ on the rows set
+\[
+ P_\pi=\left|\sum_i\pi_i\chi(v_i)\right|^2,\qquad
+ D_\pi=\E_\chi P_\pi=\sum_{i,j}\pi_i\pi_j\one_{\{v_i=v_j\}},
+\]
+where $\chi$ is uniform on the character group of the vector space.
+Write $D$ for uniform sampling, $D^\circ=(D-1/n)/(1-1/n)$ and
+$\omega_i=w_i/M$. Let $Q$ count ordered triples $(i,j,b)$ admitting
+a fourth index $d$ in the relation above. Repetitions are allowed.
+
+Choose $0<\gamma\le1/4$ with $1-\Re\psi(1)\ge256\gamma$ for all
+nontrivial characters of $\F$. Set $a=\gamma/10^6$.
+Use constants $C\ge10^6$, $aC\ge e^{400}$ and $R\ge10^{16}$.
+Define
+\begin{align*}
+ W&=(Rn^2/(Ns))^{1/4},\qquad f=x^{-2},\quad
+ u=e^{2-g}/N,\quad \nu=N^{-2},\\
+ d&=\begin{cases}1-2/x-1000/x^2-4/\sqrt s& W>2,\\
+                  100/W& W\le2,\end{cases}\\
+ t&=\begin{cases}1-\gamma\lambda s&s\le1000,\\
+                  (1+\lambda s d)^{-1}&s>1000,\end{cases}
+ \qquad A_*=(1-f)t,\qquad B_*=(1-f)(1-t).
+\end{align*}
+The three coefficients $A_*,f,B_*$ sum to one.
+The finite estimates of \cite[\S\S3--6]{E} enter in two forms.
+We give the precise versions here since the tail and the range of
+$g$ matter.
+
+First, for $x\ge C$ and bounded $s$, let $\rho=1/q$ for a square
+and zero otherwise. Let $T_z$ be $\per X=z$ for a square and
+$\Bad(X)$ for a strict rectangle. Conditional on $A$,
+\begin{equation}\label{early}
+ |\Pr_y(T_z)-\rho|
+ \le (1-B_*)(D-\rho)+B_*\one_{\Bad(A)}+e^{1-x}.
+\end{equation}
+Here we use \eqref{cell} with all weights lowered to one,
+so both sampling laws are uniform. The short estimate of
+\cite[\S4]{E} applies for $s\le3$. For larger bounded $s$ use
+the intermediate estimate there before removing the diagonal.
+Indeed $W>2$ and $s\le K=64L^5$ eventually. The tail in this
+application is at most $e^{1-x}$.
+
+Second, suppose $x\ge C$, $s\ge4$ and
+\begin{equation}\label{cost}
+ \cost=\lambda(N-M)+\sq+
+ \frac{10^{16}N}{R}\frac{nV_4+V_2^2}{n^3}\le1.
+\end{equation}
+Then $B_*\ge16/n$ and
+\begin{align}
+ \Pr_y(\Bad(X))&\le A_*D^\circ+fD_\omega+
+ (B_*-16/n)\one_{\Bad(A)}+16Q/n^4 \notag\\
+ &\hspace{12mm}+\tau(1-\one_{\Bad(A)})+\nu,
+ \qquad \tau=\exp(1/x-\lambda M).\label{long}
+\end{align}
+On $\Bad(A)$ the collision terms equal one and $Q=n^3$, so
+we may omit the tail there. Off this event the only change to
+the Fourier argument of \cite{E} is to retain a smaller tail.
+Put $\ell_i=1-\Re\chi(v_i)$, $a_0=\lambda\sum_i w_i\ell_i$,
+$t_0=\lambda M$ and $v=a_0/t_0$. The conditional Fourier integrand
+has modulus at most $e^{-a_0}$ by \eqref{cell}. Whenever $a_0\ge x/2$,
+\[
+ e^{-a_0}\le x^{-2}P_\omega+e^{1/x-t_0}.
+\]
+Indeed, unless $a_0\ge t_0-1/x$, either $v\le1/2$ and
+$P_\omega\ge1/4$, or $v>1/2$ and
+$P_\omega\ge(1-v)^2\ge1/(xt_0)^2$. In the latter case use
+$e^{-t_0/2}\le t_0^{-6}$. This replaces the large-loss estimate
+in the pair extraction. The small-loss argument is unchanged.
+For the concentration estimate there, $K/(16L^4)=4L\ge2\log N$.
+These observations permit bounded $g$ of either sign. The project
+includes the proofs of both one-column bounds.
+
+\section{The initial square and nearly square matrices}
+
+Put $k=n-m=s-1$. Our quantity in this range is
+\[
+ F=\sup_z\frac{|\E\one_{\covr}(\one_{T_z}-\rho)|}{\Pr(\row)}.
+\]
+Here $m>0$ throughout this range, so the denominator is positive.
+For a strict rectangle only the zero target is needed.
+Fix constants $C_0,R_0$ satisfying the requirements on $C,R$.
+Write
+\[
+ H(n,s)=
+ \exp\left(1+a(C_0-x)+100/\sqrt s\right)
+ \left(\frac{R_0n^2}{Ns}\right)^a .
+\]
+Let $\kappa,\delta,T,e_0$ be positive constants, $\delta\le10^{-3}$.
+Take
+\begin{equation}\label{front}
+ U=e^{T+5-c},\qquad S_0=\lceil100\delta U\rceil,\qquad
+ n_* = n_0-T/\lambda,\qquad P=e^3(U+1).
+\end{equation}
+In this section $M\le n_0$, $n\ge n_*-1$ and $0\le k\le S_0$.
+We will impose $S_0+1\le200\delta U$ and
+\begin{equation}\label{stop}
+ \kappa\exp\{1+a(C_0-6-\log(200\delta))\}\ge1 .
+\end{equation}
+
+\begin{lemma}\label{start}
+Suppose that for $k=S_0$, $n>n_*$ one has
+\[
+ F\le e_0+P\{\sq+\lambda(n_0-M)\}.
+\]
+Then there is a constant $D_0$ such that throughout the initial range
+\begin{equation}\label{first}
+ F\le \kappa H(n,s)+P\{\sq+\lambda(n_0-M)\}
+        +e_0+D_0\pos{m-n_*+S_0}/N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n\le n_*$, $R_0n^2/N\ge N$ and
+$x\le\log N+c+1-T$, so \eqref{stop} gives $\kappa H\ge1$.
+Use induction on $m$ and consider only steps where the proposed
+bound is less than one. Write $B$ for its value with the last
+term evaluated at $m-1$. We show that the numerator is at most
+$B\Pr(\row)+O(1/N)$ with a constant independent of $D_0$.
+All $O$ constants in this section may depend on the fixed parameters.
+Put $b_0=(1-p)^{m-1}$. Both $b_0$ and $e^{1-x}$ are at most $U/N$
+eventually. Thus the probability of full rows even in $A$ is at
+least $(1-U/N)^N\ge e^{-2U}$.
+
+First consider full rows in $A$. Replacing $\one_{\covr(X)}$
+by $\one_{\covr(A)}$ on this event costs at most the probability of
+an empty new column, at most $e^{-x}$. Apply \eqref{early} with
+$C_0,R_0$. The collision with two distinct rows leads to a child
+$(n-1,m-1,s)$ with target zero. For a square the subtraction
+of $1/q$ is retained on both sides of the collision inequality.
+Column coverage is unchanged by a merger. Full rows in $A$ imply
+full rows in the child, and the reverse can fail only if one of the
+chosen rows was empty. Hence replacing the coverage and the normalizing
+probability by those for the child costs at most $4b_0$ per pair,
+using the child bound truncated at one. A diagonal costs at most $1/n$
+after averaging. The term involving $\Bad(A)$ uses the child
+$(n,m-1,s+1)$ directly.
+
+A merger adds $2w_iw_j/(N^2\lambda)$ to $\sq$, with mean
+$O(1/(N^2\lambda))$ under uniform sampling. In the present range
+\begin{equation}\label{earlydrift}
+ (1-B_*)H(n-1,s)+B_*H(n,s+1)\le H(n,s)+O(1/N).
+\end{equation}
+The first ratio to $H$ is at most
+$1+a(\lambda-2/n)+2\lambda^2$. The second is at most
+$1-(a+1/(10\sqrt s))/s$ by the logarithmic difference
+and $1-e^{-v}\ge v/(1+v)$, or the comparison estimate of
+\cite[\S6]{E}. For $s\le1000$ the gain from $\gamma/(10\sqrt s)$
+exceeds $a$. For each of the finitely many larger $s$, one has
+$(1-4/\sqrt s)(a+1/(10\sqrt s))>a$.
+As $x\to\infty$ these gains prove \eqref{earlydrift}.
+Thus the part from full rows in $A$ costs at most
+$B\Pr(\row(A))+O(1/N)$.
+
+For the remaining part let
+\[
+ d_i=b_0^{w_i}\big(1-(1-p)^{w_i}\big).
+\]
+This is the probability that row $i$ was empty in $A$ and acquires a
+mark. The sum of the $d_i$ is at most $n(pb_0+b_0^2)=O(L/N)$.
+Multiple rescues therefore cost $O(L^2/N^2)$ by independence.
+A rescued row with a zero value in the new column has weight at least
+two, so all such events cost at most $nb_0^2$.
+
+For a unique rescue with value $y_i\ne0$, delete row $i$ and the
+new column. Expansion along that row divides a square target by
+$y_i$. In a rectangle, vanishing forces vanishing in the child by
+testing minors containing $i$. Coverage is equivalent to coverage
+of the child on this event. The other rows are required to have
+been full in $A$, exactly the row condition in the child.
+Its bound is at most $B+2\lambda+P\lambda w_i$ since the square
+sum falls and $\kappa H\le1$. From $\sq\le1$,
+$\lambda\max_iw_i\le N\lambda^{3/2}\le 1/L$ eventually.
+The total excess is $O(1/N)$. The sum of the probabilities of
+unique rescues with the other rows full is at most
+$\Pr(\row(X))-\Pr(\row(A))$. This proves the stated numerator
+estimate. Division and a sufficiently large $D_0$ prove
+\eqref{first}, since the last term increases by $D_0/N$.
+\end{proof}
+
+\subsection*{Adding rows}
+For a strict rectangle write $Y=\Pr(\col\cap\Bad)$.
+Let $\mu=J(1-p)^m$ and add $j$ fresh rows of weight one, writing
+$Y_j$ for the new value. If $b_1=(1-p)^m\le1/2$ and
+$3nb_1^2\le1$, there exists an integer $\mu-2\le j\le\mu$ such that
+\begin{equation}\label{pad}
+ F\le e^3(j+1)Y_j.
+\end{equation}
+Indeed let $p_i$ be the probability after adding $i$ rows that
+$\col\cap\Bad$ holds and exactly $i$ rows are empty.
+Then $ip_i\ge\mu p_{i-1}$. Count the empty rows among the original
+$J$ single rows. Deleting any one of them leaves the same law up
+to permutation as adding $i-1$ rows. Conversely inserting an empty
+row preserves both events. Thus $\mu^jp_0\le j!Y_j$.
+Choose $j=0$ for $\mu<2$ and $j=\lfloor\mu-1\rfloor$ otherwise.
+Integration of $\log t$ from 1 to $j+1$ gives
+$j!\le(j+1)^{j+1}e^{-j}\le(j+1)\mu^je^{-j}$ for $j>0$.
+Finally $-\log(1-v)\le v+2v^2$ for $0\le v\le1/2$, so
+$\Pr(\row)\ge e^{-\mu-1}$ using $b_1^{w_i}\le b_1^2$
+on nonsingle rows. Since $F=p_0/\Pr(\row)$, this proves \eqref{pad}.
+
+\section{Subtracting blank columns}
+
+Use $C,R$ independent of $C_0,R_0$. Let $B=\delta^{-2}$,
+$b\ge1$, $\eta>0$ and set
+\begin{align*}
+ \Phi(v,s)&=\exp\{b(\log v-\log s+100/\sqrt s)\},\qquad
+ K_b=(1000b)^2,\\
+ v(n)&=K_b+(1+8\delta)n^2e^{-x}/N,\qquad
+ \Phi_*=\Phi(v(n),s),\\
+ I&=\cost+B\pos{NJ/n^2-1}^2,\qquad
+ D_1=21001b+2b^2+1000+1200B,\\
+ F_1(n,m)&=4D_1\pos{2/C-1/(\lambda(n+m))}
+                +m(2u/C+\nu).
+\end{align*}
+We use subscripts $-,+,3$ on a function of $(n,s)$ for evaluation
+at $(n-1,s),(n,s+1),(n-3,s-2)$ respectively. All three children
+have $m-1$ columns.
+
+\begin{lemma}\label{middle}
+Suppose that in the strip $C-3\lambda\le x<C$ one has
+$Y\le\Phi_*+\eta+I$ whenever $\Phi_*,I\le1$. Then for
+$x\ge C-3\lambda$,
+\begin{equation}\label{mid}
+ Y\le\Phi_*+F_1(n,m)+\eta+I.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Induct on $m$. At zero columns $\Bad$ fails. Otherwise we may
+assume $x\ge C$ and the bound is below one. In particular $s\ge
+v(n)\ge K_b$. We have the exact identity
+\[
+ \Pr(\Bad)=Y+\mathcal U(M,m),\qquad
+ \mathcal U(M,m)=1-(1-\theta)^m,\qquad \theta=(1-p)^M,
+\]
+since a blank column forces vanishing. Here $\mathcal U(M,m)$ is the probability of at least one blank column.
+Mergers preserve $M$. In \eqref{long} the common contribution
+$\mathcal U(M,m-1)$ and the mean tail together are bounded by
+\begin{align*}
+ \mathcal U(M,m-1)+\tau(1-\Pr(\Bad(A)))
+ &\le \mathcal U(M,m)+2u/C.
+\end{align*}
+Indeed $\tau\le u$ by \eqref{cost}, and
+$\log(\tau/\theta)=1/x+M(-\log(1-p)-\lambda)\le2/C$
+eventually since $Np^2=o(1)$. This cancellation is needed even
+though the one-column tail is only $O(1/N)$.
+
+Here are details of the errors in averaging \eqref{long}. Write
+$\xi=\lambda/x^2$. For a uniform distinct pair the expected
+increase of $\cost$ is at most $204\xi$, and for independent
+$\omega$-draws it is at most $28\lambda$ with a further
+$4\lambda$ for the diagonal. A triple deletion increases $\cost$
+by at most $21/x$. These are the weight estimates of
+\cite[\S5]{E}. In the deletion term the baseline $\mathcal U(M,m-1)$
+can increase by at most $4/x$. In fact at most $3\max w_i$ units
+are lost and $\lambda\max w_i\le1/(100L)$ by \eqref{cost}
+for large $N$. Thus the ratio of the new blank probability to
+the old one is at most $1+4/x$, and
+$k\theta(1-\theta)^{k-1}\le1$ for $k=m-1\ge1$ controls the
+change in $\mathcal U$ by concavity.
+
+For the new penalty write $j_0=NJ/n^2$. When a distinct uniform
+pair removes $T'$ singles we have $\E T'=2J/n$ and
+$j'_0=N(J-T')/(n-1)^2$. Hence $\E(j'_0-j_0)\le0$ and
+$(j'_0-j_0)^2\le64\xi$ since $n\ge C/\lambda$ and
+$N^2\lambda^3=o(1)$. The inequality
+\[
+ \pos{v-1}^2\le\pos{u'-1}^2+2\pos{u'-1}(v-u')+(v-u')^2
+\]
+bounds the mean increase of the penalty by $64B\xi$.
+For an arbitrary merger or triple deletion, $j_0\le2$ and
+$j'_0\le j_0(n/(n-3))^2$, giving an increase at most $60B/n$.
+
+Each triple of distinct indices counted by $Q$ permits the
+deletion estimate. At most $3n^2$ triples repeat an index.
+Thus if the non-weight parts of the three child bounds are
+$h_-,h_+,h_3$, averaging gives
+\begin{align}
+ Y\le{}&(1-B_*)h_-+B_*h_++(16/n)(h_3-h_+)+I\notag\\
+       &\quad +(1000+1200B)\xi+2u/C+\nu .\label{rec}
+\end{align}
+Indeed the remaining costs are bounded by
+$2(102+64B)\xi+f(32+60B)\lambda+
+16(25+60B)/(nx)+48/n^2$. The subtraction of $16/n$ in
+\eqref{long} preserves the sum of the child coefficients.
+
+We verify the comparison for $\Phi$. For $s\ge K_b$,
+\begin{align*}
+ \Phi_-/\Phi_*&\le1+b(\lambda-2/n)+2b^2\lambda^2,\\
+ \Phi_+/\Phi_*&\le1-G,\qquad G=b(1+12/\sqrt s)/s,\\
+ (\Phi_3-\Phi_+)/\Phi_*&\le2b(3\lambda+610/s).
+\end{align*}
+For the first bound use $\log(1-1/n)\le-1/n$ in the nonconstant
+part of $v$. Its growth factor is bounded by $e^{\lambda-2/n}\ge1$,
+so adding $K_b$ preserves the bound. For the second,
+$\log(1+1/s)\ge1/(s+1)$ and
+$s^{-1/2}-(s+1)^{-1/2}\ge1/(4s^{3/2})$.
+Use $1-e^{-z}\ge z/(1+z)$ and $b/\sqrt s\le1/1000$.
+For the third compare directly with $\Phi_+$, using
+$\log((s+1)/(s-2))\le6/s$ and the mean value theorem for the
+inverse square root. The log ratio is at most $b(3\lambda+610/s)$,
+which is less than $1/2$ eventually.
+
+The key inequality for the drift is
+\[
+ 1-2/x+1/s\le d(1+12/\sqrt s)+1000/x^2 .
+\]
+It follows by using $1-2/x-1000/x^2-4/\sqrt s\ge1/2$.
+Multiply by $A_*b\lambda$ and use $B_*=A_*\lambda s d$.
+The resulting saving $A_*b\lambda/s$ covers $19520b/(ns)$
+if $s\le x$, since then $A_*\ge1/4$ and $x\ge10^6$.
+For $s>x$ that term is at most $19520b\xi$. Since $f\lambda=\xi$
+and $\lambda^2\le\xi$, the increase of the combination of $\Phi$
+in \eqref{rec} is at most $(21001b+2b^2)\xi$, using $\Phi_*\le1$.
+Finally $F_1$ is increasing in $n$, and its increment from $m-1$
+to $m$ pays $D_1\xi+2u/C+\nu$ since $n+m\le2n$.
+This proves \eqref{mid}.
+\end{proof}
+
+\section{Controlling the light rows}
+
+It remains to prove the strip estimate. Write
+\[
+ Z=\frac{(C/\lambda)^2}{N},\qquad H=C^6,\qquad X_0=C^4,\qquad
+ v_0(n)=K_b+(1+6\delta)Ze^{-x}.
+\]
+At entry to the strip let $j$ be the number of singles.
+Since $I\le1$, $j\le(1+\delta)Z$ and $V_4\le RZ$.
+Both $J$ and $V_4$ are nonincreasing. Let $l$ be the number of rows
+of weight below $H$. Then $l\le H^4 RZ$ and $\lambda Z=C^2/L\to0$.
+We may assume $C\ge R$ and $C\delta\ge100$. Set
+\begin{align*}
+ \zeta(n)&=\frac{\exp(-\pos{x-40}/100)}{\delta Z},\qquad
+ I_0=\lambda(N-M)+2\sq/H+\zeta(n)\pos{l-j},\\
+ D_2&=20000b+2b^2+1000,\qquad
+ \sigma=D_2\lambda/C^2+u+\nu .
+\end{align*}
+We prove by induction on $m$, for $\delta-3\lambda\le x<C$
+and the stated bounds on $J\le j$ and $V_4$, that
+\begin{equation}\label{end}
+ \Pr(\Bad)\le\Phi(v_0(n),s)+\eta/2+m\sigma+I_0 .
+\end{equation}
+Only the case where this bound is below one needs attention.
+In particular $s\ge(1+6\delta)Ze^{-C}\ge64L^5$ eventually.
+
+\subsection*{Selecting the rows}
+Assume $x\ge\delta$ and $m>0$. If $x>40$ take a set of
+$h=\lceil20/\lambda\rceil$ rows containing all rows with
+$2\le w_i<H$, filling the rest with rows of weight at least $H$.
+If $x\le40$ take all rows of weight at least $H$. Call the set $T$.
+In either case $1/h\le C\lambda$, at most $h/8$ of its members
+have weight below $H$, and $\lambda(w_i-1)\ge10/h$ on $T$.
+These follow from $\lambda l=o(1)$ and $n\ge\delta/\lambda$.
+
+Use $f_0=X_0^{-2}$, $t_0'=(1+\lambda s(1-1/X_0)^2)^{-1}$
+and $B_0=(1-f_0)(1-t_0')$. We claim that
+\begin{align}
+ \Pr_y(\Bad([y,A]))\le{}&(1-f_0)t_0'D_T^\circ+f_0D_\omega+
+ (B_0-16/h)\one_{\Bad(A)}\notag\\
+ &\qquad+16Q_T/h^4+u+\nu ,\label{select}
+\end{align}
+where $T$ restricts the uniform pair and the first three indices
+of $Q$. The fourth index may lie anywhere. The coefficients are
+nonnegative since $\lambda sh\to\infty$ and $h\to\infty$.
+
+To prove this, the case $\Bad(A)$ is immediate. Otherwise use
+the independent indices $S$ above. Let $y_0=h^{-1}\sum_{i\in T}\ell_i$
+and $J_0=\lambda\sum_{i\in S}\ell_i$. Then
+$a_0\ge J_0+10y_0$ even when $T$ and $S$ intersect.
+If $y_0\ge1/2$, the heavy members of $T$ contribute at least
+$\lambda Hh/4\ge X_0/2$ to $a_0$, so the large-loss bound following
+\eqref{long} applies with $X_0$ in place of $x$.
+Otherwise $P_T^2\ge(1-y_0)^4$ and
+\[
+ e^{-(1-f_0)a_0}\le P_T^2 e^{-(1-1/X_0)J_0}
+\]
+by $-\log(1-y_0)\le2y_0$. When $a_0/(\lambda M)\le1/2$,
+$e^{-a_0}\le P_\omega$ by the same logarithmic estimate.
+Otherwise $(1-f_0)e^{f_0 a_0}\ge1$ since $\lambda M\ge L-1$.
+Thus in all cases the integrand is bounded by
+\[
+ (1-f_0)P_T^2e^{-(1-1/X_0)J_0}+f_0P_\omega+u .
+\]
+
+The character values on $S$ are independent uniform roots of unity.
+Except on a set of probability at most $\exp(-s/(8X_0^2))\le\nu$,
+$J_0\ge\lambda s(1-1/X_0)$ by the exponential moment bound.
+Thus the exponential factor is at most $t_0'$ there. The fourth
+moment estimate of \cite[\S3]{E} on the $h$ sampled vectors gives
+$\E_\chi P_T^2\le D_T-1/h+16Q_T/h^4$. Allowing the fourth index
+outside $T$ only increases this bound. Since
+$D_T-1/h\le D_T^\circ$, we obtain \eqref{select}.
+
+\subsection*{Averaging with the selected sample}
+The quantity $l$ cannot increase. If $l>j$, at least $l-j$
+rows have weight in $[2,H)$. When $x>40$ they all belong to $T$,
+and a distinct pair hitting such a row decreases $l$ by at least
+one. Thus the mean decrease in $\pos{l-j}$ is at least
+$\pos{l-j}/(2h)$. This pays for the factor
+$\zeta(n-1)/\zeta(n)\le e^{\lambda/100}\le1+\lambda/50$,
+since $h\le21/\lambda$. When $x\le40$ the factor is one.
+
+For a distinct pair from $T$ the mean increase in $2\sq/H$ is at
+most $8/(Hh^2\lambda)\le8\lambda/C^2$ by summing $w_iw_j$.
+For $\omega$-draws, $\sq\le H/2$ and $M\ge N-1/\lambda$
+give $\sum\omega_iw_i\le HN\lambda$ and
+$\sum\omega_i^2\le 2H\lambda$. Including the diagonal and the
+possible increase in $\zeta$, the additional cost is at most
+$21H\lambda$. Under a triple deletion the increase is at most
+$\lambda+1/X_0$ since the load $\zeta(n)\pos{l-j}$ is at most
+one and $3\lambda\max_i w_i\le1/X_0$ eventually by the square bound.
+Hence the total additional cost, including repeated triples, is at most
+\[
+ 8\lambda/C^2+21f_0H\lambda+
+ (16/h)(\lambda+1/X_0)+48/h^2\le1000\lambda/C^2 .
+\]
+For the potential, use the three ratios in Lemma~\ref{middle} with
+$\lambda$ replacing $\lambda-2/n$ in the first ratio.
+Since $B_0=(1-f_0)t_0'\lambda s(1-1/X_0)^2$, the increase
+in the weighted combination of potentials is bounded by
+\[
+ b\lambda(f_0+2/X_0)+2b^2\lambda^2+
+ (32b/h)(3\lambda+610/s)
+ \le(20000b+2b^2)\lambda/C^2.
+\]
+Here $1/h\le C\lambda$ and $s\ge C^4$ eventually.
+Together these bounds and \eqref{select} cost at most $\sigma$.
+This proves the induction step in \eqref{end}.
+
+\subsection*{The last rectangle}
+At $x<\delta$ we have $l\le j+\delta Z$ and
+$s\ge(1+6\delta)Ze^{-\delta}$. Since
+$(1+6\delta)e^{-\delta}\ge1+4\delta$, deleting every row of
+weight below $H$ leaves $n'$ rows with
+\[
+ s'=n'-m+1\ge Z/C,\qquad m<n',\qquad
+ 1/C\le\lambda n'\le C .
+\]
+For the last assertion use $x\ge\delta-3\lambda$ and $\lambda l=o(1)$.
+Vanishing on the original rectangle implies vanishing on this one.
+
+Use weights $w_i'=w_i/H$ on the remaining rows and set
+\[
+ N'=N/H,\quad \lambda'=H(p-1/N),\quad
+ g'=\lambda'N'-\log N',\quad R'=C^{30}.
+\]
+Then $w_i'\ge1$, $\sum w_i'\le N'$ and
+$(\lambda'+1/N')w_i'=pw_i$, exactly the atom condition in
+\eqref{cell}. Choose $C'$ satisfying the same lower bounds as $C$.
+We have $g'\to c-1+\log H$, which exceeds one for $C$ large enough.
+
+We spell out the finite comparison of \cite[\S\S6--7]{E} used here.
+With primed parameters let $\cost'$ be \eqref{cost} and put
+$h_0=\exp(1+a(C'-\lambda'n')+100/\sqrt{s'})$,
+$h_1=h_0(R'n'^2/(N's'))^a$. The rectangular vanishing probability
+is bounded by
+\[
+ \max\{h_1,(h_1+h_0)/2\}+\cost'
+          +2e^{500}/C'+e^{2-g'}+1/N'.
+\]
+The finite size conditions follow from $\lambda'N'\sim\log N'$,
+bounded $g'$ and fixed $C',R'$. In our application
+$\lambda'n'\ge H/(2C)$ and $R'n'^2/(N's')\le R'HC$.
+Since $\lambda/2\le p-1/N\le\lambda$ eventually,
+the mass and square terms are at most
+$\lambda(N-M)+\lambda H^5RZ+2\sq/H$. For the inverse moments use
+$V'_4\le H^4 RZ$, $(V'_2)^2\le n' V'_4$ and $R\le C$.
+It follows that the entire estimate is at most $I_0$ plus
+\begin{align}
+ &\exp\{101+a(C'-H/(2C)+\log(R'HC))\}
+ +\frac{2e^{500}}{C'}+e^{2-g'}+\frac1{N'}\notag\\
+ &\hspace{22mm}+\frac{2\cdot10^{16}H^3 C^5}{R'}
+ +\lambda H^5RZ .\label{last}
+\end{align}
+For fixed $\eta$, choose $C'$ large and then $C$ sufficiently large.
+The limiting value of \eqref{last} is less than $\eta/2$,
+since $\lambda Z\to0$ and $H^3 C^5/R'=C^{-7}$.
+This closes \eqref{end}, with the zero-column case immediate.
+
+At entry, $(1+6\delta)C^2\le(1+8\delta)(C-3\lambda)^2$,
+so $v_0(n)\le v(n)$. The initial load is at most
+$e^{-(C-41)/100}H^4R/\delta$. Also $m\sigma\le D_2/C+o(1)$
+since $m\le C/\lambda$. Taking $C$ sufficiently large after
+$R,b,\delta,\eta$ makes the sum of these two costs less than
+$\eta/2$. As $2\sq/H\le\sq$ and $Y\le\Pr(\Bad)$, this gives
+the strip hypothesis of Lemma~\ref{middle}.
+
+\section{Joining the estimates}
+
+Fix $\varepsilon>0$. Set $e_0=\varepsilon/2$ and choose
+$\kappa>0$ so that
+\[
+ \kappa\exp\{101+a(C_0+\log R_0-c+1)\}=\varepsilon/4 .
+\]
+Choose $\delta$ small enough for \eqref{stop}. Use \eqref{front},
+$b=2T/\delta$, and choose $T$ sufficiently large that
+\[
+ S_0+1\le200\delta U,\quad K_b+2\le\delta U,\quad
+ 100/\sqrt{S_0}\le\delta,\quad P e^{-\delta b}<\varepsilon/4 .
+\]
+These choices are possible since $U$ grows exponentially in $T$
+and $e^{-\delta b}=e^{-2T}$. Put $\eta=\varepsilon/(4P)$.
+
+At $k=S_0$, $n>n_*$, we have $(1-p)^m\le U/N$ eventually.
+Apply \eqref{pad} with $j\le\mu\le U$. The augmented rectangle
+has $y=n+j$ rows, surplus parameter $s'=S_0+j+1$ and mass at most
+$N$. Since $J\ge2n-M\ge2n-n_0$, we have $J/N\to1$ uniformly
+in this range. Moreover $m=n-S_0$ and
+$N(-\log(1-p)-\lambda)=o(1)$. Consequently
+\[
+ Ne^{-\lambda n}\le U,\qquad
+ Ne^{-\lambda n}\le j+2+2\delta U
+\]
+eventually, by the choice of $j$. Hence
+\[
+ v(y)\le K_b+(1+8\delta)Ne^{-\lambda n}
+            \le (1-2\delta)(S_0+j+1).
+\]
+For the last inequality use $K_b+2\le\delta U$,
+$j\le U$ and $100\delta U\le S_0$.
+It follows that $\Phi(v(y),s')\le e^{-\delta b}$.
+
+In the augmented matrix the penalty for singles is $o(1)$
+since $y/N\to1$. The inverse moment term is at most
+$4\cdot10^{16}/R$ eventually by $V_i\le y$ for $i=2,4$.
+The mass and square terms together are at most
+$\lambda(n_0-M)+\sq+\lambda U+U/(N^2\lambda)$.
+Thus Lemma~\ref{middle} and \eqref{pad} give
+\begin{align*}
+ F\le{}&P\{\lambda(n_0-M)+\sq\}\\
+ &+P\left\{e^{-\delta b}+\eta+\frac{4\cdot10^{16}}R+
+                  \frac{8D_1+2e^{2-c}}C+o(1)\right\}.
+\end{align*}
+Choose $R$ sufficiently large, then $C'$ and $C$ as in the
+last section, increasing $C$ if necessary. The second line is
+less than $e_0$ for all sufficiently large $n_0$. This verifies
+the hypothesis of Lemma~\ref{start}.
+
+At the original square $M=n_0$, $\sq=n_0/(N^2\lambda)=o(1)$
+and $(n_0-n_*+S_0)/N=o(1)$. Also
+$\kappa H(n_0,1)\le\varepsilon/4$ eventually by $g\to c$.
+Equation~\eqref{first} gives $F<\varepsilon$. Multiplying by
+the row coverage probability proves \eqref{bias} and completes
+the proof of Theorem~\ref{main}.
+
+\section{Formal verification}
+
+The Lean theorem \texttt{Independent.critical\_window} expands
+the probability as a sum over Boolean matrices and counts the
+supported permutations before reduction in the prime field.
+Its dependencies contain all 816 named results in the accompanying
+proof map. Leanchecker replayed 184 project modules. Nanoda checked
+two byte-identical exports containing 26,890 theorem declarations
+including dependencies, one from a fresh project build. The only
+axioms are propositional extensionality, classical choice and
+quotient soundness.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{E} \emph{The additive threshold for permanent universality},
+\href{https://github.com/desenyon/SolvedMath/tree/4ef759a1431a76cc125a21cae0a9ae879e4e958d/papers/62-permanent-endpoint}{SolvedMath, manuscript 62}, research draft (2026).
+\bibitem{ER} P. Erd\H os and A. R\'enyi,
+\href{https://static.renyi.hu/renyi_cikkek/1963_on_random_matrices.pdf}{\emph{On random matrices}},
+Publ. Math. Inst. Hungar. Acad. Sci. \textbf{8} (1963), 455--461.
+\bibitem{Es} L. Esperet, \emph{Antifactors in bipartite multigraphs},
+\href{https://arxiv.org/abs/2205.14904v2}{arXiv:2205.14904v2} (2026).
+\bibitem{G} F. Ghasemi, G. Gross and S. Kopparty,
+\emph{Permanental rank versus determinantal rank of random matrices
+over finite fields},
+\href{https://arxiv.org/abs/2512.03221v1}{arXiv:2512.03221v1} (2025).
+\bibitem{H} Z. Hunter, M. Kwan and L. Sauermann,
+\emph{Permanents of random matrices over finite fields},
+\href{https://arxiv.org/abs/2603.15856v1}{arXiv:2603.15856v1} (2026).
+\bibitem{K} M. M. Khodabandeh and I. Shinkar,
+\emph{Exponential equidistribution of the permanent in odd characteristic},
+\href{https://arxiv.org/abs/2612.20484v1}{arXiv:2612.20484v1} (2026).
+\bibitem{S} S. Sun, Y. Yang and J. Zeng,
+\emph{Asymptotic uniformity of permanents of random matrices over
+finite fields of odd characteristic},
+\href{https://arxiv.org/abs/2608.06391v2}{arXiv:2608.06391v2} (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}
