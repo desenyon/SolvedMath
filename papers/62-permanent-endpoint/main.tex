@@ -1,0 +1,764 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{165472}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\evensidemargin}{.15in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+\setlength{\footskip}{24pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cost}{\mathcal P}
+\date{29 December 2026. Research draft.}
+\title[The additive threshold for permanent universality]{The additive threshold for permanent universality}
+\hypersetup{pdftitle={The additive threshold for permanent universality}}
+\begin{document}
+\begin{abstract}
+Fix an odd prime $q$. For an $n$ by $n$ random matrix over $\F$ with
+independent entries, suppose each atom of each entry has mass at most
+$1-\alpha_n$. We prove that the permanent approaches the uniform
+distribution uniformly over all such arrays if and only if
+$n\alpha_n-\log n\to+\infty$. The proof tracks how often two rows
+can be replaced by their difference. A projection of the permanental
+cofactors gives the first correction to the rate in this recursion.
+For the converse one uniform row turns the presence of an all-zero
+row into a strict excess probability at zero.
+\end{abstract}
+\maketitle
+
+\section{The criterion}
+
+For a square matrix over $\F$ write
+$\per X=\sum_{\sigma\in S_n}\prod_i X_{i,\sigma(i)}$.
+We allow the law of each entry to depend on its position and on $n$.
+
+\begin{theorem}\label{th}
+Fix an odd prime $q$ and a real sequence $(\alpha_n)$. The following
+conditions are equivalent.
+\begin{enumerate}
+\item For every $\delta>0$, for all sufficiently large $n$, every
+$n$ by $n$ matrix of independent random entries in $\F$ satisfying
+\begin{equation}\label{cap}
+ \Pr(X_{ij}=z)\le 1-\alpha_n\qquad(i,j\le n,\ z\in\F)
+\end{equation}
+satisfies $|\Pr(\per X=z)-1/q|<\delta$ for all $z\in\F$.
+\item $n\alpha_n-\log n\to+\infty$.
+\end{enumerate}
+\end{theorem}
+
+An infeasible bound imposes no requirement at that size. In particular,
+the theorem covers sequences for which the class of laws is nonempty
+only along a subsequence.
+
+\begin{corollary}\label{graph}
+In a bipartite graph with $n$ vertices in each part include each edge
+independently with probability $p=p_n\in[0,1]$. Let $M_n$ count perfect
+matchings. If $n\min(p,1-p)-\log n\to+\infty$, then for every sequence
+of residues $z_n$ modulo $q$,
+\[
+  \Pr(M_n\equiv z_n\bmod q)\longrightarrow 1/q.
+\]
+If $\log n-np\to+\infty$, then $\Pr(M_n\equiv0\bmod q)\to1$.
+\end{corollary}
+
+\begin{proof}
+The permanent of the bipartite adjacency matrix counts the supported
+permutations, and its reduction modulo $q$ gives the upper assertion
+by Theorem~\ref{th}. For the lower one, the probability that no row
+is zero is at most $\exp(-n(1-p)^n)$. Eventually $p\le\log n/n$,
+and $\log(1-p)\ge-p-2p^2$ for $0\le p\le1/2$. Thus
+$\log n+n\log(1-p)\to+\infty$. A zero row rules out a perfect matching.
+\end{proof}
+
+\subsection*{Necessity in Theorem~\ref{th}}
+If condition (2) fails, take a fixed $g\ge1$ and arbitrarily large $n$
+with $n\alpha_n\le\log n+g$. Fill one row with independent uniform
+field elements and all other rows with independent Bernoulli entries
+of mean $p=(\log n+g)/n$, independently of the first row.
+Eventually $p\le1/2$, so \eqref{cap} holds.
+Given the last $n-1$ rows, the permanent is a linear form of the first.
+Its probability of vanishing is at least $1/q$, and is one if any of
+the given rows is zero. Hence
+\[
+ \Pr(\per X=0)-1/q
+ \ \ge\ (1-1/q)\big[1-\exp(-(n-1)(1-p)^n)\big].
+\]
+For large $n$, $2np^2\le1$, so $n(1-p)^n\ge e^{-g-1}$.
+The right hand side stays bounded away from zero. This proves necessity.
+The example uses two entry laws. The distribution for a common
+Bernoulli law at $np=\log n+O(1)$ remains a separate question.
+
+\subsection*{Prior work and the upper bound}
+Kopparty~\cite{O} asked about the probability of zero over the field
+of order three. Ghasemi, Gross and Kopparty~\cite{G} connected the
+uniform model with the joint vanishing of maximal permanents.
+Sun, Yang and Zeng~\cite{S} proved asymptotic uniformity for uniform
+entries in odd characteristic, and Khodabandeh and Shinkar~\cite{K}
+gave an exponential bound. For a fixed nonconstant common law over
+a prime field, Hunter, Kwan and Sauermann~\cite[Theorem 1.4]{H}
+bounded the limiting point probabilities within $O(q^{-3})$ of $1/q$.
+The threshold here has a parallel in Lee's work on cokernels~\cite{L}
+and Shen's additive threshold for rational canonical forms~\cite{Sh}.
+The permanent is sensitive to row operations that preserve rank.
+For graphs, the degree constraints in Esperet's question~\cite{Es}
+fall outside the independent model.
+
+We use the row difference suggested by the quotient in~\cite{S}
+and the weighted recursion of~\cite{P,T}. The estimate of~\cite{T}
+requires $n\alpha_n\ge(1+\varepsilon)\log n$ for fixed
+$\varepsilon>0$. To see why an additive improvement needs care,
+let $N$ be the original dimension, $n$ the current number of rows,
+and $s$ one more than the excess of rows over columns. In the recursion
+a column disappears at each step. Usually two rows also merge.
+The alternative increases $s$. At density $\lambda$ near $\log N/N$,
+the odds of this alternative have to be kept near $\lambda s$ over
+a long range. Even a relative loss of order $1/(\lambda n)$ matters.
+
+We will obtain the correction $-2/(\lambda n)$ in these odds.
+It matches the change of $n^2$ in the comparison function.
+Two ingredients make the match possible. A projection controls
+translations between values of the cofactor vector even for moderate
+$s$. In addition, inverse moments of the row weights allow a faster
+estimate when very few rows remain light. We give the details,
+including the moment and deletion arguments used in~\cite{T}.
+
+\section{Scales and row weights}
+
+Choose $0<c\le1/4$ so that $1-\Re\psi(1)\ge256c$ for every
+nontrivial additive character of $\F$. This is possible since $1$
+generates the additive group. Put $a=c/10^6$ and fix
+\[
+ C\ge10^6,\qquad aC\ge e^{400},\qquad R\ge10^{16},\qquad g\ge1 .
+\]
+We work for sufficiently large $N$ with
+\[
+ L=\log N+g,\quad \lambda=L/N,\quad t=(L+1)/N,\quad
+ K=32L^5,\quad B=N/(100L^2).
+\]
+In particular take $L\ge C$, $10^6L^8\le N$ and $e^{ag}\le aL$.
+All logarithms are natural.
+
+For $1\le n\le N$ and $0\le m\le n$ put $s=n-m+1$ and $x=\lambda n$.
+For an $n$ by $m$ matrix $X$, write $Z(X)$ for the vanishing of
+every permanent on $m$ rows. The empty permanent is one. We bound
+\[
+ \beta(X)=
+ \begin{cases}
+ |\Pr(\per X=z)-1/q| & m=n,\\
+ \Pr(Z(X)) & m<n
+ \end{cases}
+\]
+for each target $z$. Assign weights $w_i\ge1$ with $M=\sum_i w_i\le N$.
+All entries are independent and an entry in row $i$ has atoms bounded
+by $1-p(w_i)$, where
+\[
+ p(w)=(1-e^{-2tw})/2.
+\]
+Initially all weights are one, so an atom bound $1-t$ suffices.
+
+\begin{lemma}\label{two}
+Replacing two rows by their difference preserves these assumptions
+with the two weights replaced by their sum. For the upper bound when
+$m\ge1$ we may assume that the entries in the first column are
+translates of Bernoulli variables with means $p(w_i)$.
+\end{lemma}
+\begin{proof}
+For any real test function choose distinct points attaining the
+largest and second largest values. Under an atom bound $1-u$ its
+expectation is at most the average on these two points with masses
+$1-u,u$, by bounding the function off the first point by the second
+value. For the probability of a prescribed difference the function
+is a translate or reflection of the other mass function. Its two
+largest values sum to at most one. With $u=p(w_i)$ and $v=p(w_j)$
+the bound is at most
+$(1-2u)(1-v)+u=1-p(w_i+w_j)$. Independence follows from the use
+of disjoint sets of entries.
+
+For the second assertion fix the sign of the deviation in the
+square case. Maximize the expectation of the signed indicator, or
+the indicator of $Z$ for a rectangle, one entry of the first column
+at a time. Average over the other variables before choosing the two
+points. Divide each row by the difference of its chosen points,
+second minus first. This changes a square target by a nonzero
+factor, preserves vanishing and preserves the other atom bounds.
+\end{proof}
+
+Define
+\begin{equation}\label{stock}
+ V=\sum_i w_i^{-2},\qquad U=\sum_i w_i^{-4},\qquad
+ \cost=\lambda(N-M)+\frac{\sum_i w_i^2}{N^2\lambda}
+       +\frac{10^{16}N}{R}\frac{nU+V^2}{n^3}.
+\end{equation}
+For now assume $x\ge C$ and $\cost\le1$. Then $M\ge N-1/\lambda$,
+$w_i\le N\sqrt\lambda\le B$ and $4tB\le1/(2L)$. In particular
+\begin{equation}\label{decay}
+ p(w_i)(1-p(w_i))=\frac{1-e^{-4tw_i}}4
+ \ge\frac{tw_i}{1+4tw_i}\ge\lambda w_i .
+\end{equation}
+The assumptions also give $\lambda x^2\le1/1000$ and
+$3\lambda B\le1/L$.
+
+\section{Relations between coefficients}
+
+Write $X=[y,A]$ with $m\ge1$ and fix $A$. Let $v_i$ be the vector of
+maximal permanents of $[e_i,A]$ indexed by the $m$-subsets of rows,
+in a space $G$ over $\F$. In the square case $G=\F$. Its coordinate
+on $J$ is zero for $i\notin J$ and otherwise is the permanent of $A$
+on $J\setminus\{i\}$. The vector for $X$ is $\sum_i y_i v_i$.
+If $Z(A)$ holds then all $v_i$ vanish. Otherwise choose a set $T$ of
+$m-1$ rows with nonzero permanent in $A$, and put $S=[n]\setminus T$.
+The coordinates $T\cup\{i\}$ for $i\in S$ separate the $s$ vectors
+indexed by $S$, which are therefore linearly independent.
+
+When $v_i=v_j$ for $i\ne j$, taking the difference of rows $i,j$
+in $A$ gives a matrix satisfying $Z$. A minor avoiding both rows
+vanishes by adjoining $i$ and comparing the two coordinates.
+A minor using the new row is the difference of equal permanents
+by comparing on a set containing both rows.
+
+For each choice of $m+1$ rows form the symmetric array $B_{ij}$
+of permanents of $[e_i,e_j,A]$ restricted to these rows. The diagonal
+is zero. Expansion on one column shows that the columns of $B$
+obey all linear relations among the $v_i$. Consequently
+\begin{equation}\label{hollow}
+ v_i+v_j=v_b+v_d\ \Longrightarrow\ B_{ij}=B_{bd},
+ \qquad v_i+v_j=v_b\ \Longrightarrow\ B_{ij}=0 .
+\end{equation}
+Indeed the quadratic form of $B$ takes equal values on the two
+coefficient lists, and two is invertible. Let $Q$ count ordered
+triples $(i,j,b)$ for which the first relation holds for some $d$,
+including repetitions. If the three rows are distinct, deleting them
+from $A$ gives a matrix satisfying $Z$. To check a minor on the
+remaining rows, adjoin $i,j$ to its rows in \eqref{hollow}. The
+entry $B_{bd}$ vanishes since $b$ is absent.
+
+For a probability vector $\pi$ on the rows and a uniform additive
+character $\chi$ of $G$ put
+\[
+ P_\pi=\left|\sum_i\pi_i\chi(v_i)\right|^2,\qquad
+ D_\pi=\sum_{i,j}\pi_i\pi_j\one_{v_i=v_j}=\E_\chi P_\pi .
+\]
+Omit subscripts for uniform weights. Write $h(z)=\#\{i:v_i=z\}$
+and $H=\sum_z h(z)^2=n^2D$. In particular $H\ge n$.
+
+\begin{lemma}\label{proj}
+If $Z(A)$ fails then
+$\E_\chi P\sum_{i\in S}\Re\chi(v_i)\le2\sqrt{s}\,D$.
+\end{lemma}
+\begin{proof}
+For each $z$ select an index $j\in S$ with $z(T\cup\{j\})\ne0$
+if possible, and otherwise any index. Denote it by $d(z)$.
+If $v_b=v_u+v_i$ with $i\in S$, then $d(v_b)=i$ or $d(v_u)=i$.
+Indeed, for each $j\in S\setminus\{i\}$ take the array on
+$T\cup\{i,j\}$. Then $B_{ui}=0$ by \eqref{hollow}, so $v_u$ and
+$v_b$ both vanish on $T\cup\{j\}$. Their difference is nonzero
+on $T\cup\{i\}$.
+
+Put $d_i(z)=1/\sqrt s+\sqrt s\,\one_{d(z)=i}$. For a pair
+$z,z+v_i$ in the support, the product of their $d_i$ values is
+at least one. Thus
+\[
+ 2h(z)h(z+v_i)\le d_i(z)h(z)^2+d_i(z+v_i)h(z+v_i)^2 .
+\]
+Summing over $z\in G$ and $i\in S$, and using
+$\sum_{i\in S}d_i(z)\le2\sqrt s$, gives the result by orthogonality
+after division by $2n^2$.
+\end{proof}
+
+\begin{lemma}\label{four}
+We have $\E_\chi P^2\le D-1/n+16Q/n^4$. If $16Q<n^3$ we have
+the stronger bound $(D-1/n)/2+16Q/n^4$.
+\end{lemma}
+\begin{proof}
+When $16Q\ge n^3$ simply use $P^2\le P$. Otherwise for each triple
+put $j'=h(v_i+v_j-v_b)$. Then
+\[
+ 4Hnj'\le16H^2\one_{j'>0}+n^2((j')^2-j').
+\]
+For $j'>0$ this follows by completing the square and using $n\le H$.
+For fixed $b$ each value of $v_i+v_j-v_b$ occurs at most $H$ times,
+by Cauchy--Schwarz for the convolution of $h$ with itself. Thus
+$\sum((j')^2-j')\le nH(H-n)$. Orthogonality and summation give
+\[
+ n^4\E_\chi P^2=\sum j'
+ \le4HQ/n+n^2(H-n)/4\le16Q+n^2(H-n)/2,
+\]
+where the last step splits $H=n+(H-n)$ and uses $16Q<n^3$.
+\end{proof}
+
+\section{Extracting a pair of rows}
+
+Assume the reduction of Lemma~\ref{two}. For a character $\chi$ set
+\[
+ \ell_i=1-\Re\chi(v_i),\quad A_0=\lambda\sum_i w_i\ell_i,\quad
+ b_i=w_i/M,\quad f=x^{-2},\quad u=e^{2-g}/N,\quad \nu=N^{-2}.
+\]
+By \eqref{decay}, the squared modulus of the $i$th character factor
+is $1-2p(w_i)(1-p(w_i))\ell_i\le e^{-2\lambda w_i\ell_i}$.
+Fourier inversion therefore bounds the conditional probability of
+$Z(X)$ by $\E_\chi e^{-A_0}$. For a square, omitting the trivial
+character in this average bounds the absolute conditional deviation
+from $1/q$.
+
+\begin{lemma}\label{split}
+For $0\le J\le A_0$ we have
+\begin{equation}\label{splitineq}
+ e^{-A_0}\le(1-f)P^{j/2}e^{-(1-d)J}+fP_b+u
+\end{equation}
+with $j=4$, $d=10/x$. When $J\le2$ we can instead take $j=2$,
+$d=2/x+100/x^2$.
+\end{lemma}
+\begin{proof}
+Put $y_0=n^{-1}\sum\ell_i$, $t_0=\lambda M\ge x$, and
+$v=A_0/t_0$. Then $P\ge(1-y_0)^2$, $P_b\ge(1-v)^2$ and
+$A_0\ge xy_0$. Also $e^{1-t_0}\le u$.
+
+If $y_0\ge1/2$, we have $A_0\ge x/2$. For $A_0\ge t_0-1$ use $u$.
+Otherwise for $v\le1/2$ we have $P_b\ge1/4$ and
+$e^{-A_0}\le x^{-4}\le fP_b$. For $v>1/2$ use
+$e^{-A_0}\le e^{-t_0/2}\le t_0^{-4}$ and $1-v\ge1/t_0$.
+
+For $y_0\le1/2$ we claim
+\[
+ [A_0-(1-d)J-fA_0](1-y_0)\ge j y_0 .
+\]
+The bracket is at least $(d-f)xy_0$. This suffices for $j=4$
+and also for $j=2$ when $xy_0\le10$, since
+$(2+99/x)(1-10/x)\ge2$. In the remaining case $J\le2$ and
+$A_0>10$, so the bracket is at least three. The claim and
+$\log(1-y_0)\ge-y_0/(1-y_0)$ give
+\[
+ e^{-(1-f)A_0}\le P^{j/2} e^{-(1-d)J}.
+\]
+If $v\le1/2$, then $e^{-A_0}\le(1-v)^2\le P_b$ by the same
+logarithmic inequality. Take the convex combination with weights
+$1-f,f$. If $v>1/2$, then $A_0\ge x/2$ and
+$(1-f)e^{fA_0}\ge(1-f)(1+fx/2)\ge1$, as required.
+\end{proof}
+
+Define
+\begin{align*}
+ W&=\left(\frac{Rn^2}{Ns}\right)^{1/4},&
+ b_s^*&=
+ \begin{cases}
+ 1-2/x-1000/x^2-4/\sqrt s & W>2,\\
+ 100/W & W\le2,
+ \end{cases}\\
+ r&=\begin{cases}
+ 1-c\lambda s & s\le1000,\\
+ (1+\lambda s b_s^*)^{-1} & s>1000,
+ \end{cases}&
+ A_*&=(1-f)r,\qquad B_*=(1-f)(1-r).
+\end{align*}
+For $s\le K$ we have $2\lambda s\le x^{-2}$ and $W>2$, since
+$n\ge N/L$ and $16L^2K<N$. For $s>1000$ we have $b_s^*\ge1/2$.
+In particular $0\le r\le1$. For $s\ge4$ we have $B_*\ge16/n$.
+Indeed for $s\le1000$ use $cx\ge10^6e^{400}$, and otherwise
+$1-r\ge\min(\lambda s/4,1/2)$.
+
+\begin{lemma}\label{cond}
+Write $\beta_A$ for the conditional probability or absolute
+conditional deviation above. For $s\ge4$, put
+$D^\circ=(D-1/n)/(1-1/n)$. Then
+\begin{equation}\label{long}
+ \beta_A\le A_*D^\circ+fD_b+(B_*-16/n)\one_{Z(A)}
+        +16Q/n^4+u+\nu .
+\end{equation}
+For $s\le3$, put $\rho=1/q$ for $s=1$ and $\rho=0$ otherwise.
+Then
+\begin{equation}\label{short}
+ \beta_A\le A_*(D-\rho)+f(D_b-\rho)+B_*\one_{Z(A)}+u .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $Z(A)$ we have $D=D_b=1$ and $Q=n^3$, which proves both
+inequalities there. In particular the subtraction in \eqref{long}
+is exact on this event. Henceforth $Z(A)$ fails.
+
+First suppose $W>2$ and $\lambda s\le1$. Then $r\ge1/2$.
+For a rectangle it suffices to prove
+\begin{equation}\label{simple}
+ \beta_A\le A_*D+fD_b+u+\nu
+\end{equation}
+without $\nu$ for $s\le3$. Indeed, for $s\ge4$ and $16Q\ge n^3$
+the term involving $Q$ in \eqref{long} can pay $A_*/n$,
+and $D^\circ\ge D-1/n$. If $16Q<n^3$, take $j=4$, $J=0$ in
+Lemma~\ref{split} and apply the stronger estimate in Lemma~\ref{four}
+directly, using $r\ge1/2$.
+
+For $s\le1000$ use $j=4$ and $J=\lambda\sum_{i\in S}\ell_i$.
+We can replace $P^2$ by $P$. For $i\ne j'$ in $S$ the support of $h$
+cannot contain all four points
+\[
+ z,\quad z+v_i,\quad z+v_{j'},\quad z+v_i+v_{j'}.
+\]
+Indeed if $z=v_u$, $z+v_i=v_b$, then on $T\cup\{i,j'\}$ the
+last two points force $B_{uj'}=B_{bj'}=0$ by \eqref{hollow},
+whereas $B_{bj'}=B_{uj'}+B_{ij'}$ and $B_{ij'}\ne0$.
+Put $J_i'=\sum_z(h(z)-h(z+v_i))^2$ and
+$C_i=\E_\chi P\one_{\chi(v_i)\ne1}$. From $z$ take at most two
+steps to a missing point, using the path through $z+v_i$ for the
+fourth point. Squaring the telescoping difference and summing gives
+\[
+ H\le2(J_i'+2J_{j'}'),\qquad
+ J_i'=n^2\E_\chi P|1-\chi(v_i)|^2\le4n^2 C_i .
+\]
+Thus $D\le16(C_i+C_{j'})$ and $(s-1)D\le32\sum_{i\in S}C_i$.
+Since $(1-d)J\le1$, $1-d\ge1/2$ and $\ell_i\ge256c$ whenever
+$\chi(v_i)\ne1$, we get for $s\ge2$
+\[
+ \E_\chi P e^{-(1-d)J}\le D-64c\lambda\sum_{i\in S}C_i
+ \le(1-c\lambda s)D .
+\]
+For $s=1$ every nontrivial character detects the single nonzero
+scalar indexed by $S$, so $e^{-(1-d)J}\le r$ on those characters.
+Omitting the trivial character subtracts $1/q$ from both $D$ and
+$D_b$ in the corresponding averages. This gives \eqref{short}.
+
+For $1000<s\le K$ take $j=2$ with the same $J$. The inequality
+$e^{-z}\le1-(1-f)z$ for $0\le z\le f$ and Lemma~\ref{proj} give
+\[
+ \E_\chi P e^{-(1-d)J}
+ \le [1-(1-f)(1-d)\lambda(s-2\sqrt s)]D\le rD .
+\]
+Here $(1-f)(1-d)(1-2/\sqrt s)\ge b_s^*$ and $1-z\le1/(1+z)$
+for $z\ge0$.
+
+For $s>K$, every subset $I\subset S$ of size $h'\ge s/2$ satisfies
+\begin{equation}\label{concen}
+ \Pr_\chi\left(\sum_{i\in I}\Re\chi(v_i)>\eta h'\right)
+ \le e^{-\eta^2 h'/8}\le\nu,\qquad x^{-2}\le\eta\le1 .
+\end{equation}
+In fact the separating coordinates make the character values
+independent uniform $q$th roots of unity. For $|v|\le1$ and
+$d'=\eta/4$, $e^{d'v}\le1+d'v+2(d')^2$, giving the first inequality
+by the exponential moment bound. The second follows from
+$K/(16x^4)\ge2L$. Still assuming $W>2$ and $\lambda s\le1$,
+use $j=2$, $I=S$, $\eta=x^{-2}$ with the same $J$. Outside the
+exceptional event the factor is at most
+$\exp(-(1-d)(1-\eta)\lambda s)\le r$, proving \eqref{simple}.
+
+It remains to treat $W>2$ with $\lambda s>1$, or $W\le2$.
+Both require $s>K$. Use $j=4$ and $\eta=10/x$. In the first case
+keep $I=S$ and the same $J$. The exponential factor off the
+exceptional event is at most $e^{-0.9\lambda s}\le r$, since
+$e^{0.9z}\ge1+z$ for $z\ge1$. In the second case \eqref{stock}
+gives
+\[
+ \#\{i:w_i<1000/W\}\le(1000/W)^4 U\le s/10^4 .
+\]
+Use the remaining indices of $S$ as $I$, with
+$J=\lambda(1000/W)\sum_{i\in I}\ell_i\le A_0$.
+Now the factor is at most $\exp(-450\lambda s/W)\le r$.
+In either case averaging costs at most $r\E_\chi P^2+\nu$ for
+the first term before multiplication by $1-f$. Lemma~\ref{four}
+gives \eqref{long}.
+\end{proof}
+
+\section{Averaging the changes in the weights}
+
+Put $\epsilon_x=\lambda/x^2=1/(nx)$. A merger replaces the two
+weights by their sum. In estimates with replacement, assign to a
+diagonal pair the unchanged $M,U,V$, the new denominator $n-1$
+in the last term of \eqref{stock}, and an increase of $2w_i^2$
+in the sum of squares. Its assigned $\cost$ is at least the
+original one.
+
+\begin{lemma}\label{mom}
+For a uniform ordered pair of distinct rows, the mean increase in
+$\cost$ under a merger is at most $204\epsilon_x$. With replacement
+the bound is $102\epsilon_x$. For two independent choices from $b$
+it is at most $28\lambda$, and the probability of a diagonal pair
+is at most $4\lambda$. Deleting any three distinct rows increases
+$\cost$ by at most $21/x$.
+\end{lemma}
+\begin{proof}
+For independent draws with law $\pi$ the mean increase in the
+second term of \eqref{stock} is $2(\sum_i\pi_iw_i)^2/(N^2\lambda)$.
+This is at most $2\epsilon_x$ for uniform draws. For $b$ we have
+$\sum b_iw_i\le2N\lambda$ because $M\ge N/2$ and $\sum w_i^2\le
+N^2\lambda$. This gives $8\lambda$ and also $\sum b_i^2\le4\lambda$.
+
+Write $F(n,V,U)=U/n^2+V^2/n^3$. A merger or deletion cannot increase
+$U,V$, so this term increases by a factor at most
+$(n/(n-3))^3\le1+20/n$. The contribution to $\cost$ increases by
+at most $20/n\le20\lambda$. Under deletion the first term increases
+by at most $3\lambda B\le1/x$ and the second cannot increase.
+This proves the bounds for $b$ and for deletion.
+
+For uniform draws we need cancellation of the terms of order $1/n$
+in the relative change of $F$. Write $u_i=w_i^{-2}$ and let $d_2,d_4$
+be the decreases of $V,U$ on merging $i,j$, both set to zero on the
+diagonal. From $(w_i+w_j)^{-2}\le1/(4w_iw_j)$ we get
+\begin{align*}
+ d_2&\ge\tfrac78(u_i+u_j)-2u_i\one_{i=j},&
+ d_2^2&\le2(u_i^2+u_j^2),\\
+ d_4&\ge u_i^2+u_j^2-u_i u_j/16-2u_i^2\one_{i=j}.
+\end{align*}
+Hence the sums over all ordered pairs satisfy
+\begin{align*}
+ \sum_{i,j}(U-d_4)&\le(n^2-2n+2)U+V^2/16,\\
+ \sum_{i,j}(V-d_2)^2&\le(n^2-7n/2+4)V^2+4nU .
+\end{align*}
+Multiplying the first bound by $n-1$, adding the second and dividing
+by $n^2(n-1)^3$ gives at most $(1+100/n^2)F(n,V,U)$.
+Indeed the coefficient comparisons after clearing denominators are
+\begin{align*}
+ n^2[(n-1)(n^2-2n+2)+4n]&\le(n^2+100)(n-1)^3,\\
+ n^3[(n-1)/16+n^2-7n/2+4]&\le(n^2+100)(n-1)^3,
+\end{align*}
+both by expansion for $n\ge100$. The contribution to $\cost$ thus
+increases on average by at most $100/n^2\le100\epsilon_x$.
+Omitting the diagonal increases the bound on the mean increment
+by at most a factor of two.
+\end{proof}
+
+\section{The comparison function}
+
+Define functions of $n,s$ by
+\begin{align*}
+ H_0(n,s)&=\exp(1+a(C-x)+100/\sqrt s),&
+ H_1(n,s)&=H_0(n,s)\left(\frac{Rn^2}{Ns}\right)^a,\\
+ \HH(n,s)&=\max\{H_1,(H_1+H_0)/2\}.
+\end{align*}
+For the accumulated errors use
+\begin{align*}
+ F_0(n,m)&=e^{500}\max\left\{0,\frac2C-\frac1{\lambda(n+m)}\right\}
+                 +m(u+\nu).
+\end{align*}
+The induction bound will be
+\begin{equation}\label{goal}
+ \beta(X)\le\HH(n,s)+F_0(n,m)+\cost .
+\end{equation}
+For intuition, while $W>2$ the first function $H_1$ dominates.
+Decreasing $n$ by one increases its logarithm by at most
+$a(\lambda-2/n)$. Increasing $s$ by one decreases it by about $a/s$,
+with an additional decrease coming from $100/\sqrt s$.
+Thus the first-order terms cancel at odds $\lambda s(1-2/x)$.
+The second branch ensures a lower bound even when $Rn^2/(Ns)$ is
+small.
+
+Use the notation
+\[
+ H_*=\HH(n,s),\qquad H_-=\HH(n-1,s),\qquad H_+=\HH(n,s+1),
+ \qquad H_3=\HH(n-3,s-2)\quad(s\ge4).
+\]
+All subsequent estimates in this section assume $x\ge C$, $H_*\le1$.
+
+\begin{lemma}\label{balance}
+With $\Delta=A_* (16a\lambda/s)H_*$ we have
+\begin{equation}\label{mix}
+ (A_*+f)H_-+B_*H_++\Delta\le H_*+5\epsilon_x .
+\end{equation}
+Moreover,
+\begin{align}
+ 1/n&\le\Delta &&(s\le3),\label{smallpay}\\
+ (16/n)(H_3-H_+)&\le\Delta+11000e^{200}\epsilon_x &&(s\ge4).
+ \label{bigpay}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set $d_s=(a+1/(10\sqrt s))/s$. Define $(h,v)$ to be
+$(a(\lambda-2/n),d_s)$ when $W>2$ and $(a\lambda,Wd_s/4)$
+otherwise. We first verify
+\begin{equation}\label{changes}
+ H_-\le(1+h+2\lambda^2)H_*,\qquad H_+\le(1-v)H_* .
+\end{equation}
+When $W>2$ the ratio $Rn^2/(Ns)$ remains greater than one under
+either change. Use $\log(1-1/n)\le-1/n$ for the first bound.
+In general both components grow by at most $e^{a\lambda}$ on a
+merger. In both cases use $e^h\le1+h+2h^2$ for $0\le h\le1/2$.
+
+For the second bound the decrease of $\log H_1$ is at least
+\[
+ \frac{a}{s+1}+\frac{25}{s\sqrt s}\ge d_s+2d_s^2,
+\]
+by $\log(1+1/s)\ge1/(s+1)$ and
+$1/\sqrt s-1/\sqrt{s+1}\ge1/(4s\sqrt s)$.
+Since $d_s\le1/2$, $H_1$ decreases by at least $d_s H_1$.
+The maximum in $\HH$ decreases by at least $d_s H_1/2$ since $H_0$
+also decreases. For $W\le2$ use $H_1/H_*\ge\min(1,W^{4a})\ge W/2$.
+This proves \eqref{changes} in both ranges.
+
+We next show
+\begin{equation}\label{odds}
+ r(h+16a\lambda/s)\le(1-r)v+\epsilon_x .
+\end{equation}
+For $s\le1000$, $c\lambda s d_s\ge c\lambda/400\ge17a\lambda$.
+Otherwise $(1-r)/r=\lambda s b_s^*$. If $W\le2$ this times $v$
+is $25\lambda(a+1/(10\sqrt s))$. For $W>2$ the required estimate
+follows from
+\[
+ a(1-2/x)+16a/s
+ \le b_s^*(a+1/(10\sqrt s))+1/x^2 .
+\]
+Indeed $b_s^*\ge1/2$ and the errors $1000a/x^2$ and
+$4a/\sqrt s+16a/s$ are bounded by $1/x^2$ and $1/(20\sqrt s)$,
+respectively. Combining \eqref{changes} and \eqref{odds} and using
+$\lambda^2\le\epsilon_x$ gives
+\[
+ rH_-+(1-r)H_++r(16a\lambda/s)H_*
+ \le H_*+3\epsilon_x .
+\]
+Multiply by $1-f$ and use $H_-\le H_*+2\lambda$ and
+$f\lambda=\epsilon_x$ to get \eqref{mix}.
+
+Whenever $s\le x$ we have $s\le K$ and $r\ge1/2$, so
+$\Delta\ge(4a\lambda/s)H_*$. For $s\le3$ write $y=\log(N/n)$.
+Since $ax\ge1+2a$, $xy\le\lambda(N-n)$ and $R\ge s$,
+\[
+ \log H_1=1+aC+100/\sqrt s+a(\lambda(N-n)-2y+\log(R/s)-g)
+ \ge y-ag .
+\]
+Thus $axH_*\ge aLe^{-ag}\ge1$, proving \eqref{smallpay}.
+
+Finally $s\ge4$ gives $H_3\le e^{3\lambda+610/s}H_+$.
+Indeed $\log((s+1)/(s-2))\le6/s$ and
+$1/\sqrt{s-2}-1/\sqrt{s+1}\le6/s$, and the factor involving $n^2$
+only decreases when three rows are removed. The exponent is at most
+200, so
+\[
+ (16/n)(H_3-H_+)\le (16/n)(3\lambda+610/s)e^{200}H_* .
+\]
+The first term costs at most $48e^{200}\epsilon_x$ since
+$\lambda\le1/x$. For $s>x$ the second costs at most
+$9760e^{200}\epsilon_x$. For $s\le x$ it is at most $\Delta$
+by $ax\ge e^{400}$. This proves \eqref{bigpay}.
+\end{proof}
+
+\section{Induction and conclusion}
+
+Prove \eqref{goal} by induction on $m$, simultaneously for all the
+row counts and weights under consideration. For zero columns $Z$
+fails. If the right side is at least one we are done. Otherwise
+$\cost\le1$ and $x\ge C$, since $x<C$ would imply $H_0>e$.
+Apply Lemma~\ref{two} and then Lemma~\ref{cond}. The absolute
+deviation for a square is at most the mean absolute conditional
+deviation.
+
+Write $F'=F_0(n,m-1)$, which bounds the corresponding term for all
+children since it is increasing in the row count. First consider
+$s\ge4$. The average of $D^\circ$ is a collision probability for
+distinct uniform rows. Upon a collision the merged matrix satisfies
+$Z$ and has parameters $(n-1,m-1,s)$. Its distribution before
+testing the collision satisfies the entry assumptions by
+Lemma~\ref{two}. By induction and Lemma~\ref{mom} the average is at most
+\[
+ H_-+F'+\cost+204\epsilon_x .
+\]
+For $D_b$ we use the same argument off the diagonal and pay at most
+$4\lambda$ on the diagonal. Since the assigned cost there is
+nonnegative, the resulting upper bound is $H_-+F'+\cost+32\lambda$.
+When $s\le3$ we use the corresponding estimates with replacement
+for $D-\rho,D_b-\rho$, adding $1/n$ for the uniform diagonal.
+For $s=1$ the off-diagonal collision implies a zero permanent of
+the merged square, so subtracting $1/q$ is precisely what allows
+the square induction hypothesis.
+
+The term $\one_{Z(A)}$ has mean at most $H_++F'+\cost$.
+For $s\ge4$, at most $3n^2$ triples have a repeated index.
+Every other triple counted by $Q$ forces $Z$ on deleting those rows.
+This leaves a strict rectangle of parameters $(n-3,m-1,s-2)$.
+By induction and Lemma~\ref{mom},
+\[
+ \frac{16}{n^4}\E Q\le\frac{48}{n^2}
+       +\frac{16}{n}\left(H_3+F'+\cost+\frac{21}{x}\right).
+\]
+The term $16/n$ here replaces the same amount of the coefficient
+of $\one_{Z(A)}$ in \eqref{long}. This preserves the total weight
+of the recursion.
+
+Indeed $A_*+f+B_*=1$. Collecting terms, the upper bound is
+\begin{align*}
+ &(A_*+f)H_-+B_*H_++F'+\cost+u+\nu\\
+ &\quad+204\epsilon_x+32f\lambda+48/n^2+336/(nx)
+ +\begin{cases}
+ 1/n & s\le3,\\
+ (16/n)(H_3-H_+) & s\ge4 .
+ \end{cases}
+\end{align*}
+By Lemma~\ref{balance} and $1/n^2\le\epsilon_x$ this is at most
+\[
+ H_*+F'+\cost+u+\nu+(11000e^{200}+1000)\epsilon_x .
+\]
+Since $C\le\lambda(n+m-1)$ and $n+m\le2n$,
+\[
+ F_0(n,m)-F'\ge u+\nu+\frac{e^{500}}{4}\epsilon_x .
+\]
+This proves the induction bound.
+
+Initially $n=m=N$, $s=1$, $M=N$ and all weights are one.
+Then $\cost=1/L+2\cdot10^{16}/R$ and $\HH=H_1$.
+Thus for atoms bounded by $1-(\log N+g+1)/N$ we have
+\begin{equation}\label{final}
+ \beta(X)\le
+ e^{101+a(C+\log R-g)}+\frac{2e^{500}}C+e^{2-g}
+ +\frac{2\cdot10^{16}}R+\frac1N+\frac1L .
+\end{equation}
+Given a tolerance, first take $C$ and $R$ large, then $g$ large
+with those two fixed. Finally let $N$ grow. Under condition (2)
+of Theorem~\ref{th}, eventually $N\alpha_N\ge\log N+g+1$,
+so \eqref{final} applies to every allowed array and target.
+This proves sufficiency.
+
+\section{Formal verification}
+
+The Lean theorem \texttt{Independent.endpoint} gives both directions
+and the two graph limits with explicit product laws and permutation
+sums. Its dependency closure contains all 389 named results in the
+proof map. Leanchecker replayed 86 modules. Nanoda checked two
+byte-identical exports of 25,968 theorems including dependencies,
+one from a fresh project build. The only axioms are propositional
+extensionality, classical choice and quotient soundness.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Es} L. Esperet, \emph{Antifactors in bipartite multigraphs},
+\href{https://arxiv.org/abs/2205.14904v2}{arXiv:2205.14904v2} (2026).
+\bibitem{G} F. Ghasemi, G. Gross and S. Kopparty,
+\emph{Permanental rank versus determinantal rank of random matrices
+over finite fields},
+\href{https://arxiv.org/abs/2512.03221v1}{arXiv:2512.03221v1} (2025).
+\bibitem{H} Z. Hunter, M. Kwan and L. Sauermann,
+\emph{Permanents of random matrices over finite fields},
+\href{https://arxiv.org/abs/2603.15856v1}{arXiv:2603.15856v1} (2026).
+\bibitem{K} M. M. Khodabandeh and I. Shinkar,
+\emph{Exponential equidistribution of the permanent in odd characteristic},
+\href{https://arxiv.org/abs/2612.20484v1}{arXiv:2612.20484v1} (2026).
+\bibitem{L} J. Lee, \emph{Sharp threshold for universality of cokernels
+of random matrices over finite fields},
+\href{https://arxiv.org/abs/2511.13070v2}{arXiv:2511.13070v2} (2026).
+\bibitem{O} S. Kopparty, Problem 9 in the problem session of
+\emph{Combinatorics}, Oberwolfach Rep. \textbf{14} (2017), no.~1,
+\href{https://doi.org/10.4171/OWR/2017/1}{p.~76}.
+\bibitem{S} S. Sun, Y. Yang and J. Zeng,
+\emph{Asymptotic uniformity of permanents of random matrices over
+finite fields of odd characteristic},
+\href{https://arxiv.org/abs/2608.06391v2}{arXiv:2608.06391v2} (2026).
+\bibitem{Sh} J. Shen, \emph{Sharp threshold for universality of
+rational canonical forms over a finite field},
+\href{https://arxiv.org/abs/2609.01413v2}{arXiv:2609.01413v2} (2026).
+\bibitem{P} \emph{A threshold for perfect matching counts modulo odd
+primes}, SolvedMath, manuscript 49, research draft (2026).
+\bibitem{T} \emph{A sharp threshold for permanent universality over
+prime fields}, SolvedMath, manuscript 50, research draft (2026).
+\end{thebibliography}
+
+\subsection*{AI statement}
+GPT was used to create the proof and write the paper.%
+\ifdefined\IndependentReviewConfirmed\space It was independently reviewed by me however.\fi
+\end{document}

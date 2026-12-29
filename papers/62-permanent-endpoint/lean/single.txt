@@ -1,0 +1,5 @@
+Independent.endpoint as the sole export root
+25968 theorems in the dependency closure
+389 of 389 named project theorems in the dependency closure
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+SHA256 14fd0a41146536e0199aa0323177e67c516fb25be29a7166b03ac16c5604529f
