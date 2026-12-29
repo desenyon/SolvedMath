@@ -1,5 +1,9 @@
 # Verification guide
 
+[Collection](README.md) · [All papers](PAPERS.md) · [Paper 63](#critical-window-manuscript-63) · [Reproduction](#reproduction)
+
+## Preprints 00–09
+
 Each row links to the hypotheses, theorem names and limits of one Lean file. The last column links to the output of the accompanying Python programs. These programs check calculations and examples. Two papers also use finite computations inside their proofs.
 
 | Paper | Scope of the Lean proof | Python |
@@ -219,6 +223,12 @@ Use the [separate Lean and Mathlib build](verified/). The root Makefile covers p
 
 [Paper 62](papers/62-permanent-endpoint/) uses Lean 4.35.0. The [proof](papers/62-permanent-endpoint/lean/Endpoint.lean) proves sufficiency and constructs a family witnessing necessity. The [independent statement](papers/62-permanent-endpoint/lean/Fidelity.lean) expands the product laws, permutation sum and perfect matching counts. The [verification record](papers/62-permanent-endpoint/#verification) covers 389 named results, 86 module replays and two byte-identical exports checked by Nanoda.
 
+## Critical window manuscript 63
+
+[Paper 63](papers/63-matching-window/) gives the limiting residue law for independent bipartite edges at bounded additive slack. The [proof](papers/63-matching-window/lean/Mixture.lean) ends with a [fully expanded statement](papers/63-matching-window/lean/Fidelity.lean) in terms of Boolean matrices, product probabilities and counts of supported permutations. The modulus is a fixed odd prime. The target can depend on the size.
+
+The [proof map](papers/63-matching-window/proof-map.tsv) and [axiom audit](papers/63-matching-window/lean/audit.txt) cover all 816 named results. The [single-root check](papers/63-matching-window/lean/single.txt) includes them all. Leanchecker [replayed 184 modules](papers/63-matching-window/lean/local-replay.txt). Nanoda accepted both the [original export](papers/63-matching-window/lean/external.txt) and the [fresh export](papers/63-matching-window/lean/fresh.txt), each with 26,890 theorems including dependencies. See the [Lean 4.35.0 instructions](papers/63-matching-window/#verification) to reproduce these checks.
+
 ## Standalone graph results
 
 | Result | Lean statements | Independent checks |
@@ -273,6 +283,8 @@ The [audit](scripts/Audit.lean) visits the dependencies of every theorem declara
 A successful audit checks the Lean statements as written. To see exactly which assumptions a theorem takes, open its linked source and read its signature. For instance, `kurkov_conditional` in [Valuation.lean](SolvedMath/Valuation.lean) requires coefficient identities established by the written generating-function argument. Lean verifies the deduction from those identities. The same distinction applies to the block hypotheses in [Dilation.lean](SolvedMath/Dilation.lean).
 
 ## Checks on this edition
+
+The following checks concern preprints 00–09.
 
 All ten Python outputs matched. The PDFs were rebuilt from their LaTeX sources, the extracted text agreed page by page, and the page layouts were inspected. Each standalone source ZIP was opened and its contents compared with the corresponding files. The root Lean build and dependency audit passed for all ten modules. A full account of the mathematical limits appears in each paper directory.
 

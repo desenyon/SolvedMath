@@ -1,10 +1,10 @@
 # Paper index
 
-[Creation order](#creation-order) · [Ranked by mathematical significance](#ranked-by-mathematical-significance) · [Publication records](README.md#papers) · [Verification guide](VERIFICATION.md)
+[Creation order](#creation-order) · [Impact ranking](IMPACT.md) · [Publication records](#publication-records) · [Scope and prior work](#scope-and-prior-work) · [Verification guide](VERIFICATION.md)
 
 ## Creation order
 
-The earliest available record is the commit that first added each manuscript. The dates use the author's Git time zone. Papers added together share a date and commit, with ties ordered by paper number. The original drafting order within a batch is unknown. Later revisions keep their original place.
+The earliest available record is the commit that first added each manuscript. The dates use the author's Git time zone. Papers added together share a date and commit, with ties ordered by paper number. The original drafting order within a batch is unknown. Later revisions keep their original place. The 63 manuscripts retain their original identifiers, which run from 00 to 63 and skip 12.
 
 | First recorded | Paper | Lean coverage |
 | --- | --- | --- |
@@ -70,74 +70,86 @@ The earliest available record is the commit that first added each manuscript. Th
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/12fa3e6f4b4268f8ecc17e40363c49c0bd600e70) | **60** [An additive list bound for intersections of matroids](papers/60-common-lists/main.pdf) | [List coloring](papers/60-common-lists/#proof-guide) |
 | [2026-12-28](https://github.com/desenyon/SolvedMath/commit/0890a2bedd985ac08095ae68149c2b2a1d0fed7f) | **61** [Weighted painting for intersections of matroids](papers/61-weighted-painting/main.pdf) | [Weighted painting](papers/61-weighted-painting/#proof-guide) |
 | [2026-12-29](https://github.com/desenyon/SolvedMath/commit/d14fff9c747d90fb8ec4bdb4817fafd8560ea023) | **62** [The additive threshold for permanent universality](papers/62-permanent-endpoint/main.pdf) | [Permanent universality](papers/62-permanent-endpoint/#proof-guide) |
+| [2026-12-29](https://github.com/desenyon/SolvedMath/commit/1f7de66d2eb3efed523cd79b6167f40b34ec53fe) | **63** [Perfect matching counts modulo odd primes in the critical window](papers/63-matching-window/main.pdf) | [Full residue law](papers/63-matching-window/#proof-guide) |
 
 ## Ranked by mathematical significance
 
-This subjective ranking gives most weight to the scope of the result, the sharpness of its conclusions, and whether its methods look useful in other problems. Strength of verification breaks close ties. The order may change with new evidence. It does not measure citations, peer review, or historical priority.
+See the [separate ranking of all 63 manuscripts](IMPACT.md) for the criteria and the reasoning behind each position.
 
-| Rank | Paper | Reason for placement |
-| ---: | --- | --- |
-| 1 | **10** [Three-edge stars](papers/10-stars/main.pdf) | The sharp bound comes with an equality classification, a stability estimate, and an exact recurrence for all sufficiently large orders. |
-| 2 | **13** [Four-edge stars](papers/13-four-star/main.pdf) | A correction to the double-cover argument gives the exact growth constant and identifies every equality case. Exact maxima at other orders remain open. |
-| 3 | **11** [Double-star Ramsey numbers](papers/11-double-stars/main.pdf) | A construction that replaces vertices by clusters yields a limiting ratio and a linear gap. The first failure is determined using a cited case and SAT proofs. |
-| 4 | **01** [Parity of pattern avoidance](papers/01-parity/main.pdf) | A criterion covers every forbidden binary word. It also gives the first length of failure and a sharp bound on how late failure can occur. |
-| 5 | **03** [Second graph eigenvalues](papers/03-eigenvalues/main.pdf) | The quantitative gap has the right asymptotic order and implies the proposed exponential bound for connected graphs. |
-| 6 | **05** [Weighted complementary sequences](papers/05-weighted/main.pdf) | One finite graph method gives both logarithmic extremes for a family of shifts and weights. Positivity for longer shifts remains open. |
-| 7 | **07** [Dilation errors](papers/07-dilation/main.pdf) | The interval classification treats all dilation factors and gives positive frequencies for every value attained. |
-| 8 | **08** [Stanley’s coefficient problem](papers/08-coefficients/main.pdf) | A counterexample rules out a proposed repair even with a unique simple dominant root. Singh had already refuted the original conjecture. |
-| 9 | **00** [Gap frequencies](papers/00-gaps/main.pdf) | The result settles two conjectures and determines the entire limiting distribution of the five gaps. |
-| 10 | **09** [Fixed graph radius](papers/09-radius/main.pdf) | Sharp asymptotic growth at fixed radius extends the analysis beyond the earlier trureturing counterexamples. |
-| 11 | **06** [Golden-ratio bounds](papers/06-golden/main.pdf) | Exact extrema hold for every positive shift, including a single exceptional minimum. The proof uses finite checks for part of the range. |
-| 12 | **02** [Kurkov’s diagonal](papers/02-valuation/main.pdf) | An exact valuation formula covers every index of a particular sequence, including the even-index residue classes. |
-| 13 | **04** [Coincidences between shifts](papers/04-coincidences/main.pdf) | The first departure from constancy is explicit, with an additional sparsity result for a special pair of shifts. |
-| Pending review | **14** [Star avoidance with many colors](papers/14-many-colors/main.pdf) | The logarithmic growth is determined through the square-root term for every fixed star size. |
-| Pending review | **15** [Sharp Integer Weights for Polynomial Threshold Functions of Fixed Degree](papers/15-threshold-weights/main.pdf) | Determines the leading constant in the logarithm of the worst integer weight for every fixed positive degree. |
-| Pending review | **16** [Large Integer Weights for Higher-Degree Exact Representations](papers/16-exact-tradeoff/main.pdf) | An exact threshold equation can force a large nonconstant coefficient even when the representing degree increases. |
-| Pending review | **17** [The Maximum Integer Weight of a Polynomial Threshold Gate](papers/17-maximum-weight/main.pdf) | Determines the leading growth of the double logarithm of the maximum weight over all degrees. |
-| Pending review | **18** [A Brégman–Minc Inequality for Mixed Discriminants](papers/18-mixed-discriminants/main.pdf) | Gives the upper bound asked for by Barvinok, allowing singular matrices. |
-| Pending review | **19** [How many distinct permanents do sign matrices have?](papers/19-sign-permanents/main.pdf) | Proves that the logarithm of the number of values has order n log n. |
-| Pending review | **20** [The first missing permanent of a zero-one matrix](papers/20-binary-gap/main.pdf) | Gives log g(n) = n log n − n + O((log n)²) for the first missing positive value. |
-| Pending review | **21** [The proper hat guessing number of books](papers/21-proper-books/main.pdf) | Evaluates the maximum over all page counts for every spine size and excludes box minimizers for k ≥ 3. |
-| Pending review | **22** [How many pages does a hat guessing strategy need?](papers/22-page-counts/main.pdf) | Determines the least winning page count up to additive o(d) for d ≥ k and log d = o(k) and disproves the two-spine formula at eight pages. |
-| Pending review | **23** [A strict upper bound for the Alexandrov–Fenchel constant of mixed discriminants](papers/23-af-constant/main.pdf) | Gives a uniform improvement in the additive loss in the generalized Alexandrov–Fenchel inequality, disproving Gurvits’s proposed limit. |
-| Pending review | **24** [When is the random-order bound for permanents sharp at a row?](papers/24-best-row-factor/main.pdf) | Proves pointwise optimality exactly on rows with at most two positive entries or equal positive entries. |
-| Pending review | **25** [A negative double mixed discriminant in dimension six](papers/25-quantum-permanent/main.pdf) | Gives the exact value −1/92160 in dimension six and proves negativity is possible under strict positivity. |
-| Pending review | **26** [Nonconvexity of the bistochastic slice of hereditary determinant positivity](papers/26-bistochastic-slice/main.pdf) | Proves that a convex combination of individually bistochastic maps passing every compression test can fail one such test. |
-| Pending review | **27** [Completely positive additions can destroy hereditary determinant positivity](papers/27-coherent-addition/main.pdf) | A sum with one Kraus perturbation is bistochastic and has normalized invariant asymptotic to −16/(81 n⁴). |
-| Pending review | **28** [The determinant Lefschetz map under Nakano and dual Nakano positivity](papers/28-nakano-lefschetz/main.pdf) | A proof of nonsingularity without simultaneous diagonalization of the four entries. |
-| Pending review | **29** [A strong modulus inequality for pairs of orthogonal vectors](papers/29-marcus-modulus/main.pdf) | The entrywise modulus comparison with the equality criterion for positive definite diagonal blocks. |
-| Pending review | **30** [A bounded remainder for the real Bapat–Sunder eigenvalue ratio](papers/30-bapat-sunder-remainder/main.pdf) | A bounded additive error for the supremum over all real correlation matrices. |
-| Pending review | **31** [The second term in Drury’s transposition ratio](papers/31-drury-transposition/main.pdf) | A bounded-error expansion of the real and complex suprema. |
-| Pending review | **32** [The sharp constant in Drury’s transposition inequality for real rank two](papers/32-real-rank-two/main.pdf) | The sharp uniform inequality and a family approaching equality. |
-| Pending review | **33** [A Stieltjes moment representation for the regular tetrahedron](papers/33-simplex-four/main.pdf) | A compactly supported probability law for the repeated permanent and its fourth-power Laguerre integral. |
-| Pending review | **34** [Counterexamples to chiral dominance for Kronecker permanents](papers/34-chiral-permanents/main.pdf) | Both clauses of the chiral conjecture and the related real-part inequality for magic-square coefficients. |
-| Pending review | **35** [Sharp powers in Lieb’s permanent inequality](papers/35-lieb-stability/main.pdf) | Optimal real and complex powers for the two-block permanent gap on correlation matrices. |
-| Pending review | **36** [Sharp spectral Bethe bounds for mixed discriminants](papers/36-spectral-bethe/main.pdf) | A sharp entropy bound on complex mixed discriminants and a variational form under congruences. |
-| Pending review | **37** [Sharp permanent bounds from fractional packings of bases](papers/37-fractional-bases/main.pdf) | A sharp bound from determining sets and a row product inequality for complex correlation matrices. |
-| Pending review | **38** [Stieltjes moments of repeated permanents for a shifted identity and a regular simplex](papers/38-laguerre-moments/main.pdf) | Stieltjes moment representations for the shifted identity and regular simplex at every replication order. |
-| Pending review | **39** [Unbounded optimal constants for normalized ratios of Lorentzian matrices](papers/39-lorentzian-ratios/main.pdf) | No universal upper bound across orders for normalized reduced bounded ratios. |
-| Pending review | **40** [Rank bounds for normalized ratios of Lorentzian matrices](papers/40-fixed-rank/main.pdf) | A uniform bound in each fixed rank for normalized reduced bounded ratios. |
-| Pending review | **41** [Sharp Lorentzian ratios for long odd cycles](papers/41-long-cycles/main.pdf) | Exact optimal constant for every odd cycle of length at least seven with two additional vertices. |
-| Pending review | **42** [The Catalan threshold for Lorentzian clique-web ratios](papers/42-catalan-threshold/main.pdf) | Strict finite polygon bound and a family crossing the threshold at rank at most three. |
-| Pending review | **43** [A sharp rank threshold for sign matrices with zero permanent](papers/43-zero-rank/main.pdf) | Sharp uniform threshold, exact ranks at orders with one missing binary digit and the nonsingular criterion. |
-| Pending review | **44** [A dyadic local limit theorem for the permanent of a random sign matrix](papers/44-dyadic-law/main.pdf) | Explicit bound for every residue and a relative local limit for growing powers of two. |
-| Pending review | **45** [The sharp exponent for permanent equidistribution over finite fields](papers/45-sharp-exponent/main.pdf) | Exact exponential rate for all point probabilities of the permanent over each fixed odd finite field. |
-| Pending review | **46** [Universality of the permanent over finite fields of odd order](papers/46-permanent-universality/main.pdf) | Asymptotic uniformity for nonuniform entries over odd finite fields under a common overlap condition. |
-| Pending review | **47** [Perfect matching counts modulo integers in random hypergraphs](papers/47-modular-matchings/main.pdf) | Uniform residue limits for perfect matching counts with independent edges of possibly different probabilities. |
-| Pending review | **48** [The probability of deficient permanental rank over finite fields](papers/48-sharp-order/main.pdf) | Sharp order of rank failure at every rectangular width and of each pointwise error for square permanents. |
-| Pending review | **49** [A threshold for perfect matching counts modulo odd primes](papers/49-sparse-permanent/main.pdf) | Threshold scale for residues in the independent bipartite model and a quantitative bound for permanent values. |
-| Pending review | **50** [A sharp threshold for permanent universality over prime fields](papers/50-sharp-threshold/main.pdf) | Sharp constant one for the largest atom under independent entry laws, with matching graph limits. |
-| Pending review | **51** [Sharp bounds for covering matroids by bases without broken circuits](papers/51-broken-circuits/main.pdf) | Sharp factors at every rank, a binary counterexample and matching asymptotics for binary projective geometry. |
-| Pending review | **52** [A counterexample to the fractional coloring bound for the intersection of two matroids](papers/52-fractional-coloring/main.pdf) | Two binary matroids with common covering number 3 and fractional minimum 13/7. |
-| Pending review | **53** [Common and coherent colorings of paving matroids](papers/53-paving-colorings/main.pdf) | Common colorings for two paving matroids and coherent colorings for arbitrary exception sets. |
-| Pending review | **54** [Base orderability and the common covering problem of Davies and McDiarmid](papers/54-base-orderability/main.pdf) | A twelve-element counterexample with one partition matroid. |
-| Pending review | **55** [Binary matroids whose circuits cannot be covered by a path](papers/55-circuit-paths/main.pdf) | Binary counterexamples to the alternating path conjecture in unbounded rank. |
-| Pending review | **56** [Nearly quadratic circuit covers in binary matroids of covering number two](papers/56-affine-circuit-covers/main.pdf) | No bound on partition reductions in terms of covering number alone, even for binary matroids. |
-| Pending review | **57** [Coherent forest colorings for two single-edge deletions](papers/57-coherent-forests/main.pdf) | A common forest coloring for two single-edge deletions, for all color counts. |
-| Pending review | **58** [Two vertex deletions with incompatible forest colorings](papers/58-vertex-deletions/main.pdf) | A 47-vertex counterexample for two prescribed vertex deletions. |
-| Pending review | **59** [An exact selection criterion for wheel arrays](papers/59-wheel-arrays/main.pdf) | A necessary and sufficient condition and a construction for all wheel sizes. |
-| Pending review | **60** [An additive list bound for intersections of matroids](papers/60-common-lists/main.pdf) | An additive bound for arbitrary lists and a polynomial query bound given the separate colorings. |
-| Pending review | **61** [Weighted painting for intersections of matroids](papers/61-weighted-painting/main.pdf) | A weighted token bound for adaptive offers and arbitrary matroids. |
-| Pending review | **62** [The additive threshold for permanent universality](papers/62-permanent-endpoint/main.pdf) | An exact criterion for all independent entry laws and a consequence for modular perfect matching counts. |
+## Publication records
 
-The ten public preprints are numbered 00–09. The unposted manuscripts 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61 and 62 are unsigned and AI-generated. Their arguments await independent human review. Standalone Lean results without a manuscript are listed in the [graph proof guide](verified/#frontiers).
+Naitik Gupta reviewed the original proofs and calculations in these ten preprints. The publication links were checked on December 14, 2026. The Lean proofs for 02–09 cover selected parts of the written arguments.
+
+| ID | Paper · PDF and files | Lean coverage |
+| :-- | :--- | :--- |
+| **00** | [Gap Frequencies in a Complementary Sequence of Kimberling and Moses](papers/00-gaps/main.pdf)<br>[Notes](papers/00-gaps/) · [Source](papers/00-gaps/source.zip) · [Zenodo](https://zenodo.org/records/25172515) | [Theorem 1](SolvedMath/Gaps.lean) |
+| **01** | [The First Parity Imbalance in Words Avoiding a Single Pattern](papers/01-parity/main.pdf)<br>[Notes](papers/01-parity/) · [Source](papers/01-parity/source.zip) · [Zenodo](https://zenodo.org/records/25174936) | [Binary criterion and sharpness](SolvedMath/Parity.lean) |
+| **02** | [The 2-adic Valuation of Kurkov's Diagonal](papers/02-valuation/main.pdf)<br>[Notes](papers/02-valuation/) · [Source](papers/02-valuation/source.zip) · [Diderot](https://projectdiderot.com/papers/ac9fd16e-807b-494e-9249-fa3bb4082444) | [Valuations given coefficient identities](SolvedMath/Valuation.lean) |
+| **03** | [A Quantitative Gap Between Second Adjacency and Laplacian Eigenvalues](papers/03-eigenvalues/main.pdf)<br>[Notes](papers/03-eigenvalues/) · [Source](papers/03-eigenvalues/source.zip) · [Diderot](https://projectdiderot.com/papers/8491b3e5-906f-43fe-b777-b4a0576776eb) | [Integer inequalities](SolvedMath/Eigenvalues.lean) · [Calculus supplement](calculus/) |
+| **04** | [Coincidences Between Consecutive Shifts of a Complementary Equation](papers/04-coincidences/main.pdf)<br>[Notes](papers/04-coincidences/) · [Source](papers/04-coincidences/source.zip) · [Diderot](https://projectdiderot.com/papers/262b3f5a-0ca4-48b5-8ca7-a7fe1b67031e) | [Offsets 6 and 7](SolvedMath/Coincidences.lean) |
+| **05** | [Logarithmic Fluctuations in Weighted Complementary Sequences](papers/05-weighted/main.pdf)<br>[Notes](papers/05-weighted/) · [Source](papers/05-weighted/source.zip) · [Diderot](https://projectdiderot.com/papers/16403007-3886-4c19-96ab-499491e4a5e0) | [Graph certificate and cycle bounds](SolvedMath/Weighted.lean) |
+| **06** | [A Golden-Ratio Bound for a Shifted Complementary Equation](papers/06-golden/main.pdf)<br>[Notes](papers/06-golden/) · [Source](papers/06-golden/source.zip) · [Diderot](https://projectdiderot.com/papers/c64c136a-0af9-44a8-989c-bb7a35efa8b1) | [Comparison and oscillation bounds](SolvedMath/Golden.lean) |
+| **07** | [Dilation Errors in Complementary Sequences](papers/07-dilation/main.pdf)<br>[Notes](papers/07-dilation/) · [Source](papers/07-dilation/source.zip) · [Diderot](https://projectdiderot.com/papers/9c4fa2e4-67bc-41e9-b6f1-4bbbf4d7ba6b) | [Criterion given the block laws](SolvedMath/Dilation.lean) |
+| **08** | [A Dominant Root Does Not Ensure Rationality in Stanley's Coefficient Problem](papers/08-coefficients/main.pdf)<br>[Notes](papers/08-coefficients/) · [Source](papers/08-coefficients/source.zip) · [Diderot](https://projectdiderot.com/papers/3c392f6b-5133-475f-9e7c-71fc51136bc2) | [Coefficient counts and error bounds](SolvedMath/Coefficients.lean) |
+| **09** | [Spectral Bounds for Order and the Randić Index at Fixed Graph Radius](papers/09-radius/main.pdf)<br>[Notes](papers/09-radius/) · [Source](papers/09-radius/source.zip) · [Diderot](https://projectdiderot.com/papers/253349e1-fa53-40ab-bb5a-a71a8f940ac4) | [Tree, eigenvector and inequalities](SolvedMath/Radius.lean) |
+
+## Scope and prior work
+
+- **00 and 01** start from the sequence and word definitions. The Lean proof for 01 covers the binary case.
+- **03** proves the real exponential bound in a [separate project](calculus/) assuming two spectral estimates from the paper.
+- **05 and 06** treat different weights. Paper 05 covers the weighted rows in the two source tables. Positivity for arbitrary longer shifts remains open. Paper 06 treats unit weights for every positive shift.
+- **08** builds on Singh’s counterexample to Stanley’s original conjecture. **09** credits the earlier trureturing counterexamples and studies a smaller tree and asymptotic bounds.
+- **14** combines a new upper estimate with the [existing hypercube lower bound](verified/Frontiers/ManyLower.lean). The [literature review](papers/14-many-colors/LITERATURE.md) distinguishes growing palettes from fixed-palette results.
+- **15** determines the leading constant for fixed degrees two and above. The [literature review](papers/15-threshold-weights/LITERATURE.md) covers previous weight bounds and the known linear case.
+- **16** addresses the [question of Babai, Hansen, Podolskii and Sun](papers/16-exact-tradeoff/LITERATURE.md) about representing an exact threshold function with a higher-degree polynomial.
+- **17** determines the leading double logarithm for [Podolskii’s maximum over all degrees](papers/17-maximum-weight/LITERATURE.md).
+- **18** answers [Barvinok’s upper-bound question](papers/18-mixed-discriminants/LITERATURE.md) for real positive semidefinite tuples under an eigenvalue cap.
+- **19** determines the [order of the logarithm of the number of distinct permanents](papers/19-sign-permanents/LITERATURE.md) of square sign matrices.
+- **20** determines the [linear term in the logarithm of the first missing permanent](papers/20-binary-gap/LITERATURE.md) of zero-one matrices.
+- **21** determines the [maximum proper hat guessing number of books](papers/21-proper-books/LITERATURE.md) for every fixed spine size, answering Problem 7.3 of Adriaensen et al.
+- **22** gives [the first winning page count up to additive o(d)](papers/22-page-counts/LITERATURE.md) for growing spines with d legal colors per page in the subexponential range, and disproves Zhai’s Conjecture 9.1.
+- **23** proves [AF(n) ≤ 15n/16 for n ≥ 2](papers/23-af-constant/LITERATURE.md), ruling out the proposed limit 1 for AF(n)/n.
+- **24** classifies [the rows where the random-order bound is pointwise best](papers/24-best-row-factor/LITERATURE.md) among all symmetric factors invariant under adding zeros.
+- **25** constructs [a negative double mixed discriminant](papers/25-quantum-permanent/LITERATURE.md) for positive bistochastic maps in every dimension at least six.
+- **26** proves [nonconvexity under the two bistochastic constraints](papers/26-bistochastic-slice/LITERATURE.md) for hereditary determinant positivity in every dimension at least nine.
+- **27** gives a [completely positive perturbation](papers/27-coherent-addition/LITERATURE.md) that produces a negative quantum permanent on the full space in every dimension at least sixteen.
+- **28** answers [Chen’s Question 6.2](papers/28-nakano-lefschetz/LITERATURE.md) by proving that the two Nakano conditions force the determinant Lefschetz map in bidegree (1,1) to be invertible for two by two matrices on complex four-space.
+- **29** answers [Petkov’s first question in Remark 1.4](papers/29-marcus-modulus/LITERATURE.md) for any number of two by two blocks with diagonal blocks themselves diagonal. The comparison allows arbitrary phases of the block permanents.
+- **30** answers [the first question of Section 10](papers/30-bapat-sunder-remainder/LITERATURE.md) of the paper on logarithmic growth of the Bapat–Sunder eigenvalue ratio. For real correlation matrices the supremum differs from half the natural logarithm of the order by a bounded amount.
+- **31** answers [the first question at the end of Section 7](papers/31-drury-transposition/LITERATURE.md) in the third edition of Schubr’s paper on Drury’s transposition ratio. Over both fields the loss from log n equals log log log n up to a bounded error.
+- **32** answers [the second question at the end of Section 7](papers/32-real-rank-two/LITERATURE.md) in the third edition of Schubr’s paper on Drury’s transposition ratio. The sharp uniform constant over real matrices of rank at most two is (1 + √7)/6.
+- **33** answers [Eriksson’s tetrahedral moment question](papers/33-simplex-four/LITERATURE.md). One probability measure on [0, 256/81] represents every normalized permanent of the repeated simplex matrix.
+- **34** refutes [Eriksson’s chiral dominance conjecture](papers/34-chiral-permanents/LITERATURE.md). Even for positive definite matrices, the permanent of a tensor square can be arbitrarily small relative to that of the conjugate product.
+- **35** answers [Conjecture 7.4 on Lieb’s permanent inequality](papers/35-lieb-stability/LITERATURE.md). For block sizes p, q ≥ 2, the smallest uniform power of the Frobenius norm is 4 over the reals and 2 max(p, q) over the complex numbers.
+- **36** gives a [noncommutative analogue of Nguyen’s row inequality](papers/36-spectral-bethe/LITERATURE.md). A function of the second and third spectral moments bounds mixed discriminants of complex positive semidefinite matrices with unit traces. The sharp entropy factor is √2 per matrix.
+- **37** proves a [sharp power bound](papers/37-fractional-bases/LITERATURE.md) for absolute sums of permutation monomials. It applies to transitive groups of sufficiently small base density and all their subgroups. The general subgroup conjecture remains outside its scope.
+- **38** answers [Eriksson’s Open Problem 7.3](papers/38-laguerre-moments/LITERATURE.md) for both matrix families in every dimension at least four. A common probability law for Laguerre squares gives a Stieltjes representation throughout the allowed interval of shifts.
+- **39** answers the [universal constant question of Huang, Huh, Soskin and Wang](papers/39-lorentzian-ratios/LITERATURE.md). The optimal constants of normalized reduced bounded ratios for Lorentzian matrices are unbounded as the matrix order varies.
+- **40** answers [Jung’s fixed-rank question](papers/40-fixed-rank/LITERATURE.md). At rank at most $r\ge3$, the same ratios are at most $e^2(r-1)$ in every matrix order.
+- **41** proves sharpness of the [regular polygon construction](papers/41-long-cycles/LITERATURE.md) for the two-apex clique-web ratio. For odd cycle length $p\ge7$ the exact supremum is $(1+\cos(\pi/p))^p$.
+- **42** answers the [finite polygon question](papers/42-catalan-threshold/LITERATURE.md). Every finite polygon value is below the Catalan threshold. Matrices of rank at most three exceed it with both parameters arbitrarily large.
+- **43** gives the [sharp uniform rank threshold](papers/43-zero-rank/LITERATURE.md) for sign matrices with zero permanent. A nonsingular example exists exactly when $n+1$ is not a power of two.
+- **44** proves a [dyadic local limit theorem](papers/44-dyadic-law/LITERATURE.md) for random sign permanents. The first $k$ free bits are asymptotically uniform with vanishing relative error whenever $4^k=o(n)$.
+- **45** answers [Khodabandeh and Shinkar’s question about the exponent](papers/45-sharp-exponent/LITERATURE.md). Over each fixed field of odd order $q$, the $n$th root of the absolute error at any target value of the permanent tends to $1/q$.
+- **46** answers the [general-distribution question of Hunter, Kwan and Sauermann](papers/46-permanent-universality/LITERATURE.md). For any nonconstant iid entry law on an odd prime field, the permanent tends to the uniform law. The result extends to odd extension fields under an affine support condition.
+- **47** proves that perfect matching counts in independent random uniform hypergraphs become uniform modulo every fixed integer at least two. Edge size is at least three, a perfect matching has at least two edges and inclusion probabilities stay away from zero and one. The result includes graphs for odd moduli.
+- **48** determines the order of the probability that all maximal permanents vanish in a uniform $n$ by $m$ matrix over a fixed finite field of odd order $q$. It is $\Theta_q(mq^{-n})$ for every $1\le m<n$. The error at each value of the square permanent has order $nq^{-n}$.
+- **49** gives the threshold scale $\log n/n$ for the count of perfect matchings modulo a fixed odd prime in a sparse random balanced bipartite graph. The proof bounds the error for permanent values over finite fields of odd order with independent entries whose laws can vary with the matrix size.
+- **50** proves that the permanent over a fixed odd prime field approaches uniformity if the entries are independent and no atom exceeds $1-(1+\varepsilon)\log n/n$ for fixed $\varepsilon>0$. A sparse bipartite graph shows that the leading constant one is sharp.
+- **51** answers both parts of Jafari and Moghaddamzadeh’s Question 7 in the negative. For simple matroids of rank $s+1$, the sharp multiplier for each proposed covering bound is $s$. For binary projective geometry of growing rank $d$, both cover numbers are asymptotic to $2^{d+1}/d$.
+- **52** disproves the fractional coloring conjecture of Aharoni, Berger, Joó, Kotlar and Ziv. Two binary matroids on thirteen elements require three common independent sets to cover the ground set. Their fractional minimum is $13/7$.
+- **53** proves that separate $k$-colorings of two paving matroids on the same set guarantee a common $k$-coloring. The coherent coloring theorem allows arbitrary exception sets.
+- **54** answers the Davies–McDiarmid question in the negative. Two base orderable matroids of rank six have individual covering numbers two and common covering number three.
+- **55** disproves the alternating path conjecture of Bérczi and Schwarcz. In the binary examples every cyclic order misses a circuit, even if the bases need not alternate.
+- **56** answers Question 3 of Bérczi and Schwarcz in the negative. Binary matroids of covering number two can require nearly quadratically many edges in any graph covering the circuits. Every partition reduction has a class of nearly linear size.
+- **57** settles the graphic case of the singleton question of Bérczi, Chandrasekaran, Király and Szabo for every number of colors. One edge coloring works after either of two specified deletions.
+- **58** answers the vertex question of Bérczi, Chandrasekaran, Király and Szabo in the negative. A simple graph admits a decomposition into two spanning trees after either of two vertex deletions, yet no common two-coloring works.
+- **59** proves that Jung’s divisibility condition for the wheel arrays arising from Harvey’s counterexample to Kahn’s basis conjecture is sufficient in all even ranks. The proof gives an explicit selection whenever the condition holds.
+- **60** proves the list bound suggested by Aharoni, Berger, Guo and Kotlar. Lists of size $1+\sum_i(q_i-1)$ suffice when matroid $i$ admits a coloring with $q_i$ colors.
+- **61** gives a winning strategy for weighted online list coloring of matroid intersections. One token per requested color plus one for each absence from the supplied independent sets suffices at each element.
+- **62** characterizes the atom bounds that force the permanent to approach the uniform law over a fixed odd prime field. For independent entries with atoms at most $1-\alpha_n$, the necessary and sufficient condition is $n\alpha_n-\log n\to+\infty$.
+- **63** determines the limiting distribution of the number of perfect matchings modulo each fixed odd prime when independent bipartite edges have probability $(\log n+c+o(1))/n$. The law includes the mass at zero from isolated vertices. The distribution of the integer count remains open.
+
+The [verification guide](VERIFICATION.md) lists formal statements, assumptions and computations. The [Project Diderot comparison](comparison/) maps 214 targets to eight preprints.
+
+[Return to the collection](README.md)
